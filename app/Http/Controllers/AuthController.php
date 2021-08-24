@@ -6,6 +6,7 @@ use Illuminate\Http\Request;
 use Hash;
 use Session;
 use App\Models\User;
+use App\Models\User_roles as Roles;
 use Illuminate\Support\Facades\Auth;
 
 class AuthController extends Controller
@@ -19,25 +20,21 @@ class AuthController extends Controller
     public function Login(Request $request)
     {
         $request->validate([
-            'identity_card' => 'required',
+            'identityCard' => 'required',
             'password' => 'required',
             'roles' => 'required',
         ]);
    
-        $credentials = $request->only('identity_card','roles', 'password');
+        $credentials = $request->only('identityCard','roles', 'password');
         if (Auth::attempt($credentials)) {
 
-            $status = User::accountstatus(Auth::id());
-
-            if ($status['status_code'] == 0){
-                $MainPage = User::dashboard($request->roles);
+            $status = Roles::accountstatus(Auth::id());
+            
+            if($status){
+                $MainPage = Roles::dashboard($request->roles);
                 return redirect()->intended($MainPage)
                             ->withSuccess('Signed in');
-            }
-            elseif ($status['status_code'] == 1){
-                return redirect("dashboard_profile")->withSuccess($status['msg']);
-            }
-            else{ redirect('account-pending')->withSuccess($status['msg']);}
+            }else {redirect('account-pending')->withSuccess('Pending Approval from Admin');}
            
         }
   
@@ -53,10 +50,9 @@ class AuthController extends Controller
     {  
         $request->validate([
             'name' => 'required',
-            'identity_card' => 'required|numeric|min:12',
+            'identityCard' => 'required|numeric|min:12',
             'email' => 'required|email',
             'password' => 'required|min:6',
-            'phone' => 'required|numeric|size:11',
             'roles' => 'required',
         ]);
            
@@ -86,14 +82,18 @@ class AuthController extends Controller
 
     public function create(array $data)
     {
-      return User::create([
+      $user = User::create([
         'name' => $data['name'],
-        'identity_card' => $data['identity_card'],
-        'roles' => $data['roles'],
-        'phone' => $data['phone'],
-        'email' => $data['email'],
-        'status' => 1,
+        'identityCard' => $data['identityCard'],
         'password' => Hash::make($data['password'])
       ]);
+
+      return  Roles::create([
+        'user_id' => $user->id,
+        'email' => $data['email'],
+        'roles' => $data['roles'],
+      ]);
+
+      
     } 
 }
