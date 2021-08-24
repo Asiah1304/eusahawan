@@ -51,15 +51,15 @@ class User extends Authenticatable
         switch($roles){
             case 'student':
             case 'instructor':
-                return 'dashboard_first';
+                return 'dashboardFirst';
                 break;
             case 'entrepreneur':
             case 'teacher':
             case 'secretariat':
-                return 'dashboard_second';
+                return 'dashboardSecond';
                 break;
             case 'admin':
-                return 'dashboard_admin';
+                return 'dashboardAdmin';
                 break;
             default:
                 return 'errors.404';
@@ -68,7 +68,7 @@ class User extends Authenticatable
         }
     }
 
-    public function accountstatus($id){
+    public function accountStatus($id){
         $user = User::where('id',$id)->first();
         $status = $user->status;
         $messages ='';

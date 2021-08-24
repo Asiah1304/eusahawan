@@ -27,7 +27,7 @@ class AuthController extends Controller
         $credentials = $request->only('identity_card','roles', 'password');
         if (Auth::attempt($credentials)) {
 
-            $status = User::accountstatus(Auth::id());
+            $status = User::accountStatus(Auth::id());
 
             if ($status['status_code'] == 0){
                 $MainPage = User::dashboard($request->roles);
