@@ -72,20 +72,6 @@ z-index: 999999">
                                     </div>
                                 </div>
                             </form>
-                            <div class="form-group">
-                                <div class="row">
-                                    <div class="col-6">
-                                        <label class="custom-control custom-checkbox">
-                                            <input type="checkbox" class="custom-control-input form-control">
-                                            <span class="custom-control-label"></span>
-                                            <a class="custom-control-description">Keep me logged in</a>
-                                        </label>
-                                    </div>
-                                    <div class="col-6 text-right forgot_pwd">
-                                        <a href="forgot_password1.html" class="custom-control-description forgottxt_clr">Forgot password?</a>
-                                    </div>
-                                </div>
-                            </div>
                         </div>
                     </div>
                 </div>

@@ -46,16 +46,32 @@ z-index: 999999">
                             </h3>
                         </div>
                         <div class="bg-white login_content login_border_radius">
-                            <form action="index.html" id="login_validator" method="post" class="login_validator">
+                            <form action="/login" id="login_validator" method="POST" class="login_validator">
+                            @csrf
                                 <div class="form-group">
                                     <label for="email" class="col-form-label"> NRIC</label>
                                     <div class="input-group input-group-prepend">
                                         <span class="input-group-text border-right-0 rounded-left input_email"><i
-                                                class="fa fa-envelope text-primary"></i></span>
+                                                class="fa fa-credit-card text-primary"></i></span>
                                         <input type="text" class="form-control  form-control-md" id="nric" name="nric" placeholder="NRIC">
                                     </div>
                                 </div>
-                                <!--</h3>-->
+                                <div class="form-group">
+                                    <label for="signup_category" class="col-form-label">Category *</label>
+                                    <div class="input-group input-group-prepend">
+                                    <span class="input-group-text border-right-0 rounded-left">
+                                        <i class="fa fa-universal-access text-primary"></i>
+                                    </span>
+                                        <select class="form-control" id="signup_category" name="signup_category">
+                                            <option ></option>
+                                            <option value="1">Student</option>
+                                            <option value="2">Entreprenuer</option>
+                                            <option value="3">Teacher</option>
+                                            <option value="4">Instructor</option>
+                                            <option value="5">Secretariat</option>
+                                        </select>
+                                    </div>
+                                </div>
                                 <div class="form-group">
                                     <label for="password" class="col-form-label">Password</label>
                                     <div class="input-group input-group-prepend">
@@ -74,13 +90,6 @@ z-index: 999999">
                             </form>
                             <div class="form-group">
                                 <div class="row">
-                                    <div class="col-6">
-                                        <label class="custom-control custom-checkbox">
-                                            <input type="checkbox" class="custom-control-input form-control">
-                                            <span class="custom-control-label"></span>
-                                            <a class="custom-control-description">Keep me logged in</a>
-                                        </label>
-                                    </div>
                                     <div class="col-6 text-right forgot_pwd">
                                         <a href="forgot_password1.html" class="custom-control-description forgottxt_clr">Forgot password?</a>
                                     </div>
