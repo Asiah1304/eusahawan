@@ -2,7 +2,7 @@
 <!DOCTYPE html>
 <html>
 <head>
-    <title>Login | BUIPA</title>
+    <title>Sign Up | BUIPA</title>
     <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
     <link rel="shortcut icon" href="img/logo1.ico"/>
     <!--Global styles -->
@@ -34,19 +34,21 @@ z-index: 999999">
         <img src="img/loader.gif" style=" width: 40px;" alt="loading...">
     </div>
 </div>
-    <div class="container wow fadeInDown" data-wow-delay="0.5s" data-wow-duration="2s">
-        <div class="row">
-            <div class="col-lg-12 col-md-12 col-sm-12 login_top_bottom">
+    
+    <div class="container wow fadeInDown" data-wow-duration="1s" data-wow-delay="0.5s">
+        <div class="row login_top_bottom">
+            <div class="col-12 mx-auto">
                 <div class="row">
-                    <div class="col-lg-5  col-md-8  col-sm-12 mx-auto">
+                    <div class="col-lg-5 col-sm-12  col-md-8 mx-auto">
                         <div class="login_logo login_border_radius1">
                             <h3 class="text-center">
-                                <img src="img/logow2.png" alt="buipa logo" class="admire_logo"><span class="text-white"> BUIPA &nbsp;<br/>
-                                    Log In</span>
+                                <img src="img/logow2.png" alt="josh logo" class="admire_logo"><span class="text-white"> ADMIRE<br/>
+                                    Sign Up</span>
                             </h3>
                         </div>
                         <div class="bg-white login_content login_border_radius">
-                            <form action="index.html" id="login_validator" method="post" class="login_validator">
+                            <form class="form-horizontal login_validator m-b-20" id="register_valid"
+                                action="login1.html" method="post">
                                 <div class="form-group">
                                     <label for="email" class="col-form-label">NRIC *</label>
                                     <div class="input-group input-group-prepend">
@@ -66,12 +68,13 @@ z-index: 999999">
                                     </div>
                                 </div>
                                 <div class="col-sm-12">
-                                    <label for="email" class="col-form-label">Category *</label>
+                                    <label for="signup_category" class="col-form-label">Category *</label>
                                     <div class="input-group input-group-prepend">
                                     <span class="input-group-text border-right-0 rounded-left">
                                         <i class="fa fa-envelope text-primary"></i>
                                     </span>
-                                        <select class="form-control" id="signup_gender">
+                                        <select class="form-control" id="signup_category" name="signup_category">
+                                            <option ></option>
                                             <option value="1">Student</option>
                                             <option value="2">Entreprenuer</option>
                                             <option value="3">Teacher</option>
@@ -106,35 +109,19 @@ z-index: 999999">
                                 <div class="form-group">
                                     <div class="row">
                                         <div class="col-lg-12">
-                                            <input type="submit" value="Log In" class="btn btn-primary btn-block login_button">
+                                            <input type="submit" value="Submit" class="btn btn-primary"/>
+                                            <button type="reset" class="btn btn-danger">Reset</button>
+
                                         </div>
                                     </div>
                                 </div>
                             </form>
-                            <div class="form-group">
-                                <div class="row">
-                                    <div class="col-6">
-                                        <label class="custom-control custom-checkbox">
-                                            <input type="checkbox" class="custom-control-input form-control">
-                                            <span class="custom-control-label"></span>
-                                            <a class="custom-control-description">Keep me logged in</a>
-                                        </label>
-                                    </div>
-                                    <div class="col-6 text-right forgot_pwd">
-                                        <a href="forgot_password1.html" class="custom-control-description forgottxt_clr">Forgot password?</a>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="form-group">
-                                <label class="col-form-label">Don't you have an Account? </label>
-                                <a href='register1.html' class="text-primary"><b>Sign Up</b></a>
-                            </div>
                         </div>
                     </div>
                 </div>
             </div>
         </div>
-    </div>  
+    </div>
 
     <!-- global js -->
     <script type="text/javascript" src="js/admire/jquery.min.js"></script>
@@ -145,7 +132,7 @@ z-index: 999999">
     <script type="text/javascript" src="vendor/admire/bootstrapvalidator/js/bootstrapValidator.min.js"></script>
     <script type="text/javascript" src="vendor/admire/wow/js/wow.min.js"></script>
     <!--End of plugin js-->
-    <script type="text/javascript" src="js/admire/login.js"></script>
+    <script type="text/javascript" src="js/admire/register.js"></script>
 </body>
 
 
