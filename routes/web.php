@@ -14,13 +14,15 @@ use App\Http\Controllers\AuthController;
 */
 
 Route::get('/', function () {
-    return view('welcome');
+    return view('auth.login');
 });
 
 
 Route::get('dashboard', [AuthController::class, 'dashboard']); 
-Route::get('login', [AuthController::class, 'index'])->name('login');
-Route::post('login', [AuthController::class, 'Login'])->name('login'); 
-Route::get('registration', [AuthController::class, 'registration'])->name('register-user');
-Route::post('registration', [AuthController::class, 'Registration'])->name('register'); 
+Route::get('/login', [AuthController::class, 'index'])->name('login');
+Route::get('/buipa/login', [AuthController::class, 'adminLogin'])->name('adminLogin');
+
+Route::post('login', [AuthController::class, 'Login'])->name('post-login'); 
+Route::get('/sign-up', [AuthController::class, 'Registration'])->name('sign-up');
+// Route::post('registration', [AuthController::class, 'Registration'])->name('register'); 
 Route::get('signout', [AuthController::class, 'signOut'])->name('signout');
