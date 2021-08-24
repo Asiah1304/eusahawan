@@ -15,6 +15,11 @@ class AuthController extends Controller
     public function index()
     {
         return view('auth.login');
+    }
+    
+    public function adminLogin()
+    {
+        return view('auth.loginAdmin');
     } 
 
     public function Login(Request $request)
@@ -32,6 +37,7 @@ class AuthController extends Controller
             
             if($status){
                 $MainPage = Roles::dashboard($request->roles);
+
                 return redirect()->intended($MainPage)
                             ->withSuccess('Signed in');
             }else {redirect('account-pending')->withSuccess('Pending Approval from Admin');}
@@ -43,7 +49,7 @@ class AuthController extends Controller
 
     public function registration()
     {
-        return view('auth.registration');
+        return view('auth.signUp');
     }
 
     public function Register(Request $request)
