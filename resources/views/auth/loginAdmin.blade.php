@@ -46,7 +46,8 @@ z-index: 999999">
                             </h3>
                         </div>
                         <div class="bg-white login_content login_border_radius">
-                            <form action="index.html" id="login_validator" method="post" class="login_validator">
+                            <form action="/login/admin" id="login_validator" method="post" class="login_validator">
+                            @csrf
                                 <div class="form-group">
                                     <label for="email" class="col-form-label"> E-mail</label>
                                     <div class="input-group input-group-prepend">

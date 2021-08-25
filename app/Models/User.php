@@ -21,7 +21,7 @@ class User extends Authenticatable
      */
     protected $fillable = [
         'name',
-        'NRIC',
+        'nric',
         'password',
         'roles',
         'email',
@@ -48,7 +48,7 @@ class User extends Authenticatable
         'email_verified_at' => 'datetime',
     ];
 
-    public function dashboard($roles){
+    public static function dashboard($roles){
         switch($roles){
             case 'student':
             case 'instructor':
@@ -68,8 +68,8 @@ class User extends Authenticatable
         }
     }
 
-    public function accountstatus($id){
-        $user = User::where('id',$id)->first();
+    public static function  accountstatus($id){
+        $user = User::where('_id',$id)->first();
         $status = $user->registerComplete;
 
        return $status;

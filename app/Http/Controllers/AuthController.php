@@ -21,6 +21,21 @@ class AuthController extends Controller
         return view('auth.loginAdmin');
     } 
 
+    public function LoginAdmin(Request $request){
+        $request->validate([
+            'email' => 'required|email',
+            'password' => 'required',
+        ]);
+        $credentials = $request->only('email', 'password');
+        $credentials['roles'] ='admin';
+        
+        if (Auth::attempt($credentials)) {
+            return redirect()->intended('dashboard-admin')
+                            ->withSuccess('Signed in');
+        }
+        return redirect("login")->withSuccess('Login details are not valid');
+
+    }
     public function Login(Request $request)
     {
         $request->validate([
@@ -28,18 +43,15 @@ class AuthController extends Controller
             'password' => 'required',
             'roles' => 'required',
         ]);
-        return $request->all();
-        $credentials = $request->only('NRIC','roles', 'password');
-        if (Auth::attempt($credentials)) {
 
+        $credentials = $request->only('nric','roles', 'password');
+        if (Auth::attempt($credentials)) {
             $status = User::accountstatus(Auth::id());
-            
             if($status){
                 $MainPage = User::dashboard($request->roles);
-
                 return redirect()->intended($MainPage)
                             ->withSuccess('Signed in');
-            }else {redirect('account-pending')->withSuccess('Pending Approval from Admin');}
+            }else {return redirect('account-pending')->withSuccess('Pending Approval from Admin');}
            
         }
   
@@ -55,7 +67,7 @@ class AuthController extends Controller
     {  
         $request->validate([
             'name' => 'required',
-            'NRIC' => 'required|numeric|min:12',
+            'nric' => 'required|numeric',
             'email' => 'required|email',
             'password' => 'required|min:6',
             'roles' => 'required',
@@ -63,7 +75,9 @@ class AuthController extends Controller
            
         $data = $request->all();
         $check = $this->create($data);
-         
+
+        return $check;
+       
         return redirect("dashboard_profile")->withSuccess('You have signed-in');
     }
 
@@ -94,16 +108,14 @@ class AuthController extends Controller
     {
       $user = User::create([
         'name' => $data['name'],
-        'NRIC' => $data['NRIC'],
-        'password' => Hash::make($data['password'])
-      ]);
-
-      return  User::create([
-        'user_id' => $user->id,
+        'nric' => $data['nric'],
         'email' => $data['email'],
         'roles' => $data['roles'],
+        'isActive' => 1,
+        'registerComplete' => 1,
+        'password' => Hash::make($data['password'])
       ]);
-
       
+     return $user;
     } 
 }

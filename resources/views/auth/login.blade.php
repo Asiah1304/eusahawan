@@ -57,18 +57,18 @@ z-index: 999999">
                                     </div>
                                 </div>
                                 <div class="form-group">
-                                    <label for="signup_category" class="col-form-label">Category *</label>
+                                    <label for="roles" class="col-form-label">Category *</label>
                                     <div class="input-group input-group-prepend">
                                     <span class="input-group-text border-right-0 rounded-left">
                                         <i class="fa fa-universal-access text-primary"></i>
                                     </span>
-                                        <select class="form-control" id="signup_category" name="signup_category">
+                                        <select class="form-control" id="roles" name="roles">
                                             <option ></option>
-                                            <option value="1">Student</option>
-                                            <option value="2">Entreprenuer</option>
-                                            <option value="3">Teacher</option>
-                                            <option value="4">Instructor</option>
-                                            <option value="5">Secretariat</option>
+                                            <option value="student">Student</option>
+                                            <option value="entreprenuer">Entreprenuer</option>
+                                            <option value="teacher">Teacher</option>
+                                            <option value="instructor">Instructor</option>
+                                            <option value="secretariat">Secretariat</option>
                                         </select>
                                     </div>
                                 </div>
