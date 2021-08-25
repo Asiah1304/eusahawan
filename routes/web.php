@@ -19,14 +19,22 @@ Route::get('/', function () {
 
 
 
-Route::get('dashboard', [AuthController::class, 'dashboard']); 
 Route::get('/login', [AuthController::class, 'index'])->name('login');
 Route::get('/buipa/login', [AuthController::class, 'adminLogin'])->name('adminLogin');
-Route::get('/forgot-password', [AuthController::class, 'forgotPassword'])->name('forgotPassword');
+
+
+
 
 Route::post('/login', [AuthController::class, 'Login'])->name('user-login'); 
 Route::post('/login/admin', [AuthController::class, 'LoginAdmin'])->name('admin-login'); 
 
 Route::get('/sign-up', [AuthController::class, 'Registration'])->name('sign-up');
-Route::post('/register', [AuthController::class, 'Register'])->name('register'); 
-Route::get('signout', [AuthController::class, 'signOut'])->name('signout');
+Route::post('/register', [AuthController::class, 'Register'])->name('register');
+
+
+Route::get('/signout', [AuthController::class, 'signOut'])->name('signout');
+Route::get('/forgot-password', [AuthController::class, 'forgotPassword'])->name('forgotPassword');
+
+
+Route::get('/profile', [AuthController::class, 'profile'])->middleware('auth')->name('profile'); 
+Route::get('/dashboard', [AuthController::class, 'dashboard'])->middleware('auth')->name('dashboard'); 

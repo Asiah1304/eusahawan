@@ -48,7 +48,8 @@ z-index: 999999">
                         </div>
                         <div class="bg-white login_content login_border_radius">
                             <form class="form-horizontal login_validator m-b-20" id="register_valid"
-                                action="login1.html" method="post">
+                                action="/register" method="post">
+                                @csrf
                                 <div class="form-group">
                                     <label for="email" class="col-form-label">NRIC *</label>
                                     <div class="input-group input-group-prepend">
@@ -68,18 +69,18 @@ z-index: 999999">
                                     </div>
                                 </div>
                                 <div class="col-sm-12">
-                                    <label for="signup_category" class="col-form-label">Category *</label>
+                                    <label for="roles" class="col-form-label">Category *</label>
                                     <div class="input-group input-group-prepend">
                                     <span class="input-group-text border-right-0 rounded-left">
                                         <i class="fa fa-universal-access text-primary"></i>
                                     </span>
-                                        <select class="form-control" id="signup_category" name="signup_category">
+                                        <select class="form-control" id="roles" name="roles">
                                             <option ></option>
-                                            <option value="1">Student</option>
-                                            <option value="2">Entreprenuer</option>
-                                            <option value="3">Teacher</option>
-                                            <option value="4">Instructor</option>
-                                            <option value="5">Secretariat</option>
+                                            <option value="student">Student</option>
+                                            <option value="entrepreneur">Entreprenuer</option>
+                                            <option value="teacher">Teacher</option>
+                                            <option value="instructor">Instructor</option>
+                                            <option value="secretariat">Secretariat</option>
                                         </select>
                                     </div>
                                 </div>

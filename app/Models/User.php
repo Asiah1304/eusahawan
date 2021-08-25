@@ -67,13 +67,24 @@ class User extends Authenticatable
                 break;
         }
     }
-
-    public static function  accountstatus($id){
-        $user = User::where('_id',$id)->first();
-        $status = $user->registerComplete;
-
-       return $status;
+    public static function profile($roles){
+        switch($roles){
+            case 'student':
+            case 'instructor':
+                return 'profile-student';
+                break;
+            case 'entrepreneur':
+            case 'teacher':
+            case 'secretariat':
+                return 'profile-entrepreneur';
+                break;
+            case 'admin':
+                return 'profile_admin';
+                break;
+            default:
+                return 'errors.404';
+                break;
+        }
     }
-
    
 }

@@ -4,12 +4,13 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use Hash;
-// use Session;
+use Session;
 use App\Models\User;
 use Illuminate\Support\Facades\Auth;
 
 class AuthController extends Controller
 {
+   
     //
     public function index()
     {
@@ -28,12 +29,9 @@ class AuthController extends Controller
         ]);
         $credentials = $request->only('email', 'password');
         $credentials['roles'] ='admin';
-        
-        if (Auth::attempt($credentials)) {
-            return redirect()->intended('dashboard-admin')
-                            ->withSuccess('Signed in');
-        }
-        return redirect("login")->withSuccess('Login details are not valid');
+
+        if (Auth::attempt($credentials)) return redirect('dashboard');
+        else return redirect("login")->withSuccess('Login details are not valid');
 
     }
     public function Login(Request $request)
@@ -45,17 +43,9 @@ class AuthController extends Controller
         ]);
 
         $credentials = $request->only('nric','roles', 'password');
-        if (Auth::attempt($credentials)) {
-            $status = User::accountstatus(Auth::id());
-            if($status){
-                $MainPage = User::dashboard($request->roles);
-                return redirect()->intended($MainPage)
-                            ->withSuccess('Signed in');
-            }else {return redirect('account-pending')->withSuccess('Pending Approval from Admin');}
-           
-        }
-  
-        return redirect("login")->withSuccess('Login details are not valid');
+
+        if (Auth::attempt($credentials)) return redirect('dashboard');
+        else return redirect("login")->withSuccess('Login details are not valid');
     }
 
     public function registration()
@@ -66,19 +56,17 @@ class AuthController extends Controller
     public function Register(Request $request)
     {  
         $request->validate([
-            'name' => 'required',
             'nric' => 'required|numeric',
             'email' => 'required|email',
-            'password' => 'required|min:6',
             'roles' => 'required',
+            'password' => 'min:6|required_with:confirmpassword|same:confirmpassword',
+            'confirmpassword' => 'min:6',            
         ]);
            
         $data = $request->all();
         $check = $this->create($data);
 
-        return $check;
-       
-        return redirect("dashboard_profile")->withSuccess('You have signed-in');
+        return redirect("profile");
     }
 
     public function forgotPassword()
@@ -86,10 +74,25 @@ class AuthController extends Controller
         return view('auth.forgotPassword');
     }
 
-    public function dashboard()
+    public function dashboard(){
+        if (Auth::check()){
+            $status = Auth::user()->registerComplete;
+            if (!$status) return redirect('account-pending')->withSuccess('Pending Approval from Admin');
+
+            $dashboard = User::dashboard(Auth::user()->roles);
+            return redirect()->intended($dashboard)
+                        ->withSuccess('Signed in');
+        }        
+       
+    }
+
+    public function profile()
     {
         if(Auth::check()){
-            return view('dashboard');
+            $roles = Auth::user()->roles;
+            $pages = User::profile($roles);
+
+            return view($pages)->withSuccess('You have signed-in');
         }
   
         return redirect("login")->withSuccess('You are not allowed to access');
@@ -106,16 +109,26 @@ class AuthController extends Controller
 
     public function create(array $data)
     {
-      $user = User::create([
-        'name' => $data['name'],
-        'nric' => $data['nric'],
-        'email' => $data['email'],
-        'roles' => $data['roles'],
-        'isActive' => 1,
-        'registerComplete' => 1,
-        'password' => Hash::make($data['password'])
-      ]);
+        $user = User::where([
+            ['nric', '=', $data['nric']],
+            ['roles', '=', $data['roles']],
+         ])->first();
+
+        if ($user ==null){
+            $user = User::create([
+                'nric' => $data['nric'],
+                'email' => $data['email'],
+                'roles' => $data['roles'],
+                'isActive' => 1,
+                'registerComplete' => 0,
+                'password' => Hash::make($data['password'])
+            ]);
+
+            return Auth::login($user);
+        }else{
+            return redirect("sign-up")->withSuccess('User already Exist!');
+        }
       
-     return $user;
+     
     } 
 }

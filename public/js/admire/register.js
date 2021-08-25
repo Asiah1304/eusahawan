@@ -54,7 +54,7 @@ $(document).ready(function() {
                     }
                 }
             },
-            signup_category: {
+            roles: {
                 validators: {
                     notEmpty: {
                         message: 'Please select at least one category.'
