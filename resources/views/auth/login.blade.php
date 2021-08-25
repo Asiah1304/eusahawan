@@ -46,15 +46,9 @@ z-index: 999999">
                             </h3>
                         </div>
                         <div class="bg-white login_content login_border_radius">
-<<<<<<< HEAD
                             <form action="/login" id="login_validator" method="post" class="login_validator">
                                 @csrf
                                      <div class="form-group">
-=======
-                            <form action="/login" id="login_validator" method="POST" class="login_validator">
-                            @csrf
-                                <div class="form-group">
->>>>>>> b6aa1766d498042488de5b49dc054a1084d772cf
                                     <label for="email" class="col-form-label"> NRIC</label>
                                     <div class="input-group input-group-prepend">
                                         <span class="input-group-text border-right-0 rounded-left input_email"><i
