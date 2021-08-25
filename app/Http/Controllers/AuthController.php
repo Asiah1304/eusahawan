@@ -4,9 +4,8 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use Hash;
-use Session;
+// use Session;
 use App\Models\User;
-use App\Models\User_roles as Roles;
 use Illuminate\Support\Facades\Auth;
 
 class AuthController extends Controller
@@ -25,18 +24,18 @@ class AuthController extends Controller
     public function Login(Request $request)
     {
         $request->validate([
-            'identityCard' => 'required',
+            'nric' => 'required',
             'password' => 'required',
             'roles' => 'required',
         ]);
-   
-        $credentials = $request->only('identityCard','roles', 'password');
+        return $request->all();
+        $credentials = $request->only('NRIC','roles', 'password');
         if (Auth::attempt($credentials)) {
 
-            $status = Roles::accountstatus(Auth::id());
+            $status = User::accountstatus(Auth::id());
             
             if($status){
-                $MainPage = Roles::dashboard($request->roles);
+                $MainPage = User::dashboard($request->roles);
 
                 return redirect()->intended($MainPage)
                             ->withSuccess('Signed in');
@@ -56,7 +55,7 @@ class AuthController extends Controller
     {  
         $request->validate([
             'name' => 'required',
-            'identityCard' => 'required|numeric|min:12',
+            'NRIC' => 'required|numeric|min:12',
             'email' => 'required|email',
             'password' => 'required|min:6',
             'roles' => 'required',
@@ -90,11 +89,11 @@ class AuthController extends Controller
     {
       $user = User::create([
         'name' => $data['name'],
-        'identityCard' => $data['identityCard'],
+        'NRIC' => $data['NRIC'],
         'password' => Hash::make($data['password'])
       ]);
 
-      return  Roles::create([
+      return  User::create([
         'user_id' => $user->id,
         'email' => $data['email'],
         'roles' => $data['roles'],

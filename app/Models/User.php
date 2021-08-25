@@ -11,6 +11,8 @@ use Laravel\Sanctum\HasApiTokens;
 
 class User extends Authenticatable
 {
+    protected $connection = 'mongodb';
+
    
     /**
      * The attributes that are mass assignable.
@@ -19,8 +21,12 @@ class User extends Authenticatable
      */
     protected $fillable = [
         'name',
-        'identity_card',
+        'NRIC',
         'password',
+        'roles',
+        'email',
+        'registerComplete',
+        'isActive',
     ];
 
     /**
@@ -41,6 +47,33 @@ class User extends Authenticatable
     protected $casts = [
         'email_verified_at' => 'datetime',
     ];
+
+    public function dashboard($roles){
+        switch($roles){
+            case 'student':
+            case 'instructor':
+                return 'dashboard_first';
+                break;
+            case 'entrepreneur':
+            case 'teacher':
+            case 'secretariat':
+                return 'dashboard_second';
+                break;
+            case 'admin':
+                return 'dashboard_admin';
+                break;
+            default:
+                return 'errors.404';
+                break;
+        }
+    }
+
+    public function accountstatus($id){
+        $user = User::where('id',$id)->first();
+        $status = $user->registerComplete;
+
+       return $status;
+    }
 
    
 }
