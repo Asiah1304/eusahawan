@@ -35,6 +35,13 @@ $(document).ready(function() {
                         message: 'Please provide a password'
                     }
                 }
+            },
+            signup_category: {
+                validators: {
+                    notEmpty: {
+                        message: 'Please select at least one category.'
+                    }
+                }
             }
         }
     });

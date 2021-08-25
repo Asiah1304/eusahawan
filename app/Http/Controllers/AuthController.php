@@ -67,6 +67,11 @@ class AuthController extends Controller
         return redirect("dashboard_profile")->withSuccess('You have signed-in');
     }
 
+    public function forgotPassword()
+    {
+        return view('auth.forgotPassword');
+    }
+
     public function dashboard()
     {
         if(Auth::check()){

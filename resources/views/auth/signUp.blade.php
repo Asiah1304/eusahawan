@@ -53,7 +53,7 @@ z-index: 999999">
                                     <label for="email" class="col-form-label">NRIC *</label>
                                     <div class="input-group input-group-prepend">
                                         <span class="input-group-text border-right-0 rounded-left input_email"><i
-                                                class="fa fa-envelope text-primary"></i></span>
+                                                class="fa fa-credit-card text-primary"></i></span>
                                         <input type="text" class="form-control  form-control-md" id="nric" name="nric" placeholder="NRIC">
                                     </div>
                                 </div>
@@ -71,7 +71,7 @@ z-index: 999999">
                                     <label for="signup_category" class="col-form-label">Category *</label>
                                     <div class="input-group input-group-prepend">
                                     <span class="input-group-text border-right-0 rounded-left">
-                                        <i class="fa fa-envelope text-primary"></i>
+                                        <i class="fa fa-universal-access text-primary"></i>
                                     </span>
                                         <select class="form-control" id="signup_category" name="signup_category">
                                             <option ></option>
