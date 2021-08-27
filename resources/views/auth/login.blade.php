@@ -4,16 +4,16 @@
 <head>
     <title>Login | BUIPA</title>
     <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-    <link rel="shortcut icon" href="img/logo1.ico"/>
+    <link rel="shortcut icon" href="{{asset('/img/thelogo250x250.png')}}"/>
     <!--Global styles -->
-    <link type="text/css" rel="stylesheet" href="css/admire/components.css" />
-    <link type="text/css" rel="stylesheet" href="css/admire/custom.css" />
+    <link type="text/css" rel="stylesheet" href="{{asset('/css/admire/components.css')}}" />
+    <link type="text/css" rel="stylesheet" href="{{asset('/css/admire/custom.css')}}" />
     <!--End of Global styles -->
     <!--Plugin styles-->
-    <link type="text/css" rel="stylesheet" href="vendor/admire/bootstrapvalidator/css/bootstrapValidator.min.css"/>
-    <link type="text/css" rel="stylesheet" href="vendor/admire/wow/css/animate.css"/>
+    <link type="text/css" rel="stylesheet" href="{{asset('/vendor/admire/bootstrapvalidator/css/bootstrapValidator.min.css')}}"/>
+    <link type="text/css" rel="stylesheet" href="{{asset('/vendor/admire/wow/css/animate.css')}}"/>
     <!--End of Plugin styles-->
-    <link type="text/css" rel="stylesheet" href="css/admire/login.css"/>
+    <link type="text/css" rel="stylesheet" href="{{asset('/css/admire/login.css')}}"/>
 </head>
 <body>
 <div class="preloader" style=" position: fixed;
@@ -39,10 +39,10 @@ z-index: 999999">
             <div class="col-lg-12 col-md-12 col-sm-12 login_top_bottom">
                 <div class="row">
                     <div class="col-lg-5  col-md-8  col-sm-12 mx-auto">
-                        <div class="login_logo login_border_radius1">
+                        <div class="login_logo login_border_radius1 ">
                             <h3 class="text-center">
-                                <img src="img/logow2.png" alt="buipa logo" class="admire_logo"><span class="text-white"> BUIPA &nbsp;<br/>
-                                    Log In</span>
+                                <img src="{{asset('/img/thelogo250x250.png')}}" alt="buipa logo" class="admire_logo"> BUIPA &nbsp;<br/>
+                                    Log In
                             </h3>
                         </div>
                         <div class="bg-white login_content login_border_radius">
@@ -90,14 +90,14 @@ z-index: 999999">
                             </form>
                             <div class="form-group">
                                 <div class="row">
-                                    <div class="col-6 text-right forgot_pwd">
-                                        <a href="forgot_password1.html" class="custom-control-description forgottxt_clr">Forgot password?</a>
+                                    <div class="col-6 forgot_pwd">
+                                        <a href="/forgot-password" class="custom-control-description forgottxt_clr">Forgot password?</a>
                                     </div>
                                 </div>
                             </div>
                             <div class="form-group">
                                 <label class="col-form-label">Don't you have an Account? </label>
-                                <a href='register1.html' class="text-primary"><b>Sign Up</b></a>
+                                <a href='/sign-up' class="text-primary"><b>Sign Up</b></a>
                             </div>
                         </div>
                     </div>
