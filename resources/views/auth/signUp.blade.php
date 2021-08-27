@@ -4,16 +4,16 @@
 <head>
     <title>Sign Up | BUIPA</title>
     <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-    <link rel="shortcut icon" href="img/logo1.ico"/>
+    <link rel="shortcut icon" href="{{asset('/img/thelogo250x250.png')}}"/>
     <!--Global styles -->
-    <link type="text/css" rel="stylesheet" href="css/admire/components.css" />
-    <link type="text/css" rel="stylesheet" href="css/admire/custom.css" />
+    <link type="text/css" rel="stylesheet" href="{{asset('/css/admire/components.css')}}" />
+    <link type="text/css" rel="stylesheet" href="{{asset('/css/admire/custom.css')}}" />
     <!--End of Global styles -->
     <!--Plugin styles-->
-    <link type="text/css" rel="stylesheet" href="vendor/admire/bootstrapvalidator/css/bootstrapValidator.min.css"/>
-    <link type="text/css" rel="stylesheet" href="vendor/admire/wow/css/animate.css"/>
+    <link type="text/css" rel="stylesheet" href="{{asset('/vendor/admire/bootstrapvalidator/css/bootstrapValidator.min.css')}}"/>
+    <link type="text/css" rel="stylesheet" href="{{asset('/vendor/admire/wow/css/animate.css')}}"/>
     <!--End of Plugin styles-->
-    <link type="text/css" rel="stylesheet" href="css/admire/login.css"/>
+    <link type="text/css" rel="stylesheet" href="{{asset('/css/admire/login.css')}}"/>
 </head>
 <body>
 <div class="preloader" style=" position: fixed;
@@ -42,8 +42,8 @@ z-index: 999999">
                     <div class="col-lg-5 col-sm-12  col-md-8 mx-auto">
                         <div class="login_logo login_border_radius1">
                             <h3 class="text-center">
-                                <img src="img/logow2.png" alt="josh logo" class="admire_logo"><span class="text-white"> ADMIRE<br/>
-                                    Sign Up</span>
+                                <img src="{{asset('img/thelogo250x250.png')}}" alt="buipa logo" class="admire_logo">BUIPA<br/>
+                                    Sign Up
                             </h3>
                         </div>
                         <div class="bg-white login_content login_border_radius">
