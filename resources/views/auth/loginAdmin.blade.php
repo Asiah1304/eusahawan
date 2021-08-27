@@ -4,16 +4,16 @@
 <head>
     <title>Login | BUIPA</title>
     <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-    <link rel="shortcut icon" href="../img/logo1.ico"/>
+    <link rel="shortcut icon" href="{{asset('/img/thelogo250x250')}}"/>
     <!--Global styles -->
-    <link type="text/css" rel="stylesheet" href="../css/admire/components.css" />
-    <link type="text/css" rel="stylesheet" href="../css/admire/custom.css" />
+    <link type="text/css" rel="stylesheet" href="{{asset('/css/admire/components.css')}}" />
+    <link type="text/css" rel="stylesheet" href="{{asset('/css/admire/custom.css')}}" />
     <!--End of Global styles -->
     <!--Plugin styles-->
-    <link type="text/css" rel="stylesheet" href="../vendor/admire/bootstrapvalidator/css/bootstrapValidator.min.css"/>
-    <link type="text/css" rel="stylesheet" href="../vendor/admire/wow/css/animate.css"/>
+    <link type="text/css" rel="stylesheet" href="{{asset('/vendor/admire/bootstrapvalidator/css/bootstrapValidator.min.css')}}"/>
+    <link type="text/css" rel="stylesheet" href="{{asset('/vendor/admire/wow/css/animate.css')}}"/>
     <!--End of Plugin styles-->
-    <link type="text/css" rel="stylesheet" href="../css/admire/login.css"/>
+    <link type="text/css" rel="stylesheet" href="{{asset('/css/admire/login.css')}}"/>
 </head>
 <body>
 <div class="preloader" style=" position: fixed;
@@ -31,7 +31,7 @@
   top: 48%;
   background-position: center;
 z-index: 999999">
-        <img src="../img/loader.gif" style=" width: 40px;" alt="loading...">
+        <img src="{{asset('/img/loader.gif')}}" style=" width: 40px;" alt="loading...">
     </div>
 </div>
     <div class="container wow fadeInDown" data-wow-delay="0.5s" data-wow-duration="2s">
@@ -41,8 +41,8 @@ z-index: 999999">
                     <div class="col-lg-5  col-md-8  col-sm-12 mx-auto">
                         <div class="login_logo login_border_radius1">
                             <h3 class="text-center">
-                                <img src="../img/logow2.png" alt="buipa logo" class="admire_logo"><span class="text-white"> BUIPA &nbsp;<br/>
-                                    Log In</span>
+                                <img src="{{asset('/img/thelogo250x250.png')}}" alt="buipa logo" class="admire_logo"> BUIPA &nbsp;<br/>
+                                    Log In
                             </h3>
                         </div>
                         <div class="bg-white login_content login_border_radius">
@@ -81,15 +81,15 @@ z-index: 999999">
     </div>  
 
     <!-- global js -->
-    <script type="text/javascript" src="../js/admire/jquery.min.js"></script>
-    <script type="text/javascript" src="../js/admire/popper.min.js"></script>
-    <script type="text/javascript" src="../js/admire/bootstrap.min.js"></script>
+    <script type="text/javascript" src="{{asset('/js/admire/jquery.min.js')}}"></script>
+    <script type="text/javascript" src="{{asset('/js/admire/popper.min.js')}}"></script>
+    <script type="text/javascript" src="{{asset('/js/admire/bootstrap.min.js')}}"></script>
     <!-- end of global js-->
     <!--Plugin js-->
-    <script type="text/javascript" src="../vendor/admire/bootstrapvalidator/js/bootstrapValidator.min.js"></script>
-    <script type="text/javascript" src="../vendor/admire/wow/js/wow.min.js"></script>
+    <script type="text/javascript" src="{{asset('/vendor/admire/bootstrapvalidator/js/bootstrapValidator.min.js')}}"></script>
+    <script type="text/javascript" src="{{asset('/vendor/admire/wow/js/wow.min.js')}}"></script>
     <!--End of plugin js-->
-    <script type="text/javascript" src="../js/admire/login.js"></script>
+    <script type="text/javascript" src="{{asset('/js/admire/login.js')}}"></script>
 </body>
 
 

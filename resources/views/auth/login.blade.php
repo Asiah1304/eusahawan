@@ -107,15 +107,15 @@ z-index: 999999">
     </div>  
 
     <!-- global js -->
-    <script type="text/javascript" src="js/admire/jquery.min.js"></script>
-    <script type="text/javascript" src="js/admire/popper.min.js"></script>
-    <script type="text/javascript" src="js/admire/bootstrap.min.js"></script>
+    <script type="text/javascript" src="{{asset('/js/admire/jquery.min.js')}}"></script>
+    <script type="text/javascript" src="{{asset('/js/admire/popper.min.js')}}"></script>
+    <script type="text/javascript" src="{{asset('/js/admire/bootstrap.min.js')}}"></script>
     <!-- end of global js-->
     <!--Plugin js-->
-    <script type="text/javascript" src="vendor/admire/bootstrapvalidator/js/bootstrapValidator.min.js"></script>
-    <script type="text/javascript" src="vendor/admire/wow/js/wow.min.js"></script>
+    <script type="text/javascript" src="{{asset('/vendor/admire/bootstrapvalidator/js/bootstrapValidator.min.js')}}"></script>
+    <script type="text/javascript" src="{{asset('/vendor/admire/wow/js/wow.min.js')}}"></script>
     <!--End of plugin js-->
-    <script type="text/javascript" src="js/admire/login.js"></script>
+    <script type="text/javascript" src="{{asset('/js/admire/login.js')}}"></script>
 </body>
 
 
