@@ -123,7 +123,7 @@ class AuthController extends Controller
                 'registerComplete' => 0,
                 'password' => Hash::make($data['password'])
             ]);
-
+            
             return Auth::login($user);
         }else{
             return redirect("sign-up")->withSuccess('User already Exist!');
