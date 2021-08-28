@@ -38,3 +38,9 @@ Route::get('/forgot-password', [AuthController::class, 'forgotPassword'])->name(
 
 Route::get('/profile', [AuthController::class, 'profile'])->middleware('auth')->name('profile'); 
 Route::get('/dashboard', [AuthController::class, 'dashboard'])->middleware('auth')->name('dashboard'); 
+
+Route::get('/test', function () {           return view('dashboard.homepage'); });
+Route::get('/user-profile', function () {           return view('user.userProfile'); });
+
+
+
