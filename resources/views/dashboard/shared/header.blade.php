@@ -72,7 +72,7 @@
                 @if($i < count(Request::segments()))
                     <li class="breadcrumb-item">{{ Request::segment($i) }}</li>
                 @else
-                    <li class="breadcrumb-item active">{{ Request::segment($i) }}</li>
+                    <li class="breadcrumb-item active">{{ ucwords(str_replace('-', ' ', Request::segment($i))) }}</li>
                 @endif
             @endfor
           </ol>
