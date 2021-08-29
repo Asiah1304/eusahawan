@@ -1,4 +1,4 @@
-@extends('layouts.header.base')
+@extends('layouts.template.base')
 
 
 @section('content')

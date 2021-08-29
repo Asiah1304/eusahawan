@@ -41,8 +41,18 @@ Route::get('/forgot-password', [AuthController::class, 'forgotPassword'])->name(
 Route::get('/profile', [AuthController::class, 'profile'])->middleware('auth')->name('profile'); 
 Route::get('/dashboard', [AuthController::class, 'dashboard'])->middleware('auth')->name('dashboard'); 
 
-Route::get('/test', function () {           return view('dashboard.homepage'); });
-Route::get('/user-profile', function () {           return view('user.userProfile'); });
+Route::get('/test', function () { return view('dashboard.homepage'); });
+Route::get('/user-profile', function () { return view('user.userProfile'); });
+
+Route::prefix('/mye-usahawan')->group(function () { 
+    Route::get('/institution-registration', function () { return view('eusahawan.institution.registration'); });
+    // Route::get('/create',   'MenuController@create')->name('menu.menu.create');
+    // Route::post('/store',   'MenuController@store')->name('menu.menu.store');
+    // Route::get('/edit',     'MenuController@edit')->name('menu.menu.edit');
+    // Route::post('/update',  'MenuController@update')->name('menu.menu.update');
+    // Route::get('/delete',   'MenuController@delete')->name('menu.menu.delete');
+});
+
 
 
 

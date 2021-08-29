@@ -27,8 +27,8 @@
     <meta name="msapplication-TileImage" content="assets/favicon/ms-icon-144x144.png">
     <meta name="theme-color" content="#ffffff">
     <!-- Icons-->
-    <link href="{{ asset('css/free.min.css') }}" rel="stylesheet"> <!-- icons -->
-    <link href="{{ asset('css/flag-icon.min.css') }}" rel="stylesheet"> <!-- icons -->
+    <!-- <link href="{{ asset('css/free.min.css') }}" rel="stylesheet">
+    <link href="{{ asset('css/flag-icon.min.css') }}" rel="stylesheet"> -->
     <!-- Main styles for this application-->
     <link href="{{ asset('css/style.css') }}" rel="stylesheet">
 
@@ -38,7 +38,12 @@
 
 
   <body class="c-app">
-    @include('layouts.header.header')
+    <div class="c-sidebar c-sidebar-dark c-sidebar-fixed c-sidebar-lg-show" id="sidebar">
+
+    @include('layouts.template.nav')
+
+    @include('layouts.template.header')
+
       <div class="c-body">
 
         <main class="c-main">
@@ -50,7 +55,7 @@
         @include('dashboard.shared.footer')
       </div>
     </div>
-    </div>
+
 
       
 
