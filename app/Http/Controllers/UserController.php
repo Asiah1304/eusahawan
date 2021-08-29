@@ -9,22 +9,5 @@ use Illuminate\Http\Request;
 class UserController extends Controller
 {
     //
-    public function register_role(){
-
-         User::create([
-           'name' => 'student'
-        ]);
-        User::create([
-            'name' => 'teacher'
-         ]);
-         User::create([
-            'name' => 'instructor'
-         ]);
-         User::create([
-            'name' => 'entreprenuer'
-         ]);
-        return User::create([
-            'name' => 'secretariat'
-         ]);
-    }
+   
 }

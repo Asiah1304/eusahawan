@@ -18,7 +18,6 @@ class CreateUserOccupationTable extends Migration
             $table->int('user_id');
             $table->string('occupation')->nullable();
             $table->string('position')->nullable();
-            $table->string('education')->nullable();
             $table->string('expertise')->nullable();
             $table->timestamps('start_year');
             $table->timestamps('end_year');

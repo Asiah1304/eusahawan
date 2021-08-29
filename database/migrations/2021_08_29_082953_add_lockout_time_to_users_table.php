@@ -13,8 +13,8 @@ class AddLockoutTimeToUsersTable extends Migration
      */
     public function up()
     {
-        Schema::table('users', function (Blueprint $table) {
-            $table->integer('lockout_time')->default(0)->after('nric');
+        Schema::table('users', function($table){
+            $table->integer('lockout_time')->default(0);
         });
     }
 
@@ -25,9 +25,8 @@ class AddLockoutTimeToUsersTable extends Migration
      */
     public function down()
     {
-        Schema::table('users', function (Blueprint $table) {
+        Schema::table('users', function($table){
             $table->dropColumn('lockout_time');
-
         });
     }
 }

@@ -19,6 +19,7 @@ class CreateUserDetailsTable extends Migration
             $table->int('state_id');
             $table->int('region_id');
             $table->string('fullName');
+            $table->string('education')->nullable();
             $table->text('address');
             $table->int('postcode');
             $table->int('phoneNumber');
