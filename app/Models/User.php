@@ -6,11 +6,16 @@ use Illuminate\Contracts\Auth\MustVerifyEmail;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Jenssegers\Mongodb\Eloquent\Model;
 use Jenssegers\Mongodb\Auth\User as Authenticatable;
+use App\Models\User_roles as Roles;
+
 use Illuminate\Notifications\Notifiable;
 use Laravel\Sanctum\HasApiTokens;
+use App\Traits\LockableTrait;
+
 
 class User extends Authenticatable
 {
+    use LockableTrait;
     protected $connection = 'mongodb';
 
    
@@ -23,7 +28,8 @@ class User extends Authenticatable
         'name',
         'nric',
         'password',
-        'roles',
+        'roles_id',
+        'institution_id',
         'email',
         'registerComplete',
         'isActive',
@@ -47,6 +53,11 @@ class User extends Authenticatable
     protected $casts = [
         'email_verified_at' => 'datetime',
     ];
+
+    public function role()
+    {
+        return $this->hasOne(Roles::class, '_id','roles_id');
+    }
 
     public static function dashboard($roles){
         switch($roles){

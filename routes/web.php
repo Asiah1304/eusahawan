@@ -2,6 +2,8 @@
 
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\UserController;
+
 /*
 |--------------------------------------------------------------------------
 | Web Routes
@@ -14,7 +16,7 @@ use App\Http\Controllers\AuthController;
 */
 
 Route::get('/', function () {
-    return view('auth.login');
+    return redirect('login');
 });
 
 
@@ -36,11 +38,11 @@ Route::get('/signout', [AuthController::class, 'signOut'])->name('signout');
 Route::get('/forgot-password', [AuthController::class, 'forgotPassword'])->name('forgotPassword');
 
 
-Route::get('/profile', [AuthController::class, 'profile'])->middleware('auth')->name('profile'); 
+Route::get('/user-profile', [AuthController::class, 'profile'])->middleware('auth')->name('profile'); 
 Route::get('/dashboard', [AuthController::class, 'dashboard'])->middleware('auth')->name('dashboard'); 
 
 Route::get('/test', function () {           return view('dashboard.homepage'); });
-Route::get('/user-profile', function () {           return view('user.userProfile'); });
+
 
 
 
