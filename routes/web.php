@@ -30,6 +30,8 @@ Route::post('/login/admin', [AuthController::class, 'LoginAdmin'])->name('admin-
 
 Route::get('/sign-up', [AuthController::class, 'Registration'])->name('sign-up');
 Route::post('/register', [AuthController::class, 'Register'])->name('register');
+Route::get('/lock-screen', [AuthController::class, 'lockScreen'])->name('lock-screen');
+
 
 
 Route::get('/signout', [AuthController::class, 'signOut'])->name('signout');
