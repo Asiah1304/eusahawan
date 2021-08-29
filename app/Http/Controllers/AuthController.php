@@ -106,6 +106,11 @@ class AuthController extends Controller
         return Redirect('login');
     }
 
+    public function lockScreen() {
+        return view('auth.lockScreen');
+    }
+
+
 
     public function create(array $data)
     {
