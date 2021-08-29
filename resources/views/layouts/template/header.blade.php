@@ -1,10 +1,6 @@
 <div class="c-wrapper">
 
     <header class="c-header c-header-light c-header-fixed c-header-with-subheader">
-    <a class="navbar-brand" href="{{ url('/') }}">
-        {{ config('app.name', 'Laravel') }}
-    </a>
-
     <button class="c-header-toggler c-class-toggler d-lg-none mr-auto" type="button" data-target="#sidebar" data-class="c-sidebar-show">
         <span class="c-header-toggler-icon"></span></button>
         <a class="c-header-brand d-sm-none" href="#"><img class="c-header-brand" src="{{ url('/assets/brand/coreui-base.svg')}}" width="97" height="46" alt="CoreUI Logo"></a>
