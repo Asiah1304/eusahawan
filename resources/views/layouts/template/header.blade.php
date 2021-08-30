@@ -30,7 +30,7 @@
                     @if(Request::segment($i) == 'mye-usahawan')
                         <li class="breadcrumb-item">My E-Usahawan</li>
                     @else
-                        <li class="breadcrumb-item">{{ Request::segment($i) }}</li>
+                        <li class="breadcrumb-item">{{ ucwords(str_replace('-', ' ', Request::segment($i))) }}</li>
                     @endif
 
                 @else

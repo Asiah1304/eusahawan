@@ -2,6 +2,8 @@
 
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\AuthController;
+use Yajra\DataTables\Facades\DataTables;
+
 /*
 |--------------------------------------------------------------------------
 | Web Routes
@@ -45,7 +47,38 @@ Route::get('/test', function () { return view('dashboard.homepage'); });
 Route::get('/user-profile', function () { return view('user.userProfile'); });
 
 Route::prefix('/mye-usahawan')->group(function () { 
-    Route::get('/institution-registration', function () { return view('eusahawan.institution.registration'); });
+    Route::get('/institution/registration', function () { return view('eusahawan.institution.registration'); });
+
+
+
+    Route::get('/user/pending', function () { return view('eusahawan.user.pending'); });
+    Route::get('/user/active', function () { return view('eusahawan.user.active'); });
+    Route::get('/list-active-user', function () { 
+        $users = array( "users" =>
+            array(
+            "_id" =>  "1",
+            "nric" =>  "930434012289",
+            "roles" =>  "student",
+            "email" => "test@gmail.com",
+            "institution"=>  "Matrik Penang",
+            "registerComplete" =>  0,
+            "isActive" =>  1,
+            "password" =>  "",
+            "region" =>  "Tumpat",
+            "state" => "Kelantan",
+            "fullName" => "Test Name",
+            "address" => "No. 4 Jalan Idaman 5, Taman Desa Idaman",
+            "posscode" => 23453,
+            "phoneNumber" => "0137658987",
+            "profileImg" => "assets/img/avatars/2.jpg",
+        ));
+        
+        return DataTables::of($users)
+        ->escapeColumns([])
+        ->make(true);
+        
+    })->name('myeusahawan.user.active');
+
     // Route::get('/create',   'MenuController@create')->name('menu.menu.create');
     // Route::post('/store',   'MenuController@store')->name('menu.menu.store');
     // Route::get('/edit',     'MenuController@edit')->name('menu.menu.edit');
