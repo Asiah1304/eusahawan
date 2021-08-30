@@ -43,6 +43,17 @@ class UserController extends Controller
         }
   
         return redirect("login")->withSuccess('You are not allowed to access');
+    } 
+      
+    public function userProfile(Request $request){
+
+        $request->validate([
+            'nric' => 'required',
+            'address' => 'required'
+        ]);
+
+        return redirect("profile");
+
     }
    
 }

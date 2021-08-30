@@ -1,7 +1,6 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
-
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\Auth\RegisterController;
 use App\Http\Controllers\Auth\ForgotPasswordController;
@@ -67,7 +66,11 @@ Route::middleware(['auth'])->group(function () {
 
 
 
+Route::post('/user-profile', [UserController::class, 'userProfile'])->middleware('auth')->name('post-profile'); 
 
+
+// Route::get('login/locked', [AuthController::class, 'locked'])->middleware('auth')->name('login.locked');
+// Route::post('login/locked', [AuthController::class, 'unlock'])->name('login.unlock');
 
 Route::prefix('/mye-usahawan')->group(function () { 
     Route::get('/institution/registration', function () { return view('eusahawan.institution.registration'); });

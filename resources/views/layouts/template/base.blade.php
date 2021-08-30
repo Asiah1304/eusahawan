@@ -58,9 +58,11 @@
 
 
   <body class="c-app">
-    <div class="c-sidebar c-sidebar-dark c-sidebar-fixed c-sidebar-lg-show" id="sidebar">
 
+    @if(Auth()->user()->registerComplete)
+      <div class="c-sidebar c-sidebar-dark c-sidebar-fixed c-sidebar-lg-show" id="sidebar">
     @include('layouts.template.nav')
+    @endif
 
     @include('layouts.template.header')
 
@@ -70,11 +72,13 @@
 
           @yield('content') 
           
-
         </main>
         @include('dashboard.shared.footer')
       </div>
+  @if(Auth()->user()->registerComplete)
+
     </div>
+  @endif
 
     <!-- CoreUI and necessary plugins-->
     <script src="{{ asset('js/coreui.bundle.min.js') }}"></script>

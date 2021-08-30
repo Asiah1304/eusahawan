@@ -1,5 +1,23 @@
 
-@extends('dashboard.base')
+@extends('layouts.template.base')
+@section('css')
+<link type="text/css" rel="stylesheet" href="{{asset('/vendor/admire/bootstrapvalidator/css/bootstrapValidator.min.css')}}"/>
+<link type="text/css" rel="stylesheet" href="{{asset('/css/admire/login.css')}}"/>
+<link type="text/css" rel="stylesheet" href="{{asset('/vendor/admire/wow/css/animate.css')}}"/>
+
+    <!--Global styles -->
+    <!-- <link type="text/css" rel="stylesheet" href="{{asset('/css/admire/components.css')}}" />
+    <link type="text/css" rel="stylesheet" href="{{asset('/css/admire/custom.css')}}" /> -->
+    <!--End of Global styles -->
+    <!--Plugin styles-->
+    <!-- <link type="text/css" rel="stylesheet" href="{{asset('/vendor/admire/bootstrapvalidator/css/bootstrapValidator.min.css')}}"/>
+    <link type="text/css" rel="stylesheet" href="{{asset('/vendor/admire/wow/css/animate.css')}}"/> -->
+    <!--End of Plugin styles-->
+    <!-- <link type="text/css" rel="stylesheet" href="{{asset('/css/admire/login.css')}}"/> -->
+
+
+
+@endsection
 
 @section('content')
 <div class="container-fluid">
@@ -19,8 +37,7 @@
                                     <input type="file" class="form-file-input" id="profilefile01">
                                     <label class="form-file-label" for="profilefile01" aria-describedby="inputGroupFileAddon02">
                               </div>
-                           </div>
-                           
+                           </div>                      
                         </aside>
 
                         <main class="col-md-8">
@@ -31,162 +48,181 @@
                                  </p>
                               </div>
                               <div class="box-body p-3">
-                                 <form class="js-validate" novalidate="novalidate">
-                                    <div class="row">
+                                 <form action="/user-profile" method="POST" class="account_setting_validator" id="account_setting_validator">
+                                       <div class="row">
                                        <!-- Input -->
                                        <div class="col-sm-6 mb-2">
-                                          <div class="js-form-message">
-                                             <label id="nameLabel" class="form-label font-weight-bold">
+                                          <div class="form-group">
+                                             <label id="name" class="form-label font-weight-bold">
                                              Full Name
                                              <span class="text-danger">*</span>
                                              </label>
                                              <div class="form-group">
-                                                <input type="text" class="form-control" name="name" value="" placeholder="Enter your full name" aria-label="Enter your full name" required="" aria-describedby="nameLabel" data-msg="Please enter your name." data-error-class="u-has-error" data-success-class="u-has-success">
-                                                <small class="form-text text-muted">Displayed on your public profile, notifications and other places.</small>
+                                                <input type="text" class="form-control" name="name" id="name" value="{{$user->fullName}}" placeholder="Full Name">
+                                                <small class="form-text text-muted">Full Name same in the IC</small>
                                              </div>
                                           </div>
                                        </div>
                                        <!-- End Input -->
                                        <!-- Input -->
                                        <div class="col-sm-6 mb-2">
-                                          <div class="js-form-message">
-                                             <label id="nameLabel" class="form-label font-weight-bold">
-                                             Category
-                                             <span class="text-danger">*</span>
-                                             </label>
-                                             <div class="form-group">
-                                                <input type="text" class="form-control" name="name" value="student" disabled data-error-class="u-has-error" data-success-class="u-has-success">
+                                          <div class="form-group">
+                                                <label id="nric" class="form-label font-weight-bold">
+                                                NRIC
+                                                <span class="text-danger">*</span>
+                                                </label>
+                                                <div class="form-group">
+                                                   <input type="text" class="form-control" name="nric" id="nric" value="{{substr($user->nric,0,6)}}-{{substr($user->nric,6,2)}}-{{substr($user->nric,8,4)}} " aria-label="Enter your nric" disabled>
+                                                </div>
                                              </div>
+                              
                                           </div>
-                                       </div>
+                                          
                                        <!-- End Input -->
-                                    </div>
+                                       </div>
                                     
                                     <div class="row">
                                        <!-- Input -->
                                        <div class="col-md-6 mb-3 mb-sm-6">
-                                       <div class="js-form-message">
-                                             <label id="nric" class="form-label font-weight-bold">
-                                             NRIC
-                                             <span class="text-danger">*</span>
-                                             </label>
                                              <div class="form-group">
-                                                <input type="text" class="form-control" name="nric" value="" placeholder="830122-01-6485" aria-label="Enter your nric" required="" aria-describedby="nricLabel" data-msg="Please enter your nric." data-error-class="u-has-error" data-success-class="u-has-success">
+                                                <label id="nameLabel" class="form-label font-weight-bold">
+                                                Category
+                                                <span class="text-danger">*</span>
+                                                </label>
+                                                <div class="form-group">
+                                                   <input type="text" class="form-control" name="name" value="{{ucwords($user->role->name)}}" disabled data-error-class="u-has-error" data-success-class="u-has-success">
+                                                </div>
                                              </div>
-                                          </div>
-                           
                                        </div>
                                        <!-- End Input -->
                                        
-                                       <!-- Input -->
-                                       <div class="col-md-6 mb-3 mb-sm-6">
-                                          <div class="js-form-message">
-                                          <label id="nric" class="form-label font-weight-bold">
-                                             Upload NRIC
-                                             <span class="text-danger">*</span>
-                                             </label>
-                                             <div class="form-group input-group mb-3">
-                                                <div class="form-file">
-                                                   <input type="file" class="form-file-input" id="nricFile01">
-                                                   <label class="form-file-label" for="nricFile01" aria-describedby="inputGroupFileAddon02">
+                                       <div class="col-sm-6 mb-2">
+                                          <div class="form-group">
+                                                <label id="bod" class="form-label font-weight-bold">
+                                                Birth of Date
+                                                <span class="text-danger">*</span>
+                                                </label>
+                                                <div class="form-group">
+                                                   <input type="text" class="form-control" name="bod" id="bod" value="{{substr($user->nric,2,2)}}/{{substr($user->nric,2,2)}}/{{substr($user->nric,0,2)}}" disabled>
                                                 </div>
                                              </div>
+                              
                                           </div>
-                                       </div>
+                                          
                                        <!-- End Input -->
                                     </div>
                                     <div class="row">
                                        <!-- Input -->
                                        <div class="col-sm-6 mb-2">
-                                       <div class="js-form-message">
-                                             <label id="locationLabel" class="form-label font-weight-bold">
-                                             State
-                                             <span class="text-danger">*</span>
-                                             </label>
-                                             <div class="form-group">
-                                                <select class="form-control custom-select" required="" data-msg="Please select your races" data-error-class="u-has-error" data-success-class="u-has-success">
-                                                      <option value="selangor" selected="">Selangor</option>
-                                                      <option value="others">Other</option>
-                                                   </select>
-                                             </div>
-                                          </div>
-                                       </div>
-                                       <!-- End Input -->
-                                       <!-- Input -->
-                                       <div class="col-sm-6 mb-2">
-                                          <div class="js-form-message">
-                                             <label id="locationLabel" class="form-label font-weight-bold">
-                                             Region
-                                             <span class="text-danger">*</span>
-                                             </label>
-                                             <div class="form-group">
-                                                <select class="form-control custom-select" required="" data-msg="Please select your races" data-error-class="u-has-error" data-success-class="u-has-success">
-                                                      <option value="selangor" selected="">Selangor</option>
-                                                      <option value="others">Other</option>
-                                                   </select>
-                                             </div>
-                                          </div>
-                                       </div>
-                                       <!-- End Input -->
-                                    </div>
-                                    <div class="row">
-                                       <!-- Input -->
-                                       <div class="col-sm-6 mb-2">
-                                          <div class="js-form-message">
-                                             <label id="postcodeLabel" class="form-label font-weight-bold">
-                                             Postcode
-                                             <span class="text-danger">*</span>
-                                             </label>
-                                             <div class="form-group">
-                                                <input type="text" class="form-control" name="postcode" value="" placeholder="Enter your postcode location" aria-label="Enter your postcode location" required="" aria-describedby="postcodeLabel" data-msg="Enter your postcode location" data-error-class="u-has-error" data-success-class="u-has-success">
-                                             </div>
-                                          </div>
-                                       </div>
-                                       <!-- End Input -->
-                                       <!-- Input -->
-                                       <div class="col-sm-6 mb-2">
-                                          <div class="js-form-message">
-                                             <label id="organizationLabel" class="form-label font-weight-bold">
-                                             Phone Number
-                                             <span class="text-danger">*</span>
-                                             </label>
-                                             <div class="form-group">
-                                                <input type="text" class="form-control" type="tel" name="phone_number" value="" placeholder="Enter your phone number" aria-label="Enter your phone number" required="" aria-describedby="phoneLabel" data-msg="Please enter your phone number" data-error-class="u-has-error" data-success-class="u-has-success">
-                                             </div>
-                                          </div>
-                                       </div>
-                                       <!-- End Input -->
-                                    
-                                    </div>
-                                    <div class="row">
-                                       <!-- Input -->
-                                       <div class="col-sm-6 mb-2">
-                                          <div class="js-form-message">
-                                                <label id="emailLabel" class="form-label font-weight-bold">
+                                          <div class="form-group">
+                                                <label id="email" class="form-label font-weight-bold">
                                                 Email address
                                                 <span class="text-danger">*</span>
                                                 </label>
                                                 <div class="form-group">
-                                                   <input type="email" class="form-control" name="email" value="" placeholder="Enter your email address" aria-label="Enter your email address" required="" aria-describedby="emailLabel" data-msg="Please enter a valid email address." data-error-class="u-has-error" data-success-class="u-has-success">
-                                                   <small class="form-text text-muted">We'll never share your email with anyone else.</small>
+                                                   <input type="email" class="form-control" name="email" id="email" value="{{$user->email}}" placeholder="Email">
                                                 </div>
                                              </div>
                                        </div>
                                        <!-- End Input -->
                                        <!-- Input -->
                                        <div class="col-sm-6 mb-2">
-                                          <div class="js-form-message">
+                                          <div class="form-group">
+                                             <label id="phoneNumber" class="form-label font-weight-bold">
+                                             Phone Number
+                                             <span class="text-danger">*</span>
+                                             </label>
+                                             <div class="form-group">
+                                                <input type="text" class="form-control" type="tel" name="phoneNumber" id="phoneNumber" value="" placeholder="012655xxxx">
+                                             </div>
+                                          </div>
+                                       </div>
+                                       <!-- End Input -->
+                                    
+                                    </div>
+                                    <div class="row">
+                                       <!-- Input -->
+                                       <div class="col-sm-12 mb-2">
+                                          <div class="form-group">
                                              <label id="address" class="form-label font-weight-bold">
                                              Address
                                              <span class="text-danger">*</span>
                                              </label>
                                              <div class="form-group">
-                                                <textarea rows=5 class="form-control"  name="phoneNumber" value="+91 85680 79956" placeholder="Enter your phone number" aria-label="Enter your phone number" required="" aria-describedby="phoneNumberLabel" data-msg="Please enter a valid phone number" data-error-class="u-has-error" data-success-class="u-has-success">
+                                                <textarea rows=5 class="form-control"  name="address" required data-error-class="u-has-error" data-success-class="u-has-success">
                                                 </textarea>
                                              </div>
                                           </div>
-                                          <a class="d-inline-block u-text-muted" href="#">
                                           
+                                       </div>
+                                       <!-- End Input -->
+                                    
+                                    </div>
+                                    <div class="row">
+                                       <!-- Input -->
+                                       <div class="col-sm-6 mb-2">
+                                       <div class="form-group">
+                                             <label id="state" class="form-label font-weight-bold">
+                                             State
+                                             <span class="text-danger">*</span>
+                                             </label>
+                                             <div class="form-group">
+                                                <select class="form-control custom-select" id="state" name="state" >
+                                                   <option value=""></option>
+                                                      
+                                                   <option value="selangor">Selangor</option>
+                                                      <option value="others">Other</option>
+                                                   </select>
+                                             </div>
+                                          </div>
+                                       </div>
+                                       <!-- End Input -->
+                                       <!-- Input -->
+                                       <div class="col-sm-6 mb-2">
+                                          <div class="form-group">
+                                             <label id="region" class="form-label font-weight-bold">
+                                             Region
+                                             <span class="text-danger">*</span>
+                                             </label>
+                                             <div class="form-group">
+                                                <select class="form-control custom-select" id="region" name="region" >
+                                                      <option value=""></option>
+                                                      <option value="selangor">Selangor</option>
+                                                      <option value="others">Other</option>
+                                                   </select>
+                                             </div>
+                                          </div>
+                                       </div>
+                                       <!-- End Input -->
+                                    </div>
+                                    <div class="row">
+                                       <!-- Input -->
+                                       <div class="col-sm-6 mb-2">
+                                          <div class="form-group">
+                                             <label id="postcode" class="form-label font-weight-bold">
+                                             Postcode
+                                             <span class="text-danger">*</span>
+                                             </label>
+                                             <div class="form-group">
+                                                <input type="text" class="form-control" name="postcode" id="postcode" value="" placeholder="62xxx" >
+                                             </div>
+                                          </div>
+                                       </div>
+                                       <!-- End Input -->
+                                       <!-- Input -->
+                                       <div class="col-md-6 mb-3 mb-sm-6">
+                                          <div class="form-group">
+                                          <label id="uploadNRIC" class="form-label font-weight-bold">
+                                             Upload NRIC
+                                             <span class="text-danger">*</span>
+                                             </label>
+                                             <div class="form-group input-group mb-3">
+                                                <div class="form-file">
+                                                   <input type="file" class="form-file-input" id="uploadNRIC" name="uploadNRIC">
+                                                   <label class="form-file-label">
+                                                </div>
+                                             </div>
+                                          </div>
                                        </div>
                                        <!-- End Input -->
                                     
@@ -195,8 +231,10 @@
                               </div>
                            </div>
                            <div class="mb-3 text-right">
-                              <a class="font-weight-bold btn btn-link rounded p-3" href="#"> &nbsp;&nbsp;&nbsp;&nbsp; Cancel &nbsp;&nbsp;&nbsp;&nbsp; </a>
-                              <a class="font-weight-bold btn btn-primary rounded p-3" href="#"> &nbsp;&nbsp;&nbsp;&nbsp;  Sava Chenges &nbsp;&nbsp;&nbsp;&nbsp; </a>
+                              <button class="font-weight-bold btn btn-success rounded p-3" type="submit" form="account_setting_validator">
+                              &nbsp;&nbsp;&nbsp;&nbsp;  Submit &nbsp;&nbsp;&nbsp;&nbsp;
+
+                              </button>
                            </div>
                         </main>
                      </div>
@@ -206,3 +244,10 @@
       </div>
 @endsection
 
+@section('javascript')
+<script type="text/javascript" src="{{asset('/js/admire/jquery.min.js')}}"></script>
+<script type="text/javascript" src="{{asset('/vendor/admire/bootstrapvalidator/js/bootstrapValidator.min.js')}}"></script>
+<script type="text/javascript" src="{{asset('/vendor/admire/wow/js/wow.min.js')}}"></script>
+<script type="text/javascript" src="{{asset('/js/admire/account-setting.js')}}"></script>
+
+@endsection
