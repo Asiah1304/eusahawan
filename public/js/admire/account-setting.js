@@ -5,12 +5,12 @@ $(window).on("load", function() {
 });
 $(document).ready(function() {
     new WOW().init();
-    $('#login_validator').bootstrapValidator({
+    $('#account_setting_validator').bootstrapValidator({
         fields: {
-            fullname: {
+            name : {
                 validators: {
                     notEmpty: {
-                        message: 'Please select at least one category.'
+                        message: 'The name is required'
                     }
                 }
             },
@@ -36,17 +36,50 @@ $(document).ready(function() {
                     }
                 }
             },
-            password: {
+            phoneNumber: {
                 validators: {
                     notEmpty: {
-                        message: 'Please provide a password'
+                        message: 'The phone number is required'
+                    },
+                    regexp: {
+                        regexp: /^\d{0,12}$/,
+                        message: 'The input is not a valid ic number. Please put ic number without -'
                     }
                 }
             },
-            roles: {
+            address: {
                 validators: {
                     notEmpty: {
-                        message: 'Please select at least one category.'
+                        message: 'The addresss is required'
+                    }
+                }
+            },
+            state: {
+                validators: {
+                    notEmpty: {
+                        message: 'Please select at least one state'
+                    }
+                }
+            },
+            region: {
+                validators: {
+                    notEmpty: {
+                        message: 'Please select at least one region'
+                    }
+                }
+            },
+            postcode: {
+                validators: {
+                    notEmpty: {
+                        message: 'The postcode is required'
+                    }
+                }
+            },
+
+            uploadNRIC: {
+                validators: {
+                    notEmpty: {
+                        message: 'The nric file is required'
                     }
                 }
             }

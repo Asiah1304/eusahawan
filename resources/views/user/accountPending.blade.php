@@ -12,7 +12,10 @@
                 <h2 class="text-center"> Your account still pending from admin approval.</h2>
                 <br>
                 <p class="text-center">
-                    You can update your profile <a href="{{url('/user-profile')}}">here</a> .
+                    You can update your profile.
+                    <div class="mb-3 text-center">
+                        <a class="font-weight-bold btn btn-success rounded p-3" href="{{url('/user-profile')}}">User Profile</a>
+                    </div>
                 </p>
                 <br><br><br>
             </div>
