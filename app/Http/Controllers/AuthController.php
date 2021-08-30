@@ -13,7 +13,9 @@ class AuthController extends Controller
 {
     public function __construct()
     {
-       
+       $this->middleware('auth.lock')->except([
+        'signOut'
+        ]);;
     }
     //
     public function index()
@@ -38,10 +40,6 @@ class AuthController extends Controller
         Auth::logout();
         Session::flush();       
         return redirect('login');
-    }
-
-    public function lockScreen() {
-        return view('auth.lockScreen');
     }
    
 

@@ -5,7 +5,10 @@ use App\Http\Controllers\AuthController;
 use Yajra\DataTables\Facades\DataTables;
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\Auth\RegisterController;
+use App\Http\Controllers\LockController;
+
 use App\Http\Controllers\Auth\ForgotPasswordController;
+use App\Http\Middleware\AuthLock;
 use App\Http\Controllers\UserController;
 use Illuminate\Support\Facades\Auth;
 
@@ -27,6 +30,12 @@ Route::get('/', function () {
 
 
 
+    Route::get('/lock-screen', [LockController::class, 'locked'])->middleware('auth')->name('login.locked');
+    Route::post('login/locked', [LockController::class, 'unlock'])->name('login.unlock');
+
+
+
+
 Route::get('/login', [LoginController::class, 'index'])->name('login');
 Route::post('/login', [LoginController::class, 'Login'])->name('user-login'); 
 Route::get('/buipa/login', [LoginController::class, 'adminLogin'])->name('adminLogin');
@@ -35,7 +44,6 @@ Route::post('/login/admin', [AuthController::class, 'LoginAdmin'])->name('admin-
 
 Route::get('/sign-up', [RegisterController::class, 'Registration'])->name('sign-up');
 Route::post('/register', [RegisterController::class, 'Register'])->name('register');
-Route::get('/lock-screen', [LoginController::class, 'locked'])->name('lock-screen');
 
 Route::post('/signout', [AuthController::class, 'signOut'])->name('signout');
 Route::get('/account-pending', function () { return view('user.accountPending');})->name('account-pending');
