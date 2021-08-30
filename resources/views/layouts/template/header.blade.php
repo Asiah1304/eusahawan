@@ -12,6 +12,11 @@
             <div class="c-avatar"><img class="c-avatar-img" src="{{ url('/assets/img/avatars/6.jpg') }}" alt="user@email.com"></div>
         </a>
         <div class="dropdown-menu dropdown-menu-right pt-0">
+            <a class="dropdown-item" href="#">
+                <svg class="c-icon mr-2">
+                  <use xlink:href="{{ url('/icons/sprites/free.svg#cil-lock-locked') }}"></use>
+                </svg> Lock Account
+            </a>
             
             <a class="dropdown-item" onclick="event.preventDefault(); document.getElementById('logout-form').submit();">
             <svg class="c-icon mr-2">
