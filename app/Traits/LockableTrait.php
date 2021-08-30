@@ -11,6 +11,7 @@ trait LockableTrait
 
     public function hasLockoutTime()
     {
-        return $this->getLockoutTime() > 0;
+        return 'hi';
+        //$this->getLockoutTime() > 0;
     }
 }

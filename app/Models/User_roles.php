@@ -7,6 +7,7 @@ use Jenssegers\Mongodb\Eloquent\Model;
 
 class User_roles extends Model
 {
+
     protected $connection = 'mongodb';
     protected $tableName = 'user_roles';
     protected $fillable = [

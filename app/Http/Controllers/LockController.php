@@ -16,9 +16,12 @@ class LockController extends Controller
             'locked',
             'unlock'
         ]);
+        
     }
 
     public function locked(){
+
+        session(['lock-expires-at' => now()]);
 
         return view('auth.lockScreen');
     }
@@ -36,7 +39,10 @@ class LockController extends Controller
                 'Your password does not match your profile.'
             ]);
         }
-        session(['lock-expires-at' => now()->addMinutes($request->user()->getLockoutTime())]);
+        
+        if (session('lock-expires-at')) {
+            session()->forget('lock-expires-at');
+        }
 
         return redirect('/');
     }
