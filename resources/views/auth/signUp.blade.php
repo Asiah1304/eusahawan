@@ -76,11 +76,9 @@ z-index: 999999">
                                     </span>
                                         <select class="form-control" id="roles" name="roles">
                                             <option ></option>
-                                            <option value="student">Student</option>
-                                            <option value="entrepreneur">Entreprenuer</option>
-                                            <option value="teacher">Teacher</option>
-                                            <option value="instructor">Instructor</option>
-                                            <option value="secretariat">Secretariat</option>
+                                            @foreach ($roles as $role)
+                                                <option value="{{ $role->_id }}">{{ ucfirst($role->name)}}</option>
+                                            @endforeach
                                         </select>
                                     </div>
                                 </div>

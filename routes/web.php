@@ -3,6 +3,12 @@
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\AuthController;
 use Yajra\DataTables\Facades\DataTables;
+use App\Http\Controllers\Auth\LoginController;
+use App\Http\Controllers\Auth\RegisterController;
+use App\Http\Controllers\Auth\ForgotPasswordController;
+use App\Http\Controllers\UserController;
+use Illuminate\Support\Facades\Auth;
+
 
 /*
 |--------------------------------------------------------------------------
@@ -16,32 +22,35 @@ use Yajra\DataTables\Facades\DataTables;
 */
 
 Route::get('/', function () {
-    return view('auth.login');
+    return redirect('login');
 });
 
 
 
-Route::get('/login', [AuthController::class, 'index'])->name('login');
-Route::get('/buipa/login', [AuthController::class, 'adminLogin'])->name('adminLogin');
+Route::get('/login', [LoginController::class, 'index'])->name('login');
+Route::post('/login', [LoginController::class, 'Login'])->name('user-login'); 
+Route::get('/buipa/login', [LoginController::class, 'adminLogin'])->name('adminLogin');
 
-
-
-
-Route::post('/login', [AuthController::class, 'Login'])->name('user-login'); 
 Route::post('/login/admin', [AuthController::class, 'LoginAdmin'])->name('admin-login'); 
 
-Route::get('/sign-up', [AuthController::class, 'Registration'])->name('sign-up');
-Route::post('/register', [AuthController::class, 'Register'])->name('register');
-Route::get('/lock-screen', [AuthController::class, 'lockScreen'])->name('lock-screen');
+Route::get('/sign-up', [RegisterController::class, 'Registration'])->name('sign-up');
+Route::post('/register', [RegisterController::class, 'Register'])->name('register');
+Route::get('/lock-screen', [LoginController::class, 'locked'])->name('lock-screen');
 
 Route::post('/signout', [AuthController::class, 'signOut'])->name('signout');
 Route::get('/account-pending', function () { return view('user.accountPending');})->name('account-pending');
+Route::get('/forgot-password', [ForgotPasswordController::class, 'forgotPassword'])->name('forgotPassword');
 
-Route::get('/profile', [AuthController::class, 'profile'])->middleware('auth')->name('profile'); 
+
+Route::get('/user-profile', [AuthController::class, 'profile'])->middleware('auth')->name('profile'); 
 Route::get('/dashboard', [AuthController::class, 'dashboard'])->middleware('auth')->name('dashboard'); 
 
-Route::get('/test', function () { return view('dashboard.homepage'); });
+
+Route::get('/home', function () { return view('dashboard.homepage'); });
 Route::get('/user-profile', function () { return view('user.userProfile'); });
+
+// Route::get('login/locked', [AuthController::class, 'locked'])->middleware('auth')->name('login.locked');
+// Route::post('login/locked', [AuthController::class, 'unlock'])->name('login.unlock');
 
 Route::prefix('/mye-usahawan')->group(function () { 
     Route::get('/institution/registration', function () { return view('eusahawan.institution.registration'); });
