@@ -78,10 +78,10 @@ if(!function_exists('renderDropdown')){
             <use xlink:href="vendors/@coreui/icons/svg/free.svg#cil-cursor"></use>
             </svg> User</a>
                 <ul class="c-sidebar-nav-dropdown-items">
-                    <li class="c-sidebar-nav-item"><a class="c-sidebar-nav-link" href="/">
+                    <li class="c-sidebar-nav-item"><a class="c-sidebar-nav-link" href="/mye-usahawan/user/pending">
                         <span class="c-sidebar-nav-icon"></span> Active User</a>
                     </li>
-                    <li class="c-sidebar-nav-item"><a class="c-sidebar-nav-link" href="/">
+                    <li class="c-sidebar-nav-item"><a class="c-sidebar-nav-link" href="/mye-usahawan/user/active">
                         <span class="c-sidebar-nav-icon"></span> Pending User</a>
                     </li>
                 </ul>

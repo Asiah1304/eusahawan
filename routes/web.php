@@ -11,6 +11,7 @@ use App\Http\Middleware\AuthLock;
 use App\Http\Controllers\UserController;
 use Illuminate\Support\Facades\Auth;
 
+use Yajra\DataTables\Facades\DataTables;
 
 /*
 |--------------------------------------------------------------------------
@@ -48,7 +49,7 @@ Route::post('/register', [RegisterController::class, 'Register'])->name('registe
 
 Route::post('/signout', [AuthController::class, 'signOut'])->name('signout');
 Route::get('/forgot-password', [ForgotPasswordController::class, 'forgotPassword'])->name('forgotPassword');
-
+Route::get('/account-pending', function () { return view('user.accountPending');})->name('account-pending');
 
 Route::get('/user-profile', [AuthController::class, 'profile'])->middleware('auth')->name('profile'); 
 Route::get('/dashboard', [AuthController::class, 'dashboard'])->middleware('auth')->name('dashboard'); 
@@ -57,7 +58,43 @@ Route::get('/dashboard', [AuthController::class, 'dashboard'])->middleware('auth
 Route::get('/home', function () { return view('dashboard.homepage'); });
 
 Route::prefix('/mye-usahawan')->group(function () { 
-    Route::get('/institution-registration', function () { return view('eusahawan.institution.registration'); });
+    Route::get('/institution/registration', function () { return view('eusahawan.institution.registration'); });
+
+
+
+    Route::get('/user/pending', function () { return view('eusahawan.user.pending'); });
+    Route::get('/user/active', function () { return view('eusahawan.user.active'); });
+    Route::get('/list-active-user', function () { 
+        $users = array( "users" =>
+            array(
+            "_id" =>  "1",
+            "nric" =>  "930434012289",
+            "roles" =>  "student",
+            "email" => "test@gmail.com",
+            "institution"=>  "Matrik Penang",
+            "registerComplete" =>  0,
+            "isActive" =>  1,
+            "password" =>  "",
+            "region" =>  "Tumpat",
+            "state" => "Kelantan",
+            "fullName" => "Test Name",
+            "address" => "No. 4 Jalan Idaman 5, Taman Desa Idaman",
+            "posscode" => 23453,
+            "phoneNumber" => "0137658987",
+            "profileImg" => "assets/img/avatars/2.jpg",
+        ));
+        
+        return DataTables::of($users)
+        ->escapeColumns([])
+        ->make(true);
+        
+    })->name('myeusahawan.user.active');
+
+    // Route::get('/create',   'MenuController@create')->name('menu.menu.create');
+    // Route::post('/store',   'MenuController@store')->name('menu.menu.store');
+    // Route::get('/edit',     'MenuController@edit')->name('menu.menu.edit');
+    // Route::post('/update',  'MenuController@update')->name('menu.menu.update');
+    // Route::get('/delete',   'MenuController@delete')->name('menu.menu.delete');
 });
 
 

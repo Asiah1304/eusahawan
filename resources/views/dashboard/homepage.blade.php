@@ -88,7 +88,7 @@
                 <div class="card-body">
                   <div class="row">
                     <div class="col-sm-5">
-                      <h4 class="card-title mb-0">Traffic</h4>
+                      <h4 class="card-title mb-0">Traffics</h4>
                       <div class="small text-muted">September 2019</div>
                     </div>
                     <!-- /.col-->
