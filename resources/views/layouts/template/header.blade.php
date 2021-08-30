@@ -13,10 +13,14 @@
         </a>
         <div class="dropdown-menu dropdown-menu-right pt-0">
             
-            <a class="dropdown-item" href="#">
+            <a class="dropdown-item" onclick="event.preventDefault(); document.getElementById('logout-form').submit();">
             <svg class="c-icon mr-2">
                 <use xlink:href="{{ url('/icons/sprites/free.svg#cil-account-logout') }}"></use>
-            </svg><form action="{{ url('/logout') }}" method="POST"> @csrf <button type="submit" class="btn btn-ghost-dark btn-block">Logout</button></form></a>
+            </svg>Logout
+                 <form id="logout-form" action="{{ route('signout') }}" method="POST" style="display: none;">
+                    @csrf
+                </form>
+            </a>
         </div>
         </li>
     </ul>

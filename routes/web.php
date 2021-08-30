@@ -34,11 +34,8 @@ Route::get('/sign-up', [AuthController::class, 'Registration'])->name('sign-up')
 Route::post('/register', [AuthController::class, 'Register'])->name('register');
 Route::get('/lock-screen', [AuthController::class, 'lockScreen'])->name('lock-screen');
 
-
-
-Route::get('/signout', [AuthController::class, 'signOut'])->name('signout');
-Route::get('/forgot-password', [AuthController::class, 'forgotPassword'])->name('forgotPassword');
-
+Route::post('/signout', [AuthController::class, 'signOut'])->name('signout');
+Route::get('/account-pending', function () { return view('user.accountPending');})->name('account-pending');
 
 Route::get('/profile', [AuthController::class, 'profile'])->middleware('auth')->name('profile'); 
 Route::get('/dashboard', [AuthController::class, 'dashboard'])->middleware('auth')->name('dashboard'); 
