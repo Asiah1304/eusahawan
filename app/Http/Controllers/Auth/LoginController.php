@@ -4,12 +4,12 @@ namespace App\Http\Controllers\Auth;
 
 
 use Hash;
+use Session;
 use App\Http\Controllers\Controller;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Http\Request;
 // use Illuminate\Foundation\Auth\AuthenticatesUsers;
 use App\Models\User_roles as Roles;
-
 use App\Models\User;
 
 
@@ -24,14 +24,9 @@ class LoginController extends Controller
      *
      * @var string
      */
-    protected $redirectTo = '/home';
     public function __construct()
     {
-        $this->middleware('guest')->except([
-            'logout',
-            'locked',
-            'unlock'
-        ]);
+        $this->middleware('auth.lock');
     }
 
     public function index(){
@@ -47,9 +42,9 @@ class LoginController extends Controller
             'roles' => 'required',
         ]);
 
-        $credentials = $request->only('nric','roles', 'password');
-        $credentials['roles_id']= $credentials['roles'];
-        unset($credentials['roles']);
+        $request->merge(['roles_id'=>$request->roles]);
+        $credentials = $request->only('nric','roles_id', 'password');
+
         if (Auth::attempt($credentials)) return redirect('dashboard');
         else return redirect("login")->withSuccess('Login details are not valid');
     }
@@ -71,29 +66,5 @@ class LoginController extends Controller
         else return redirect("login")->withSuccess('Login details are not valid');
     }
 
-    public function locked(){
-
-        if(!session('lock-expires-at')){
-            return redirect('/');
-        }
     
-        if(session('lock-expires-at') > now()){
-            return redirect('/');
-        }
-    
-        return view('auth.lockScreen');
-    }
-
-    public function unlock(Request $request){
-
-        $check = Hash::check($request->input('password'), $request->user()->password);
-        if(!$check){
-            return redirect()->route('login.locked')->withErrors([
-                'Your password does not match your profile.'
-            ]);
-        }
-        session(['lock-expires-at' => now()->addMinutes($request->user()->getLockoutTime())]);
-
-        return redirect('/');
-    }
 }

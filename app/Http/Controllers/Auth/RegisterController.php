@@ -4,6 +4,9 @@ namespace App\Http\Controllers\Auth;
 
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
+use Hash;
+use Illuminate\Support\Facades\Auth;
+use App\Models\User;
 use App\Models\User_roles as Roles;
 
 
@@ -46,6 +49,7 @@ class RegisterController extends Controller
                 'roles_id' => $data['roles'],
                 'isActive' => 1,
                 'registerComplete' => 0,
+                'lockout_time' => 0,
                 'password' => Hash::make($data['password'])
             ]);
             

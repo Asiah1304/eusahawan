@@ -47,6 +47,7 @@ z-index: 999999">
                         </div>
                         <div class="bg-white login_content login_border_radius">
                             <form id="login_validator" method="post" action="{{ route('login.unlock') }}" class="login_validator">
+                                @csrf
                                 <div class="form-group">
                                     <label for="password" class="col-form-label">Password</label>
                                     <div class="input-group input-group-prepend">
