@@ -45,9 +45,9 @@ Route::get('/forgot-password', [ForgotPasswordController::class, 'forgotPassword
 Route::get('/user-profile', [AuthController::class, 'profile'])->middleware('auth')->name('profile'); 
 Route::get('/dashboard', [AuthController::class, 'dashboard'])->middleware('auth')->name('dashboard'); 
 
+Route::post('/user-profile', [UserController::class, 'userProfile'])->middleware('auth')->name('post-profile'); 
 
 Route::get('/home', function () { return view('dashboard.homepage'); });
-Route::get('/user-profile', function () { return view('user.userProfile'); });
 
 // Route::get('login/locked', [AuthController::class, 'locked'])->middleware('auth')->name('login.locked');
 // Route::post('login/locked', [AuthController::class, 'unlock'])->name('login.unlock');

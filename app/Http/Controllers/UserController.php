@@ -9,5 +9,15 @@ use Illuminate\Http\Request;
 class UserController extends Controller
 {
     //
+    public function userProfile(Request $request){
+
+        $request->validate([
+            'nric' => 'required',
+            'address' => 'required'
+        ]);
+
+        return redirect("profile");
+
+    }
    
 }
