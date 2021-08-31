@@ -7,6 +7,8 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Jenssegers\Mongodb\Eloquent\Model;
 use Jenssegers\Mongodb\Auth\User as Authenticatable;
 use App\Models\User_roles as Roles;
+use App\Models\User_details as Details;
+
 
 use Illuminate\Notifications\Notifiable;
 use Laravel\Sanctum\HasApiTokens;
@@ -58,6 +60,10 @@ class User extends Authenticatable
     public function role()
     {
         return $this->hasOne(Roles::class, '_id','roles_id');
+    }
+
+    public function details(){
+        return $this->hasOne(Details::class,'user_id','_id');
     }
 
     public static function dashboard($roles){

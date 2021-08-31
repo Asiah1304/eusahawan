@@ -45,7 +45,7 @@ class LoginController extends Controller
         $request->merge(['roles_id'=>$request->roles]);
         $credentials = $request->only('nric','roles_id', 'password');
 
-        if (Auth::attempt($credentials)) return redirect('dashboard');
+        if (Auth::attempt($credentials)) return redirect('home');
         else return redirect("login")->withSuccess('Login details are not valid');
     }
 
@@ -62,7 +62,7 @@ class LoginController extends Controller
         $credentials = $request->only('email', 'password');
         $credentials['roles'] ='admin';
 
-        if (Auth::attempt($credentials)) return redirect('dashboard');
+        if (Auth::attempt($credentials)) return redirect('home');
         else return redirect("login")->withSuccess('Login details are not valid');
     }
 

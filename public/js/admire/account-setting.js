@@ -3,9 +3,25 @@ $(window).on("load", function() {
     $('.preloader img').fadeOut();
     $('.preloader').fadeOut(1000);
 });
+
+function DobAutoFill(){
+    var nric = $('.nric').val().substring(0, 6) ;
+    var year,month,day;
+    var d = new Date().getFullYear().toString().substr(-2);
+
+    if(parseInt(nric.substring(0,2)) > parseInt(d)) year ='19' + nric.substring(0,2);
+    else year ='20' + nric.substring(0,2);
+    month =nric.substring(3,4);
+    day=nric.substring(5,6);
+
+    $('#dob').val(day+'/'+month+'/'+year)       
+}
+
 $(document).ready(function() {
     new WOW().init();
-    $('#account_setting_validator').bootstrapValidator({
+
+    DobAutoFill();
+    $('.account_setting_validator').bootstrapValidator({
         fields: {
             name : {
                 validators: {
@@ -85,5 +101,8 @@ $(document).ready(function() {
             }
         }
     });
+
+
+
 
 });

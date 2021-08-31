@@ -17,18 +17,13 @@ class UserController extends Controller
 
     }
 
-    public function index()
-    {
-        return view('dashboard.homepage');
-    }
+  
 
-    public function dashboard(){
+    public function index(){
         if (Auth::check()){
             $status = Auth::user()->registerComplete;
             if (!$status) return redirect('account-pending')->withSuccess('Pending Approval from Admin');
-
-            $dashboard = User::dashboard(Auth::user()->roles);
-            return redirect()->intended($dashboard)
+            return view('dashboard.homepage')
                         ->withSuccess('Signed in');
         }        
        
@@ -37,14 +32,23 @@ class UserController extends Controller
     public function profile()
     {
         if(Auth::check()){
-            $user = Auth::user();
+
+            $user = Auth::User();
+
+            $collection = collect($user);
+            $collection= $collection->merge(collect([
+                'role' => $user->role->name
+            ]));
+            $collection = $collection->merge(collect($user->details)->map(function($details){
+                return $details;
+            }));
             
-            return view('user.userProfile')->with('user',$user)->withSuccess('You have signed-in');
+            return view('user.userProfile')->with('user',$collection)->withSuccess('You have signed-in');
         }
-  
+       
         return redirect("login")->withSuccess('You are not allowed to access');
     } 
-      
+
     public function userProfile(Request $request){
 
         $request->validate([
@@ -54,6 +58,10 @@ class UserController extends Controller
 
         return redirect("profile");
 
+    }
+
+    public function updateProfile(Request $request){
+        return $request->all();
     }
    
 }
