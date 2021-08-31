@@ -8,6 +8,7 @@ use App\Http\Controllers\Auth\LogoutController;
 
 use App\Http\Controllers\LockController;
 use App\Http\Controllers\UserController;
+use App\Http\Controllers\FilterController;
 
 use App\Http\Middleware\AuthLock;
 
@@ -29,8 +30,6 @@ use Yajra\DataTables\Facades\DataTables;
 Route::get('/', function () {
     return redirect('login');
 });
-
-
 
 Route::get('/lock-screen', [LockController::class, 'locked'])->middleware('auth')->name('login.locked');
 Route::post('login/locked', [LockController::class, 'unlock'])->name('login.unlock');
@@ -71,6 +70,7 @@ Route::post('/user-profile', [UserController::class, 'userProfile'])->middleware
 
 // Route::get('login/locked', [AuthController::class, 'locked'])->middleware('auth')->name('login.locked');
 // Route::post('login/locked', [AuthController::class, 'unlock'])->name('login.unlock');
+Route::get('/filter-user', [FilterController::class, 'filterUser'])->middleware('auth')->name('filter-user');
 
 Route::prefix('/mye-usahawan')->group(function () { 
     Route::get('/institution/registration', function () { return view('eusahawan.institution.registration'); });
@@ -97,10 +97,40 @@ Route::prefix('/mye-usahawan')->group(function () {
             "posscode" => 23453,
             "phoneNumber" => "0137658987",
             "profileImg" => "assets/img/avatars/2.jpg",
+        ),
+        array(
+            "_id" =>  "2",
+            "nric" =>  "930434012289",
+            "roles" =>  "student",
+            "email" => "test@gmail.com",
+            "institution"=>  "Matrik Penang",
+            "registerComplete" =>  0,
+            "isActive" =>  1,
+            "password" =>  "",
+            "region" =>  "Tumpat",
+            "state" => "Kelantan",
+            "fullName" => "Test Namdasaddse",
+            "address" => "No. 4 Jalan Idaman 5, Taman Desa Idaman",
+            "posscode" => 23453,
+            "phoneNumber" => "0137658987",
+            "profileImg" => "assets/img/avatars/2.jpg",
         ));
         
         return DataTables::of($users)
         ->escapeColumns([])
+        ->addIndexColumn()
+        ->addColumn('action', '
+        <button class="btn btn-labeled btn-success" type="button" data-toggle="tooltip" data-placement="top" title="Approve">
+                                <i class="fa fa-check"></i>
+                              </button>
+                              <button class="btn btn-labeled btn-danger" type="button" data-toggle="tooltip" data-placement="top" title="Reject">
+                                <i class="fa fa-reply"></i>
+                              </button>
+                              <button class="btn btn-labeled btn-warning" type="button" data-toggle="tooltip" data-placement="top" title="Cancel">
+                                <i class="fa fa-remove"></i>
+                              </button>
+        ')
+
         ->make(true);
         
     })->name('myeusahawan.user.active');
