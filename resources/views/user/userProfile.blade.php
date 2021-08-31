@@ -20,6 +20,8 @@
 @endsection
 
 @section('content')
+
+
 <div class="container-fluid">
             <div class="fade-in">
                <div class="py-4">
@@ -41,6 +43,8 @@
                         </aside>
 
                         <main class="col-md-8">
+                        <form action="/test" method="GET" class="account_setting_validator"  id="account_setting_validator">
+
                            <div class="border rounded bg-white mb-3">
                               <div class="box-title border-bottom p-3">
                                  <h6 class="m-0">Update Basic Information</h6>
@@ -48,7 +52,7 @@
                                  </p>
                               </div>
                               <div class="box-body p-3">
-                                 <form action="/user-profile" method="POST" class="account_setting_validator" id="account_setting_validator">
+                                       @csrf
                                        <div class="row">
                                        <!-- Input -->
                                        <div class="col-sm-6 mb-2">
@@ -58,7 +62,7 @@
                                              <span class="text-danger">*</span>
                                              </label>
                                              <div class="form-group">
-                                                <input type="text" class="form-control" name="name" id="name" value="{{$user->fullName}}" placeholder="Full Name">
+                                                <input type="text" class="form-control" name="name" id="name" value="{{$user->get('fullName')}}" placeholder="Full Name">
                                                 <small class="form-text text-muted">Full Name same in the IC</small>
                                              </div>
                                           </div>
@@ -72,7 +76,7 @@
                                                 <span class="text-danger">*</span>
                                                 </label>
                                                 <div class="form-group">
-                                                   <input type="text" class="form-control" name="nric" id="nric" value="{{substr($user->nric,0,6)}}-{{substr($user->nric,6,2)}}-{{substr($user->nric,8,4)}} " aria-label="Enter your nric" disabled>
+                                                   <input type="text" class="form-control nric" name="nric" id="nric" value="{{substr($user->get('nric'),0,6)}}-{{substr($user->get('nric'),6,2)}}-{{substr($user->get('nric'),8,4) }}" aria-label="Enter your nric" disabled>
                                                 </div>
                                              </div>
                               
@@ -90,7 +94,7 @@
                                                 <span class="text-danger">*</span>
                                                 </label>
                                                 <div class="form-group">
-                                                   <input type="text" class="form-control" name="name" value="{{ucwords($user->role->name)}}" disabled data-error-class="u-has-error" data-success-class="u-has-success">
+                                                   <input type="text" class="form-control" name="name" value="{{ucwords($user->get('role'))}}" disabled data-error-class="u-has-error" data-success-class="u-has-success">
                                                 </div>
                                              </div>
                                        </div>
@@ -99,11 +103,11 @@
                                        <div class="col-sm-6 mb-2">
                                           <div class="form-group">
                                                 <label id="bod" class="form-label font-weight-bold">
-                                                Birth of Date
+                                                Date of Birth
                                                 <span class="text-danger">*</span>
                                                 </label>
                                                 <div class="form-group">
-                                                   <input type="text" class="form-control" name="bod" id="bod" value="{{substr($user->nric,2,2)}}/{{substr($user->nric,2,2)}}/{{substr($user->nric,0,2)}}" disabled>
+                                                   <input type="text" class="form-control" name="dob" id="dob" value="{{$user->get('birthofdate')}}" disabled>
                                                 </div>
                                              </div>
                               
@@ -120,7 +124,7 @@
                                                 <span class="text-danger">*</span>
                                                 </label>
                                                 <div class="form-group">
-                                                   <input type="email" class="form-control" name="email" id="email" value="{{$user->email}}" placeholder="Email">
+                                                   <input type="email" class="form-control" name="email" id="email" value="{{$user->get('email')}}" placeholder="Email">
                                                 </div>
                                              </div>
                                        </div>
@@ -133,7 +137,7 @@
                                              <span class="text-danger">*</span>
                                              </label>
                                              <div class="form-group">
-                                                <input type="text" class="form-control" type="tel" name="phoneNumber" id="phoneNumber" value="" placeholder="012655xxxx">
+                                                <input type="text" class="form-control" type="tel" name="phoneNumber" id="phoneNumber" value="{{$user->get('phoneNumber')}}" >
                                              </div>
                                           </div>
                                        </div>
@@ -149,7 +153,7 @@
                                              <span class="text-danger">*</span>
                                              </label>
                                              <div class="form-group">
-                                                <textarea rows=5 class="form-control"  name="address" required data-error-class="u-has-error" data-success-class="u-has-success">
+                                                <textarea rows=5 class="form-control"  name="address" value="{{$user->get('address') ?? '' }}" required data-error-class="u-has-error" data-success-class="u-has-success">
                                                 </textarea>
                                              </div>
                                           </div>
@@ -204,7 +208,7 @@
                                              <span class="text-danger">*</span>
                                              </label>
                                              <div class="form-group">
-                                                <input type="text" class="form-control" name="postcode" id="postcode" value="" placeholder="62xxx" >
+                                                <input type="text" class="form-control" name="postcode" id="postcode" value="{{$user->get('postcode')}}" >
                                              </div>
                                           </div>
                                        </div>
@@ -227,21 +231,24 @@
                                        <!-- End Input -->
                                     
                                     </div>
-                                 </form>
+                                 
                               </div>
+
                            </div>
                            <div class="mb-3 text-right">
-                              <button class="font-weight-bold btn btn-success rounded p-3" type="submit" form="account_setting_validator">
+                              <button class="font-weight-bold btn btn-success rounded p-3" form="account_setting_validator" type="submit" value="Submit">
                               &nbsp;&nbsp;&nbsp;&nbsp;  Submit &nbsp;&nbsp;&nbsp;&nbsp;
 
                               </button>
                            </div>
+                           </form>
+
                         </main>
                      </div>
                   </div>
                </div>
       </div>
-      </div>
+</div>
 @endsection
 
 @section('javascript')

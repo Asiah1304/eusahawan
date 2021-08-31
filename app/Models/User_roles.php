@@ -15,6 +15,12 @@ class User_roles extends Model
        
     ];
 
+    protected $hidden = [
+        'updated_at',
+        'created_at',
+        '_id'
+    ];
+
     /**
      * The attributes that should be hidden for arrays.
      *

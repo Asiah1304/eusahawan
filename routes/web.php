@@ -56,16 +56,15 @@ Route::get('/account-pending', function () { return view('user.accountPending');
 Route::middleware(['auth'])->group(function () {
 
     Route::get('/home', [UserController::class, 'index'])->name('home'); 
-    Route::get('/dashboard', [UserController::class, 'dashboard'])->name('dashboard'); 
     Route::get('/user-profile', [UserController::class, 'profile'])->name('profile'); 
-
     Route::get('/lock-screen', [LockController::class, 'locked'])->withoutMiddleware('auth.lock')->name('login.locked');
     Route::post('login/locked', [LockController::class, 'unlock'])->withoutMiddleware('auth.lock')->name('login.unlock');
+    Route::get('/test', [UserController::class, 'updateProfile'])->name('update.profile'); 
+
 });
 
 
-
-Route::post('/user-profile', [UserController::class, 'userProfile'])->middleware('auth')->name('post-profile'); 
+//Route::post('/user-profile', [UserController::class, 'userProfile'])->middleware('auth')->name('post-profile'); 
 
 
 // Route::get('login/locked', [AuthController::class, 'locked'])->middleware('auth')->name('login.locked');

@@ -26,7 +26,7 @@ class RegisterController extends Controller
            
         $data = $request->all();
         $check = $this->create($data);
-        return redirect("profile");
+        return redirect("account-pending");
     }
 
     public function registration()
@@ -39,7 +39,7 @@ class RegisterController extends Controller
     {
         $user = User::where([
             ['nric', '=', $data['nric']],
-            ['roles', '=', $data['roles']],
+            ['roles_id', '=', $data['roles']],
          ])->first();
 
         if ($user ==null){
