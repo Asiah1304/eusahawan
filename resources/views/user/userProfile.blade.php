@@ -4,6 +4,7 @@
 <link type="text/css" rel="stylesheet" href="{{asset('/vendor/admire/bootstrapvalidator/css/bootstrapValidator.min.css')}}"/>
 <link type="text/css" rel="stylesheet" href="{{asset('/css/admire/login.css')}}"/>
 <link type="text/css" rel="stylesheet" href="{{asset('/vendor/admire/wow/css/animate.css')}}"/>
+
 @endsection
 
 @section('content')

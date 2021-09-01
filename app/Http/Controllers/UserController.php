@@ -63,5 +63,10 @@ class UserController extends Controller
     public function updateProfile(Request $request){
         return $request->all();
     }
+
+    public function userDetail($id){
+        $user = User::findOrFail($id);
+        return view('eusahawan.user.detail')->with('user',$user);
+    }
    
 }

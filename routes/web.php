@@ -76,6 +76,8 @@ Route::prefix('/mye-usahawan')->group(function () {
 
 
 
+    Route::get('/user/{id}', [UserController::class, 'userDetail'])->name('view.user.detail'); 
+
     Route::get('/pending-user', function () { return view('eusahawan.user.pending'); });
     Route::get('/active-user', function () { return view('eusahawan.user.active'); });
     Route::get('/list-active-user', function () { 
@@ -119,9 +121,9 @@ Route::prefix('/mye-usahawan')->group(function () {
         ->escapeColumns([])
         ->addIndexColumn()
         ->addColumn('action', '
-        <button class="btn btn-labeled btn-primary" type="button" data-toggle="tooltip" data-placement="top" title="View">
+        <a  class="btn btn-labeled btn-primary" type="button" data-toggle="tooltip" data-placement="top" title="View" href="/mye-usahawan/user/{{$_id}}">
             <i class="fa fa-eye"></i>
-        </button>
+        </a>  
         ')
 
         ->make(true);
@@ -169,15 +171,15 @@ Route::prefix('/mye-usahawan')->group(function () {
         ->escapeColumns([])
         ->addIndexColumn()
         ->addColumn('action', '
-        <button class="btn btn-labeled btn-success" type="button" data-toggle="tooltip" data-placement="top" title="Approve">
-                                <i class="fa fa-check"></i>
-                              </button>
-                              <button class="btn btn-labeled btn-warning" type="button" data-toggle="tooltip" data-placement="top" title="Reject">
-                                <i class="fa fa-remove"></i>
-                              </button>
-                              <button class="btn btn-labeled btn-danger" type="button" data-toggle="tooltip" data-placement="top" title="Cancel">
-                                <i class="fa fa-trash"></i>
-                              </button>
+        <a  class="btn btn-labeled btn-success" type="button" data-toggle="tooltip" data-placement="top" title="Approve" href="">
+            <i class="fa fa-check"></i>
+        </a>  
+        <a  class="btn btn-labeled btn-warning" type="button" data-toggle="tooltip" data-placement="top" title="Reject" href="">
+            <i class="fa fa-remove"></i>
+        </a>  
+        <a  class="btn btn-labeled btn-danger" type="button" data-toggle="tooltip" data-placement="top" title="Cancel" href="">
+            <i class="fa fa-trash"></i>
+        </a>
         ')
 
         ->make(true);
