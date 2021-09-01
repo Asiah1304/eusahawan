@@ -23,7 +23,7 @@ class FilterController extends Controller
          * 
          */
 
-        $data['roles'] = Roles::get();
+        $data['roles'] = Roles::where('name', '<>', 'admin')->get();
         return $data;
     }
 

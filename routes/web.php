@@ -76,9 +76,59 @@ Route::prefix('/mye-usahawan')->group(function () {
 
 
 
-    Route::get('/user/pending', function () { return view('eusahawan.user.pending'); });
-    Route::get('/user/active', function () { return view('eusahawan.user.active'); });
+    Route::get('/pending-user', function () { return view('eusahawan.user.pending'); });
+    Route::get('/active-user', function () { return view('eusahawan.user.active'); });
     Route::get('/list-active-user', function () { 
+        $users = array( "users" =>
+            array(
+            "_id" =>  "1",
+            "nric" =>  "930434012289",
+            "roles" =>  "student",
+            "email" => "test@gmail.com",
+            "institution"=>  "Matrik Penang",
+            "registerComplete" =>  0,
+            "isActive" =>  1,
+            "password" =>  "",
+            "region" =>  "Tumpat",
+            "state" => "Kelantan",
+            "fullName" => "Test Name",
+            "address" => "No. 4 Jalan Idaman 5, Taman Desa Idaman",
+            "posscode" => 23453,
+            "phoneNumber" => "0137658987",
+            "profileImg" => "assets/img/avatars/2.jpg",
+        ),
+        array(
+            "_id" =>  "2",
+            "nric" =>  "930434012289",
+            "roles" =>  "student",
+            "email" => "test@gmail.com",
+            "institution"=>  "Matrik Penang",
+            "registerComplete" =>  0,
+            "isActive" =>  1,
+            "password" =>  "",
+            "region" =>  "Tumpat",
+            "state" => "Kelantan",
+            "fullName" => "Test Namdasaddse",
+            "address" => "No. 4 Jalan Idaman 5, Taman Desa Idaman",
+            "posscode" => 23453,
+            "phoneNumber" => "0137658987",
+            "profileImg" => "assets/img/avatars/2.jpg",
+        ));
+        
+        return DataTables::of($users)
+        ->escapeColumns([])
+        ->addIndexColumn()
+        ->addColumn('action', '
+        <button class="btn btn-labeled btn-primary" type="button" data-toggle="tooltip" data-placement="top" title="View">
+            <i class="fa fa-eye"></i>
+        </button>
+        ')
+
+        ->make(true);
+        
+    })->name('myeusahawan.user-active');
+
+    Route::get('/list-pending-user', function () { 
         $users = array( "users" =>
             array(
             "_id" =>  "1",
@@ -122,17 +172,17 @@ Route::prefix('/mye-usahawan')->group(function () {
         <button class="btn btn-labeled btn-success" type="button" data-toggle="tooltip" data-placement="top" title="Approve">
                                 <i class="fa fa-check"></i>
                               </button>
-                              <button class="btn btn-labeled btn-danger" type="button" data-toggle="tooltip" data-placement="top" title="Reject">
-                                <i class="fa fa-reply"></i>
-                              </button>
-                              <button class="btn btn-labeled btn-warning" type="button" data-toggle="tooltip" data-placement="top" title="Cancel">
+                              <button class="btn btn-labeled btn-warning" type="button" data-toggle="tooltip" data-placement="top" title="Reject">
                                 <i class="fa fa-remove"></i>
+                              </button>
+                              <button class="btn btn-labeled btn-danger" type="button" data-toggle="tooltip" data-placement="top" title="Cancel">
+                                <i class="fa fa-trash"></i>
                               </button>
         ')
 
         ->make(true);
         
-    })->name('myeusahawan.user.active');
+    })->name('myeusahawan.user-pending');
 
     // Route::get('/create',   'MenuController@create')->name('menu.menu.create');
     // Route::post('/store',   'MenuController@store')->name('menu.menu.store');
