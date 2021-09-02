@@ -98,5 +98,10 @@ class UserController extends Controller
         $region = Region::where('state_id', $request->state_id)->get();
         return $region;
     }
+
+    public function userDetail($id){
+        $user = User::findOrFail($id);
+        return view('eusahawan.user.detail')->with('user',$user);
+    }
    
 }

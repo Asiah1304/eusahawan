@@ -45,7 +45,12 @@
                     @endif
 
                 @else
+                    @if( $i > 1 && (Request::segment($i-1) == 'user'))
+                    <li class="breadcrumb-item active">User Details</li>
+
+                    @else
                     <li class="breadcrumb-item active">{{ ucwords(str_replace('-', ' ', Request::segment($i))) }}</li>
+                    @endif
                 @endif
             @endfor
           </ol>

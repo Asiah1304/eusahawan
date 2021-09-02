@@ -1,65 +1,49 @@
 @extends('layouts.template.base')
 
 @section('css')
-    <!-- <link rel="stylesheet" type="text/css" href="/app-assets/vendors/css/forms/selects/select2.min.css"> -->
+    <link rel="stylesheet" type="text/css" href="{{asset('/app-assets/vendors/css/tables/datatable/datatables.min.css')}}">
+    <link rel="stylesheet" type="text/css" href="{{asset('/app-assets/vendors/css/forms/selects/select2.css')}}">
+    <link rel="stylesheet" type="text/css" href="{{asset('/css/filter-style.css')}}">
 @endsection
 
 @section('content')
-<div class="container-fluid">
+<div class="container-fluid ">
     <div class="fade-in">
+        <div class="card">
+            <div class="card-body">
+                <form id="form-filters" class="form form-horizontal form-bordered">
+                    <div class="form-body">
+                        <div class="form-group row mx-auto">
+                            <label class="col-sm-3 label-control" for="roles">User Category</label>
+                            <div class="col-sm-9">
+                                <div class="position-relative">
+                                    <select name="roles[]" class="select2 form-control" multiple="multiple"
+                                            id="roles">
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-sm-12 mb-1">
+                                <button class="btn mt-1 btn-info float-right" onclick="saveFilter()"
+                                        type="button"><i class="la la-filter"></i> Apply
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
         <div class="card">
             <div class="card-header">
                 <h4 class="card-title">List</h4>
             </div>
             <div class="card-body">
-            <table class="table table-responsive-sm table-hover table-outline mb-0">
-                        <thead class="thead-light">
-                          <tr>
-                            <th class="text-center">
-                              <svg class="c-icon">
-                                <use xlink:href="{{asset('assets/icons/coreui/free-symbol-defs.svg#cui-people')}}"></use>
-                              </svg>
-                            </th>
-                            <th>Name</th>
-                            <th>Email</th>
-                            <th>Category</th>
-                            <th>Status</th>
-                            <th>Action</th>
-                          </tr>
-                        </thead>
-                        <tbody>
-                          <tr>
-                            <td class="text-center">
-                              <div class="c-avatar"><img class="c-avatar-img" src="{{asset('assets/img/avatars/2.jpg')}}" alt="user-image"><span class="c-avatar-status bg-danger"></span></div>
-                            </td>
-                            <td>
-                              <div>Avram Tarasios</div>
-                            </td>
-                            <td>
-                              <div>abc@gmail.com</div>
-
-                            </td>
-                            <td>
-                              Student
-                            </td>
-                            <td >
-                              <span class="badge badge-warning">Pending</span>
-
-                            </td>
-                            <td>
-                              <button class="btn btn-labeled btn-success" type="button" data-toggle="tooltip" data-placement="top" title="Approve">
-                                <i class="fa fa-check"></i>
-                              </button>
-                              <button class="btn btn-labeled btn-danger" type="button" data-toggle="tooltip" data-placement="top" title="Reject">
-                                <i class="fa fa-reply"></i>
-                              </button>
-                              <button class="btn btn-labeled btn-warning" type="button" data-toggle="tooltip" data-placement="top" title="Cancel">
-                                <i class="fa fa-remove"></i>
-                              </button>
-                            </td>
-                          </tr>
-                        </tbody>
-                      </table>
+                <div class="row">
+                <div class="col s12" style="overflow: auto">
+                    <table id="table" class="table table-striped table-bordered dataTable no-footer"></table>
+                </div>
+                </div>  
             </div>
         </div>
     </div>
@@ -68,5 +52,44 @@
 @endsection
 
 @section('javascript')
-<script src="{{ asset('js/tooltips.js') }}"></script>
+    <script type="text/javascript" src="{{asset('js/admire/components.js')}}"></script>
+    <script src="{{asset('/app-assets/vendors/js/tables/datatable/datatables.min.js')}}"></script>
+    <script src="{{asset('/app-assets/vendors/js/extensions/dropzone.min.js')}}"></script>
+    <script src="{{asset('/app-assets/vendors/js/jquery-toast/jquery.toast.min.js')}}"></script>
+    <script src="{{asset('/app-assets/vendors/js/forms/select/select2.full.min.js')}}"></script>
+
+    
+    <script>
+        $(".select2").select2({
+            closeOnSelect: false
+        });
+         
+        $(function () {
+            var table = $('.table').DataTable({
+                processing: true,
+                serverSide: true,
+                ajax: "{{ route('myeusahawan.user-pending') }}",
+                columns: [
+                    {data: 'DT_RowIndex', name: 'DT_RowIndex', title: "#", searchable: false, orderable: false},
+                    {data: 'fullName', name: 'fullName', title: "Name"},
+                    {data: 'nric', name: 'nric', title: "NRIC"},
+                    {data: 'email', name: 'email', title: "Email"},
+                    {data: 'roles', name: 'roles', title: "Category"},
+                    {data: 'region', name: 'region', title: "Region"},
+                    {data: 'state', name: 'state', title: "State"},
+                    {data: 'action', name: 'action', title: "Action"}
+                ]
+                    });
+
+                $.get('/filter-user', function (data) {
+                    $.each(data.roles, function (i, item) {
+                    $('#roles').append($('<option>', {
+                        value: item._id,
+                        text: item.name
+                        }));                              
+                    });
+                });
+        });        
+    </script>
+
 @endsection

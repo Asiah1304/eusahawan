@@ -5,18 +5,6 @@
 <link type="text/css" rel="stylesheet" href="{{asset('/css/admire/login.css')}}"/>
 <link type="text/css" rel="stylesheet" href="{{asset('/vendor/admire/wow/css/animate.css')}}"/>
 
-    <!--Global styles -->
-    <!-- <link type="text/css" rel="stylesheet" href="{{asset('/css/admire/components.css')}}" />
-    <link type="text/css" rel="stylesheet" href="{{asset('/css/admire/custom.css')}}" /> -->
-    <!--End of Global styles -->
-    <!--Plugin styles-->
-    <!-- <link type="text/css" rel="stylesheet" href="{{asset('/vendor/admire/bootstrapvalidator/css/bootstrapValidator.min.css')}}"/>
-    <link type="text/css" rel="stylesheet" href="{{asset('/vendor/admire/wow/css/animate.css')}}"/> -->
-    <!--End of Plugin styles-->
-    <!-- <link type="text/css" rel="stylesheet" href="{{asset('/css/admire/login.css')}}"/> -->
-
-
-
 @endsection
 
 @section('content')
