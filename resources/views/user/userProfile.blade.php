@@ -43,7 +43,7 @@
                         </aside>
 
                         <main class="col-md-8">
-                        <form action="/test" method="GET" class="account_setting_validator"  id="account_setting_validator">
+                        <form action="/test/{{$user->get('_id')}}" method="POST" class="account_setting_validator"  id="account_setting_validator" enctype="multipart/form-data">
 
                            <div class="border rounded bg-white mb-3">
                               <div class="box-title border-bottom p-3">
@@ -62,7 +62,7 @@
                                              <span class="text-danger">*</span>
                                              </label>
                                              <div class="form-group">
-                                                <input type="text" class="form-control" name="name" id="name" value="{{$user->get('fullName')}}" placeholder="Full Name">
+                                                <input type="text" class="form-control" name="fullName" id="fullName" value="{{$user->get('fullName')}}" placeholder="Full Name">
                                                 <small class="form-text text-muted">Full Name same in the IC</small>
                                              </div>
                                           </div>
@@ -107,7 +107,7 @@
                                                 <span class="text-danger">*</span>
                                                 </label>
                                                 <div class="form-group">
-                                                   <input type="text" class="form-control" name="dob" id="dob" value="{{$user->get('birthofdate')}}" disabled>
+                                                   <input type="text" class="form-control" name="dateofbirth" id="dob" value="{{$user->get('birthofdate')}}" readonly >
                                                 </div>
                                              </div>
                               
@@ -153,8 +153,7 @@
                                              <span class="text-danger">*</span>
                                              </label>
                                              <div class="form-group">
-                                                <textarea rows=5 class="form-control"  name="address" value="{{$user->get('address') ?? '' }}" required data-error-class="u-has-error" data-success-class="u-has-success">
-                                                </textarea>
+                                                <textarea class="form-control" rows=5  name="address" value="{{$user->get('address')}}" required data-error-class="u-has-error" data-success-class="u-has-success">{{$user->get('address')}}</textarea>
                                              </div>
                                           </div>
                                           
@@ -166,16 +165,16 @@
                                        <!-- Input -->
                                        <div class="col-sm-6 mb-2">
                                        <div class="form-group">
-                                             <label id="state" class="form-label font-weight-bold">
+                                             <label id="lblstate" class="form-label font-weight-bold">
                                              State
                                              <span class="text-danger">*</span>
                                              </label>
                                              <div class="form-group">
-                                                <select class="form-control custom-select" id="state" name="state" >
+                                                <select class="form-control custom-select" id="state" name="state_id" required>
                                                    <option value=""></option>
-                                                      
-                                                   <option value="selangor">Selangor</option>
-                                                      <option value="others">Other</option>
+                                                   @foreach ($states as $state)
+                                                      <option value="{{ $state->_id }}" {{($state->_id == $user->get('state_id') ? 'selected' :'' )}}>{{ ucfirst($state->name)}}</option>
+                                                   @endforeach
                                                    </select>
                                              </div>
                                           </div>
@@ -184,15 +183,13 @@
                                        <!-- Input -->
                                        <div class="col-sm-6 mb-2">
                                           <div class="form-group">
-                                             <label id="region" class="form-label font-weight-bold">
+                                             <label id="lblregion" class="form-label font-weight-bold">
                                              Region
                                              <span class="text-danger">*</span>
                                              </label>
                                              <div class="form-group">
-                                                <select class="form-control custom-select" id="region" name="region" >
-                                                      <option value=""></option>
-                                                      <option value="selangor">Selangor</option>
-                                                      <option value="others">Other</option>
+                                                <select class="form-control custom-select" id="region" name="region_id" required>
+                                                      <option></option>
                                                    </select>
                                              </div>
                                           </div>
@@ -222,7 +219,7 @@
                                              </label>
                                              <div class="form-group input-group mb-3">
                                                 <div class="form-file">
-                                                   <input type="file" class="form-file-input" id="uploadNRIC" name="uploadNRIC">
+                                                   <input type="file" class="form-control-file" id="uploadNRIC" name="uploadNRIC">
                                                    <label class="form-file-label">
                                                 </div>
                                              </div>
@@ -257,4 +254,32 @@
 <script type="text/javascript" src="{{asset('/vendor/admire/wow/js/wow.min.js')}}"></script>
 <script type="text/javascript" src="{{asset('/js/admire/account-setting.js')}}"></script>
 
+<script>
+   
+   $(document).ready(function() {
+      get_region();
+
+      $('#state').change(function(){
+         get_region();
+          
+      }); 
+
+      function get_region(){
+         var state = $('#state').val();
+            var $select = $('#region');
+            var option;
+            $select.empty();
+            $.get( "/get-region", { state_id : state} )
+               .done(function( data ) {
+                  for (var index in data) {
+                     $option = $("<option value='" + data[index]._id + "'>" + data[index].name + '</option>'); 
+                     $select.append($option);
+                     if(data[index]._id == '{{$user->get("region_id")}}')
+                     $('option[value='+data[index]._id+']').attr('selected','selected');
+                  }
+               });
+      }
+
+   });
+</script>
 @endsection

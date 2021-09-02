@@ -53,6 +53,9 @@ Route::post('/signout', [LogoutController::class, 'signOut'])->name('signout');
 Route::get('/forgot-password', [ForgotPasswordController::class, 'forgotPassword'])->name('forgotPassword');
 Route::get('/account-pending', function () { return view('user.accountPending');})->name('account-pending');
 
+// Route::get('/testtt', [UserController::class, 'getRegion'])->name('state.region');
+Route::get('/get-region', [UserController::class, 'getRegion']);
+
 
 Route::middleware(['auth'])->group(function () {
 
@@ -60,7 +63,7 @@ Route::middleware(['auth'])->group(function () {
     Route::get('/user-profile', [UserController::class, 'profile'])->name('profile'); 
     Route::get('/lock-screen', [LockController::class, 'locked'])->withoutMiddleware('auth.lock')->name('login.locked');
     Route::post('login/locked', [LockController::class, 'unlock'])->withoutMiddleware('auth.lock')->name('login.unlock');
-    Route::get('/test', [UserController::class, 'updateProfile'])->name('update.profile'); 
+    Route::post('/test/{id}', [UserController::class, 'updateProfile'])->name('update.profile'); 
 
 });
 
@@ -103,6 +106,8 @@ Route::prefix('/mye-usahawan')->group(function () {
         ->make(true);
         
     })->name('myeusahawan.user.active');
+
+
 
     // Route::get('/create',   'MenuController@create')->name('menu.menu.create');
     // Route::post('/store',   'MenuController@store')->name('menu.menu.store');

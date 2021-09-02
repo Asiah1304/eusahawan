@@ -15,9 +15,9 @@ class CreateUserDetailsTable extends Migration
     {
         Schema::create('user_details', function (Blueprint $table) {
             $table->id();
-            $table->int('user_id');
-            $table->int('state_id');
-            $table->int('region_id');
+            $table->string('user_id');
+            $table->string('state_id');
+            $table->string('region_id');
             $table->string('fullName');
             $table->date('dateofbirth');
             $table->string('education')->nullable();

@@ -13,12 +13,13 @@ class CreateDocumentUploadTable extends Migration
      */
     public function up()
     {
-        Schema::create('document_upload', function (Blueprint $table) {
+        Schema::create('document_uploads', function (Blueprint $table) {
             $table->id();
             $table->string('type');
             $table->string('tableName');
-            $table->int('refer_id');
+            $table->string('refer_id');
             $table->string('name');
+            $table->string('path');
             $table->timestamps();
         });
     }
@@ -30,6 +31,6 @@ class CreateDocumentUploadTable extends Migration
      */
     public function down()
     {
-        Schema::dropIfExists('document_upload');
+        Schema::dropIfExists('document_uploads');
     }
 }
