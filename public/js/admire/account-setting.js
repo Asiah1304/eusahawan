@@ -70,14 +70,14 @@ $(document).ready(function() {
                     }
                 }
             },
-            state: {
+            state_id: {
                 validators: {
                     notEmpty: {
                         message: 'Please select at least one state'
                     }
                 }
             },
-            region: {
+            region_id: {
                 validators: {
                     notEmpty: {
                         message: 'Please select at least one region'

@@ -27,13 +27,12 @@ class AuthLock
         }    
         // If the user does not have this feature enabled, then just return next.
         if (!$request->user()->hasLockoutTime()) {
-            echo $request()->user();
             // Check if previous session was set, if so, remove it because we don't need it here.
             if (session('lock-expires-at')) {
                 session()->forget('lock-expires-at');
             }
            
-            return $next($request());
+            return $next($request);
         }
        
         if ($lockExpiresAt = session('lock-expires-at')) {

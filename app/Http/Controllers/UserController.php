@@ -4,7 +4,13 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use  App\Models\User_roles as Roles;
+use  App\Models\User_details as UserDetails;
 use  App\Models\User;
+use  App\Models\State;
+use  App\Models\Region;
+use  App\Models\Document_upload as Upload;
+
+
 use Illuminate\Support\Facades\Auth;
 use Yajra\DataTables\Facades\DataTables;
 
@@ -12,6 +18,7 @@ use Yajra\DataTables\Facades\DataTables;
 class UserController extends Controller
 {
     //
+    
 
     public function __construct(){
         $this->middleware('auth.lock');
@@ -44,25 +51,53 @@ class UserController extends Controller
                 return $details;
             }));
             
-            return view('user.userProfile')->with('user',$collection)->withSuccess('You have signed-in');
+            return view('user.userProfile')->with('user',$collection)->with('states',State::get())->withSuccess('You have signed-in');
         }
        
         return redirect("login")->withSuccess('You are not allowed to access');
     } 
 
-    public function userProfile(Request $request){
 
-        $request->validate([
-            'nric' => 'required',
-            'address' => 'required'
-        ]);
+    public function updateProfile(Request $request, $id){
+       $request->validate([
+        'fullName' => 'required',
+        'email' => 'required|email',
+        'phoneNumber' => 'required',
+        'dateofbirth' => 'required',
+        'address' => 'required',
+        'state_id' => 'required',
+        'region_id' => 'required',
+        'postcode' => 'required',
+    ]);
+    
 
-        return redirect("profile");
+    User::where('_id',$id)
+                ->update($request->only('email'), 
+                ['upsert' => true]);
 
+    if(UserDetails::where('user_id',$id)->first()){
+
+        UserDetails::where('user_id',$id)->update($request->only(
+            'fullName','dateofbirth','phoneNumber','address',
+            'state_id','region_id','postcode'
+     ));
+
+    }else{
+        UserDetails::create(array_merge(['user_id'=>$id],
+        $request->only('fullName','dateofbirth','phoneNumber','address',
+                        'state_id','region_id','postcode')));
+    }
+    //upload nric pdf
+    $storage= Upload::upload_file('users',$id,'private','nric',$request->file('uploadNRIC'));
+
+    return redirect("user-profile"); 
     }
 
-    public function updateProfile(Request $request){
-        return $request->all();
+
+    public function getRegion(Request $request){
+
+        $region = Region::where('state_id', $request->state_id)->get();
+        return $region;
     }
 
     public function userDetail($id){

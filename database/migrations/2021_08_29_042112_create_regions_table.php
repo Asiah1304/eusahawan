@@ -15,7 +15,7 @@ class CreateRegionsTable extends Migration
     {
         Schema::create('regions', function (Blueprint $table) {
             $table->id();
-            $table->int('state_id');
+            $table->string('state_id');
             $table->string('name');
             $table->timestamps();
         });

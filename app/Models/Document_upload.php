@@ -1,0 +1,82 @@
+<?php
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Support\Facades\Storage;
+use Jenssegers\Mongodb\Eloquent\Model;
+
+class Document_upload extends Model
+{
+
+    protected $connection = 'mongodb';
+    protected $tableName = 'document_uploads';
+
+
+        #type : General, private and certificate
+        # General : admin
+        # private : users
+        # certificate : admin for events
+    protected $fillable = [
+        'type',
+        'tableName',
+        'refer_id',
+        'name', 
+        'path'
+    ];
+
+    protected $hidden = [
+        '_id',
+        'created_at',
+        'updated_at'
+    ];
+
+
+    public static function upload_file($tableName, $refer_id, $type, $path, $file){
+
+        #path example :: /nric/user_id
+        #event/user_id
+        /**
+         * path : 
+         * GENERAL::
+         * for general admin
+         * private ::
+         * nric - for nric
+         * report/{user_ids} - student/institutions report
+         *  for private stuff
+         * Certficate ::
+         * events /{event_id} - certificate only
+         * 
+         */
+        $name = $file->getClientOriginalName();
+        $extension = $file->extension();
+        $path =  join('/', array($type,$path));
+        $filename= explode("/",$path)[1].'_'.$refer_id.'.'.$extension;
+        $storage = Storage::disk('local')->putFileAs(
+            $path,
+            $file,
+            $filename
+        );
+        if(Document_upload::where('tableName',$tableName)->where('refer_id',$refer_id,)->first())
+        {
+            $results=Document_upload::where('tableName',$tableName)->where('refer_id',$refer_id)
+                ->update([
+                    'name' => $name,
+                    'path' => explode("/",$path)[0].'/'.$filename
+                ]);
+        }else{
+            $results= Document_upload::create([
+                    'type' => $type,
+                    'tableName'=> $tableName,
+                    'refer_id' => $refer_id,
+                    'name' => $name,
+                    'path' => explode("/",$path)[0].'/'.$filename
+                ]);
+        }
+
+        return $results;
+    }
+
+
+
+}
