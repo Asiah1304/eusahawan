@@ -46,13 +46,14 @@ z-index: 999999">
                             </h3>
                         </div>
                         <div class="bg-white login_content login_border_radius">
-                            <form action="index.html" id="login_validator" method="post" class="login_validator">
+                            <form id="login_validator" method="post" action="{{ route('login.unlock') }}" class="login_validator">
+                                @csrf
                                 <div class="form-group">
                                     <label for="password" class="col-form-label">Password</label>
                                     <div class="input-group input-group-prepend">
                                         <span class="input-group-text border-right-0 rounded-left addon_password"><i
                                                 class="fa fa-lock text-primary"></i></span>
-                                        <input type="password" class="form-control form-control-md" id="password"   name="password" placeholder="Password">
+                                        <input type="password" class="form-control form-control-md" id="password" required  name="password" placeholder="Password">
                                     </div>
                                 </div>
                                 <div class="form-group">

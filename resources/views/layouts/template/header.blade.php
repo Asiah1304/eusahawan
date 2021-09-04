@@ -1,22 +1,32 @@
 <div class="c-wrapper">
-
     <header class="c-header c-header-light c-header-fixed c-header-with-subheader">
+    @if(Auth()->user()->registerComplete)
     <button class="c-header-toggler c-class-toggler d-lg-none mr-auto" type="button" data-target="#sidebar" data-class="c-sidebar-show">
         <span class="c-header-toggler-icon"></span></button>
         <a class="c-header-brand d-sm-none" href="#"><img class="c-header-brand" src="{{ url('/assets/brand/coreui-base.svg')}}" width="97" height="46" alt="CoreUI Logo"></a>
     <button class="c-header-toggler c-class-toggler ml-3 d-md-down-none" type="button" data-target="#sidebar" data-class="c-sidebar-lg-show" responsive="true">
         <span class="c-header-toggler-icon"></span>
     </button>
+    @endif
     <ul class="c-header-nav ml-auto mr-4">
         <li class="c-header-nav-item dropdown"><a class="c-header-nav-link" data-toggle="dropdown" href="#" role="button" aria-haspopup="true" aria-expanded="false">
-            <div class="c-avatar"><img class="c-avatar-img" src="{{ url('/assets/img/avatars/6.jpg') }}" alt="user@email.com"></div>
+            <div class="c-avatar"><img class="c-avatar-img" src="{{ asset('storage/'.Auth()->user()->details->profileImg) }}" alt="{{Auth()->user()->email}}"></div>
         </a>
         <div class="dropdown-menu dropdown-menu-right pt-0">
+            <a class="dropdown-item" href="{{route('login.locked')}}">
+                <svg class="c-icon mr-2">
+                  <use xlink:href="{{ url('/icons/sprites/free.svg#cil-lock-locked') }}"></use>
+                </svg> Lock Account
+            </a>
             
-            <a class="dropdown-item" href="#">
+            <a class="dropdown-item" onclick="event.preventDefault(); document.getElementById('logout-form').submit();">
             <svg class="c-icon mr-2">
                 <use xlink:href="{{ url('/icons/sprites/free.svg#cil-account-logout') }}"></use>
-            </svg><form action="{{ url('/logout') }}" method="POST"> @csrf <button type="submit" class="btn btn-ghost-dark btn-block">Logout</button></form></a>
+            </svg>Logout
+                 <form id="logout-form" action="{{ route('signout') }}" method="POST" style="display: none;">
+                    @csrf
+                </form>
+            </a>
         </div>
         </li>
     </ul>
@@ -30,11 +40,16 @@
                     @if(Request::segment($i) == 'mye-usahawan')
                         <li class="breadcrumb-item">My E-Usahawan</li>
                     @else
-                        <li class="breadcrumb-item">{{ Request::segment($i) }}</li>
+                        <li class="breadcrumb-item">{{ ucwords(str_replace('-', ' ', Request::segment($i))) }}</li>
                     @endif
 
                 @else
+                    @if( $i > 1 && (Request::segment($i-1) == 'user'))
+                    <li class="breadcrumb-item active">User Details</li>
+
+                    @else
                     <li class="breadcrumb-item active">{{ ucwords(str_replace('-', ' ', Request::segment($i))) }}</li>
+                    @endif
                 @endif
             @endfor
           </ol>

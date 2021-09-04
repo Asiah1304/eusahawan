@@ -58,15 +58,15 @@ if(!function_exists('renderDropdown')){
                     <li class="c-sidebar-nav-item"><a class="c-sidebar-nav-link" href="buttons/buttons.html">
                         <span class="c-sidebar-nav-icon"></span> My Institution</a>
                     </li>
-                    <li class="c-sidebar-nav-item"><a class="c-sidebar-nav-link" href="buttons/button-group.html">
+                    <li class="c-sidebar-nav-item"><a class="c-sidebar-nav-link" href="/mye-usahawan/register-institution">
                         <span class="c-sidebar-nav-icon"></span> Registration</a>
                     </li>
 
                     <!-- Admin -->
-                    <li class="c-sidebar-nav-item"><a class="c-sidebar-nav-link" href="/">
+                    <li class="c-sidebar-nav-item"><a class="c-sidebar-nav-link" href="/mye-usahawan/institutions">
                         <span class="c-sidebar-nav-icon"></span> Active Institution</a>
                     </li>
-                    <li class="c-sidebar-nav-item"><a class="c-sidebar-nav-link" href="/">
+                    <li class="c-sidebar-nav-item"><a class="c-sidebar-nav-link" href="/mye-usahawan/pending-institution">
                         <span class="c-sidebar-nav-icon"></span> Pending Institution</a>
                     </li>
                 </ul>
@@ -78,11 +78,23 @@ if(!function_exists('renderDropdown')){
             <use xlink:href="vendors/@coreui/icons/svg/free.svg#cil-cursor"></use>
             </svg> User</a>
                 <ul class="c-sidebar-nav-dropdown-items">
-                    <li class="c-sidebar-nav-item"><a class="c-sidebar-nav-link" href="/">
-                        <span class="c-sidebar-nav-icon"></span> Active User</a>
+                    <li class="c-sidebar-nav-item"><a class="c-sidebar-nav-link" href="/mye-usahawan/pending-user">
+                        <span class="c-sidebar-nav-icon"><i></i></span> Pending User</a>
                     </li>
-                    <li class="c-sidebar-nav-item"><a class="c-sidebar-nav-link" href="/">
-                        <span class="c-sidebar-nav-icon"></span> Pending User</a>
+                    <li class="c-sidebar-nav-item"><a class="c-sidebar-nav-link" href="/mye-usahawan/students">
+                        <span class="c-sidebar-nav-icon"></span> Student</a>
+                    </li>
+                    <li class="c-sidebar-nav-item"><a class="c-sidebar-nav-link" href="/mye-usahawan/entreprenuers">
+                        <span class="c-sidebar-nav-icon"></span> Entreprenuer</a>
+                    </li>
+                    <li class="c-sidebar-nav-item"><a class="c-sidebar-nav-link" href="/mye-usahawan/teachers">
+                        <span class="c-sidebar-nav-icon"></span> Teacher</a>
+                    </li>
+                    <li class="c-sidebar-nav-item"><a class="c-sidebar-nav-link" href="/mye-usahawan/instructors">
+                        <span class="c-sidebar-nav-icon"></span> Instructor</a>
+                    </li>
+                    <li class="c-sidebar-nav-item"><a class="c-sidebar-nav-link" href="/mye-usahawan/secretariats">
+                        <span class="c-sidebar-nav-icon"></span> Secretariat</a>
                     </li>
                 </ul>
             </li>

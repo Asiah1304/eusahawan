@@ -46,13 +46,28 @@ z-index: 999999">
                             </h3>
                         </div>
                         <div class="bg-white login_content login_border_radius">
-                            <form action="index.html" id="login_validator" method="post" class="login_validator">
+                            <form action="{{route('forget.password.post')}}" id="login_validator" method="post" class="login_validator">
+                                @csrf
                                 <div class="form-group">
                                     <label for="email" class="col-form-label"> NRIC</label>
                                     <div class="input-group input-group-prepend">
                                         <span class="input-group-text border-right-0 rounded-left input_email"><i
                                                 class="fa fa-credit-card text-primary"></i></span>
                                         <input type="text" class="form-control  form-control-md" id="nric" name="nric" placeholder="NRIC">
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label for="roles" class="col-form-label">Category *</label>
+                                    <div class="input-group input-group-prepend">
+                                    <span class="input-group-text border-right-0 rounded-left">
+                                        <i class="fa fa-universal-access text-primary"></i>
+                                    </span>
+                                        <select class="form-control" id="roles" name="roles">
+                                            <option ></option>
+                                            @foreach ($roles as $role)
+                                                <option value="{{ $role->_id }}">{{ ucfirst($role->name)}}</option>
+                                            @endforeach
+                                        </select>
                                     </div>
                                 </div>
                                 <div class="form-group">
@@ -65,8 +80,8 @@ z-index: 999999">
                             </form>
                                 <div class="form-group">
                                     <div class="row">
-                                        <div class="col-lg-12">
-                                            Your forgot password email has been sent to abc@gmail.com
+                                        <div class=" text-danger col-lg-12">
+                                           {{$message ?? ''}}
                                         </div>
                                     </div>
                                 </div>

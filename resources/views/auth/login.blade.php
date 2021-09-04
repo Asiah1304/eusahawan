@@ -49,11 +49,11 @@ z-index: 999999">
                             <form action="/login" id="login_validator" method="post" class="login_validator">
                                 @csrf
                                      <div class="form-group">
-                                    <label for="email" class="col-form-label"> NRIC</label>
+                                    <label for="nric" class="col-form-label"> NRIC</label>
                                     <div class="input-group input-group-prepend">
                                         <span class="input-group-text border-right-0 rounded-left input_email"><i
                                                 class="fa fa-credit-card text-primary"></i></span>
-                                        <input type="text" class="form-control  form-control-md" id="nric" name="nric" placeholder="NRIC">
+                                        <input type="text" class="form-control form-control-md" id="nric" name="nric" placeholder="NRIC">
                                     </div>
                                 </div>
                                 <div class="form-group">
@@ -64,11 +64,9 @@ z-index: 999999">
                                     </span>
                                         <select class="form-control" id="roles" name="roles">
                                             <option ></option>
-                                            <option value="student">Student</option>
-                                            <option value="entreprenuer">Entreprenuer</option>
-                                            <option value="teacher">Teacher</option>
-                                            <option value="instructor">Instructor</option>
-                                            <option value="secretariat">Secretariat</option>
+                                            @foreach ($roles as $role)
+                                                <option value="{{ $role->_id }}">{{ ucfirst($role->name)}}</option>
+                                            @endforeach
                                         </select>
                                     </div>
                                 </div>

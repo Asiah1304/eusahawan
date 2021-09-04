@@ -1,4 +1,11 @@
-@extends('dashboard.base')
+
+@extends('layouts.template.base')
+@section('css')
+<link type="text/css" rel="stylesheet" href="{{asset('/vendor/admire/bootstrapvalidator/css/bootstrapValidator.min.css')}}"/>
+<link type="text/css" rel="stylesheet" href="{{asset('/css/admire/login.css')}}"/>
+<link type="text/css" rel="stylesheet" href="{{asset('/vendor/admire/wow/css/animate.css')}}"/>
+
+@endsection
 
 @section('content')
 
@@ -88,7 +95,7 @@
                 <div class="card-body">
                   <div class="row">
                     <div class="col-sm-5">
-                      <h4 class="card-title mb-0">Traffic</h4>
+                      <h4 class="card-title mb-0">Traffics</h4>
                       <div class="small text-muted">September 2019</div>
                     </div>
                     <!-- /.col-->

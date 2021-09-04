@@ -27,20 +27,42 @@
     <meta name="msapplication-TileImage" content="assets/favicon/ms-icon-144x144.png">
     <meta name="theme-color" content="#ffffff">
     <!-- Icons-->
-    <!-- <link href="{{ asset('css/free.min.css') }}" rel="stylesheet">
-    <link href="{{ asset('css/flag-icon.min.css') }}" rel="stylesheet"> -->
+    <link href="{{ asset('css/free.min.css') }}" rel="stylesheet">
+    <link href="{{ asset('css/brand.min.css') }}" rel="stylesheet">
+    <link type="text/css" rel="stylesheet" href="{{asset('css/admire/font-awesome.min.css')}}" />
+
+
     <!-- Main styles for this application-->
     <link href="{{ asset('css/style.css') }}" rel="stylesheet">
 
     @yield('css')
+
+    <script async="" src="https://www.googletagmanager.com/gtag/js?id=UA-118965717-3"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+
+      function gtag() {
+        dataLayer.push(arguments);
+      }
+      gtag('js', new Date());
+      // Shared ID
+      gtag('config', 'UA-118965717-3');
+      // Bootstrap ID
+      gtag('config', 'UA-118965717-5');
+    </script>
+    <link href="{{ asset('css/coreui-chartjs.css') }}" rel="stylesheet">
+
+
   </head>
 
 
 
   <body class="c-app">
-    <div class="c-sidebar c-sidebar-dark c-sidebar-fixed c-sidebar-lg-show" id="sidebar">
 
+    @if(Auth()->user()->registerComplete)
+      <div class="c-sidebar c-sidebar-dark c-sidebar-fixed c-sidebar-lg-show" id="sidebar">
     @include('layouts.template.nav')
+    @endif
 
     @include('layouts.template.header')
 
@@ -50,25 +72,18 @@
 
           @yield('content') 
           
-
         </main>
         @include('dashboard.shared.footer')
       </div>
+  @if(Auth()->user()->registerComplete)
+
     </div>
-
-
-      
-
-
+  @endif
 
     <!-- CoreUI and necessary plugins-->
     <script src="{{ asset('js/coreui.bundle.min.js') }}"></script>
     <script src="{{ asset('js/coreui-utils.js') }}"></script>
-    <script src="{{ asset('js/main.js') }}"></script>
     @yield('javascript')
-
-
-
 
   </body>
 </html>
