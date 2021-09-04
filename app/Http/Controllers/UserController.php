@@ -12,6 +12,7 @@ use  App\Models\Document_upload as Upload;
 
 
 use Illuminate\Support\Facades\Auth;
+use Yajra\DataTables\Facades\DataTables;
 
 
 class UserController extends Controller
@@ -101,6 +102,37 @@ class UserController extends Controller
     public function userDetail($id){
         $user = User::findOrFail($id);
         return view('eusahawan.user.detail')->with('user',$user);
+    }
+
+
+    public function getUser($category){
+        //TODO: Only admin can access
+        $users=User::whereHas('role', function ($q) use ($category){
+            $q->where('name','=',$category);
+        })
+        ->where('isApproved', 1)
+        ->where('isRegisteredComplete', 1)
+        ->with(['details','details.state','details.region'])
+        ->get();
+
+        return DataTables::of( $users)
+        ->escapeColumns([])
+        ->addIndexColumn()
+        ->addColumn('region', function ($q){
+            // dd($test['details']['state_id']);
+            return $q['details']['region']['name'];
+
+        })
+        ->addColumn('state', function ($q){
+            // dd($test['details']['state_id']);
+            return $q['details']['state']['name'];
+
+        })
+        ->addColumn('action','
+        <a  class="btn btn-labeled btn-primary" type="button" data-toggle="tooltip" data-placement="top" title="View" href="/mye-usahawan/user/{{$_id}}">
+            <i class="fa fa-eye"></i>
+        </a>')
+        ->make(true);
     }
    
 }

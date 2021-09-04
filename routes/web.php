@@ -80,9 +80,16 @@ Route::prefix('/mye-usahawan')->group(function () {
 
 
     Route::get('/user/{id}', [UserController::class, 'userDetail'])->name('view.user.detail'); 
-
     Route::get('/pending-user', function () { return view('eusahawan.user.pending'); });
     Route::get('/active-user', function () { return view('eusahawan.user.active'); });
+    Route::get('/students', function () { return view('eusahawan.user.student-active'); });
+    Route::get('/entreprenuers', function () { return view('eusahawan.user.entreprenuer-active'); });
+    Route::get('/teachers', function () { return view('eusahawan.user.teacher-active'); });
+    Route::get('/instructors', function () { return view('eusahawan.user.instructor-active'); });
+    Route::get('/secretariats', function () { return view('eusahawan.user.secretariat-active'); });
+    Route::get('/teachers', function () { return view('eusahawan.user.secretariat-active'); });
+    Route::get('/list-users/{category}', [UserController::class, 'getUser'])->name('myeusahawan.user.list-users');
+
     Route::get('/list-active-user', function () { 
         $users = array( "users" =>
             array(
