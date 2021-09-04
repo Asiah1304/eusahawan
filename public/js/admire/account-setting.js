@@ -17,6 +17,22 @@ function DobAutoFill(){
     $('#dob').val(day+'/'+month+'/'+year)       
 }
 
+
+function readImg(input){
+    if(input.files && input.files[0]){
+        var reader = new FileReader();
+
+        reader.onload = function (e) {
+            $('#profileimg')
+                .attr('src', e.target.result)
+                .width(290)
+                .height(290);
+        };
+
+        reader.readAsDataURL(input.files[0]);
+    } 
+}
+
 $(document).ready(function() {
     new WOW().init();
 
@@ -92,13 +108,6 @@ $(document).ready(function() {
                 }
             },
 
-            uploadNRIC: {
-                validators: {
-                    notEmpty: {
-                        message: 'The nric file is required'
-                    }
-                }
-            }
         }
     });
 

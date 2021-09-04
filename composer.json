@@ -13,7 +13,7 @@
         "laravel/sanctum": "^2.11",
         "laravel/tinker": "^2.5",
         "laravel/ui": "^3.0",
-        "spatie/laravel-medialibrary": "^8.7.2",
+        "spatie/laravel-medialibrary": "^9.7",
         "spatie/laravel-permission": "^3.17",
         "yajra/laravel-datatables-oracle": "^9.18"
     },

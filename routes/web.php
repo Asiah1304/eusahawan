@@ -10,6 +10,9 @@ use App\Http\Controllers\LockController;
 use App\Http\Controllers\UserController;
 use App\Http\Controllers\FilterController;
 
+use App\Http\Controllers\FileTransferController;
+
+
 use App\Http\Middleware\AuthLock;
 
 use Illuminate\Support\Facades\Auth;
@@ -35,24 +38,28 @@ Route::get('/lock-screen', [LockController::class, 'locked'])->middleware('auth'
 Route::post('login/locked', [LockController::class, 'unlock'])->name('login.unlock');
 
 
-
-
 Route::get('/login', [LoginController::class, 'index'])->name('login');
-Route::post('/login', [LoginController::class, 'Login'])->name('user-login'); 
+Route::post('/login', [LoginController::class, 'Login'])->name('user-login');
+
 Route::get('/buipa/login', [LoginController::class, 'adminLogin'])->name('adminLogin');
 Route::post('/login/admin', [LoginController::class, 'LoginAdmin'])->name('admin-login'); 
 
 
 Route::get('/sign-up', [RegisterController::class, 'Registration'])->name('sign-up');
 Route::post('/register', [RegisterController::class, 'Register'])->name('register');
+Route::get('/buipa/register',[RegisterController::class, 'registerAdmin'])->name('register-admin');
 
 
 Route::post('/signout', [LogoutController::class, 'signOut'])->name('signout');
 
 Route::get('/forgot-password', [ForgotPasswordController::class, 'forgotPassword'])->name('forgotPassword');
+Route::post('forget-password', [ForgotPasswordController::class, 'submitForgetPassword'])->name('forget.password.post'); 
+Route::get('reset-password/{token}', [ForgotPasswordController::class, 'showResetPasswordForm'])->name('reset.password.get');
+Route::post('reset-password', [ForgotPasswordController::class, 'submitResetPasswordForm'])->name('reset.password.post');
+
+
 Route::get('/account-pending', function () { return view('user.accountPending');})->name('account-pending');
 
-// Route::get('/testtt', [UserController::class, 'getRegion'])->name('state.region');
 Route::get('/get-region', [UserController::class, 'getRegion']);
 
 
@@ -63,15 +70,8 @@ Route::middleware(['auth'])->group(function () {
     Route::get('/lock-screen', [LockController::class, 'locked'])->withoutMiddleware('auth.lock')->name('login.locked');
     Route::post('login/locked', [LockController::class, 'unlock'])->withoutMiddleware('auth.lock')->name('login.unlock');
     Route::post('/test/{id}', [UserController::class, 'updateProfile'])->name('update.profile'); 
-
 });
 
-
-//Route::post('/user-profile', [UserController::class, 'userProfile'])->middleware('auth')->name('post-profile'); 
-
-
-// Route::get('login/locked', [AuthController::class, 'locked'])->middleware('auth')->name('login.locked');
-// Route::post('login/locked', [AuthController::class, 'unlock'])->name('login.unlock');
 Route::get('/filter-user', [FilterController::class, 'filterUser'])->middleware('auth')->name('filter-user');
 
 Route::prefix('/mye-usahawan')->group(function () { 

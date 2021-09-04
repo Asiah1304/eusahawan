@@ -1,7 +1,7 @@
 <?php
 
 namespace App\Http\Controllers;
-
+use  App\Http\Controllers\FileTransferController;
 use Illuminate\Http\Request;
 use  App\Models\User_roles as Roles;
 use  App\Models\User_details as UserDetails;
@@ -19,7 +19,8 @@ class UserController extends Controller
     //
     
 
-    public function __construct(){
+    public function __construct(FileTransferController $filetransfer){
+        $this->filetransfer = $filetransfer;
         $this->middleware('auth.lock');
 
     }
@@ -49,8 +50,12 @@ class UserController extends Controller
             $collection = $collection->merge(collect($user->details)->map(function($details){
                 return $details;
             }));
-            
-            return view('user.userProfile')->with('user',$collection)->with('states',State::get())->withSuccess('You have signed-in');
+            //check if users did upload nric before
+            $nric_pdf = Upload::retrieve_file('users',$user->_id)->first();
+            return view('user.userProfile')->with('user',$collection)
+                                            ->with('states',State::get())
+                                            ->with('nric_file',collect($nric_pdf))
+                                            ->withSuccess('You have signed-in');
         }
        
         return redirect("login")->withSuccess('You are not allowed to access');
@@ -58,9 +63,10 @@ class UserController extends Controller
 
 
     public function updateProfile(Request $request, $id){
-       $request->validate([
+
+      
+       $data =$request->validate([
         'fullName' => 'required',
-        'email' => 'required|email',
         'phoneNumber' => 'required',
         'dateofbirth' => 'required',
         'address' => 'required',
@@ -68,26 +74,19 @@ class UserController extends Controller
         'region_id' => 'required',
         'postcode' => 'required',
     ]);
-    
-
-    User::where('_id',$id)
+   
+     User::where('_id',$id)
                 ->update($request->only('email'), 
                 ['upsert' => true]);
 
-    if(UserDetails::where('user_id',$id)->first()){
+    if(UserDetails::where('user_id',$id)->first()) UserDetails::where('user_id',$id)->update($data);
+    else UserDetails::create(array_merge(['user_id'=>$id],$data));
+    //upload file
+    if($request->file('uploadNRIC')) $storage= Upload::upload_file('users',$id,'private','nric',$request->file('uploadNRIC'));
+    //upload profileImg
+    if($request->file('profileImg')) $this->filetransfer->upload_profileImg($request->file('profileImg'),$id);
 
-        UserDetails::where('user_id',$id)->update($request->only(
-            'fullName','dateofbirth','phoneNumber','address',
-            'state_id','region_id','postcode'
-     ));
-
-    }else{
-        UserDetails::create(array_merge(['user_id'=>$id],
-        $request->only('fullName','dateofbirth','phoneNumber','address',
-                        'state_id','region_id','postcode')));
-    }
-    //upload nric pdf
-    $storage= Upload::upload_file('users',$id,'private','nric',$request->file('uploadNRIC'));
+    User::where('_id',$id)->update(['registerComplete'=>1]);
 
     return redirect("user-profile"); 
     }

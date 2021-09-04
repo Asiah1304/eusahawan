@@ -59,11 +59,18 @@ class LoginController extends Controller
             'email' => 'required|email',
             'password' => 'required',
         ]);
+       
+     
         $credentials = $request->only('email', 'password');
-        $credentials['roles'] ='admin';
-
-        if (Auth::attempt($credentials)) return redirect('home');
-        else return redirect("login")->withSuccess('Login details are not valid');
+        $credentials['roles_id'] = Roles::select('_id')->where('name', 'admin')->first()['id'];
+       
+        if (Auth::attempt($credentials)) {
+            if(!Auth::User()->registerComplete){
+                return redirect('profile');
+            }
+            else return redirect('home');
+        }
+        else return redirect("adminLogin")->withSuccess('Login details are not valid');
     }
 
     
