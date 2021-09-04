@@ -163,7 +163,7 @@
                                                    @foreach ($states as $state)
                                                       <option value="{{ $state->_id }}" {{($state->_id == $user->get('state_id') ? 'selected' :'' )}}>{{ ucfirst($state->name)}}</option>
                                                    @endforeach
-                                                   </select>
+                                                </select>
                                              </div>
                                           </div>
                                        </div>

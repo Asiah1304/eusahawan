@@ -8,6 +8,7 @@ use App\Http\Controllers\Auth\LogoutController;
 
 use App\Http\Controllers\LockController;
 use App\Http\Controllers\UserController;
+use App\Http\Controllers\InstitutionController;
 use App\Http\Controllers\FilterController;
 
 use App\Http\Middleware\AuthLock;
@@ -75,13 +76,15 @@ Route::middleware(['auth'])->group(function () {
 Route::get('/filter-user', [FilterController::class, 'filterUser'])->middleware('auth')->name('filter-user');
 
 Route::prefix('/mye-usahawan')->group(function () { 
-    Route::get('/institution/registration', function () { return view('eusahawan.institution.registration'); });
+    Route::get('/register-institution', [InstitutionController::class, 'createInstitution']);
+    Route::post('/register-institution', [InstitutionController::class, 'createInstitution']);
+    Route::get('/institutions', [InstitutionController::class, 'index']);
+    Route::get('/pending-institution', function () { return view('eusahawan.institution.pending'); });
 
 
 
     Route::get('/user/{id}', [UserController::class, 'userDetail'])->name('view.user.detail'); 
     Route::get('/pending-user', function () { return view('eusahawan.user.pending'); });
-    Route::get('/active-user', function () { return view('eusahawan.user.active'); });
     Route::get('/students', function () { return view('eusahawan.user.student-active'); });
     Route::get('/entreprenuers', function () { return view('eusahawan.user.entreprenuer-active'); });
     Route::get('/teachers', function () { return view('eusahawan.user.teacher-active'); });
@@ -90,55 +93,6 @@ Route::prefix('/mye-usahawan')->group(function () {
     Route::get('/teachers', function () { return view('eusahawan.user.secretariat-active'); });
     Route::get('/list-users/{category}', [UserController::class, 'getUser'])->name('myeusahawan.user.list-users');
 
-    Route::get('/list-active-user', function () { 
-        $users = array( "users" =>
-            array(
-            "_id" =>  "1",
-            "nric" =>  "930434012289",
-            "roles" =>  "student",
-            "email" => "test@gmail.com",
-            "institution"=>  "Matrik Penang",
-            "registerComplete" =>  0,
-            "isActive" =>  1,
-            "password" =>  "",
-            "region" =>  "Tumpat",
-            "state" => "Kelantan",
-            "fullName" => "Test Name",
-            "address" => "No. 4 Jalan Idaman 5, Taman Desa Idaman",
-            "posscode" => 23453,
-            "phoneNumber" => "0137658987",
-            "profileImg" => "assets/img/avatars/2.jpg",
-        ),
-        array(
-            "_id" =>  "2",
-            "nric" =>  "930434012289",
-            "roles" =>  "student",
-            "email" => "test@gmail.com",
-            "institution"=>  "Matrik Penang",
-            "registerComplete" =>  0,
-            "isActive" =>  1,
-            "password" =>  "",
-            "region" =>  "Tumpat",
-            "state" => "Kelantan",
-            "fullName" => "Test Namdasaddse",
-            "address" => "No. 4 Jalan Idaman 5, Taman Desa Idaman",
-            "posscode" => 23453,
-            "phoneNumber" => "0137658987",
-            "profileImg" => "assets/img/avatars/2.jpg",
-        ));
-        
-        return DataTables::of($users)
-        ->escapeColumns([])
-        ->addIndexColumn()
-        ->addColumn('action', '
-        <a  class="btn btn-labeled btn-primary" type="button" data-toggle="tooltip" data-placement="top" title="View" href="/mye-usahawan/user/{{$_id}}">
-            <i class="fa fa-eye"></i>
-        </a>  
-        ')
-
-        ->make(true);
-        
-    })->name('myeusahawan.user-active');
 
     Route::get('/list-pending-user', function () { 
         $users = array( "users" =>
@@ -195,14 +149,6 @@ Route::prefix('/mye-usahawan')->group(function () {
         ->make(true);
         
     })->name('myeusahawan.user-pending');
-
-
-
-    // Route::get('/create',   'MenuController@create')->name('menu.menu.create');
-    // Route::post('/store',   'MenuController@store')->name('menu.menu.store');
-    // Route::get('/edit',     'MenuController@edit')->name('menu.menu.edit');
-    // Route::post('/update',  'MenuController@update')->name('menu.menu.update');
-    // Route::get('/delete',   'MenuController@delete')->name('menu.menu.delete');
 });
 
 

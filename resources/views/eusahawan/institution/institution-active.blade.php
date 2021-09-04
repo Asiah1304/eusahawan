@@ -14,12 +14,10 @@
                 <form id="form-filters" class="form form-horizontal form-bordered">
                     <div class="form-body">
                         <div class="form-group row mx-auto">
-                            <label class="col-sm-3 label-control" for="roles">User Category</label>
+                            <label class="col-sm-3 label-control" for="roles">School / Institution</label>
                             <div class="col-sm-9">
                                 <div class="position-relative">
-                                    <select name="roles[]" class="select2 form-control" multiple="multiple"
-                                            id="roles">
-                                    </select>
+                                    <input type="text" class = "form-control">
                                 </div>
                             </div>
                         </div>
@@ -68,27 +66,17 @@
             var table = $('.table').DataTable({
                 processing: true,
                 serverSide: true,
-                ajax: "{{ route('myeusahawan.user-active') }}",
+                ajax: "{{ route('myeusahawan.user.list-users',['student']) }}",
                 columns: [
                     {data: 'DT_RowIndex', name: 'DT_RowIndex', title: "#", searchable: false, orderable: false},
-                    {data: 'fullName', name: 'fullName', title: "Name"},
+                    {data: 'details.fullName', name: 'fullName', title: "Name"},
                     {data: 'nric', name: 'nric', title: "NRIC"},
                     {data: 'email', name: 'email', title: "Email"},
-                    {data: 'roles', name: 'roles', title: "Category"},
                     {data: 'region', name: 'region', title: "Region"},
                     {data: 'state', name: 'state', title: "State"},
                     {data: 'action', name: 'action', title: "Action"}
                 ]
                     });
-
-                $.get('/filter-user', function (data) {
-                    $.each(data.roles, function (i, item) {
-                    $('#roles').append($('<option>', {
-                        value: item._id,
-                        text: item.name
-                        }));                              
-                    });
-                });
         });        
     </script>
 
