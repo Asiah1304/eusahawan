@@ -4,14 +4,16 @@ namespace App\Models;
 
 use Illuminate\Contracts\Auth\MustVerifyEmail;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
-use Illuminate\Foundation\Auth\User as Authenticatable;
+use Jenssegers\Mongodb\Eloquent\Model;
+use Jenssegers\Mongodb\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 use Laravel\Sanctum\HasApiTokens;
 
 class User extends Authenticatable
 {
-    use HasApiTokens, HasFactory, Notifiable;
+    protected $connection = 'mongodb';
 
+   
     /**
      * The attributes that are mass assignable.
      *
@@ -19,8 +21,12 @@ class User extends Authenticatable
      */
     protected $fillable = [
         'name',
-        'email',
+        'nric',
         'password',
+        'roles',
+        'email',
+        'registerComplete',
+        'isActive',
     ];
 
     /**
@@ -41,4 +47,44 @@ class User extends Authenticatable
     protected $casts = [
         'email_verified_at' => 'datetime',
     ];
+
+    public static function dashboard($roles){
+        switch($roles){
+            case 'student':
+            case 'instructor':
+                return 'dashboard_first';
+                break;
+            case 'entrepreneur':
+            case 'teacher':
+            case 'secretariat':
+                return 'dashboard_second';
+                break;
+            case 'admin':
+                return 'dashboard_admin';
+                break;
+            default:
+                return 'errors.404';
+                break;
+        }
+    }
+    public static function profile($roles){
+        switch($roles){
+            case 'student':
+            case 'instructor':
+                return 'profile-student';
+                break;
+            case 'entrepreneur':
+            case 'teacher':
+            case 'secretariat':
+                return 'profile-entrepreneur';
+                break;
+            case 'admin':
+                return 'profile_admin';
+                break;
+            default:
+                return 'errors.404';
+                break;
+        }
+    }
+   
 }
