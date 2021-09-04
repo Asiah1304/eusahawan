@@ -6,11 +6,18 @@ use Illuminate\Contracts\Auth\MustVerifyEmail;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Jenssegers\Mongodb\Eloquent\Model;
 use Jenssegers\Mongodb\Auth\User as Authenticatable;
+use App\Models\User_roles as Roles;
+use App\Models\User_details as Details;
+
+
 use Illuminate\Notifications\Notifiable;
 use Laravel\Sanctum\HasApiTokens;
+use App\Traits\LockableTrait;
 
-class User extends Authenticatable
+
+class User extends Authenticatable 
 {
+    use LockableTrait;
     protected $connection = 'mongodb';
 
    
@@ -23,10 +30,13 @@ class User extends Authenticatable
         'name',
         'nric',
         'password',
-        'roles',
+        'roles_id',
+        'institution_id',
         'email',
+        'lockout_time',
         'registerComplete',
         'isActive',
+        'isApproved',
     ];
 
     /**
@@ -48,43 +58,14 @@ class User extends Authenticatable
         'email_verified_at' => 'datetime',
     ];
 
-    public static function dashboard($roles){
-        switch($roles){
-            case 'student':
-            case 'instructor':
-                return 'dashboard_first';
-                break;
-            case 'entrepreneur':
-            case 'teacher':
-            case 'secretariat':
-                return 'dashboard_second';
-                break;
-            case 'admin':
-                return 'dashboard_admin';
-                break;
-            default:
-                return 'errors.404';
-                break;
-        }
+    public function role()
+    {
+        return $this->hasOne(Roles::class, '_id','roles_id');
     }
-    public static function profile($roles){
-        switch($roles){
-            case 'student':
-            case 'instructor':
-                return 'profile-student';
-                break;
-            case 'entrepreneur':
-            case 'teacher':
-            case 'secretariat':
-                return 'profile-entrepreneur';
-                break;
-            case 'admin':
-                return 'profile_admin';
-                break;
-            default:
-                return 'errors.404';
-                break;
-        }
+
+    public function details(){
+        return $this->hasOne(Details::class,'user_id','_id');
     }
+   
    
 }

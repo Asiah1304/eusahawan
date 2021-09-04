@@ -12,9 +12,10 @@
         "laravel/framework": "^8.54",
         "laravel/sanctum": "^2.11",
         "laravel/tinker": "^2.5",
-        "spatie/laravel-medialibrary": "^8.7.2",
+        "laravel/ui": "^3.0",
+        "spatie/laravel-medialibrary": "^9.7",
         "spatie/laravel-permission": "^3.17",
-        "laravel/ui": "^3.0"
+        "yajra/laravel-datatables-oracle": "^9.18"
     },
     "require-dev": {
         "facade/ignition": "^2.5",

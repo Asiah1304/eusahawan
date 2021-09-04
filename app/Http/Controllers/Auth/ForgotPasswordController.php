@@ -1,0 +1,94 @@
+<?php
+
+namespace App\Http\Controllers\Auth;
+
+use App\Http\Controllers\Controller;
+use Illuminate\Support\Facades\Auth;
+use App\Models\User; 
+use App\Models\User_roles as Roles; 
+use Carbon\Carbon; 
+
+use Mail; 
+use Hash;
+use DB;
+use Illuminate\Support\Str;
+
+
+use Illuminate\Http\Request;
+
+class ForgotPasswordController extends Controller
+{
+    //
+
+    public function __construct()
+    {
+        $this->roles=Roles::select('_id as id', 'name')->where('name', '<>', 'admin')->get();
+    }
+    public function forgotPassword()
+    {
+        if(!Auth::check()){
+        
+            return view('auth.forgotPassword')->with('roles',$this->roles);
+        } 
+        else return redirect('home');
+    }
+
+    public function submitForgetPassword(Request $request){
+
+        $request->validate([
+            'nric' => 'required|exists:users',
+            'roles' => 'required'
+        ]);
+
+
+        $token = Str::random(64);
+        $data = User::where('roles_id', $request->roles)
+                        ->where('nric',$request->nric)->select('email')->first();
+        $email= $data->email;
+
+        DB::table('password_resets')->insert([
+            'nric' => $request->nric,
+            'role_id'=> $request->roles,
+            'token' => $token, 
+          ]);
+
+          Mail::send('email.forgetPassword', ['token' => $token], function($message) use($request){
+            $message->to($email);
+            $message->subject('Reset Password');
+        });
+
+        return view('auth.forgotPassword')->with('roles',$this->roles)->with('message', 'Your forgot password email has been sent to '.$email);
+    }
+
+    public function showResetPasswordForm($token) { 
+        return view('auth.forgetPasswordLink', ['token' => $token]);
+     }
+
+     public function submitResetPasswordForm(Request $request)
+      {
+          
+          $request->validate([
+              'nric' => 'required|exists:users',
+              'password' => 'required|string|min:6|confirmed',
+              'password_confirmation' => 'required'
+          ]);
+  
+          $updatePassword = DB::table('password_resets')
+                              ->where([
+                                'nric' => $request->nric, 
+                                'token' => $request->token
+                              ])
+                              ->first();
+          if(!$updatePassword){
+              return back()->withInput()->with('error', 'Invalid token!');
+          }
+  
+          $user = User::where('nric', $request->nric)->where('role_id',$updatePassword['role_id'])
+                      ->update(['password' => Hash::make($request->password)]);
+ 
+          DB::table('password_resets')->where(['nric'=> $request->nric])->delete();
+  
+          return redirect('/login')->with('message', 'Your password has been changed!');
+      }
+ 
+}

@@ -1,0 +1,77 @@
+<?php
+
+namespace App\Http\Controllers\Auth;
+
+
+use Hash;
+use Session;
+use App\Http\Controllers\Controller;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Http\Request;
+// use Illuminate\Foundation\Auth\AuthenticatesUsers;
+use App\Models\User_roles as Roles;
+use App\Models\User;
+
+
+
+class LoginController extends Controller
+{
+    //
+    // use AuthenticatesUsers;
+
+    /**
+     * Where to redirect users after login.
+     *
+     * @var string
+     */
+    public function __construct()
+    {
+        $this->middleware('guest');
+    }
+
+    public function index(){
+        $roles = Roles::select('_id as id', 'name')->where('name', '<>', 'admin')->get();
+        return view('auth.login')->with('roles',$roles);;
+    }
+
+    public function Login(Request $request)
+    {
+        $request->validate([
+            'nric' => 'required',
+            'password' => 'required',
+            'roles' => 'required',
+        ]);
+
+        $request->merge(['roles_id'=>$request->roles]);
+        $credentials = $request->only('nric','roles_id', 'password');
+
+        if (Auth::attempt($credentials)) return redirect('home');
+        else return redirect("login")->withSuccess('Login details are not valid');
+    }
+
+    public function adminLogin()
+    {
+        return view('auth.loginAdmin');
+    } 
+    
+    public function LoginAdmin(Request $request){
+        $request->validate([
+            'email' => 'required|email',
+            'password' => 'required',
+        ]);
+       
+     
+        $credentials = $request->only('email', 'password');
+        $credentials['roles_id'] = Roles::select('_id')->where('name', 'admin')->first()['id'];
+       
+        if (Auth::attempt($credentials)) {
+            if(!Auth::User()->registerComplete){
+                return redirect('profile');
+            }
+            else return redirect('home');
+        }
+        else return redirect("adminLogin")->withSuccess('Login details are not valid');
+    }
+
+    
+}
