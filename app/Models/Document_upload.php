@@ -31,6 +31,9 @@ class Document_upload extends Model
         'updated_at'
     ];
 
+    public static function retrieve_file($tableName, $refer_id){
+        return Document_upload::where('tableName',$tableName)->where('refer_id',$refer_id)->get();
+    }
 
     public static function upload_file($tableName, $refer_id, $type, $path, $file){
 

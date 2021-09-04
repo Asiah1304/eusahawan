@@ -15,7 +15,7 @@ use Laravel\Sanctum\HasApiTokens;
 use App\Traits\LockableTrait;
 
 
-class User extends Authenticatable
+class User extends Authenticatable 
 {
     use LockableTrait;
     protected $connection = 'mongodb';
@@ -36,6 +36,7 @@ class User extends Authenticatable
         'lockout_time',
         'registerComplete',
         'isActive',
+        'isApproved',
     ];
 
     /**
@@ -65,44 +66,6 @@ class User extends Authenticatable
     public function details(){
         return $this->hasOne(Details::class,'user_id','_id');
     }
-
-    public static function dashboard($roles){
-        switch($roles){
-            case 'student':
-            case 'instructor':
-                return 'dashboard_first';
-                break;
-            case 'entrepreneur':
-            case 'teacher':
-            case 'secretariat':
-                return 'dashboard_second';
-                break;
-            case 'admin':
-                return 'dashboard_admin';
-                break;
-            default:
-                return 'errors.404';
-                break;
-        }
-    }
-    public static function profile($roles){
-        switch($roles){
-            case 'student':
-            case 'instructor':
-                return 'profile-student';
-                break;
-            case 'entrepreneur':
-            case 'teacher':
-            case 'secretariat':
-                return 'profile-entrepreneur';
-                break;
-            case 'admin':
-                return 'profile_admin';
-                break;
-            default:
-                return 'errors.404';
-                break;
-        }
-    }
+   
    
 }

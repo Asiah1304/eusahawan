@@ -14,24 +14,25 @@
             <div class="fade-in">
                <div class="py-4">
                   <div class="container">
+                  <form action="/test/{{$user->get('_id')}}" method="POST" class="account_setting_validator"  id="account_setting_validator" enctype="multipart/form-data">
+
                      <div class="row">
                         <!-- Main Content -->
                         <aside class="col-md-3">
                            <div class="mb-3 border rounded bg-white profile-box text-center w-10">
                               <div class="p-3 d-flex align-items-center">
-                                 <img src="{{ url('/assets/img/avatars/profile.png') }}" class="img-fluid rounded-circle" width="300" height="300">
+                                 <img src="{{asset('storage/'.$user->get('profileImg'))}}" id='profileimg' class="img-fluid rounded-circle" width="500" height="500">
                               </div>
                            </div>
                            <div class="form-group">
                               <div class="form-file">
-                                    <input type="file" class="form-file-input" id="profilefile01">
+                                    <input type="file" class="form-file-input" name="profileImg" id="profilefile01" onchange="readImg(this);">
                                     <label class="form-file-label" for="profilefile01" aria-describedby="inputGroupFileAddon02">
                               </div>
                            </div>                      
                         </aside>
 
                         <main class="col-md-8">
-                        <form action="/test/{{$user->get('_id')}}" method="POST" class="account_setting_validator"  id="account_setting_validator" enctype="multipart/form-data">
 
                            <div class="border rounded bg-white mb-3">
                               <div class="box-title border-bottom p-3">
@@ -207,8 +208,8 @@
                                              </label>
                                              <div class="form-group input-group mb-3">
                                                 <div class="form-file">
-                                                   <input type="file" class="form-control-file" id="uploadNRIC" name="uploadNRIC">
-                                                   <label class="form-file-label">
+                                                   <input type="file" class="form-control-file" id="uploadNRIC" name="uploadNRIC" {{(count($nric_file)>0) ? '' : 'required'}}>
+                                                   <a href="/download/filename.ext">{{$nric_file->get('name')}}</a>
                                                 </div>
                                              </div>
                                           </div>
@@ -226,10 +227,11 @@
 
                               </button>
                            </div>
-                           </form>
 
                         </main>
                      </div>
+                  </form>
+                  
                   </div>
                </div>
       </div>
@@ -249,7 +251,6 @@
 
       $('#state').change(function(){
          get_region();
-          
       }); 
 
       function get_region(){
