@@ -63,7 +63,7 @@ $(document).ready(function() {
                         message: 'The ic number is required'
                     },
                     regexp: {
-                        regexp: /^\d{0,12}$/,
+                        regexp: /^\d{12}$/,
                         message: 'The input is not a valid ic number. Please put ic number without -'
                     }
                 }
@@ -74,8 +74,8 @@ $(document).ready(function() {
                         message: 'The phone number is required'
                     },
                     regexp: {
-                        regexp: /^\d{0,12}$/,
-                        message: 'The input is not a valid ic number. Please put ic number without -'
+                        regexp: /^\d{10,12}$/,
+                        message: 'The input is not a valid phone number. Please put phone number without -'
                     }
                 }
             },
@@ -104,6 +104,10 @@ $(document).ready(function() {
                 validators: {
                     notEmpty: {
                         message: 'The postcode is required'
+                    },
+                    regexp: {
+                        regexp: /^\d{5}$/,
+                        message: 'The input is not a valid postcode'
                     }
                 }
             },

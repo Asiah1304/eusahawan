@@ -58,15 +58,15 @@ if(!function_exists('renderDropdown')){
                     <li class="c-sidebar-nav-item"><a class="c-sidebar-nav-link" href="buttons/buttons.html">
                         <span class="c-sidebar-nav-icon"></span> My Institution</a>
                     </li>
-                    <li class="c-sidebar-nav-item"><a class="c-sidebar-nav-link" href="buttons/button-group.html">
+                    <li class="c-sidebar-nav-item"><a class="c-sidebar-nav-link" href="/mye-usahawan/register-institution">
                         <span class="c-sidebar-nav-icon"></span> Registration</a>
                     </li>
 
                     <!-- Admin -->
-                    <li class="c-sidebar-nav-item"><a class="c-sidebar-nav-link" href="/">
+                    <li class="c-sidebar-nav-item"><a class="c-sidebar-nav-link" href="/mye-usahawan/institutions">
                         <span class="c-sidebar-nav-icon"></span> Active Institution</a>
                     </li>
-                    <li class="c-sidebar-nav-item"><a class="c-sidebar-nav-link" href="/">
+                    <li class="c-sidebar-nav-item"><a class="c-sidebar-nav-link" href="/mye-usahawan/pending-institution">
                         <span class="c-sidebar-nav-icon"></span> Pending Institution</a>
                     </li>
                 </ul>
