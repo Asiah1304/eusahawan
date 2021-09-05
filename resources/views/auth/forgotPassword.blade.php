@@ -14,6 +14,9 @@
     <link type="text/css" rel="stylesheet" href="{{asset('/vendor/admire/wow/css/animate.css')}}"/>
     <!--End of Plugin styles-->
     <link type="text/css" rel="stylesheet" href="{{asset('/css/admire/login.css')}}"/>
+    @notify_css
+    <link href="{{ asset('css/font-awesome.min.css') }}" rel="stylesheet">
+
 </head>
 <body>
 <div class="preloader" style=" position: fixed;
@@ -34,7 +37,7 @@ z-index: 999999">
         <img src="{{asset('/img/loader.gif')}}" style=" width: 40px;" alt="loading...">
     </div>
 </div>
-    <div class="container wow fadeInDown" data-wow-delay="0.5s" data-wow-duration="2s">
+    <div class="container wow fadeIn" data-wow-delay="0.5s" data-wow-duration="2s">
         <div class="row">
             <div class="col-lg-12 col-md-12 col-sm-12 login_top_bottom">
                 <div class="row">
@@ -46,7 +49,7 @@ z-index: 999999">
                             </h3>
                         </div>
                         <div class="bg-white login_content login_border_radius">
-                            <form action="{{route('forget.password.post')}}" id="login_validator" method="post" class="login_validator">
+                            <form action="{{route('forgot.password.post')}}" id="login_validator" method="post" class="login_validator">
                                 @csrf
                                 <div class="form-group">
                                     <label for="email" class="col-form-label"> NRIC</label>
@@ -85,13 +88,25 @@ z-index: 999999">
                                         </div>
                                     </div>
                                 </div>
+                                @if ($errors->any())
+                                    <div class="alert alert-danger">
+                                        <ul>
+                                            @foreach ($errors->all() as $error)
+                                                <li>{{ $error }}</li>
+                                            @endforeach
+                                        </ul>
+                                    </div>
+                                @endif
+                                
+                                
                         </div>
                     </div>
                 </div>
             </div>
         </div>
     </div>  
-
+    @notify_js
+    @notify_render
     <!-- global js -->
     <script type="text/javascript" src="{{asset('/js/admire/jquery.min.js')}}"></script>
     <script type="text/javascript" src="{{asset('/js/admire/popper.min.js')}}"></script>
@@ -102,6 +117,7 @@ z-index: 999999">
     <script type="text/javascript" src="{{asset('/vendor/admire/wow/js/wow.min.js')}}"></script>
     <!--End of plugin js-->
     <script type="text/javascript" src="{{asset('/js/admire/login.js')}}"></script>
+  
 </body>
 
 

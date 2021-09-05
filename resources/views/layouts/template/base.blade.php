@@ -35,6 +35,13 @@
     <!-- Main styles for this application-->
     <link href="{{ asset('css/style.css') }}" rel="stylesheet">
 
+    <link rel="stylesheet" href="vendors/pnotify/css/pnotify.css"/>
+    <link rel="stylesheet" href="vendors/animate/css/animate.min.css"/>
+    <link rel="stylesheet" href="vendors/pnotify/css/pnotify.buttons.css"/>
+    <link rel="stylesheet" href="vendors/pnotify/css/pnotify.history.css"/>
+    <link rel="stylesheet" href="vendors/pnotify/css/pnotify.mobile.css"/>
+    <link rel="stylesheet" href="vendors/sweetalert/css/sweetalert2.min.css"/>
+
     @yield('css')
 
     <script async="" src="https://www.googletagmanager.com/gtag/js?id=UA-118965717-3"></script>

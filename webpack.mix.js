@@ -56,3 +56,42 @@ mix.copy('node_modules/@coreui/icons/svg/flag', 'public/svg/flag');
 mix.copy('node_modules/@coreui/icons/sprites/', 'public/icons/sprites');
 //images
 mix.copy('resources/assets', 'public/assets');
+
+// Copy fonts straight to public
+mix.copy( 'node_modules/font-awesome/'+ 'fonts', 'public/fonts');
+//fontawesome
+mix.copy('node_modules/font-awesome/css/font-awesome.min.css', 'public/css');
+mix.copy('node_modules/font-awesome/fonts', 'public/fonts');
+
+mix.copy('node_modules/animate.css/' + 'animate.min.css', 'public/vendors/animate/css');
+
+// pnotify
+mix.copy('node_modules/pnotify/dist/' + 'pnotify.css', 'public/vendors/pnotify/css');
+mix.copy('node_modules/pnotify/dist/' + 'pnotify.brighttheme.css', 'public/vendors/pnotify/css');
+mix.copy('node_modules/pnotify/dist/' + 'pnotify.buttons.css', 'public/vendors/pnotify/css');
+mix.copy('node_modules/pnotify/dist/' + 'pnotify.mobile.css', 'public/vendors/pnotify/css');
+mix.copy('node_modules/pnotify/dist/' + 'pnotify.history.css', 'public/vendors/pnotify/css');
+
+// pnotify js
+mix.copy('node_modules/pnotify/dist/' + 'pnotify.js', 'public/vendors/pnotify/js');
+mix.copy('node_modules/pnotify/dist/' + 'pnotify.animate.js', 'public/vendors/pnotify/js');
+mix.copy('node_modules/pnotify/dist/' + 'pnotify.buttons.js', 'public/vendors/pnotify/js');
+mix.copy('node_modules/pnotify/dist/' + 'pnotify.confirm.js', 'public/vendors/pnotify/js');
+mix.copy('node_modules/pnotify/dist/' + 'pnotify.nonblock.js', 'public/vendors/pnotify/js');
+mix.copy('node_modules/pnotify/dist/' + 'pnotify.mobile.js', 'public/vendors/pnotify/js');
+mix.copy('node_modules/pnotify/dist/' + 'pnotify.desktop.js', 'public/vendors/pnotify/js');
+mix.copy('node_modules/pnotify/dist/' + 'pnotify.history.js', 'public/vendors/pnotify/js');
+mix.copy('node_modules/pnotify/dist/' + 'pnotify.callbacks.js', 'public/vendors/pnotify/js');
+
+//sweetalert
+mix.copy('node_modules/sweetalert2/dist/' + 'sweetalert2.min.css', 'public/vendors/sweetalert/css');
+mix.copy('node_modules/sweetalert2/dist/' + 'sweetalert2.min.js', 'public/vendors/sweetalert/js');
+
+mix.sass(
+    'resources/sass/sweetalert/sweetalert2.scss',
+    'public/css/pages/sweet_alert.css'
+).options({
+    processCssUrls: false,
+});
+
+mix.styles('resources/css/pages/sweet_alert.css', 'public/css/pages/sweet_alert.css');

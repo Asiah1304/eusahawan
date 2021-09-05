@@ -15,7 +15,8 @@
         "laravel/ui": "^3.0",
         "spatie/laravel-medialibrary": "^9.7",
         "spatie/laravel-permission": "^3.17",
-        "yajra/laravel-datatables-oracle": "^9.18"
+        "yajra/laravel-datatables-oracle": "^9.18",
+        "yoeunes/notify": "^1.0"
     },
     "require-dev": {
         "facade/ignition": "^2.5",

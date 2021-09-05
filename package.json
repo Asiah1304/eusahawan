@@ -29,6 +29,10 @@
         "chart.js": "^2.9.3",
         "cropperjs": "^1.5.7",
         "laravel-mix": "^5.0.4",
-        "perfect-scrollbar": "1.5.0"
+        "perfect-scrollbar": "1.5.0",
+        "font-awesome": "^4.7.0",
+        "pnotify": "^3.2.1",
+        "sweetalert2": "^5.0.3",
+        "animate.css": "^3.5.2"
     }
 }
