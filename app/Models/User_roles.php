@@ -9,7 +9,8 @@ class User_roles extends Model
 {
 
     protected $connection = 'mongodb';
-    protected $tableName = 'user_roles';
+    protected $table = 'user_roles';
+
     protected $fillable = [
         'name',
        

@@ -8,6 +8,8 @@ use App\Http\Controllers\Auth\LogoutController;
 
 use App\Http\Controllers\LockController;
 use App\Http\Controllers\UserController;
+use App\Http\Controllers\AdminController;
+
 use App\Http\Controllers\FilterController;
 
 use App\Http\Controllers\FileTransferController;
@@ -75,128 +77,53 @@ Route::middleware(['auth'])->group(function () {
 Route::get('/filter-user', [FilterController::class, 'filterUser'])->middleware('auth')->name('filter-user');
 
 Route::prefix('/mye-usahawan')->group(function () { 
+
+
+Route::middleware(['auth'])->middleware('can:isAdmin')->group(function () {
+    Route::get('/pending-user', [AdminController::class, 'pendingUser'])->name('eusahawan.user.pending'); 
+    Route::get('/list-pending-user', [AdminController::class, 'listPendingUser'])->name('myeusahawan.user-pending'); 
+    Route::get('/admin-action/{action}/{id}', [AdminController::class, 'AdminActionUser'])->name('myeusahawan.admin-action'); 
+
+    Route::get('/students', [AdminController::class, 'activeUsers'])->name('eusahawan.active.student');
+    Route::get('/entrepreneurs', [AdminController::class, 'activeUsers'])->name('eusahawan.active.entrepreneur');
+    Route::get('/instructors', [AdminController::class, 'activeUsers'])->name('eusahawan.active.instructor'); 
+    Route::get('/secretariats', [AdminController::class, 'activeUsers'])->name('eusahawan.active.secretariat'); 
+    Route::get('/teachers', [AdminController::class, 'activeUsers'])->name('eusahawan.active.teacher'); 
+
+    Route::get('/list-active-user/{category}', [AdminController::class, 'listUsers'])->name('myeusahawan.user.list-users');
+
+
+
+
+
+});
+    
+    
     Route::get('/institution/registration', function () { return view('eusahawan.institution.registration'); });
 
 
 
     Route::get('/user/{id}', [UserController::class, 'userDetail'])->name('view.user.detail'); 
-    Route::get('/pending-user', function () { return view('eusahawan.user.pending'); });
+    
     Route::get('/active-user', function () { return view('eusahawan.user.active'); });
-    Route::get('/students', function () { return view('eusahawan.user.student-active'); });
-    Route::get('/entreprenuers', function () { return view('eusahawan.user.entreprenuer-active'); });
-    Route::get('/teachers', function () { return view('eusahawan.user.teacher-active'); });
-    Route::get('/instructors', function () { return view('eusahawan.user.instructor-active'); });
-    Route::get('/secretariats', function () { return view('eusahawan.user.secretariat-active'); });
-    Route::get('/teachers', function () { return view('eusahawan.user.secretariat-active'); });
-    Route::get('/list-users/{category}', [UserController::class, 'getUser'])->name('myeusahawan.user.list-users');
+   
+    // Route::get('/list-users/{category}', [UserController::class, 'getUser'])->name('myeusahawan.user.list-users');
 
-    Route::get('/list-active-user', function () { 
-        $users = array( "users" =>
-            array(
-            "_id" =>  "1",
-            "nric" =>  "930434012289",
-            "roles" =>  "student",
-            "email" => "test@gmail.com",
-            "institution"=>  "Matrik Penang",
-            "registerComplete" =>  0,
-            "isActive" =>  1,
-            "password" =>  "",
-            "region" =>  "Tumpat",
-            "state" => "Kelantan",
-            "fullName" => "Test Name",
-            "address" => "No. 4 Jalan Idaman 5, Taman Desa Idaman",
-            "posscode" => 23453,
-            "phoneNumber" => "0137658987",
-            "profileImg" => "assets/img/avatars/2.jpg",
-        ),
-        array(
-            "_id" =>  "2",
-            "nric" =>  "930434012289",
-            "roles" =>  "student",
-            "email" => "test@gmail.com",
-            "institution"=>  "Matrik Penang",
-            "registerComplete" =>  0,
-            "isActive" =>  1,
-            "password" =>  "",
-            "region" =>  "Tumpat",
-            "state" => "Kelantan",
-            "fullName" => "Test Namdasaddse",
-            "address" => "No. 4 Jalan Idaman 5, Taman Desa Idaman",
-            "posscode" => 23453,
-            "phoneNumber" => "0137658987",
-            "profileImg" => "assets/img/avatars/2.jpg",
-        ));
+    // Route::get('/list-active-user', function () { 
         
-        return DataTables::of($users)
-        ->escapeColumns([])
-        ->addIndexColumn()
-        ->addColumn('action', '
-        <a  class="btn btn-labeled btn-primary" type="button" data-toggle="tooltip" data-placement="top" title="View" href="/mye-usahawan/user/{{$_id}}">
-            <i class="fa fa-eye"></i>
-        </a>  
-        ')
-
-        ->make(true);
         
-    })->name('myeusahawan.user-active');
+    //     return DataTables::of($users)
+    //     ->escapeColumns([])
+    //     ->addIndexColumn()
+    //     ->addColumn('action', '
+    //     <a  class="btn btn-labeled btn-primary" type="button" data-toggle="tooltip" data-placement="top" title="View" href="/mye-usahawan/user/{{$_id}}">
+    //         <i class="fa fa-eye"></i>
+    //     </a>  
+    //     ')
 
-    Route::get('/list-pending-user', function () { 
-        $users = array( "users" =>
-            array(
-            "_id" =>  "1",
-            "nric" =>  "930434012289",
-            "roles" =>  "student",
-            "email" => "test@gmail.com",
-            "institution"=>  "Matrik Penang",
-            "registerComplete" =>  0,
-            "isActive" =>  1,
-            "password" =>  "",
-            "region" =>  "Tumpat",
-            "state" => "Kelantan",
-            "fullName" => "Test Name",
-            "address" => "No. 4 Jalan Idaman 5, Taman Desa Idaman",
-            "posscode" => 23453,
-            "phoneNumber" => "0137658987",
-            "profileImg" => "assets/img/avatars/2.jpg",
-        ),
-        array(
-            "_id" =>  "2",
-            "nric" =>  "930434012289",
-            "roles" =>  "student",
-            "email" => "test@gmail.com",
-            "institution"=>  "Matrik Penang",
-            "registerComplete" =>  0,
-            "isActive" =>  1,
-            "password" =>  "",
-            "region" =>  "Tumpat",
-            "state" => "Kelantan",
-            "fullName" => "Test Namdasaddse",
-            "address" => "No. 4 Jalan Idaman 5, Taman Desa Idaman",
-            "posscode" => 23453,
-            "phoneNumber" => "0137658987",
-            "profileImg" => "assets/img/avatars/2.jpg",
-        ));
+    //     ->make(true);
         
-        return DataTables::of($users)
-        ->escapeColumns([])
-        ->addIndexColumn()
-        ->addColumn('action', '
-        <a  class="btn btn-labeled btn-success" type="button" data-toggle="tooltip" data-placement="top" title="Approve" href="">
-            <i class="fa fa-check"></i>
-        </a>  
-        <a  class="btn btn-labeled btn-warning" type="button" data-toggle="tooltip" data-placement="top" title="Reject" href="">
-            <i class="fa fa-remove"></i>
-        </a>  
-        <a  class="btn btn-labeled btn-danger" type="button" data-toggle="tooltip" data-placement="top" title="Cancel" href="">
-            <i class="fa fa-trash"></i>
-        </a>
-        ')
-
-        ->make(true);
-        
-    })->name('myeusahawan.user-pending');
-
-
+    // })->name('myeusahawan.user-active');
 
     // Route::get('/create',   'MenuController@create')->name('menu.menu.create');
     // Route::post('/store',   'MenuController@store')->name('menu.menu.store');
