@@ -17,7 +17,7 @@ class CreateInstitutionStatusTable extends Migration
             $table->id();
             $table->int('institution_id');
             $table->int('created_by');  #ref:: user_id
-            $table->string('status');
+            $table->boolean('isApproved');
             $table->timestamps();
         });
     }

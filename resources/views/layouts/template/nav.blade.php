@@ -46,14 +46,15 @@ if(!function_exists('renderDropdown')){
                 <use xlink:href="vendors/@coreui/icons/svg/free.svg#cil-pencil"></use>
                 </svg> My Events</a>
             </li>
-
+        @canany(['isAdmin','isTutor'])
         <li class="c-sidebar-nav-title">My E-Usahawan</li>
-            
+       
             <li class="c-sidebar-nav-item c-sidebar-nav-dropdown"><a class="c-sidebar-nav-link c-sidebar-nav-dropdown-toggle" href="#">
             <svg class="c-sidebar-nav-icon">
             <use xlink:href="vendors/@coreui/icons/svg/free.svg#cil-cursor"></use>
             </svg> Institution</a>
                 <ul class="c-sidebar-nav-dropdown-items">
+                @can('isTutor')
                     <!-- Teacher/Instructor/Secratariat -->
                     <li class="c-sidebar-nav-item"><a class="c-sidebar-nav-link" href="buttons/buttons.html">
                         <span class="c-sidebar-nav-icon"></span> My Institution</a>
@@ -61,7 +62,8 @@ if(!function_exists('renderDropdown')){
                     <li class="c-sidebar-nav-item"><a class="c-sidebar-nav-link" href="/mye-usahawan/register-institution">
                         <span class="c-sidebar-nav-icon"></span> Registration</a>
                     </li>
-
+                @endcan
+                @can('isAdmin')
                     <!-- Admin -->
                     <li class="c-sidebar-nav-item"><a class="c-sidebar-nav-link" href="/mye-usahawan/institutions">
                         <span class="c-sidebar-nav-icon"></span> Active Institution</a>
@@ -69,8 +71,10 @@ if(!function_exists('renderDropdown')){
                     <li class="c-sidebar-nav-item"><a class="c-sidebar-nav-link" href="/mye-usahawan/pending-institution">
                         <span class="c-sidebar-nav-icon"></span> Pending Institution</a>
                     </li>
+                @endcan
                 </ul>
             </li>
+           
             @can('isAdmin')
             <!-- Admin -->
             <li class="c-sidebar-nav-item c-sidebar-nav-dropdown"><a class="c-sidebar-nav-link c-sidebar-nav-dropdown-toggle" href="#">
@@ -100,7 +104,8 @@ if(!function_exists('renderDropdown')){
             </li>
             @endcan
 
-        <li class="c-sidebar-nav-title">My Reports</li>
+        @endcanany
+            <li class="c-sidebar-nav-title">My Reports</li>
             <!-- Student/Entreprenuer -->
             <li class="c-sidebar-nav-item"><a class="c-sidebar-nav-link" href="/">
                 <svg class="c-sidebar-nav-icon">
