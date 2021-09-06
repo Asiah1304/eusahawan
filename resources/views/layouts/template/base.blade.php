@@ -60,7 +60,7 @@
 
   <body class="c-app">
 
-    @if(Auth()->user()->registerComplete)
+  @if(Auth()->user()->isApproved && Auth()->user()->registerComplete)
       <div class="c-sidebar c-sidebar-dark c-sidebar-fixed c-sidebar-lg-show" id="sidebar">
     @include('layouts.template.nav')
     @endif
@@ -76,7 +76,7 @@
         </main>
         @include('dashboard.shared.footer')
       </div>
-  @if(Auth()->user()->registerComplete)
+  @if(Auth()->user()->isApproved && Auth()->user()->registerComplete)
 
     </div>
   @endif

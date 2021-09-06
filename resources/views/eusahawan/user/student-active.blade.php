@@ -69,7 +69,8 @@
                 ajax: "{{ route('myeusahawan.user.list-users',['student']) }}",
                 columns: [
                     {data: 'DT_RowIndex', name: 'DT_RowIndex', title: "#", searchable: false, orderable: false},
-                    {data: 'details.fullName', name: 'fullName', title: "Name"},
+                    {data: 'fullName', name: 'fullName', title: "Name"},
+                    {data: 'institution', name: 'nric', title: "Institution"},
                     {data: 'nric', name: 'nric', title: "NRIC"},
                     {data: 'email', name: 'email', title: "Email"},
                     {data: 'region', name: 'region', title: "Region"},

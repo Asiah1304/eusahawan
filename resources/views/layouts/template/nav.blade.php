@@ -71,7 +71,7 @@ if(!function_exists('renderDropdown')){
                     </li>
                 </ul>
             </li>
-
+            @can('isAdmin')
             <!-- Admin -->
             <li class="c-sidebar-nav-item c-sidebar-nav-dropdown"><a class="c-sidebar-nav-link c-sidebar-nav-dropdown-toggle" href="#">
             <svg class="c-sidebar-nav-icon">
@@ -84,7 +84,7 @@ if(!function_exists('renderDropdown')){
                     <li class="c-sidebar-nav-item"><a class="c-sidebar-nav-link" href="/mye-usahawan/students">
                         <span class="c-sidebar-nav-icon"></span> Student</a>
                     </li>
-                    <li class="c-sidebar-nav-item"><a class="c-sidebar-nav-link" href="/mye-usahawan/entreprenuers">
+                    <li class="c-sidebar-nav-item"><a class="c-sidebar-nav-link" href="/mye-usahawan/entrepreneurs">
                         <span class="c-sidebar-nav-icon"></span> Entreprenuer</a>
                     </li>
                     <li class="c-sidebar-nav-item"><a class="c-sidebar-nav-link" href="/mye-usahawan/teachers">
@@ -98,6 +98,7 @@ if(!function_exists('renderDropdown')){
                     </li>
                 </ul>
             </li>
+            @endcan
 
         <li class="c-sidebar-nav-title">My Reports</li>
             <!-- Student/Entreprenuer -->

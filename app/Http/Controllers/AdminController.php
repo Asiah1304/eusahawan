@@ -1,0 +1,132 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use Illuminate\Http\Request;
+use Yajra\DataTables\Facades\DataTables;
+use Illuminate\Support\Facades\Auth;
+use  App\Models\User;
+use  App\Models\User_details as Details;
+use  App\Models\User_roles as Roles;
+
+use Illuminate\Support\Facades\Route;
+
+
+
+class AdminController extends Controller
+{
+    //
+
+    public function __construct()
+    {
+       $this->middleware('auth');
+       $this->middleware('auth.lock');
+     
+    }
+
+     //*************Pending User Action************************* */
+    public function pendingUser(){
+        return view('eusahawan.user.pending');
+    }
+
+    public function AdminActionUser($action,$user_id){
+
+        if ($action == 'approve') User::where('_id',$user_id)->update(['isApproved'=> 1]);
+        else if($action == 'reject') User::where('_id',$user_id)->update(['isApproved'=> 1,'registerComplete'=> 0]);
+        else if($action == 'cancel') {
+            User::where('_id',$user_id)->delete();
+            Details::where('user_id',$user_id)->delete();
+        }
+
+        return view('eusahawan.user.pending');
+    }
+
+    public function listPendingUser(){
+
+        $users = User::where('isActive',1)
+                        ->where('registerComplete',1)
+                        ->where('isApproved',0)->get();
+
+        $usercollection = collect($users);
+
+        $users= $usercollection->map(function($user) use ($usercollection){
+            return [
+                'id' => $user->_id,
+                'fullName' => ucwords($user->details->fullName),
+                'nric'=> $user->nric,
+                'roles' => ucwords($user->role->name),
+                'email' => $user->email,
+                'state' => $user->details->state->name,
+                'region'=> $user->details->region->name
+            ];
+            
+        }); 
+        return DataTables::of($users)
+        ->escapeColumns([])
+        ->addIndexColumn()
+        ->addColumn('action', '
+        <a  class="btn btn-labeled btn-success" type="button" data-toggle="tooltip" data-placement="top" title="Approve" href="/mye-usahawan/admin-action/approve/{{$id}}">
+            <i class="fa fa-check"></i>
+        </a>  
+        <a  class="btn btn-labeled btn-warning" type="button"  data-placement="top" data-title="Reject"   data-toggle="modal" data-target="#confirm-delete" data-value="{{$fullName}},{{$nric}}" data-href="/mye-usahawan/admin-action/reject/{{$id}}">
+            <i class="fa fa-remove"></i>
+        </a>  
+        <a  class="btn btn-labeled btn-danger" type="button"  data-placement="top" data-title="Cancel"  data-toggle="modal" data-target="#confirm-delete" data-value="{{$fullName}},{{$nric}}" data-href="/mye-usahawan/admin-action/cancel/{{$id}}">
+            <i class="fa fa-trash"></i>
+        </a>
+        ')->make(true);
+    }
+
+    //****************Active Users Action*****************************/
+    public function activeUsers(){
+        $route_name = Route::currentRouteName(); 
+        $role = substr($route_name, strrpos($route_name, '.' )+1);
+        return view('eusahawan.user.'.$role.'-active');
+    }
+    public function listUsers($role){
+
+        // $id = Roles::where('name',$role)->first()['_id'];
+
+
+        $users = User::whereHas('role', function ($q) use ($role){
+            $q->where('name',$role);
+        })
+        ->where(['isApproved' =>1,
+                 'registerComplete'=>1])
+        ->get();
+
+        $usercollection = collect($users);
+        $users= $usercollection->map(function($user) use ($usercollection){
+                   $data = array();
+                    if (in_array($user->role->name, array('student','teacher','instructor'),true)) {
+                        $data['institution'] = ($user->institution ) ? $user->institution->name :'Not Assigned' ;
+                    }
+                    else if ($user->role->name == 'entreprenuer'){
+                        $data['company'] = ($user->company) ? $user->company->name :'No Company Name' ;
+                        $data['sector'] = ($user->company) ? $user->company->sector->name :'No Sector' ;
+                        $data['created_at'] = ($user->company) ? $user->company->created_at : 0000;
+
+                    }
+                    $data=array_merge($data,
+                    [
+                            'id' => $user->_id,
+                            'fullName' => ucwords($user->details->fullName),
+                            'nric'=> $user->nric,
+                            'email' => $user->email,
+                            'state' => $user->details->state->name,
+                            'region'=> $user->details->region->name
+                     ]);
+                    return $data;
+                            
+        });
+        return DataTables::of($users)
+        ->escapeColumns([])
+        ->addIndexColumn()
+        ->addColumn('action','
+        <a  class="btn btn-labeled btn-primary" type="button" data-toggle="tooltip" data-placement="top" title="View" href="/mye-usahawan/user/{{$id}}">
+            <i class="fa fa-eye"></i>
+        </a>')
+        ->make(true);
+
+    }
+}

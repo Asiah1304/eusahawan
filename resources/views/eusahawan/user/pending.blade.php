@@ -7,17 +7,41 @@
 @endsection
 
 @section('content')
+<div class="modal fade" id="confirm-delete" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+            
+                <div class="modal-header">
+                    <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+                    <h4 class="modal-title" id="myModalLabel">Confirm Delete</h4>
+                </div>
+            
+                <div class="modal-body">
+                    <p class="debug-url"></p>
+                    <p>You are about to you are about to <a id='message'><a> user permanently, this procedure is irreversible.</p>
+                    <p>Do you want to proceed?</p>
+                   
+                </div>
+                
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-default" data-dismiss="modal">Cancel</button>
+                    <a class="btn btn-danger btn-ok">Delete</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
 <div class="container-fluid ">
     <div class="fade-in">
         <div class="card">
             <div class="card-body">
-                <form id="form-filters" class="form form-horizontal form-bordered">
+                <form id="form-filters" class="form form-horizontal form-bordered" >
                     <div class="form-body">
                         <div class="form-group row mx-auto">
                             <label class="col-sm-3 label-control" for="roles">User Category</label>
                             <div class="col-sm-9">
                                 <div class="position-relative">
-                                    <select name="roles[]" class="select2 form-control" multiple="multiple"
+                                    <select name="roles" class="select2 form-control" multiple="multiple"
                                             id="roles">
                                     </select>
                                 </div>
@@ -25,7 +49,7 @@
                         </div>
                         <div class="row">
                             <div class="col-sm-12 mb-1">
-                                <button class="btn mt-1 btn-info float-right" onclick="saveFilter()"
+                                <button class="btn mt-1 btn-info float-right" id='filterbtn' 
                                         type="button"><i class="la la-filter"></i> Apply
                                 </button>
                             </div>
@@ -57,6 +81,8 @@
     <script src="{{asset('/app-assets/vendors/js/extensions/dropzone.min.js')}}"></script>
     <script src="{{asset('/app-assets/vendors/js/jquery-toast/jquery.toast.min.js')}}"></script>
     <script src="{{asset('/app-assets/vendors/js/forms/select/select2.full.min.js')}}"></script>
+    <script type="text/javascript" src="{{asset('/js/admire/user/list-pending.js')}}"></script>
+
 
     
     <script>
@@ -84,7 +110,7 @@
                 $.get('/filter-user', function (data) {
                     $.each(data.roles, function (i, item) {
                     $('#roles').append($('<option>', {
-                        value: item._id,
+                        value: item.name,
                         text: item.name
                         }));                              
                     });
