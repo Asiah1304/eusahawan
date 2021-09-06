@@ -4,7 +4,7 @@ use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
 
-class CreateInstitutionDetailsTable extends Migration
+class CreateInstitutionTable extends Migration
 {
     /**
      * Run the migrations.
@@ -13,7 +13,7 @@ class CreateInstitutionDetailsTable extends Migration
      */
     public function up()
     {
-        Schema::create('institution_details', function (Blueprint $table) {
+        Schema::create('institutions', function (Blueprint $table) {
             $table->id();
             $table->int('state_id');
             $table->int('region_id');
@@ -31,6 +31,6 @@ class CreateInstitutionDetailsTable extends Migration
      */
     public function down()
     {
-        Schema::dropIfExists('institution_details');
+        Schema::dropIfExists('institution');
     }
 }

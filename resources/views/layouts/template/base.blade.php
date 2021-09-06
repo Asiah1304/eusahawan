@@ -34,6 +34,7 @@
 
     <!-- Main styles for this application-->
     <link href="{{ asset('css/style.css') }}" rel="stylesheet">
+    <link href="{{ asset('css/font-awesome.min.css') }}" rel="stylesheet">
 
     @yield('css')
 
@@ -51,7 +52,7 @@
       gtag('config', 'UA-118965717-5');
     </script>
     <link href="{{ asset('css/coreui-chartjs.css') }}" rel="stylesheet">
-
+    {!! Notify::render() !!}
 
   </head>
 
@@ -59,7 +60,7 @@
 
   <body class="c-app">
 
-    @if(Auth()->user()->registerComplete)
+  @if(Auth()->user()->isApproved && Auth()->user()->registerComplete)
       <div class="c-sidebar c-sidebar-dark c-sidebar-fixed c-sidebar-lg-show" id="sidebar">
     @include('layouts.template.nav')
     @endif
@@ -75,11 +76,10 @@
         </main>
         @include('dashboard.shared.footer')
       </div>
-  @if(Auth()->user()->registerComplete)
+  @if(Auth()->user()->isApproved && Auth()->user()->registerComplete)
 
     </div>
   @endif
-
     <!-- CoreUI and necessary plugins-->
     <script src="{{ asset('js/coreui.bundle.min.js') }}"></script>
     <script src="{{ asset('js/coreui-utils.js') }}"></script>

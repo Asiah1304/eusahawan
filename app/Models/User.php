@@ -8,6 +8,9 @@ use Jenssegers\Mongodb\Eloquent\Model;
 use Jenssegers\Mongodb\Auth\User as Authenticatable;
 use App\Models\User_roles as Roles;
 use App\Models\User_details as Details;
+use App\Models\Institution;
+use App\Models\Company;
+
 
 
 use Illuminate\Notifications\Notifiable;
@@ -66,6 +69,13 @@ class User extends Authenticatable
     public function details(){
         return $this->hasOne(Details::class,'user_id','_id');
     }
-   
+
+    public function institution(){
+        return $this->hasOne(institution::class, '_id','institution_id');
+    }
+
+    public function company(){
+        return $this->hasOne(Company::class,'user_id','_id');
+    }   
    
 }

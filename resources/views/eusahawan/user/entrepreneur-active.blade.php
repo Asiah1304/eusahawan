@@ -94,9 +94,9 @@
                 columns: [
                     {data: 'DT_RowIndex', name: 'DT_RowIndex', title: "#", searchable: false, orderable: false},
                     {data: 'fullName', name: 'fullName', title: "Name"},
-                    {data: 'nric', name: 'nric', title: "NRIC"},
-                    {data: 'email', name: 'email', title: "Email"},
-                    {data: 'roles', name: 'roles', title: "Category"},
+                    {data: 'company', name: 'company', title: "Company"},
+                    {data: 'sector', name: 'sector', title: "Sector"},
+                    {data: 'created_at', name: 'year', title: "Year"},
                     {data: 'region', name: 'region', title: "Region"},
                     {data: 'state', name: 'state', title: "State"},
                     {data: 'action', name: 'action', title: "Action"}

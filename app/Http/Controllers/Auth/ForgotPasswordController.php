@@ -7,6 +7,7 @@ use Illuminate\Support\Facades\Auth;
 use App\Models\User; 
 use App\Models\User_roles as Roles; 
 use Carbon\Carbon; 
+use Helmesvs\Notify\Facades\Notify;
 
 use Mail; 
 use Hash;
@@ -44,6 +45,12 @@ class ForgotPasswordController extends Controller
         $token = Str::random(64);
         $data = User::where('roles_id', $request->roles)
                         ->where('nric',$request->nric)->select('email')->first();
+
+        // Checking if nric exist but category selected has no matched
+        if(empty($data)){
+            Notify::error("NRIC and category selected has no email matched.", "Error",["closeButton" => true]);
+            return view('auth.forgotPassword')->with('roles',$this->roles);
+        }
         $email= $data->email;
 
         DB::table('password_resets')->insert([
@@ -52,12 +59,14 @@ class ForgotPasswordController extends Controller
             'token' => $token, 
           ]);
 
-          Mail::send('email.forgetPassword', ['token' => $token], function($message) use($request){
+          Mail::send('email.forgetPassword', ['token' => $token], function($message) use($email){
             $message->to($email);
             $message->subject('Reset Password');
         });
+        $email = explode("@",$email);
 
-        return view('auth.forgotPassword')->with('roles',$this->roles)->with('message', 'Your forgot password email has been sent to '.$email);
+        Notify::success("Successfully send email for reset password.", "Success",["closeButton" => true]);
+        return view('auth.forgotPassword')->with('roles',$this->roles)->with('message', 'Your forgot password email has been sent to '. substr($email[0], 0, 3) . str_repeat("*",strlen($email[0]) - 3)  . '@' . $email[1]);
     }
 
     public function showResetPasswordForm($token) { 
@@ -86,9 +95,11 @@ class ForgotPasswordController extends Controller
           $user = User::where('nric', $request->nric)->where('role_id',$updatePassword['role_id'])
                       ->update(['password' => Hash::make($request->password)]);
  
-          DB::table('password_resets')->where(['nric'=> $request->nric])->delete();
-  
-          return redirect('/login')->with('message', 'Your password has been changed!');
+        DB::table('password_resets')->where(['nric'=> $request->nric])->delete();
+
+        Notify::success("Successfully reset your password.", "Success",["closeButton" => true]);
+
+        return redirect('/login');
       }
  
 }

@@ -14,6 +14,9 @@
     <link type="text/css" rel="stylesheet" href="{{asset('/vendor/admire/wow/css/animate.css')}}"/>
     <!--End of Plugin styles-->
     <link type="text/css" rel="stylesheet" href="{{asset('/css/admire/login.css')}}"/>
+    <link href="{{ asset('css/font-awesome.min.css') }}" rel="stylesheet">
+    {!! Notify::render() !!}
+
 </head>
 <body>
 <div class="preloader" style=" position: fixed;
@@ -78,8 +81,7 @@ z-index: 999999">
                 </div>
             </div>
         </div>
-    </div>  
-
+    </div>
     <!-- global js -->
     <script type="text/javascript" src="{{asset('/js/admire/jquery.min.js')}}"></script>
     <script type="text/javascript" src="{{asset('/js/admire/popper.min.js')}}"></script>

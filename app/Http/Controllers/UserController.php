@@ -87,7 +87,7 @@ class UserController extends Controller
     //upload profileImg
     if($request->file('profileImg')) $this->filetransfer->upload_profileImg($request->file('profileImg'),$id);
 
-    User::where('_id',$id)->update(['registerComplete'=>1]);
+    $status = $this->updateStatus($id);
 
     return redirect("user-profile"); 
     }
@@ -105,34 +105,16 @@ class UserController extends Controller
     }
 
 
-    public function getUser($category){
-        //TODO: Only admin can access
-        $users=User::whereHas('role', function ($q) use ($category){
-            $q->where('name','=',$category);
-        })
-        ->where('isApproved', 1)
-        ->where('isRegisteredComplete', 1)
-        ->with(['details','details.state','details.region'])
-        ->get();
+   
 
-        return DataTables::of( $users)
-        ->escapeColumns([])
-        ->addIndexColumn()
-        ->addColumn('region', function ($q){
-            // dd($test['details']['state_id']);
-            return $q['details']['region']['name'];
+    public function updateStatus($user_id){
+        //where user is been rejected for approval
+        User::where('_id',$user_id)->where('isApproved',1)->where('registerComplete',0)->update(['isApproved' => 0]);
 
-        })
-        ->addColumn('state', function ($q){
-            // dd($test['details']['state_id']);
-            return $q['details']['state']['name'];
-
-        })
-        ->addColumn('action','
-        <a  class="btn btn-labeled btn-primary" type="button" data-toggle="tooltip" data-placement="top" title="View" href="/mye-usahawan/user/{{$_id}}">
-            <i class="fa fa-eye"></i>
-        </a>')
-        ->make(true);
+        //normal action
+        User::where('_id',$user_id)->update(['registerComplete'=>1]);
+        return true;
+       
     }
    
 }
