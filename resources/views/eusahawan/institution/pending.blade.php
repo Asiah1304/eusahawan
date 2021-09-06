@@ -43,27 +43,18 @@
             var table = $('.table').DataTable({
                 processing: true,
                 serverSide: true,
-                ajax: "{{ route('myeusahawan.user-pending') }}",
+                ajax: "{{ route('myeusahawan.institution.pending.list') }}",
                 columns: [
                     {data: 'DT_RowIndex', name: 'DT_RowIndex', title: "#", searchable: false, orderable: false},
-                    {data: 'fullName', name: 'fullName', title: "Name"},
-                    {data: 'nric', name: 'nric', title: "NRIC"},
-                    {data: 'email', name: 'email', title: "Email"},
-                    {data: 'roles', name: 'roles', title: "Category"},
+                    {data: 'name', name: 'name', title: "Name"},
+                    {data: 'type', name: 'type', title: "Type"},
+                    {data: 'createdBy', name: 'createdBy', title: "Created By"},
+                    {data: 'postcode', name: 'postcode', title: "Postcode"},
                     {data: 'region', name: 'region', title: "Region"},
                     {data: 'state', name: 'state', title: "State"},
                     {data: 'action', name: 'action', title: "Action"}
                 ]
                     });
-
-                $.get('/filter-user', function (data) {
-                    $.each(data.roles, function (i, item) {
-                    $('#roles').append($('<option>', {
-                        value: item._id,
-                        text: item.name
-                        }));                              
-                    });
-                });
         });        
     </script>
 

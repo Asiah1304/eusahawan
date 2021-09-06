@@ -77,5 +77,14 @@ class User extends Authenticatable
     public function company(){
         return $this->hasOne(Company::class,'user_id','_id');
     }   
+
+
+    public static function deleteRecord($id){
+       
+        User::find($id)->delete();
+        Details::where('user_id',$id)->delete();
+        return true;
+
+    }
    
 }

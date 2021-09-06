@@ -6,9 +6,9 @@ use Illuminate\Http\Request;
 use Yajra\DataTables\Facades\DataTables;
 use Illuminate\Support\Facades\Auth;
 use  App\Models\User;
-use  App\Models\User_details as Details;
 use  App\Models\User_roles as Roles;
 use  App\Models\Institution_status;
+
 
 
 use Illuminate\Support\Facades\Route;
@@ -36,8 +36,7 @@ class AdminController extends Controller
         if ($action == 'approve') User::where('_id',$user_id)->update(['isApproved'=> 1]);
         else if($action == 'reject') User::where('_id',$user_id)->update(['isApproved'=> 1,'registerComplete'=> 0]);
         else if($action == 'cancel') {
-            User::where('_id',$user_id)->delete();
-            Details::where('user_id',$user_id)->delete();
+            User::deleteRecord($user_id);
         }
 
         return view('eusahawan.user.pending');
@@ -141,13 +140,13 @@ class AdminController extends Controller
 
         $institutions = Institution_status::where('isApproved',0)->get();
 
-     
-
         $institutecollection = collect($institutions);
         $institutions= $institutecollection->map(function($institute) use ($institutecollection){
                     $data=
                     [
-                            'instituteName' => ucwords($institute->institution->name),
+                            'id' => $institute->_id,
+                            'name' => ucwords($institute->institution->name),
+                            'type' => $institute->institution->type,
                             'createdBy' => $institute->user->details->fullName,
                             'postcode'=> $institute->institution->postcode,
                             'state' => $institute->institution->state->name,
@@ -156,15 +155,58 @@ class AdminController extends Controller
                     return $data;
                             
         });
-        return $institutions;
-        return DataTables::of($users)
+        return DataTables::of($institutions)
+        ->escapeColumns([])
+        ->addIndexColumn()
+        ->addColumn('action', '
+        <a  class="btn btn-labeled btn-success" type="button" data-toggle="tooltip" data-placement="top" title="Approve" href="/mye-usahawan/admin-action/institute/approve/{{$id}}">
+            <i class="fa fa-check"></i>
+        </a>  
+        <a  class="btn btn-labeled btn-warning" type="button"  data-placement="top" data-title="Reject"   href="/mye-usahawan/admin-action/institute/reject/{{$id}}">
+            <i class="fa fa-remove"></i>
+        </a>  
+        <a  class="btn btn-labeled btn-danger" type="button"  data-placement="top" data-title="Cancel"   href="/mye-usahawan/admin-action/institute/cancel/{{$id}}">
+            <i class="fa fa-trash"></i>
+        </a>
+        ')->make(true);
+
+    }
+    public function listActiveInstitution(){
+
+        $institutions = Institution_status::where('isApproved',1)->get();
+
+        $institutecollection = collect($institutions);
+        $institutions= $institutecollection->map(function($institute) use ($institutecollection){
+                    $data=
+                    [
+                            'id' => $institute->_id,
+                            'name' => ucwords($institute->institution->name),
+                            'type' => $institute->institution->type,
+                            'createdBy' => $institute->user->details->fullName,
+                            'postcode'=> $institute->institution->postcode,
+                            'state' => $institute->institution->state->name,
+                            'region'=> $institute->institution->region->name
+                     ];
+                    return $data;
+                            
+        });
+        return DataTables::of($institutions)
         ->escapeColumns([])
         ->addIndexColumn()
         ->addColumn('action','
         <a  class="btn btn-labeled btn-primary" type="button" data-toggle="tooltip" data-placement="top" title="View" href="/mye-usahawan/user/{{$id}}">
             <i class="fa fa-eye"></i>
-        </a>')
-        ->make(true);
+        </a>')->make(true);
 
+    }
+
+    public function AdminActionInstitute($action,$id){
+
+        if ($action == 'approve') Institution_status::find($id)->update(['isApproved'=> 1]);
+        else if($action == 'reject') Institution_status::find($id)->update(['isApproved'=> -1]);
+        else if($action == 'cancel') {
+            Institution_status::deleteRecord($id);
+        }
+        return redirect("mye-usahawan/pending-institution");
     }
 }

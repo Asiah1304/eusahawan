@@ -32,4 +32,13 @@ class Institution_status extends Model
     public function institution(){
         return $this->belongsTo(Institution::class, 'institution_id', '_id');
     }
+
+    public static function deleteRecord($id){
+        $institution_id=Institution_status::find($id)['institution_id'];
+        Institution_status::find($id)->delete();
+        Institution::find($institution_id)->delete();
+
+        return true;
+
+    }
 }
