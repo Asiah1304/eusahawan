@@ -8,6 +8,8 @@ use Illuminate\Support\Facades\Auth;
 use  App\Models\User;
 use  App\Models\User_details as Details;
 use  App\Models\User_roles as Roles;
+use  App\Models\Institution_status;
+
 
 use Illuminate\Support\Facades\Route;
 
@@ -119,6 +121,42 @@ class AdminController extends Controller
                     return $data;
                             
         });
+        return DataTables::of($users)
+        ->escapeColumns([])
+        ->addIndexColumn()
+        ->addColumn('action','
+        <a  class="btn btn-labeled btn-primary" type="button" data-toggle="tooltip" data-placement="top" title="View" href="/mye-usahawan/user/{{$id}}">
+            <i class="fa fa-eye"></i>
+        </a>')
+        ->make(true);
+
+    }
+
+    /******************Institution Pending Action************ */
+    public function pendingInstitution(){
+        return view('eusahawan.institution.pending');
+    }
+
+    public function listPendingInstitution(){
+
+        $institutions = Institution_status::where('isApproved',0)->get();
+
+     
+
+        $institutecollection = collect($institutions);
+        $institutions= $institutecollection->map(function($institute) use ($institutecollection){
+                    $data=
+                    [
+                            'instituteName' => ucwords($institute->institution->name),
+                            'createdBy' => $institute->user->details->fullName,
+                            'postcode'=> $institute->institution->postcode,
+                            'state' => $institute->institution->state->name,
+                            'region'=> $institute->institution->region->name
+                     ];
+                    return $data;
+                            
+        });
+        return $institutions;
         return DataTables::of($users)
         ->escapeColumns([])
         ->addIndexColumn()

@@ -7,6 +7,7 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Jenssegers\Mongodb\Eloquent\Model;
 use App\Models\State;
 use App\Models\Region;
+use App\Models\Institution_status;
 
 
 
@@ -20,6 +21,7 @@ class Institution extends Model
         'name',
         'state_id',
         'region_id',
+        'type',
         'postcode',
         'address'
     ];
@@ -39,5 +41,9 @@ class Institution extends Model
     public function region()
     {
         return $this->hasOne(Region::class, '_id','region_id');
+    }
+
+    public function status(){
+        return $this->hasOne(Institution_status::class,'institution_id','_id');
     }
 }
