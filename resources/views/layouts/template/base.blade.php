@@ -34,13 +34,7 @@
 
     <!-- Main styles for this application-->
     <link href="{{ asset('css/style.css') }}" rel="stylesheet">
-
-    <link rel="stylesheet" href="vendors/pnotify/css/pnotify.css"/>
-    <link rel="stylesheet" href="vendors/animate/css/animate.min.css"/>
-    <link rel="stylesheet" href="vendors/pnotify/css/pnotify.buttons.css"/>
-    <link rel="stylesheet" href="vendors/pnotify/css/pnotify.history.css"/>
-    <link rel="stylesheet" href="vendors/pnotify/css/pnotify.mobile.css"/>
-    <link rel="stylesheet" href="vendors/sweetalert/css/sweetalert2.min.css"/>
+    <link href="{{ asset('css/font-awesome.min.css') }}" rel="stylesheet">
 
     @yield('css')
 
@@ -58,7 +52,7 @@
       gtag('config', 'UA-118965717-5');
     </script>
     <link href="{{ asset('css/coreui-chartjs.css') }}" rel="stylesheet">
-
+    {!! Notify::render() !!}
 
   </head>
 
@@ -86,7 +80,6 @@
 
     </div>
   @endif
-
     <!-- CoreUI and necessary plugins-->
     <script src="{{ asset('js/coreui.bundle.min.js') }}"></script>
     <script src="{{ asset('js/coreui-utils.js') }}"></script>

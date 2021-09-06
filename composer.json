@@ -8,6 +8,7 @@
         "php": "^7.3|^8.0",
         "fruitcake/laravel-cors": "^2.0",
         "guzzlehttp/guzzle": "^7.0.1",
+        "helmesvs/laravel-notify": "^1.1",
         "jenssegers/mongodb": "^3.8",
         "laravel/framework": "^8.54",
         "laravel/sanctum": "^2.11",
@@ -15,8 +16,7 @@
         "laravel/ui": "^3.0",
         "spatie/laravel-medialibrary": "^9.7",
         "spatie/laravel-permission": "^3.17",
-        "yajra/laravel-datatables-oracle": "^9.18",
-        "yoeunes/notify": "^1.0"
+        "yajra/laravel-datatables-oracle": "^9.18"
     },
     "require-dev": {
         "facade/ignition": "^2.5",

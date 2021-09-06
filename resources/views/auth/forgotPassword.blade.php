@@ -14,8 +14,8 @@
     <link type="text/css" rel="stylesheet" href="{{asset('/vendor/admire/wow/css/animate.css')}}"/>
     <!--End of Plugin styles-->
     <link type="text/css" rel="stylesheet" href="{{asset('/css/admire/login.css')}}"/>
-    @notify_css
     <link href="{{ asset('css/font-awesome.min.css') }}" rel="stylesheet">
+    {!! Notify::render() !!}
 
 </head>
 <body>
@@ -104,9 +104,7 @@ z-index: 999999">
                 </div>
             </div>
         </div>
-    </div>  
-    @notify_js
-    @notify_render
+    </div>
     <!-- global js -->
     <script type="text/javascript" src="{{asset('/js/admire/jquery.min.js')}}"></script>
     <script type="text/javascript" src="{{asset('/js/admire/popper.min.js')}}"></script>

@@ -7,6 +7,7 @@ use Illuminate\Support\Facades\Auth;
 use App\Models\User; 
 use App\Models\User_roles as Roles; 
 use Carbon\Carbon; 
+use Helmesvs\Notify\Facades\Notify;
 
 use Mail; 
 use Hash;
@@ -47,7 +48,7 @@ class ForgotPasswordController extends Controller
 
         // Checking if nric exist but category selected has no matched
         if(empty($data)){
-            notify()->alert('NRIC and category selected has no email matched.');
+            Notify::error("NRIC and category selected has no email matched.", "Error",["closeButton" => true]);
             return view('auth.forgotPassword')->with('roles',$this->roles);
         }
         $email= $data->email;
@@ -64,7 +65,7 @@ class ForgotPasswordController extends Controller
         });
         $email = explode("@",$email);
 
-        notify()->info('Successfully send email for reset password.');
+        Notify::success("Successfully send email for reset password.", "Success",["closeButton" => true]);
         return view('auth.forgotPassword')->with('roles',$this->roles)->with('message', 'Your forgot password email has been sent to '. substr($email[0], 0, 3) . str_repeat("*",strlen($email[0]) - 3)  . '@' . $email[1]);
     }
 
@@ -94,9 +95,11 @@ class ForgotPasswordController extends Controller
           $user = User::where('nric', $request->nric)->where('role_id',$updatePassword['role_id'])
                       ->update(['password' => Hash::make($request->password)]);
  
-          DB::table('password_resets')->where(['nric'=> $request->nric])->delete();
-  
-          return redirect('/login')->with('message', 'Your password has been changed!');
+        DB::table('password_resets')->where(['nric'=> $request->nric])->delete();
+
+        Notify::success("Successfully reset your password.", "Success",["closeButton" => true]);
+
+        return redirect('/login');
       }
  
 }
