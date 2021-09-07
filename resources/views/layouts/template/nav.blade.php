@@ -133,43 +133,37 @@ if(!function_exists('renderDropdown')){
             </li>
         
         <li class="c-sidebar-nav-title">Settings</li>
-            <li class="c-sidebar-nav-item"><a class="c-sidebar-nav-link" href="/">
-                <svg class="c-sidebar-nav-icon">
-                <use xlink:href="/assets/icons/coreui/fly.svg"></use>
-                </svg> Account Setting</a>
-            </li>
+           
             <li class="c-sidebar-nav-item"><a class="c-sidebar-nav-link" href="/">
                 <svg class="c-sidebar-nav-icon">
                 <use xlink:href="vendors/@coreui/icons/svg/free.svg#cil-drop"></use>
                 </svg> Company Profile</a>
             </li>
 
+            @can('isAdmin')
             <!-- Admin -->
-            <li class="c-sidebar-nav-item"><a class="c-sidebar-nav-link" href="/">
-                <svg class="c-sidebar-nav-icon">
-                <use xlink:href="vendors/@coreui/icons/svg/free.svg#cil-drop"></use>
-                </svg> Administrator</a>
-            </li>
             <li class="c-sidebar-nav-item c-sidebar-nav-dropdown"><a class="c-sidebar-nav-link c-sidebar-nav-dropdown-toggle" href="#">
             <svg class="c-sidebar-nav-icon">
             <use xlink:href="vendors/@coreui/icons/svg/free.svg#cil-cursor"></use>
-            </svg> Systems</a>
+            </svg> Administrative Tools</a>
                 <ul class="c-sidebar-nav-dropdown-items">
                     <li class="c-sidebar-nav-item"><a class="c-sidebar-nav-link" href="buttons/buttons.html">
-                        <span class="c-sidebar-nav-icon"></span> Program Category</a>
+                        <span class="c-sidebar-nav-icon"></span> Admin Users</a>
+                    </li>
+                    <li class="c-sidebar-nav-item"><a class="c-sidebar-nav-link"  href="/admin-tools/system-settings">
+                        <span class="c-sidebar-nav-icon"></span>System Settings</a>
                     </li>
                     <li class="c-sidebar-nav-item"><a class="c-sidebar-nav-link" href="buttons/button-group.html">
-                        <span class="c-sidebar-nav-icon"></span> Service Sector</a>
+                        <span class="c-sidebar-nav-icon"></span> Accounting</a>
                     </li>
-                    <li class="c-sidebar-nav-item"><a class="c-sidebar-nav-link" href="buttons/button-group.html">
-                        <span class="c-sidebar-nav-icon"></span> Region-State</a>
-                    </li>
+                  
                 </ul>
             </li>
+            @endcan
             <li class="c-sidebar-nav-item"><a class="c-sidebar-nav-link" href="/">
                 <svg class="c-sidebar-nav-icon">
-                <use xlink:href="vendors/@coreui/icons/svg/free.svg#cil-drop"></use>
-                </svg> Finance</a>
+                <use xlink:href="/assets/icons/coreui/fly.svg"></use>
+                </svg> Account Setting</a>
             </li>
 
         </ul>

@@ -95,19 +95,26 @@ Route::middleware(['auth','auth.lock'])->group(function () {
             Route::get('/list-pending-institution', [AdminController::class, 'listPendingInstitution'])->name('myeusahawan.institution.pending.list'); 
             Route::get('/list-active-institution', [AdminController::class, 'listActiveInstitution'])->name('myeusahawan.institution.active.list'); 
 
-
-
-
         });
         Route::middleware('can:isTutor')->group(function () {
             Route::get('/register-institution', [InstitutionController::class, 'registerInstitution'])->name('myeusahawan.institution.register-institution');
             Route::post('/register-institution', [InstitutionController::class, 'createInstitution'])->name('myeusahawan.institution.post.register-institution');;
 
         }); 
-
         Route::get('/institutions', [InstitutionController::class, 'index']);
         Route::get('/pending-institution', function () { return view('eusahawan.institution.pending'); });
     }); 
+
+    Route::prefix('/admin-tools')->middleware('can:isAdmin')->group(function () {   
+        Route::get('/system-settings', [AdminController::class, 'systemSettings'])->name('admin.settings.system'); 
+        Route::post('/system-settings', [AdminController::class, 'createSystemSettings'])->name('admin.settings.system.post'); 
+        Route::get('/list-system-settings/{category}', [AdminController::class, 'listSystemSettings'])->name('admin.settings.system.list'); 
+        Route::get('/delete-system-settings/{id}', [AdminController::class, 'deleteSystemSettngs'])->name('admin.settings.system.delete'); 
+
+
+
+    });
+    
 
 
 

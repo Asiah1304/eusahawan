@@ -8,6 +8,8 @@ use Illuminate\Support\Facades\Auth;
 use  App\Models\User;
 use  App\Models\User_roles as Roles;
 use  App\Models\Institution_status;
+use  App\Models\System_settings;
+
 
 
 
@@ -190,13 +192,7 @@ class AdminController extends Controller
                     return $data;
                             
         });
-        return DataTables::of($institutions)
-        ->escapeColumns([])
-        ->addIndexColumn()
-        ->addColumn('action','
-        <a  class="btn btn-labeled btn-primary" type="button" data-toggle="tooltip" data-placement="top" title="View" href="/mye-usahawan/user/{{$id}}">
-            <i class="fa fa-eye"></i>
-        </a>')->make(true);
+        
 
     }
 
@@ -208,5 +204,51 @@ class AdminController extends Controller
             Institution_status::deleteRecord($id);
         }
         return redirect("mye-usahawan/pending-institution");
+    }
+
+    /*******************Administrative tools  Settings */
+
+    public function systemSettings(){
+        return view('admin.system_settings');
+    }
+
+    public function createSystemSettings(Request $request){
+      $data =$request->validate([
+            'tableName' => 'required',
+            'name' => 'required',
+        ]);
+
+        System_settings::create($data);
+        return redirect('admin-tools/system-settings');
+    }
+
+    public function listSystemSettings($tableName){
+
+       $data = System_settings::where('tableName',$tableName)->get();
+       $datacollection = collect($data);
+       $data = $datacollection->map(function($datum) use ($datacollection){
+                    $datum=
+                    [
+                            'id' => $datum->_id,
+                            'name' => ucwords($datum->name),
+                            'created_at' => $datum->created_at->format('d-m-Y H:i:s'),
+                     ];
+                    return $datum;
+                            
+        });
+       return DataTables::of($data)
+        ->escapeColumns([])
+        ->addIndexColumn()
+        ->addColumn('action', '
+        <a  class="btn btn-labeled btn-danger" type="button"  data-placement="top" data-title="Cancel"  href="/admin-tools/delete-system-settings/{{$id}}">
+            <i class="fa fa-trash"></i>
+        </a>
+        ')->make(true);
+
+    }
+
+    public function deleteSystemSettngs($id){
+        System_settings::find($id)->delete();
+        return back()->with('message', "Delete Successfull");
     }
 }
