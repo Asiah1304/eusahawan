@@ -78,6 +78,8 @@ Route::middleware(['auth','auth.lock'])->group(function () {
             Route::get('/pending-user', [AdminController::class, 'pendingUser'])->name('eusahawan.user.pending'); 
             Route::get('/list-pending-user', [AdminController::class, 'listPendingUser'])->name('myeusahawan.user-pending'); 
             Route::get('/admin-action/{action}/{id}', [AdminController::class, 'AdminActionUser'])->name('myeusahawan.admin-action'); 
+            Route::get('/admin-action/institute/{action}/{id}', [AdminController::class, 'AdminActionInstitute'])->name('myeusahawan.admin-action.Institute'); 
+
 
             Route::get('/students', [AdminController::class, 'activeUsers'])->name('eusahawan.active.student');
             Route::get('/entrepreneurs', [AdminController::class, 'activeUsers'])->name('eusahawan.active.entrepreneur');
@@ -91,6 +93,8 @@ Route::middleware(['auth','auth.lock'])->group(function () {
             
             Route::get('/pending-institution', [AdminController::class, 'pendingInstitution'])->name('myeusahawan.institution.pending'); 
             Route::get('/list-pending-institution', [AdminController::class, 'listPendingInstitution'])->name('myeusahawan.institution.pending.list'); 
+            Route::get('/list-active-institution', [AdminController::class, 'listActiveInstitution'])->name('myeusahawan.institution.active.list'); 
+
 
 
 
