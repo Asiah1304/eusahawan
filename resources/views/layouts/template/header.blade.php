@@ -52,7 +52,8 @@
                 @else
                     @if( $i > 1 && (Request::segment($i-1) == 'user'))
                     <li class="breadcrumb-item active">User Details</li>
-
+                    @elseif($i > 1 && ((Request::segment($i-1) == 'view-institution') || (Request::segment($i-1) =='update-institution')))
+                    <li class="breadcrumb-item active">Insitution Details</li>
                     @else
                     <li class="breadcrumb-item active">{{ ucwords(str_replace('-', ' ', Request::segment($i))) }}</li>
                     @endif

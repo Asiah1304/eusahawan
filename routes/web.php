@@ -53,7 +53,7 @@ Route::get('/buipa/register',[RegisterController::class, 'registerAdmin'])->name
 Route::post('/signout', [LogoutController::class, 'signOut'])->name('signout');
 
 Route::get('/forgot-password', [ForgotPasswordController::class, 'forgotPassword'])->name('forgotPassword');
-Route::post('forget-password', [ForgotPasswordController::class, 'submitForgetPassword'])->name('forget.password.post'); 
+Route::post('/forgot-password', [ForgotPasswordController::class, 'submitForgetPassword'])->name('forgot.password.post'); 
 Route::get('reset-password/{token}', [ForgotPasswordController::class, 'showResetPasswordForm'])->name('reset.password.get');
 Route::post('reset-password', [ForgotPasswordController::class, 'submitResetPasswordForm'])->name('reset.password.post');
 
@@ -98,7 +98,12 @@ Route::middleware(['auth','auth.lock'])->group(function () {
         });
         Route::middleware('can:isTutor')->group(function () {
             Route::get('/register-institution', [InstitutionController::class, 'registerInstitution'])->name('myeusahawan.institution.register-institution');
-            Route::post('/register-institution', [InstitutionController::class, 'createInstitution'])->name('myeusahawan.institution.post.register-institution');;
+            Route::post('/register-institution', [InstitutionController::class, 'createInstitution'])->name('myeusahawan.institution.post.register-institution');
+            Route::get('/my-institution', [InstitutionController::class, 'myInstitution'])->name('myeusahawan.institution.my-institution');
+            Route::get('/view-institution/{id}', [InstitutionController::class, 'viewInstitution'])->name('myeusahawan.institution.view-institution');
+            Route::get('/update-institution/{id}', [InstitutionController::class, 'updateInstitution'])->name('myeusahawan.institution.update-institution');
+            Route::post('/update-institution/{id}', [InstitutionController::class, 'updateInstitution'])->name('myeusahawan.institution.update-post-institution');
+
 
         }); 
         Route::get('/institutions', [InstitutionController::class, 'index']);

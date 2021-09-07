@@ -59,35 +59,35 @@ z-index: 999999">
                                     </div>
                                 </div>
                                 <div class="form-group row">
-                                <div class="col-sm-12">
-                                    <label for="email" class="col-form-label">Email *</label>
-                                    <div class="input-group input-group-prepend">
-                                    <span class="input-group-text border-right-0 rounded-left">
-                                        <i class="fa fa-envelope text-primary"></i>
-                                    </span>
-                                        <input type="text" placeholder="Email Address"  name="email" id="email" class="form-control"/>
+                                    <div class="col-sm-12">
+                                        <label for="email" class="col-form-label">Email *</label>
+                                        <div class="input-group input-group-prepend">
+                                            <span class="input-group-text border-right-0 rounded-left">
+                                                <i class="fa fa-envelope text-primary"></i>
+                                            </span>
+                                            <input type="text" placeholder="Email Address"  name="email" id="email" class="form-control"/>
+                                        </div>
                                     </div>
-                                </div>
-                                <div class="col-sm-12">
-                                    <label for="roles" class="col-form-label">Category *</label>
-                                    <div class="input-group input-group-prepend">
-                                    <span class="input-group-text border-right-0 rounded-left">
-                                        <i class="fa fa-universal-access text-primary"></i>
-                                    </span>
-                                        <select class="form-control" id="roles" name="roles">
-                                            <option ></option>
-                                            @foreach ($roles as $role)
-                                                <option value="{{ $role->_id }}">{{ ucfirst($role->name)}}</option>
-                                            @endforeach
-                                        </select>
+                                    <div class="col-sm-12">
+                                        <label for="roles" class="col-form-label">Category *</label>
+                                        <div class="input-group input-group-prepend">
+                                            <span class="input-group-text border-right-0 rounded-left">
+                                                <i class="fa fa-universal-access text-primary"></i>
+                                            </span>
+                                            <select class="form-control" id="roles" name="roles">
+                                                <option ></option>
+                                                @foreach ($roles as $role)
+                                                    <option value="{{ $role->_id }}">{{ ucfirst($role->name)}}</option>
+                                                @endforeach
+                                            </select>
+                                        </div>
                                     </div>
-                                </div>
                                     <div class="col-sm-12">
                                         <label for="password" class="col-form-label text-sm-right">Password *</label>
                                         <div class="input-group input-group-prepend">
-                                        <span class="input-group-text border-right-0 rounded-left">
-                                            <i class="fa fa-key text-primary"></i>
-                                        </span>
+                                            <span class="input-group-text border-right-0 rounded-left">
+                                                <i class="fa fa-key text-primary"></i>
+                                            </span>
                                             <input type="password" placeholder="Password"  id="password" name="password" class="form-control"/>
                                         </div>
                                     </div>

@@ -11,6 +11,8 @@ use Illuminate\Http\Request;
 // use Illuminate\Foundation\Auth\AuthenticatesUsers;
 use App\Models\User_roles as Roles;
 use App\Models\User;
+use Helmesvs\Notify\Facades\Notify;
+
 
 
 
@@ -45,8 +47,14 @@ class LoginController extends Controller
         $request->merge(['roles_id'=>$request->roles]);
         $credentials = $request->only('nric','roles_id', 'password');
 
-        if (Auth::attempt($credentials)) return redirect('home');
-        else return redirect("login")->withSuccess('Login details are not valid');
+        if (Auth::attempt($credentials)){
+            Notify::success("Successfully login", "Success",["closeButton" => true]);
+            return redirect('home');
+        } 
+
+
+        Notify::error("Credential is invalid.", "Error",["closeButton" => true]);
+        return redirect("login");
     }
 
     public function adminLogin()
@@ -65,12 +73,14 @@ class LoginController extends Controller
         $credentials['roles_id'] = Roles::select('_id')->where('name', 'admin')->first()['id'];
        
         if (Auth::attempt($credentials)) {
+            Notify::success("Successfully login", "Success",["closeButton" => true]);
             if(!Auth::User()->registerComplete){
                 return redirect('profile');
             }
             else return redirect('home');
         }
-        else return redirect("adminLogin")->withSuccess('Login details are not valid');
+        Notify::error("Credential is invalid.", "Error",["closeButton" => true]);
+        return redirect("adminLogin");
     }
 
     
