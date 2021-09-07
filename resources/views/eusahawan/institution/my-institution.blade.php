@@ -14,103 +14,84 @@
         <div class="py-4">
             <div class="container">
                 <div class="col-md-12">
-                <form action="/mye-usahawan/register-institution" method="POST" class="institution_validator"  id="institution_validator">
+
+                @if(Auth::user()->institution || !empty($institution))
+
+                <!-- Has school registered -->
+                
+                    @if($institution->status->isApproved == 1)
                     <div class="border rounded bg-white mb-3" id="profile">
                         <div class="box-title border-bottom p-3">
-                            <h6 class="m-0">Institution Registration Form</h6>
-                            <p class="mb-0 mt-0 small">This information will be used to register your school/institution.
-                                 </p>
+                            <h6 class="m-0">My Institution</h6>
+                            @if(Auth::user()->institution)
+                            <a  class="btn btn-labeled btn-primary pull-right text-white" type="button" data-toggle="tooltip" data-placement="top" title="Certificate">Download Certificates</a> 
+                            @endif
                         </div>
                         <div class="box-body p-3">
-                            <div class="row">
-                                <!-- Input -->
-                                <div class="col-sm-12 mb-2">
-                                <div class="form-group">
-                                    <label id="name" class="form-label font-weight-bold">
-                                    Institution Name
-                                    <span class="text-danger">*</span>
-                                    </label>
-                                    <div class="form-group">
-                                        <input type="text" class="form-control" name="name" id="name" value="" >
-                                    </div>
-                                </div>
-                                </div>
-                                <!-- End Input -->
-                            </div>
-                            <div class="row">
-                                <!-- Input -->
-                                <div class="col-sm-12 mb-2">
-                                    <div class="form-group">
-                                        <label id="address" class="form-label font-weight-bold">
-                                        Address
-                                        <span class="text-danger">*</span>
-                                        </label>
-                                        <div class="form-group">
-                                            <textarea rows=5 class="form-control"  name="address" id="address" value="" >
-                                            </textarea>
-                                        </div>
-                                    </div>
-                                </div>
-                                <!-- End Input -->
-                            </div>
-                            <div class="row">
-                                       <!-- Input -->
-                                <div class="col-sm-6 mb-2">
-                                    <div class="form-group">
-                                        <label id="lblstate" class="form-label font-weight-bold">
-                                        State
-                                        <span class="text-danger">*</span>
-                                        </label>
-                                        <div class="form-group">
-                                        <select class="form-control custom-select" id="state" name="state_id" required>
-                                            <option value=""></option>
-                                            @foreach ($states as $state)
-                                                <option value="{{ $state->_id }}" >{{ ucfirst($state->name)}}</option>
-                                            @endforeach
-                                        </select>
-                                        </div>
-                                    </div>
-                                </div>
-                                <!-- End Input -->
-                                <!-- Input -->
-                                <div class="col-sm-6 mb-2">
-                                    <div class="form-group">
-                                        <label id="lblregion" class="form-label font-weight-bold">
-                                        Region
-                                        <span class="text-danger">*</span>
-                                        </label>
-                                        <div class="form-group">
-                                        <select class="form-control custom-select" id="region" name="region_id" required>
-                                                <option></option>
-                                            </select>
-                                        </div>
-                                    </div>
-                                </div>
-                                <!-- End Input -->
-                            </div>
-                            <div class="row">
-                                <!-- Input -->
-                                <div class="col-sm-6 mb-2">
-                                    <div class="form-group">
-                                        <label id="postcode" class="form-label font-weight-bold">
-                                            Postcode
-                                            <span class="text-danger">*</span>
-                                        </label>
-                                        <div class="form-group">
-                                            <input type="text" class="form-control" name="postcode" id="postcode" value="" >
-                                        </div>
-                                    </div>
-                                </div>
-                                <!-- End Input -->
-                            </div>
+                            @if(!Auth::user()->institution)
+                            <!-- If registered institution has been approved but the teacher did not registered in account setting yet. -->
+                                <p class="text-center">
+                                    Your registered institution has been <span class="badge bg-success text-white">approved</span> by administrator. 
+                                    You can view your institution 
+                                    <a  class="btn btn-labeled btn-primary " type="button" href="/mye-usahawan/view-institution/{{$institution->_id}}">here</a> 
+                                    .
+                                </p>
+                                <p class="text-center">
+                                    You dont have any institution registered yet. Please update your institution in your account setting.
+                                </p>
+                            @else
+                            List students and teachers 
+                            @endif
+                            
                         </div>
                     </div>
-                    <div class="mb-3 text-right">
-                        <button class="font-weight-bold btn btn-success rounded p-3" form="institution_validator" type="submit" value="Submit">
-                        &nbsp;&nbsp;&nbsp;&nbsp;  Submit &nbsp;&nbsp;&nbsp;&nbsp;
-                        </button>
+                    
+                    @else
+
+                    <div class="border rounded bg-white mb-3" id="profile">
+                        <div class="box-title border-bottom p-3">
+                            <h6 class="m-0">My Institution</h6>
+                        </div>
+                        <div class="box-body p-3">
+                            <p class="text-center">
+                                Your institution 
+                                @if($institution->status->isApproved == -1)
+                                has been rejected. Please 
+                                <a  class="btn btn-labeled btn-primary " type="button" data-toggle="tooltip" data-placement="top" title="Update" href="/mye-usahawan/update-institution/{{$institution->_id}}">Update</a> 
+                                
+                                your institution for further action.
+                                @else
+                                is currently in                             
+                                <a  class="btn btn-labeled btn-warning " type="button" data-toggle="tooltip" data-placement="top" title="Review" href="/mye-usahawan/view-institution/{{$institution->_id}}">Review</a> 
+                                by administrator.
+                                @endif
+                            </p> 
+                        </div>
                     </div>
-                </form>
+
+
+                    @endif
+
+                
+                
+                @else
+                <!-- Dont have school registered -->
+                <div class="border rounded bg-white mb-3" id="profile">
+                    <div class="box-title border-bottom p-3">
+                        <h6 class="m-0">My Institution</h6>
+                    </div>
+                    <div class="box-body p-3">
+                        <p class="text-center">
+                            You dont have any institution registered yet. Please update your institution in your account setting.
+                        </p>
+                        <p class="text-center">
+                            If your institution is not listed,  
+                            <a  class="btn btn-labeled btn-primary " type="button" data-toggle="tooltip" data-placement="top" title="Approve" href="/mye-usahawan/register-institution">Register</a> 
+                            here.
+                        </p> 
+                    </div>
+                </div>
+                @endif
                 </div>
             </div>
         </div>

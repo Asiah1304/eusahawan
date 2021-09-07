@@ -7,6 +7,7 @@ use  App\Models\State;
 use  App\Models\Institution;
 use  App\Models\Institution_status;
 use Illuminate\Support\Facades\Auth;
+use Helmesvs\Notify\Facades\Notify;
 
 
 
@@ -22,8 +23,47 @@ class InstitutionController extends Controller
         return view('eusahawan.institution.institution-active');
     }
 
+    public function myInstitution(){
+        $user = Auth::user()->_id;
+        return view('eusahawan.institution.my-institution')->with('institution',Institution::whereHas('status', function ($q) use ($user){
+            $q->where('created_by',$user);
+        })->first());
+    }
+
     public function registerInstitution(){
         return view('eusahawan.institution.register-institution')->with('states',State::get());
+    }
+
+    public function viewInstitution($id){
+        $institution = Institution::where('_id',$id)->first();
+
+        if(empty($institution)) abort(404);
+
+        return view('eusahawan.institution.view-institution')->with('states',State::get())->with('institution', $institution);
+    }
+
+    public function updateInstitution(Request $request, $id){
+
+        if($request->post()){
+            $validatedData =$request->validate([
+                'name' => 'required',
+                'address' => 'required',
+                'type' => 'required',
+                'state_id' => 'required',
+                'region_id' => 'required',
+                'postcode' => 'required',
+            ]);
+
+            Institution::where('_id',$id)->update($validatedData);
+            Institution_status::where('institution_id',$id)->update(['isApproved'=> 0]);
+            Notify::success("Successfully update your institution information", "Success",["closeButton" => true]);
+            return view('eusahawan.institution.view-institution')->with('states',State::get())->with('institution',Institution::where('_id',$id)->first());
+        }
+        $institution = Institution::where('_id',$id)->first();
+
+        if(empty($institution)) abort(404);
+
+        return view('eusahawan.institution.update-institution')->with('states',State::get())->with('institution', $institution);
     }
 
     public function createInstitution(Request $request){
