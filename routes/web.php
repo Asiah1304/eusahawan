@@ -114,6 +114,7 @@ Route::middleware(['auth','auth.lock'])->group(function () {
         Route::get('/system-settings', [AdminController::class, 'systemSettings'])->name('admin.settings.system'); 
         Route::post('/system-settings', [AdminController::class, 'createSystemSettings'])->name('admin.settings.system.post'); 
         Route::get('/list-system-settings/{category}', [AdminController::class, 'listSystemSettings'])->name('admin.settings.system.list'); 
+
         Route::get('/delete-system-settings/{category}/{id}', [AdminController::class, 'deleteSystemSettngs'])->name('admin.settings.system.delete'); 
 
 

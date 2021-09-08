@@ -199,7 +199,7 @@ class AdminController extends Controller
         ->escapeColumns([])
         ->addIndexColumn()
         ->addColumn('action','
-        <a  class="btn btn-labeled btn-primary" type="button" data-toggle="tooltip" data-placement="top" title="View" href="/mye-usahawan/user/{{$id}}">
+        <a  class="btn btn-labeled btn-primary" type="button" data-toggle="tooltip" data-placement="top" title="View" href="/mye-usahawan/view-institution/{{$id}}">
             <i class="fa fa-eye"></i>
         </a>')
         ->make(true);
@@ -220,7 +220,8 @@ class AdminController extends Controller
     /*******************Administrative tools  Settings */
 
     public function systemSettings(){
-        return view('admin.system_settings');
+        $states=State::get();
+        return view('admin.system_settings')->with('states',$states);
     }
 
     public function createSystemSettings(Request $request){
@@ -229,23 +230,34 @@ class AdminController extends Controller
             'name' => 'required',
         ]);
         if($request->tableName == 'State') State::create(['name' => $request->name]);
-        System_settings::create($data);
+        else if($request->tableName == 'Region'){ 
+            Region::create([
+                'state_id' => $request->state_id,
+                'name' => $request->name
+            ]);
+        }
+        else System_settings::create($data);
         return redirect('admin-tools/system-settings');
     }
 
     public function listSystemSettings($tableName){
 
        if($tableName == 'state') $data = State::get();
+       else if ($tableName =='region') {
+           $data = Region::get();
+       }
        else $data = System_settings::where('tableName',$tableName)->get();
        $datacollection = collect($data);
-       $data = $datacollection->map(function($datum) use ($datacollection){
-                    $datum=
+       $data = $datacollection->map(function($datum) use ($datacollection,$tableName){
+           
+                    $data=
                     [
                             'id' => $datum->_id,
                             'name' => ucwords($datum->name),
                             'created_at' => $datum->created_at->format('d-m-Y H:i:s'),
                      ];
-                    return $datum;
+                     if($tableName =='region') $data['state'] = $datum->state->name;
+                    return $data;
                             
         });
        return DataTables::of($data)
@@ -259,8 +271,10 @@ class AdminController extends Controller
 
     }
 
+
     public function deleteSystemSettngs($category,$id){
         if($category == 'state') State::find($id)->delete();
+        else if ($category == 'region') Region::find($id)->delete();
         else System_settings::find($id)->delete();
         return back()->with('message', "Delete Successfull");
     }

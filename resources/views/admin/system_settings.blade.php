@@ -67,7 +67,7 @@
                 <div class="card">
                     <div class="card-header">
                         <h4 class="card-title">Region
-                        <a  class="btn btn-labeled btn-success pull-right text-white" type="button"  data-placement="top" data-title="Program Category" data-category="Program Name"   data-toggle="modal" data-target="#confirm-add"  data-href="#">Add</a>  
+                        <a  class="btn btn-labeled btn-success pull-right text-white" type="button"  data-placement="top" data-title="Region" data-category="Region Name"   data-toggle="modal" data-target="#confirm-add-state"  data-href="#">Add</a>  
 
                         </h4>
                     </div>
@@ -85,7 +85,6 @@
         <div class="modal-dialog" role="document">   
         <form action="system-settings" method="POST" class="modal_form"  id="modal_form">
             @csrf
-         
             <div class="modal-content">
             
                 <div class="modal-header">
@@ -104,6 +103,42 @@
                 <div class="modal-footer">
                     <button type="button" class="btn btn-default" data-dismiss="modal">Cancel</button>
                     <button type="submit" form="modal_form" class="btn btn-success btn-ok text-white">Confirm</button>
+                </div>
+            </div>
+        </form>
+        </div>
+    </div>
+    <div class="modal fade" id="confirm-add-state" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true">
+        <div class="modal-dialog" role="document">   
+        <form action="system-settings" method="POST" class="modal_form2"  id="modal_form2">
+            @csrf
+            <div class="modal-content">
+            
+                <div class="modal-header">
+                <h4 class="modal-title" id="myModalLabel">Region</h4>
+                    <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+                </div>
+            
+                <div class="modal-body">
+                <div class="form-group">
+                        <label  data-success="right" for="defaultForm-email">State</label>
+                        <select class="form-control custom-select" id="state" name="state_id" required>
+                         <option value=""></option>
+                         @foreach ($states as $state)
+                             <option value="{{ $state->_id }}">{{ ucfirst($state->name)}}</option>
+                          @endforeach                       
+                        </select>
+                    </div>    
+                    <div class="form-group">
+                        <label  data-success="right" for="defaultForm-email">Region</label>
+                        <input type="text" name="name" class="form-control validate" required>
+                        <input type="text" name="tableName" id='InputCategory'  value='Region' class="form-control validate" hidden>
+                    </div>                   
+                </div>
+                
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-default" data-dismiss="modal">Cancel</button>
+                    <button type="submit" form="modal_form2" class="btn btn-success btn-ok text-white">Confirm</button>
                 </div>
             </div>
         </form>
@@ -183,11 +218,11 @@
                 pageLength: 3,
                 processing: true,
                 serverSide: true,
-                ajax: "{{ route('admin.settings.system.list',['Program Category']) }}",
+                ajax: "{{ route('admin.settings.system.list.region') }}",
                 columns: [
                             {data: 'DT_RowIndex', name: 'DT_RowIndex', title: "#", searchable: false, orderable: false},
-                            {data: 'name', name: 'name', title: "Name"},
-                            {data: 'created_at', name: 'created_at', title: "Created On"},
+                            {data: 'state', name: 'state', title: "State Name"},
+                            {data: 'name', name: 'region', title: "Region Name"},
                             {data: 'action', name: 'action', title: "Action"}
                         ]
                 });
