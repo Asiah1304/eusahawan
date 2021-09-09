@@ -122,9 +122,39 @@ Route::middleware(['auth','auth.lock'])->group(function () {
 
 
         });
+        Route::middleware('can:isTutor')->group(function () {
+            Route::get('/register-institution', [InstitutionController::class, 'registerInstitution'])->name('myeusahawan.institution.register-institution');
+            Route::post('/register-institution', [InstitutionController::class, 'createInstitution'])->name('myeusahawan.institution.post.register-institution');
+            Route::get('/my-institution', [InstitutionController::class, 'myInstitution'])->name('myeusahawan.institution.my-institution');
+            Route::get('/update-institution/{id}', [InstitutionController::class, 'updateInstitution'])->name('myeusahawan.institution.update-institution');
+            Route::post('/update-institution/{id}', [InstitutionController::class, 'updateInstitution'])->name('myeusahawan.institution.update-post-institution');
 
 
-    
+        }); 
+
+        Route::middleware('can:isNotUser')->group(function () {
+            Route::get('/view-institution/{id}', [InstitutionController::class, 'viewInstitution'])->name('myeusahawan.institution.view-institution');
+
+
+        }); 
+
+        Route::get('/institutions', [InstitutionController::class, 'index']);
+        Route::get('/pending-institution', function () { return view('eusahawan.institution.pending'); });
+    }); 
+
+
+        Route::get('/delete-system-settings/{category}/{id}', [AdminController::class, 'deleteSystemSettngs'])->name('admin.settings.system.delete'); 
+
+
+        Route::get('/create-admin', [AdminController::class, 'createAdmin'])->name('admin.create.admin'); 
+        Route::get('/list-admin', [AdminController::class, 'listAdmin'])->name('admin.list.admin'); 
+        Route::get('/get-list-admin', [AdminController::class, 'getlistAdmin'])->name('admin.get.list.admin'); 
+        Route::get('/admin/{id}', [AdminController::class, 'viewAdmin'])->name('admin.view.admin'); 
+        Route::get('/update-admin/{id}', [AdminController::class, 'updateAdmin'])->name('admin.update.admin'); 
+
+
+
+    });
     
 
 

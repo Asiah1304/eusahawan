@@ -183,7 +183,7 @@ class AdminController extends Controller
         $institutions= $institutecollection->map(function($institute) use ($institutecollection){
                     $data=
                     [
-                            'id' => $institute->_id,
+                            'id' => $institute->institution->_id,
                             'name' => ucwords($institute->institution->name),
                             'type' => $institute->institution->type,
                             'createdBy' => $institute->user->details->fullName,
@@ -277,5 +277,59 @@ class AdminController extends Controller
         else if ($category == 'region') Region::find($id)->delete();
         else System_settings::find($id)->delete();
         return back()->with('message', "Delete Successfull");
+    }
+
+
+    public function listAdmin(){
+        return view('admin.index');
+    }
+
+    public function getlistAdmin(){
+        $users = User::whereHas('role', function ($q){
+            $q->where('name','admin');
+        })
+        ->get();
+
+        $usercollection = collect($users);
+        $users= $usercollection->map(function($user) use ($usercollection){
+                   $data = array();
+                    $data=array_merge($data,
+                    [
+                            'id' => $user->_id,
+                            'fullName' => ucwords($user->details->fullName),
+                            'nric'=> $user->nric,
+                            'email' => $user->email
+                     ]);
+                    return $data;
+                            
+        });
+        return DataTables::of($users)
+        ->escapeColumns([])
+        ->addIndexColumn()
+        ->addColumn('action','
+        <a  class="btn btn-labeled btn-info" type="button" data-toggle="tooltip" data-placement="top" title="View" href="/admin-tools/admin/{{$id}}">
+            <i class="fa fa-edit"></i>
+        </a>')
+        ->make(true);
+    }
+
+    public function createAdmin(){
+        return view('admin.create-admin')->with('states',State::get());
+    }
+
+    public function viewAdmin($id){
+
+        $user = User::findOrFail($id);
+
+        $collection = collect($user);
+        $collection= $collection->merge(collect([
+            'role' => $user->role->name
+        ]));
+        $collection = $collection->merge(collect($user->details)->map(function($details){
+            return $details;
+        }));
+
+        return view('admin.update-admin')->with('user',$collection)
+                                        ->with('states',State::get());
     }
 }

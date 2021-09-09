@@ -144,7 +144,7 @@ if(!function_exists('renderDropdown')){
             <use xlink:href="vendors/@coreui/icons/svg/free.svg#cil-cursor"></use>
             </svg> Administrative Tools</a>
                 <ul class="c-sidebar-nav-dropdown-items">
-                    <li class="c-sidebar-nav-item"><a class="c-sidebar-nav-link" href="buttons/buttons.html">
+                    <li class="c-sidebar-nav-item"><a class="c-sidebar-nav-link" href="/admin-tools/list-admin">
                         <span class="c-sidebar-nav-icon"></span> Admin Users</a>
                     </li>
                     <li class="c-sidebar-nav-item"><a class="c-sidebar-nav-link"  href="/admin-tools/system-settings">
