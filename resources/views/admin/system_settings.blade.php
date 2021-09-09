@@ -218,7 +218,7 @@
                 pageLength: 3,
                 processing: true,
                 serverSide: true,
-                ajax: "{{ route('admin.settings.system.list.region') }}",
+                ajax: "{{ route('admin.settings.system.list',['region']) }}",
                 columns: [
                             {data: 'DT_RowIndex', name: 'DT_RowIndex', title: "#", searchable: false, orderable: false},
                             {data: 'state', name: 'state', title: "State Name"},

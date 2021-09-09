@@ -9,19 +9,17 @@
 
 @section('content')
 
-
 <div class="container-fluid">
             <div class="fade-in">
                <div class="py-4">
-                  <div class="container">
                   <form action="/test/{{Auth::user()->_id}}" method="POST" class="account_setting_validator"  id="account_setting_validator" enctype="multipart/form-data">
 
                      <div class="row">
                         <!-- Main Content -->
-                        <aside class="col-md-3">
+                        <aside class="col-md-2">
                            <div class="mb-3 border rounded bg-white profile-box text-center w-10">
                               <div class="p-3 d-flex align-items-center">
-                                 <img src="{{asset('storage/'. Auth::user()->details->profileImg)}}" id='profileimg' class="img-fluid rounded-circle" width="500" height="500">
+                                 <img src="{{asset('storage/'. $user->get('profileImg'))}}" id='profileimg' class="img-fluid rounded-circle" width="500" height="500">
                               </div>
                            </div>
                            <div class="form-group">
@@ -30,284 +28,289 @@
                                     <label class="form-file-label" for="profilefile01" aria-describedby="inputGroupFileAddon02">
                               </div>
                            </div>  
-                           
-                           <div class="border rounded bg-white mb-3">
-                              <div class="box-title border-bottom p-3">
-                                 <h6 class="m-0">Education</h6>
-                              </div>
-                              <div class="box-body p-3">
-                                 <div class="col">
-                                    <div class="form-group">
-                                       <label id="name" class="form-label">
-                                       Highest Education Level
-                                       </label>
-                                       <div class="form-group">
-                                          <input type="text" class="form-control" name="title" id="title" value="" placeholder="Ex. Software Developer" >
-                                       </div>
-                                    </div>
-                                 </div>
-                                 <div class="col">
-                                    <div class="form-group">
-                                       <label id="name" class="form-label">
-                                       Institution
-                                       </label>
-                                       <div class="form-group">
-                                          <input type="text" class="form-control" name="title" id="title" value="" placeholder="Ex. Software Developer" >
-                                       </div>
-                                    </div>
-                                 </div>
-                              </div>
-                           </div>
-                           
-                           <div class="border rounded bg-white mb-3">
-                              <div class="box-title border-bottom p-3">
-                                 <h6 class="m-0">Experience</h6>
-                              </div>
-                              <div class="box-body p-3">
-                                 
-                                 <div class="col">
-                                    <div class="form-group">
-                                       <label id="name" class="form-label">
-                                       Title
-                                       </label>
-                                       <div class="form-group">
-                                          <input type="text" class="form-control" name="title" id="title" value="" placeholder="Ex. Software Developer" >
-                                       </div>
-                                    </div>
-                                 </div>
-                                 <div class="col">
-                                    <div class="form-group">
-                                       <label id="name" class="form-label">
-                                       Expertise
-                                       </label>
-                                       <div class="form-group">
-                                          <input type="text" class="form-control" name="expertise" id="expertise" value="" placeholder="Ex. Manager" >
-                                       </div>
-                                    </div>
-                                 </div>
-                                 <div class="col">
-                                    <div class="form-group">
-                                       <label id="name" class="form-label">
-                                       Start Year
-                                       </label>
-                                       <div class="form-group">
-                                          <input type="text" class="form-control" name="expertise" id="expertise" value="" placeholder="2020" >
-                                       </div>
-                                    </div>
-                                 </div>
-                                 <div class="col">
-                                    <div class="form-group">
-                                       <label id="name" class="form-label">
-                                       End Year
-                                       </label>
-                                       <div class="form-group">
-                                          <input type="text" class="form-control" name="expertise" id="expertise" value="" placeholder="2021" >
-                                       </div>
-                                    </div>
-                                 </div>
-                                 <div class="col">
-                                    <div class="form-group">
-                                       <label id="name" class="form-label">
-                                       Industry
-                                       </label>
-                                       <div class="form-group">
-                                          <input type="text" class="form-control" name="industry" id="industry" value="" placeholder="Ex. Computer Science" >
-                                       </div>
-                                    </div>
-                                 </div>
-                              </div>
-                           </div>
-                        </aside>
+                      
 
-                        <main class="col-md-8">
-                           <div class="border rounded bg-white mb-3">
-                              <div class="box-title border-bottom p-3">
-                                 <h6 class="m-0">User Profile</h6>
-                                 <p class="mb-0 mt-0 small">This information will be used to contact you.
-                                 </p>
-                              </div>
-                              <div class="box-body p-3">
-                                 @csrf
-                                 <div class="row">
-                                    <!-- Input -->
-                                    <div class="col-sm-6 mb-2">
-                                       <div class="form-group">
-                                          <label id="name" class="form-label font-weight-bold">
-                                          Full Name
-                                          <span class="text-danger">*</span>
-                                          </label>
-                                          <div class="form-group">
-                                                @if(Auth::user()->isApproved && Auth::user()->registerComplete)
-                                             <input type="text" class="form-control" name="fullName" id="fullName" value="{{Auth::user()->details->fullName}}" placeholder="Full Name" readonly>
-                                             @else
-                                             <input type="text" class="form-control" name="fullName" id="fullName" value="{{Auth::user()->details->fullName}}" placeholder="Full Name" >
-                                             @endif
-                                             <small class="form-text text-muted">Full Name same in the IC</small>
-                                          </div>
-                                       </div>
-                                    </div>
-                                    <!-- End Input -->
-                                    <!-- Input -->
-                                    <div class="col-sm-6 mb-2">
-                                       <div class="form-group">
-                                          <label id="nric" class="form-label font-weight-bold">
-                                          NRIC
-                                          <span class="text-danger">*</span>
-                                          </label>
-                                          <div class="form-group">
-                                             <input type="text" class="form-control nric" name="nric" id="nric" value="{{substr(Auth::user()->nric,0,6)}}-{{substr(Auth::user()->nric,6,2)}}-{{substr(Auth::user()->nric,8,4) }}" readonly>
-                                          </div>
-                                       </div>
-                                    </div>                                          
-                                 <!-- End Input -->
+                        </aside>
+                        <main class="col-md-10">
+                           <div class=" row">
+                              <div class="border rounded bg-white col-sm-8">
+                                 <div class="box-title border-bottom p-3">
+                                    <h6 class="m-0">User Profile</h6>
+                                    <p class="mb-0 mt-0 small">This information will be used to contact you.
+                                    </p>
                                  </div>
-                                    
-                                 <div class="row">
-                                    <!-- Input -->
-                                    <div class="col-md-6 mb-3 mb-sm-6">
+                                 <div class="box-body p-3">
+                                    @csrf
+                                    <div class="row">
+                                       <!-- Input -->
+                                       <div class="col-sm-6 mb-2">
                                           <div class="form-group">
-                                             <label id="nameLabel" class="form-label font-weight-bold">
-                                             Category
+                                             <label id="name" class="form-label font-weight-bold">
+                                             Full Name
                                              <span class="text-danger">*</span>
                                              </label>
                                              <div class="form-group">
-                                                <input type="text" class="form-control" name="name" value="{{Auth::user()->role->name}}" readonly>
+                                                   <input type="text" class="form-control" name="fullName" id="fullName" value="{{$user->get('fullName')}}" placeholder="Full Name" {{Auth::user()->isApproved && Auth::user()->registerComplete ? 'readonly' : 'required'}}>            
+                                                <small class="form-text text-muted">Full Name same in the IC</small>
                                              </div>
                                           </div>
-                                    </div>
-                                    <!-- End Input -->
-                                    
-                                    <div class="col-sm-6 mb-2">
-                                       <div class="form-group">
-                                             <label id="bod" class="form-label font-weight-bold">
-                                             Date of Birth
-                                             <span class="text-danger">*</span>
-                                             </label>
-                                             <div class="form-group">
-                                                <input type="text" class="form-control" name="dateofbirth" id="dob" readonly>
-                                             </div>
-                                          </div>
-                           
                                        </div>
+                                       <!-- End Input -->
+                                       <!-- Input -->
+                                       <div class="col-sm-6 mb-2">
+                                          <div class="form-group">
+                                             <label id="nric" class="form-label font-weight-bold">
+                                             NRIC
+                                             <span class="text-danger">*</span>
+                                             </label>
+                                             <div class="form-group">
+                                                <input type="text" class="form-control nric"  value="{{substr(Auth::user()->nric,0,6)}}-{{substr(Auth::user()->nric,6,2)}}-{{substr(Auth::user()->nric,8,4) }}" readonly>
+                                             </div>
+                                          </div>
+                                       </div>                                          
+                                    <!-- End Input -->
+                                    </div>
                                        
-                                    <!-- End Input -->
-                                 </div>
-                                 <div class="row">
-                                    <!-- Input -->
-                                    <div class="col-sm-6 mb-2">
-                                       <div class="form-group">
-                                             <label id="email" class="form-label font-weight-bold">
-                                             Email address
+                                    <div class="row">
+                                       <!-- Input -->
+                                       <div class="col-md-6 mb-3 mb-sm-6">
+                                             <div class="form-group">
+                                                <label id="nameLabel" class="form-label font-weight-bold">
+                                                Category
+                                                <span class="text-danger">*</span>
+                                                </label>
+                                                <div class="form-group">
+                                                   <input type="text" class="form-control" name="name" value="{{Auth::user()->role->name}}" readonly>
+                                                </div>
+                                             </div>
+                                       </div>
+                                       <!-- End Input -->
+                                       
+                                       <div class="col-sm-6 mb-2">
+                                          <div class="form-group">
+                                                <label id="bod" class="form-label font-weight-bold">
+                                                Date of Birth
+                                                <span class="text-danger">*</span>
+                                                </label>
+                                                <div class="form-group">
+                                                   <input type="text" class="form-control" name="dateofbirth" id="dob" value="{{$user->get('birthofdate')}}" readonly>
+                                                </div>
+                                             </div>
+                              
+                                          </div>
+                                           <!-- End Input -->
+                                       </div>
+                                    <div class="row">
+                                       <!-- Input -->
+                                       <div class="col-sm-6 mb-2">
+                                          <div class="form-group">
+                                                <label id="email" class="form-label font-weight-bold">
+                                                Email address
+                                                <span class="text-danger">*</span>
+                                                </label>
+                                                <div class="form-group">
+                                                   <input type="email" class="form-control" name="email" id="email" value="{{Auth::user()->email}}" placeholder="Email">
+                                                </div>
+                                             </div>
+                                       </div>
+                                       <!-- End Input -->
+                                       <!-- Input -->
+                                       <div class="col-sm-6 mb-2">
+                                          <div class="form-group">
+                                             <label id="phoneNumber" class="form-label font-weight-bold">
+                                             Phone Number
                                              <span class="text-danger">*</span>
                                              </label>
                                              <div class="form-group">
-                                                <input type="email" class="form-control" name="email" id="email" value="{{Auth::user()->email}}" placeholder="Email">
+                                                <input type="text" class="form-control" type="tel" name="phoneNumber" id="phoneNumber" value="{{$user->get('phoneNumber')}}" >
                                              </div>
                                           </div>
-                                    </div>
-                                    <!-- End Input -->
-                                    <!-- Input -->
-                                    <div class="col-sm-6 mb-2">
-                                       <div class="form-group">
-                                          <label id="phoneNumber" class="form-label font-weight-bold">
-                                          Phone Number
-                                          <span class="text-danger">*</span>
-                                          </label>
-                                          <div class="form-group">
-                                             <input type="text" class="form-control" type="tel" name="phoneNumber" id="phoneNumber" value="{{Auth::user()->details->phoneNumber}}" >
-                                          </div>
                                        </div>
+                                       <!-- End Input -->
+                                    
                                     </div>
-                                    <!-- End Input -->
-                                 
-                                 </div>
-                                 <div class="row">
-                                    <!-- Input -->
-                                    <div class="col-sm-12 mb-2">
-                                       <div class="form-group">
-                                          <label id="address" class="form-label font-weight-bold">
-                                          Address
-                                          <span class="text-danger">*</span>
-                                          </label>
+                                    <div class="row">
+                                       <!-- Input -->
+                                       <div class="col-sm-12 mb-2">
                                           <div class="form-group">
-                                             <textarea class="form-control" rows=5  name="address" value="{{Auth::user()->details->address}}" required>{{Auth::user()->details->address}}</textarea>
+                                             <label id="address" class="form-label font-weight-bold">
+                                             Address
+                                             <span class="text-danger">*</span>
+                                             </label>
+                                             <div class="form-group">
+                                                <textarea class="form-control" rows=5  name="address" value="{{$user->get('address')}}" required>{{$user->get('address')}}</textarea>
+                                             </div>
                                           </div>
+                                          
                                        </div>
-                                       
+                                       <!-- End Input -->
+                                    
                                     </div>
-                                    <!-- End Input -->
-                                 
-                                 </div>
-                                 <div class="row">
-                                    <!-- Input -->
-                                    <div class="col-sm-6 mb-2">
-                                    <div class="form-group">
-                                          <label id="lblstate" class="form-label font-weight-bold">
-                                          State
-                                          <span class="text-danger">*</span>
-                                          </label>
-                                          <div class="form-group">
-                                             <select class="form-control custom-select" id="state" name="state_id" required>
-                                                <option value=""></option>
-                                                @foreach ($states as $state)
-                                                   <option value="{{ $state->_id }}" {{($state->_id == Auth::user()->details->state_id ? 'selected' :'' )}}>{{ ucfirst($state->name)}}</option>
-                                                @endforeach
-                                             </select>
-                                          </div>
-                                       </div>
-                                    </div>
-                                    <!-- End Input -->
-                                    <!-- Input -->
-                                    <div class="col-sm-6 mb-2">
+                                    <div class="row">
+                                       <!-- Input -->
+                                       <div class="col-sm-6 mb-2">
                                        <div class="form-group">
-                                          <label id="lblregion" class="form-label font-weight-bold">
-                                          Region
-                                          <span class="text-danger">*</span>
-                                          </label>
-                                          <div class="form-group">
-                                             <select class="form-control custom-select" id="region" name="region_id" required>
-                                                   <option></option>
+                                             <label id="lblstate" class="form-label font-weight-bold">
+                                             State
+                                             <span class="text-danger">*</span>
+                                             </label>
+                                             <div class="form-group">
+                                                <select class="form-control custom-select" id="state" name="state_id" required>
+                                                   <option value=""></option>
+                                                   @foreach ($states as $state)
+                                                      <option value="{{ $state->_id }}" {{($state->_id == $user->get('state_id') ? 'selected' :'' )}}>{{ ucfirst($state->name)}}</option>
+                                                   @endforeach
                                                 </select>
-                                          </div>
-                                       </div>
-                                    </div>
-                                    <!-- End Input -->
-                                 </div>
-                                 <div class="row">
-                                    <!-- Input -->
-                                    <div class="col-sm-6 mb-2">
-                                       <div class="form-group">
-                                          <label id="postcode" class="form-label font-weight-bold">
-                                          Postcode
-                                          <span class="text-danger">*</span>
-                                          </label>
-                                          <div class="form-group">
-                                             <input type="text" class="form-control" name="postcode" id="postcode" value="{{Auth::user()->details->postcode}}" >
-                                          </div>
-                                       </div>
-                                    </div>
-                                    <!-- End Input -->
-                                    <!-- Input -->
-                                    <div class="col-md-6 mb-3 mb-sm-6">
-                                       <div class="form-group">
-                                       <label id="uploadNRIC" class="form-label font-weight-bold">
-                                          Uploaded NRIC
-                                          <span class="text-danger">*</span>
-                                          </label>
-                                          <div class="form-group input-group mb-3">
-                                             <div class="form-file">
-                                                {{Auth::user()->nricFile->name}}
-                                                <!-- <input type="file" class="form-control-file" id="uploadNRIC" name="uploadNRIC" (count()>0) ? '' : 'required'> -->
-                                                <a href="/download/filename.ext">{{Auth::user()->nricFile->name}}</a>
                                              </div>
                                           </div>
                                        </div>
+                                       <!-- End Input -->
+                                       <!-- Input -->
+                                       <div class="col-sm-6 mb-2">
+                                          <div class="form-group">
+                                             <label id="lblregion" class="form-label font-weight-bold">
+                                             Region
+                                             <span class="text-danger">*</span>
+                                             </label>
+                                             <div class="form-group">
+                                                <select class="form-control custom-select" id="region" name="region_id" required>
+                                                      <option></option>
+                                                   </select>
+                                             </div>
+                                          </div>
+                                       </div>
+                                       <!-- End Input -->
                                     </div>
-                                    <!-- End Input -->
+                                    <div class="row">
+                                       <!-- Input -->
+                                       <div class="col-sm-6 mb-2">
+                                          <div class="form-group">
+                                             <label id="postcode" class="form-label font-weight-bold">
+                                             Postcode
+                                             <span class="text-danger">*</span>
+                                             </label>
+                                             <div class="form-group">
+                                                <input type="text" class="form-control" name="postcode" id="postcode" value="{{$user->get('postcode')}}" >
+                                             </div>
+                                          </div>
+                                       </div>
+                                       <!-- End Input -->
+                                       <!-- Input -->
+                                       <div class="col-md-6 mb-3 mb-sm-6">
+                                          <div class="form-group">
+                                          <label id="uploadNRIC" class="form-label font-weight-bold">
+                                             Uploaded NRIC
+                                             <span class="text-danger">*</span>
+                                             </label>
+                                             <div class="form-group input-group mb-3">
+                                                <div class="form-file">
+                                                <input type="file" class="form-control-file" id="uploadNRIC" name="uploadNRIC" {{(count($nric_file)>0) ? '' : 'required'}}>    
+                                                <a href="/download/filename.ext">{{$nric_file->get('name')}}</a>
+                                                </div>
+                                             </div>
+                                          </div>
+                                       </div>
+                                       <!-- End Input -->
+                                    </div>
                                  </div>
                               </div>
+                              @if(url()->current() == Route('account-setting'))
+                              <div class=" rounded  col-sm-4">
+                             
+                              <div class="border rounded bg-white mb-3 mt-0">
+                                 <div class="box-title border-bottom p-3">
+                                    <h6 class="m-0">Education</h6>
+                                 </div>
+                                 <div class="box-body p-3">
+                                   
+                                    <div class="col">
+                                       <div class="form-group">
+                                          <label id="name" class="form-label">
+                                          Institution Name
+                                          </label>
+                                          <div class="form-group">
+                                             <input type="text" class="form-control" name="institution" id="institution" value="" placeholder="Ex. Software Developer" >
+                                          </div>
+                                       </div>
+                                    </div>
+                                 </div>
+                              </div>
+                              
+                              <div class="border rounded bg-white mb-3">
+                                 <div class="box-title border-bottom p-3">
+                                    <h6 class="m-0">Experience</h6>
+                                 </div>
+                                 <div class="box-body p-3">
+                                 <div class="col">
+                                       <div class="form-group">
+                                          <label id="name" class="form-label">
+                                          Highest Education Level
+                                          </label>
+                                          <div class="form-group">
+                                             <input type="text" class="form-control" name="eduLevel" id="eduLevel" value="{{$user->get('eduLevel')}}" placeholder="Ex. Software Developer" >
+                                          </div>
+                                       </div>
+                                    </div>
+                                    <div class="col">
+                                       <div class="form-group">
+                                          <label id="name" class="form-label">
+                                          Occupation
+                                          </label>
+                                          <div class="form-group">
+                                             <input type="text" class="form-control" name="occupation" id="occupation" value="" placeholder="Ex. Software Developer" >
+                                          </div>
+                                       </div>
+                                    </div>
+                                    <div class="col">
+                                       <div class="form-group">
+                                          <label id="name" class="form-label">
+                                          Postion
+                                          </label>
+                                          <div class="form-group">
+                                             <input type="text" class="form-control" name="position" id="position" value="{{$user->get('position')}}" placeholder="Ex. Software Developer" >
+                                          </div>
+                                       </div>
+                                    </div>
+                                    <div class="col">
+                                       <div class="form-group">
+                                          <label id="name" class="form-label">
+                                          Expertise
+                                          </label>
+                                          <div class="form-group">
+                                             <input type="text" class="form-control" name="expertise" id="expertise" value="{{$user->get('expertise')}}" placeholder="Ex. Manager" >
+                                          </div>
+                                       </div>
+                                    </div>
+                                    <div class="col">
+                                       <div class="form-group">
+                                          <label id="name" class="form-label">
+                                          Start Year
+                                          </label>
+                                          <div class="form-group">
+                                             <input type="text" class="form-control" name="start_year" id="start_year" value="{{$user->get('start_year')}}" placeholder="2020" >
+                                          </div>
+                                       </div>
+                                    </div>
+                                    <div class="col">
+                                       <div class="form-group">
+                                          <label id="name" class="form-label">
+                                          End Year
+                                          </label>
+                                          <div class="form-group">
+                                             <input type="text" class="form-control" name="end_year" id="end_year" value="{{$user->get('end_year')}}" placeholder="2021" >
+                                          </div>
+                                       </div>
+                                    </div>
+                                   
+                                 </div>
+                              </div>
+                          
+                              </div>
+                              @endif
+
+                           
                            </div>
-                           <div class="mb-3 text-right">
+                           <div class="mb-3 mt-3 text-right col-md-8 ml-3">
                               <button class="font-weight-bold btn btn-success rounded p-3" form="account_setting_validator" type="submit" value="Submit">
                               &nbsp;&nbsp;&nbsp;&nbsp;  Submit &nbsp;&nbsp;&nbsp;&nbsp;
 
@@ -315,10 +318,12 @@
                            </div>
 
                         </main>
+                       
+                        
                      </div>
                   </form>
                   
-                  </div>
+                  
                </div>
       </div>
 </div>
@@ -349,7 +354,7 @@
                   for (var index in data) {
                      $option = $("<option value='" + data[index]._id + "'>" + data[index].name + '</option>'); 
                      $select.append($option);
-                     if(data[index]._id == '{{Auth::user()->details->region_id}}')
+                     if(data[index]._id == '{{$user->get("region_id")}}')
                      $('option[value='+data[index]._id+']').attr('selected','selected');
                   }
                });

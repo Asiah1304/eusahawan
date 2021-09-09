@@ -8,6 +8,8 @@ use Jenssegers\Mongodb\Eloquent\Model;
 use Jenssegers\Mongodb\Auth\User as Authenticatable;
 use App\Models\User_roles as Roles;
 use App\Models\User_details as Details;
+use App\Models\User_occupation;
+
 use App\Models\Institution;
 use App\Models\Company;
 use App\Models\Document_upload;
@@ -69,6 +71,10 @@ class User extends Authenticatable
 
     public function details(){
         return $this->hasOne(Details::class,'user_id','_id');
+    }
+
+    public function occupation(){
+        return $this->hasOne(User_occupation::class,'user_id','_id');
     }
 
     public function institution(){

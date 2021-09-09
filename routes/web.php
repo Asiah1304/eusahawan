@@ -57,7 +57,6 @@ Route::post('/forgot-password', [ForgotPasswordController::class, 'submitForgetP
 Route::get('reset-password/{token}', [ForgotPasswordController::class, 'showResetPasswordForm'])->name('reset.password.get');
 Route::post('reset-password', [ForgotPasswordController::class, 'submitResetPasswordForm'])->name('reset.password.post');
 
-Route::get('/account-setting', [UserController::class, 'accountSetting'])->name('account-setting.get');
 
 
 
@@ -65,62 +64,67 @@ Route::get('/account-setting', [UserController::class, 'accountSetting'])->name(
 
 Route::middleware(['auth','auth.lock'])->group(function () {
 
-    Route::get('/home', [UserController::class, 'index'])->name('home'); 
     Route::get('/user-profile', [UserController::class, 'profile'])->name('profile'); 
-    Route::get('/lock-screen', [LockController::class, 'locked'])->withoutMiddleware('auth.lock')->name('login.locked');
-    Route::post('login/locked', [LockController::class, 'unlock'])->withoutMiddleware('auth.lock')->name('login.unlock');
-    Route::post('/test/{id}', [UserController::class, 'updateProfile'])->name('update.profile'); 
-    Route::get('/get-region', [UserController::class, 'getRegion']);
-
     Route::get('/account-pending', function () { return view('user.accountPending');})->name('account-pending');
 
-    Route::prefix('/mye-usahawan')->group(function () {     
-        Route::middleware('can:isAdmin')->group(function () {
-            Route::get('/pending-user', [AdminController::class, 'pendingUser'])->name('eusahawan.user.pending'); 
-            Route::get('/list-pending-user', [AdminController::class, 'listPendingUser'])->name('myeusahawan.user-pending'); 
-            Route::get('/admin-action/{action}/{id}', [AdminController::class, 'AdminActionUser'])->name('myeusahawan.admin-action'); 
-            Route::get('/admin-action/institute/{action}/{id}', [AdminController::class, 'AdminActionInstitute'])->name('myeusahawan.admin-action.Institute'); 
+        Route::get('/home', [UserController::class, 'index'])->name('home'); 
+        Route::get('/account-setting', [UserController::class, 'profile'])->name('account-setting');
+        Route::get('/lock-screen', [LockController::class, 'locked'])->withoutMiddleware('auth.lock')->name('login.locked');
+        Route::post('login/locked', [LockController::class, 'unlock'])->withoutMiddleware('auth.lock')->name('login.unlock');
+        Route::post('/test/{id}', [UserController::class, 'updateProfile'])->name('update.profile'); 
+        Route::get('/get-region', [UserController::class, 'getRegion']);
 
 
-            Route::get('/students', [AdminController::class, 'activeUsers'])->name('eusahawan.active.student');
-            Route::get('/entrepreneurs', [AdminController::class, 'activeUsers'])->name('eusahawan.active.entrepreneur');
-            Route::get('/instructors', [AdminController::class, 'activeUsers'])->name('eusahawan.active.instructor'); 
-            Route::get('/secretariats', [AdminController::class, 'activeUsers'])->name('eusahawan.active.secretariat'); 
-            Route::get('/teachers', [AdminController::class, 'activeUsers'])->name('eusahawan.active.teacher'); 
+        Route::prefix('/mye-usahawan')->group(function () {     
+            Route::middleware('can:isAdmin')->group(function () {
+                Route::get('/pending-user', [AdminController::class, 'pendingUser'])->name('eusahawan.user.pending'); 
+                Route::get('/list-pending-user', [AdminController::class, 'listPendingUser'])->name('myeusahawan.user-pending'); 
+                Route::get('/admin-action/{action}/{id}', [AdminController::class, 'AdminActionUser'])->name('myeusahawan.admin-action'); 
+                Route::get('/admin-action/institute/{action}/{id}', [AdminController::class, 'AdminActionInstitute'])->name('myeusahawan.admin-action.Institute'); 
 
-            Route::get('/list-active-user/{category}', [AdminController::class, 'listUsers'])->name('myeusahawan.user.list-users');
-            Route::get('/user/{id}', [UserController::class, 'userDetail'])->name('view.user.detail'); 
 
-            
-            Route::get('/pending-institution', [AdminController::class, 'pendingInstitution'])->name('myeusahawan.institution.pending'); 
-            Route::get('/list-pending-institution', [AdminController::class, 'listPendingInstitution'])->name('myeusahawan.institution.pending.list'); 
-            Route::get('/list-active-institution', [AdminController::class, 'listActiveInstitution'])->name('myeusahawan.institution.active.list'); 
+                Route::get('/students', [AdminController::class, 'activeUsers'])->name('eusahawan.active.student');
+                Route::get('/entrepreneurs', [AdminController::class, 'activeUsers'])->name('eusahawan.active.entrepreneur');
+                Route::get('/instructors', [AdminController::class, 'activeUsers'])->name('eusahawan.active.instructor'); 
+                Route::get('/secretariats', [AdminController::class, 'activeUsers'])->name('eusahawan.active.secretariat'); 
+                Route::get('/teachers', [AdminController::class, 'activeUsers'])->name('eusahawan.active.teacher'); 
+
+                Route::get('/list-active-user/{category}', [AdminController::class, 'listUsers'])->name('myeusahawan.user.list-users');
+                Route::get('/user/{id}', [UserController::class, 'userDetail'])->name('view.user.detail'); 
+
+                
+                Route::get('/pending-institution', [AdminController::class, 'pendingInstitution'])->name('myeusahawan.institution.pending'); 
+                Route::get('/list-pending-institution', [AdminController::class, 'listPendingInstitution'])->name('myeusahawan.institution.pending.list'); 
+                Route::get('/list-active-institution', [AdminController::class, 'listActiveInstitution'])->name('myeusahawan.institution.active.list'); 
+
+            });
+            Route::middleware('can:isTutor')->group(function () {
+                Route::get('/register-institution', [InstitutionController::class, 'registerInstitution'])->name('myeusahawan.institution.register-institution');
+                Route::post('/register-institution', [InstitutionController::class, 'createInstitution'])->name('myeusahawan.institution.post.register-institution');
+                Route::get('/my-institution', [InstitutionController::class, 'myInstitution'])->name('myeusahawan.institution.my-institution');
+                Route::get('/view-institution/{id}', [InstitutionController::class, 'viewInstitution'])->name('myeusahawan.institution.view-institution');
+                Route::get('/update-institution/{id}', [InstitutionController::class, 'updateInstitution'])->name('myeusahawan.institution.update-institution');
+                Route::post('/update-institution/{id}', [InstitutionController::class, 'updateInstitution'])->name('myeusahawan.institution.update-post-institution');
+
+
+            }); 
+            Route::get('/institutions', [InstitutionController::class, 'index']);
+            Route::get('/pending-institution', function () { return view('eusahawan.institution.pending'); });
+        }); 
+
+        Route::prefix('/admin-tools')->middleware('can:isAdmin')->group(function () {   
+            Route::get('/system-settings', [AdminController::class, 'systemSettings'])->name('admin.settings.system'); 
+            Route::post('/system-settings', [AdminController::class, 'createSystemSettings'])->name('admin.settings.system.post'); 
+            Route::get('/list-system-settings/{category}', [AdminController::class, 'listSystemSettings'])->name('admin.settings.system.list'); 
+
+            Route::get('/delete-system-settings/{category}/{id}', [AdminController::class, 'deleteSystemSettngs'])->name('admin.settings.system.delete'); 
+
+
 
         });
-        Route::middleware('can:isTutor')->group(function () {
-            Route::get('/register-institution', [InstitutionController::class, 'registerInstitution'])->name('myeusahawan.institution.register-institution');
-            Route::post('/register-institution', [InstitutionController::class, 'createInstitution'])->name('myeusahawan.institution.post.register-institution');
-            Route::get('/my-institution', [InstitutionController::class, 'myInstitution'])->name('myeusahawan.institution.my-institution');
-            Route::get('/view-institution/{id}', [InstitutionController::class, 'viewInstitution'])->name('myeusahawan.institution.view-institution');
-            Route::get('/update-institution/{id}', [InstitutionController::class, 'updateInstitution'])->name('myeusahawan.institution.update-institution');
-            Route::post('/update-institution/{id}', [InstitutionController::class, 'updateInstitution'])->name('myeusahawan.institution.update-post-institution');
 
 
-        }); 
-        Route::get('/institutions', [InstitutionController::class, 'index']);
-        Route::get('/pending-institution', function () { return view('eusahawan.institution.pending'); });
-    }); 
-
-    Route::prefix('/admin-tools')->middleware('can:isAdmin')->group(function () {   
-        Route::get('/system-settings', [AdminController::class, 'systemSettings'])->name('admin.settings.system'); 
-        Route::post('/system-settings', [AdminController::class, 'createSystemSettings'])->name('admin.settings.system.post'); 
-        Route::get('/list-system-settings/{category}', [AdminController::class, 'listSystemSettings'])->name('admin.settings.system.list'); 
-
-        Route::get('/delete-system-settings/{category}/{id}', [AdminController::class, 'deleteSystemSettngs'])->name('admin.settings.system.delete'); 
-
-
-
-    });
+    
     
 
 

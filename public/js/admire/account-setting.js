@@ -39,7 +39,7 @@ $(document).ready(function() {
     DobAutoFill();
     $('.account_setting_validator').bootstrapValidator({
         fields: {
-            name : {
+            fullName : {
                 validators: {
                     notEmpty: {
                         message: 'The name is required'

@@ -157,7 +157,7 @@ if(!function_exists('renderDropdown')){
                 </ul>
             </li>
             @endcan
-            <li class="c-sidebar-nav-item"><a class="c-sidebar-nav-link" href="/">
+            <li class="c-sidebar-nav-item"><a class="c-sidebar-nav-link" href="{{Route('account-setting')}}">
                 <svg class="c-sidebar-nav-icon">
                 <use xlink:href="/assets/icons/coreui/fly.svg"></use>
                 </svg> Account Setting</a>

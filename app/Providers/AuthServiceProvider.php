@@ -38,6 +38,8 @@ class AuthServiceProvider extends ServiceProvider
             return in_array($user->role->name, array('instructor','teacher','secretariat'),true);
         
         });
+
+        
         //
     }
 }
