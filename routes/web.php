@@ -57,6 +57,7 @@ Route::post('/forgot-password', [ForgotPasswordController::class, 'submitForgetP
 Route::get('reset-password/{token}', [ForgotPasswordController::class, 'showResetPasswordForm'])->name('reset.password.get');
 Route::post('reset-password', [ForgotPasswordController::class, 'submitResetPasswordForm'])->name('reset.password.post');
 
+Route::get('/account-setting', [UserController::class, 'accountSetting'])->name('account-setting.get');
 
 
 

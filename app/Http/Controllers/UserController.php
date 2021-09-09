@@ -105,8 +105,6 @@ class UserController extends Controller
     }
 
 
-   
-
     public function updateStatus($user_id){
         //where user is been rejected for approval
         User::where('_id',$user_id)->where('isApproved',1)->where('registerComplete',0)->update(['isApproved' => 0]);
@@ -115,6 +113,12 @@ class UserController extends Controller
         User::where('_id',$user_id)->update(['registerComplete'=>1]);
         return true;
        
+    }
+
+    public function accountSetting(Request $request){
+
+        return view('user.userProfile')->with('states',State::get());
+
     }
    
 }

@@ -10,6 +10,7 @@ use App\Models\User_roles as Roles;
 use App\Models\User_details as Details;
 use App\Models\Institution;
 use App\Models\Company;
+use App\Models\Document_upload;
 
 
 
@@ -85,6 +86,10 @@ class User extends Authenticatable
         Details::where('user_id',$id)->delete();
         return true;
 
+    }
+
+    public function nricFile(){
+        return $this->hasOne(Document_upload::class, 'refer_id', '_id');
     }
    
 }
