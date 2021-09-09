@@ -6,6 +6,8 @@ use Illuminate\Http\Request;
 use Yajra\DataTables\Facades\DataTables;
 use Illuminate\Support\Facades\Auth;
 use  App\Models\User;
+use  App\Models\State;
+use  App\Models\Region;
 use  App\Models\User_roles as Roles;
 use  App\Models\Institution_status;
 use  App\Models\System_settings;
@@ -192,6 +194,15 @@ class AdminController extends Controller
                     return $data;
                             
         });
+
+        return DataTables::of($institutions)
+        ->escapeColumns([])
+        ->addIndexColumn()
+        ->addColumn('action','
+        <a  class="btn btn-labeled btn-primary" type="button" data-toggle="tooltip" data-placement="top" title="View" href="/mye-usahawan/view-institution/{{$id}}">
+            <i class="fa fa-eye"></i>
+        </a>')
+        ->make(true);
         
 
     }
@@ -209,7 +220,8 @@ class AdminController extends Controller
     /*******************Administrative tools  Settings */
 
     public function systemSettings(){
-        return view('admin.system_settings');
+        $states=State::get();
+        return view('admin.system_settings')->with('states',$states);
     }
 
     public function createSystemSettings(Request $request){
@@ -217,38 +229,53 @@ class AdminController extends Controller
             'tableName' => 'required',
             'name' => 'required',
         ]);
-
-        System_settings::create($data);
+        if($request->tableName == 'State') State::create(['name' => $request->name]);
+        else if($request->tableName == 'Region'){ 
+            Region::create([
+                'state_id' => $request->state_id,
+                'name' => $request->name
+            ]);
+        }
+        else System_settings::create($data);
         return redirect('admin-tools/system-settings');
     }
 
     public function listSystemSettings($tableName){
 
-       $data = System_settings::where('tableName',$tableName)->get();
+       if($tableName == 'state') $data = State::get();
+       else if ($tableName =='region') {
+           $data = Region::get();
+       }
+       else $data = System_settings::where('tableName',$tableName)->get();
        $datacollection = collect($data);
-       $data = $datacollection->map(function($datum) use ($datacollection){
-                    $datum=
+       $data = $datacollection->map(function($datum) use ($datacollection,$tableName){
+           
+                    $data=
                     [
                             'id' => $datum->_id,
                             'name' => ucwords($datum->name),
                             'created_at' => $datum->created_at->format('d-m-Y H:i:s'),
                      ];
-                    return $datum;
+                     if($tableName =='region') $data['state'] = $datum->state->name;
+                    return $data;
                             
         });
        return DataTables::of($data)
         ->escapeColumns([])
         ->addIndexColumn()
         ->addColumn('action', '
-        <a  class="btn btn-labeled btn-danger" type="button"  data-placement="top" data-title="Cancel"  href="/admin-tools/delete-system-settings/{{$id}}">
+        <a  class="btn btn-labeled btn-danger" type="button"  data-placement="top" data-title="Cancel"  href="/admin-tools/delete-system-settings/'.$tableName.'/{{$id}}">
             <i class="fa fa-trash"></i>
         </a>
         ')->make(true);
 
     }
 
-    public function deleteSystemSettngs($id){
-        System_settings::find($id)->delete();
+
+    public function deleteSystemSettngs($category,$id){
+        if($category == 'state') State::find($id)->delete();
+        else if ($category == 'region') Region::find($id)->delete();
+        else System_settings::find($id)->delete();
         return back()->with('message', "Delete Successfull");
     }
 }
