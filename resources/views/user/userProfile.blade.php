@@ -9,11 +9,10 @@
 @endsection
 
 @section('content')
-
 <div class="container-fluid">
             <div class="fade-in">
                <div class="py-4">
-                  <form action="/test/{{Auth::user()->_id}}" method="POST" class="account_setting_validator"  id="account_setting_validator" enctype="multipart/form-data">
+                  <form action="/update-profile/{{Auth::user()->_id}}" method="POST" class="account_setting_validator"  id="account_setting_validator" enctype="multipart/form-data">
 
                      <div class="row">
                         <!-- Main Content -->
@@ -220,21 +219,25 @@
                               @if(url()->current() == Route('account-setting'))
                               <div class=" rounded  col-sm-4">
                              
-                                 <div class="border rounded bg-white mb-3 mt-0">
-                                    <div class="box-title border-bottom p-3">
-                                       <h6 class="m-0">Education</h6>
-                                    </div>
-                                    <div class="box-body p-3">
-                                    
-                                       <div class="col">
-                                          <div class="form-group">
-                                             <label id="name" class="form-label">
-                                             Institution Name
-                                             </label>
-                                             <div class="form-group">
-                                                <input type="text" class="form-control" name="institution" id="institution" value="" placeholder="Ex. Software Developer" >
-                                             </div>
-                                          </div>
+                              <div class="border rounded bg-white mb-3 mt-0">
+                                 <div class="box-title border-bottom p-3">
+                                    <h6 class="m-0">Education</h6>
+                                 </div>
+                                 <div class="box-body p-3">
+                                   
+                                    <div class="col">
+                                       <div class="form-group">
+                                          <label id="name" class="form-label">
+                                          Institution Name
+                                          </label>
+                                          <select class="form-control custom-select" id="institution" name="institution_id" >
+                                                   <option value=""></option>
+                                                   @if(count($institutions) > 0)
+                                                      @foreach ($institutions as $institution)
+                                                         <option value="{{ $institution->institution->_id }}" {{($institution->institution->_id == $user->get('institution_id') ? 'selected' :'' )}}>{{ ucfirst($institution->institution->name)}}</option>
+                                                      @endforeach
+                                                   @endif
+                                          </select>
                                        </div>
                                     </div>
                                  </div>

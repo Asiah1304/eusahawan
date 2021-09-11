@@ -9,7 +9,7 @@ class User_occupation extends Model
 {
     use HasFactory;
     protected $connection = 'mongodb';
-    protected $tableName = 'user_occupation';
+    protected $tableName = 'user_occupations';
 
     protected $fillable = [
         'user_id',

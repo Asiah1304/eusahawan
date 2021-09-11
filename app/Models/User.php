@@ -1,14 +1,16 @@
 <?php
 
 namespace App\Models;
+use  App\Http\Controllers\FileTransferController;
 
 use Illuminate\Contracts\Auth\MustVerifyEmail;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Jenssegers\Mongodb\Eloquent\Model;
+use Illuminate\Http\Request;
 use Jenssegers\Mongodb\Auth\User as Authenticatable;
 use App\Models\User_roles as Roles;
 use App\Models\User_details as Details;
-use App\Models\User_occupation;
+use App\Models\User_occupation as Occupation;
 
 use App\Models\Institution;
 use App\Models\Company;
@@ -74,7 +76,7 @@ class User extends Authenticatable
     }
 
     public function occupation(){
-        return $this->hasOne(User_occupation::class,'user_id','_id');
+        return $this->hasOne(Occupation::class,'user_id','_id');
     }
 
     public function institution(){
@@ -97,5 +99,59 @@ class User extends Authenticatable
     public function nricFile(){
         return $this->hasOne(Document_upload::class, 'refer_id', '_id');
     }
+
+
+    public static function getUser($user){
+        $collection = collect($user);
+        $collection= $collection->merge(collect(
+            ['role' => $user->role->name,
+             "institution" => collect($user->institution)->get('name'), 
+             'state_name'=> collect($user->details->state)->get('name'), 
+             'region_name' =>collect($user->details->region)->get('name')
+        ]))
+        ->merge(collect($user->details)->map(function($details){
+            return $details;
+        }))
+        ->merge(collect($user->occupation)->map(function($occupation){
+            return $occupation;
+        }));
+        
+        return $collection;
+    }
+
+    public static function updateUser(Request $request,$id){
+        
+        $user = $request->only('email','institution_id');
+        $user_details = $request->only('fullName','phoneNumber','address','state_id','region_id','postcode','dateofbirth');
+        $user_occupation = $request->only('eduLevel','Occupation','position','expertise','start_year','end_year');
+        $nric_file = $request->file('uploadNRIC');
+        $profile_img =  $request->file('profileImg');
+
+
+        if(!empty($user)) User::where('_id',$id)->update($user);
+
+        if(Details::where('user_id',$id)->exists()){
+            Details::where('user_id',$id)->update($user_details);
+        }
+        else if(!empty( $user_details) > 0)  Details::create(array_merge(['user_id'=>$id],$user_details));
+
+        if(Occupation::where('user_id',$id)->exists()){
+            Occupation::where('user_id',$id)->update($user_occupation);
+        }
+        else if(!empty($user_occupation) > 0)  Occupation::create(array_merge(['user_id'=>$id],$user_occupation));
+
+        //Upload File
+        if($nric_file) $storage= Document_upload::upload_file('users',$id,'private','nric',$request->file('uploadNRIC'));
+        if($profile_img) FileTransferController::upload_profileImg($request->file('profileImg'),$id);
+
+        if(User::where(['_id' => $id, 'isApproved'=>1,'registerComplete'=>0])->first()){
+            User::where(['_id' => $id, 'isApproved'=>1,'registerComplete'=>0])->update(['isApproved' => 0]);
+        }else   User::where('_id',$id)->update(['registerComplete'=>1]);
+      
+        return true;
+    }
+    
+
+    
    
 }

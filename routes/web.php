@@ -73,7 +73,7 @@ Route::middleware(['auth','auth.lock'])->group(function () {
         Route::get('/admin-setting/{id}', [AdminController::class, 'viewAdmin'])->middleware('can:isAdmin')->name('admin.view.admin.update');
         Route::get('/lock-screen', [LockController::class, 'locked'])->withoutMiddleware('auth.lock')->name('login.locked');
         Route::post('login/locked', [LockController::class, 'unlock'])->withoutMiddleware('auth.lock')->name('login.unlock');
-        Route::post('/test/{id}', [UserController::class, 'updateProfile'])->name('update.profile'); 
+        Route::post('/update-profile/{id}', [UserController::class, 'updateProfile'])->name('update.profile'); 
         Route::get('/get-region', [UserController::class, 'getRegion']);
 
 
