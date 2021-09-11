@@ -150,14 +150,18 @@ if(!function_exists('renderDropdown')){
                     <li class="c-sidebar-nav-item"><a class="c-sidebar-nav-link"  href="/admin-tools/system-settings">
                         <span class="c-sidebar-nav-icon"></span>System Settings</a>
                     </li>
-                    <li class="c-sidebar-nav-item"><a class="c-sidebar-nav-link" href="buttons/button-group.html">
+                    <li class="c-sidebar-nav-item"><a class="c-sidebar-nav-link" href="/admin-tools/finance-settings">
                         <span class="c-sidebar-nav-icon"></span> Accounting</a>
                     </li>
                   
                 </ul>
             </li>
             @endcan
+            @if(Auth::user()->role->name == 'admin')
+            <li class="c-sidebar-nav-item"><a class="c-sidebar-nav-link" href="{{Route('admin.view.admin.update',[Auth::id()])}}">
+            @else
             <li class="c-sidebar-nav-item"><a class="c-sidebar-nav-link" href="{{Route('account-setting')}}">
+            @endif
                 <svg class="c-sidebar-nav-icon">
                 <use xlink:href="/assets/icons/coreui/fly.svg"></use>
                 </svg> Account Setting</a>

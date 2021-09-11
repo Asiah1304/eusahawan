@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use  App\Http\Controllers\FileTransferController;
 use Illuminate\Http\Request;
 use Yajra\DataTables\Facades\DataTables;
 use Illuminate\Support\Facades\Auth;
@@ -9,12 +10,14 @@ use  App\Models\User;
 use  App\Models\State;
 use  App\Models\Region;
 use  App\Models\User_roles as Roles;
+use  App\Models\User_details as Details;
+
 use  App\Models\Institution_status;
 use  App\Models\System_settings;
 
 
 
-
+use Hash;
 use Illuminate\Support\Facades\Route;
 
 
@@ -23,8 +26,10 @@ class AdminController extends Controller
 {
     //
 
-    public function __construct()
-    {
+   
+    public function __construct(FileTransferController $filetransfer){
+       $this->filetransfer = $filetransfer;
+       $this->id = Roles::where('name','admin')->first()['_id'];
        $this->middleware('auth');
        $this->middleware('auth.lock');
      
@@ -55,14 +60,15 @@ class AdminController extends Controller
         $usercollection = collect($users);
 
         $users= $usercollection->map(function($user) use ($usercollection){
+
             return [
                 'id' => $user->_id,
                 'fullName' => ucwords($user->details->fullName),
                 'nric'=> $user->nric,
                 'roles' => ucwords($user->role->name),
                 'email' => $user->email,
-                'state' => $user->details->state->name,
-                'region'=> $user->details->region->name
+                'state' => collect($user->details->state)->get('name'),
+                'region'=> collect($user->details->region)->get('name'),
             ];
             
         }); 
@@ -118,8 +124,8 @@ class AdminController extends Controller
                             'fullName' => ucwords($user->details->fullName),
                             'nric'=> $user->nric,
                             'email' => $user->email,
-                            'state' => $user->details->state->name,
-                            'region'=> $user->details->region->name
+                            'state' => collect($user->details->state)->get('name'),
+                            'region'=> collect($user->details->region)->get('name')
                      ]);
                     return $data;
                             
@@ -153,8 +159,8 @@ class AdminController extends Controller
                             'type' => $institute->institution->type,
                             'createdBy' => $institute->user->details->fullName,
                             'postcode'=> $institute->institution->postcode,
-                            'state' => $institute->institution->state->name,
-                            'region'=> $institute->institution->region->name
+                            'state' => collect($institute->institution->state)->get('name'),
+                            'region'=> collect($institute->institution->region)->get('name')
                      ];
                     return $data;
                             
@@ -188,8 +194,8 @@ class AdminController extends Controller
                             'type' => $institute->institution->type,
                             'createdBy' => $institute->user->details->fullName,
                             'postcode'=> $institute->institution->postcode,
-                            'state' => $institute->institution->state->name,
-                            'region'=> $institute->institution->region->name
+                            'state' => collect($institute->institution->state)->get('name'),
+                            'region'=> collect($institute->institution->region)->get('name')
                      ];
                     return $data;
                             
@@ -313,12 +319,46 @@ class AdminController extends Controller
         ->make(true);
     }
 
-    public function createAdmin(){
-        return view('admin.create-admin')->with('states',State::get());
+    public function createAdminView(){
+         return view('admin.create-admin');
+    }
+    public function createAdmin(Request $request){
+        $request->validate([ 'password' => 'min:6|required_with:confirmpassword|same:confirmpassword' ]);
+        $admin=$request->validate([
+            'nric' => 'required|numeric',
+            'email' => 'required|email',
+        ]);
+
+        $admin_details =$request->validate([
+            'fullName' => 'required',
+            'dateofbirth' => 'required',
+            'phoneNumber' => 'required',       
+        ]);
+        
+       if(!User::where($admin)->where('role_id',$this->id)->first()){
+        $user = User::create([
+            'nric' => $request->nric,
+            'email' => $request->email,
+            'roles_id' => $this->id,
+            'isActive' => 1,
+            'registerComplete' => 1,
+            'isApproved' => 1,
+            'lockout_time' => 1,
+            'password' => Hash::make($request->password)
+        ]);
+        Details::create(array_merge(['user_id'=>$user['_id']],$admin_details));
+        if($request->file('profileImg')) $this->filetransfer->upload_profileImg($request->file('profileImg'),$user['_id']);
+
+        return back()->with('message', "Admin Added successfully!");
+
+        }
+        else  return back()->with('error', "Admin Added Failed!");
+    
     }
 
     public function viewAdmin($id){
-
+        $route_name = Route::currentRouteName(); 
+        $action = substr($route_name, strrpos($route_name, '.' )+1);
         $user = User::findOrFail($id);
 
         $collection = collect($user);
@@ -328,8 +368,60 @@ class AdminController extends Controller
         $collection = $collection->merge(collect($user->details)->map(function($details){
             return $details;
         }));
-
+        
         return view('admin.update-admin')->with('user',$collection)
-                                        ->with('states',State::get());
+                                        ->with('action',($action =='update') ? '' : 'readonly');
     }
+
+    public function updateAdmin(Request $request){
+        $request->validate([ 'password' => 'min:6|required_with:confirmpassword|same:confirmpassword' ]);
+        $admin=array_merge(
+        ['roles_id'=> $this->id],
+        $request->validate([
+            'nric' => 'required|numeric',
+            'email' => 'required|email',
+        ]));
+
+        User::where($admin)->update([ 'password' => Hash::make($request->password)]);
+        return back()->with('message','Admin Password Changed !');
+    }
+    
+    /*************Financing System Settings *****************/
+    public function financeSettings(){
+        return view('admin.finance-setting');
+    }
+    public function listFinanceSettings($tableName){
+
+        $data = System_settings::where('tableName',$tableName)->get();
+        $datacollection = collect($data);
+        $data = $datacollection->map(function($datum) use ($datacollection,$tableName){
+            
+                     $data=
+                     [
+                             'id' => $datum->_id,
+                             'name' => ucwords($datum->name),
+                             'created_at' => $datum->created_at->format('d-m-Y H:i:s'),
+                      ];
+                     return $data;
+                             
+         });
+        return DataTables::of($data)
+         ->escapeColumns([])
+         ->addIndexColumn()
+         ->addColumn('action', '
+         <a  class="btn btn-labeled btn-danger" type="button"  data-placement="top" data-title="Cancel"  href="/admin-tools/delete-system-settings/'.$tableName.'/{{$id}}">
+             <i class="fa fa-trash"></i>
+         </a>
+         ')->make(true);
+ 
+     }
+
+     public function createFinanceSettings(Request $request){
+        $data =$request->validate([
+              'tableName' => 'required',
+              'name' => 'required',
+          ]);
+          System_settings::create($data);
+          return redirect('admin-tools/finance-settings');
+      }
 }

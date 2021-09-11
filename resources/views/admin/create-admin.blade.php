@@ -14,8 +14,7 @@
             <div class="fade-in">
                <div class="py-4">
                   <div class="container">
-                  <form action="/create-admin" method="POST" class="user_form_validator"  id="user_form_validator" enctype="multipart/form-data">
-
+                  <form action="{{Route('admin.create.admin.post')}}" method="POST" class="user_form_validator"  id="user_form_validator" enctype="multipart/form-data">
                      <div class="row">
                         <!-- Main Content -->
                         <aside class="col-md-3">
@@ -26,7 +25,7 @@
                            </div>
                            <div class="form-group">
                               <div class="form-file">
-                                    <input type="file" class="form-file-input" name="profileImg" id="profilefile01" onchange="readImg(this);">
+                                    <input type="file" class="form-file-input" name="profileImg" id="profilefile01" onchange="readImg(this);"  required>
                                     <label class="form-file-label" for="profilefile01" aria-describedby="inputGroupFileAddon02">
                               </div>
                            </div> 
@@ -49,7 +48,7 @@
                                           <span class="text-danger">*</span>
                                           </label>
                                           <div class="form-group">
-                                             <input type="text" class="form-control" name="name" id="name" value="" placeholder="Full Name" >
+                                             <input type="text" class="form-control" name="fullName" id="name" value="" placeholder="Full Name" >
                                           </div>
                                        </div>
                                     </div>
@@ -78,7 +77,7 @@
                                              <span class="text-danger">*</span>
                                              </label>
                                              <div class="form-group">
-                                                <input type="text" class="form-control" name="name" value="admin" readonly>
+                                                <input type="text" class="form-control" value="admin" readonly>
                                              </div>
                                           </div>
                                     </div>
@@ -149,70 +148,6 @@
                                           </label>
                                           <div class="form-group">
                                              <input class="form-control" type="password" name="confirmpassword" id="confirmpassword" value="" placeholder="Confim Password">
-                                          </div>
-                                       </div>
-                                    </div>
-                                    <!-- End Input -->
-                                 
-                                 </div>
-                                 <div class="row">
-                                    <!-- Input -->
-                                    <div class="col-sm-12 mb-2">
-                                       <div class="form-group">
-                                          <label id="address" class="form-label font-weight-bold">
-                                          Address
-                                          </label>
-                                          <div class="form-group">
-                                             <textarea class="form-control" rows=5  name="address" value=""></textarea>
-                                          </div>
-                                       </div>
-                                       
-                                    </div>
-                                    <!-- End Input -->
-                                 
-                                 </div>
-                                 <div class="row">
-                                    <!-- Input -->
-                                    <div class="col-sm-6 mb-2">
-                                    <div class="form-group">
-                                          <label id="lblstate" class="form-label font-weight-bold">
-                                          State
-                                          </label>
-                                          <div class="form-group">
-                                             <select class="form-control custom-select" id="state" name="state_id">
-                                                <option value=""></option>
-                                                @foreach ($states as $state)
-                                                   <option value="{{ $state->_id }}" >{{ ucfirst($state->name)}}</option>
-                                                @endforeach
-                                             </select>
-                                          </div>
-                                       </div>
-                                    </div>
-                                    <!-- End Input -->
-                                    <!-- Input -->
-                                    <div class="col-sm-6 mb-2">
-                                       <div class="form-group">
-                                          <label id="lblregion" class="form-label font-weight-bold">
-                                          Region
-                                          </label>
-                                          <div class="form-group">
-                                             <select class="form-control custom-select" id="region" name="region_id">
-                                                   <option></option>
-                                                </select>
-                                          </div>
-                                       </div>
-                                    </div>
-                                    <!-- End Input -->
-                                 </div>
-                                 <div class="row">
-                                    <!-- Input -->
-                                    <div class="col-sm-6 mb-2">
-                                       <div class="form-group">
-                                          <label id="postcode" class="form-label font-weight-bold">
-                                          Postcode
-                                          </label>
-                                          <div class="form-group">
-                                             <input type="text" class="form-control" name="postcode" id="postcode" value="" >
                                           </div>
                                        </div>
                                     </div>

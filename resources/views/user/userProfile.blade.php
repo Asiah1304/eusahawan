@@ -4,6 +4,7 @@
 <link type="text/css" rel="stylesheet" href="{{asset('/vendor/admire/bootstrapvalidator/css/bootstrapValidator.min.css')}}"/>
 <link type="text/css" rel="stylesheet" href="{{asset('/css/admire/login.css')}}"/>
 <link type="text/css" rel="stylesheet" href="{{asset('/vendor/admire/wow/css/animate.css')}}"/>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-datepicker/1.2.0/css/datepicker.min.css" rel="stylesheet">
 
 @endsection
 
@@ -204,8 +205,10 @@
                                              </label>
                                              <div class="form-group input-group mb-3">
                                                 <div class="form-file">
-                                                <input type="file" class="form-control-file" id="uploadNRIC" name="uploadNRIC" {{(count($nric_file)>0) ? '' : 'required'}}>    
-                                                <a href="/download/filename.ext">{{$nric_file->get('name')}}</a>
+                                                @if(!(Auth::user()->isApproved && Auth::user()->registerComplete))
+                                                   <input type="file" class="form-control-file" id="uploadNRIC" name="uploadNRIC" {{(count($nric_file)>0) ? '' : 'required'}}> 
+                                                @endif   
+                                                <a href="/download/{{$nric_file->get('path')}}">{{$nric_file->get('name')}}</a>
                                                 </div>
                                              </div>
                                           </div>
@@ -334,6 +337,7 @@
 <script type="text/javascript" src="{{asset('/vendor/admire/bootstrapvalidator/js/bootstrapValidator.min.js')}}"></script>
 <script type="text/javascript" src="{{asset('/vendor/admire/wow/js/wow.min.js')}}"></script>
 <script type="text/javascript" src="{{asset('/js/admire/account-setting.js')}}"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-datepicker/1.2.0/js/bootstrap-datepicker.min.js"></script>
 
 <script>
    
@@ -359,6 +363,20 @@
                   }
                });
       }
+
+   var dp= $("#start_year").datepicker({
+         format: "yyyy",
+         viewMode: "years", 
+         minViewMode: "years",
+         autoclose:true
+      }); 
+   
+      var dp= $("#end_year").datepicker({
+         format: "yyyy",
+         viewMode: "years", 
+         minViewMode: "years",
+         autoclose:true
+      }); 
 
    });
 </script>

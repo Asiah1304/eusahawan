@@ -12,19 +12,19 @@
             <div class="fade-in">
                <div class="py-4">
                   <div class="container">
-                  <form action="/update-admin/{{$user->get('id')}}" method="POST" class="update_user_form_validator"  id="update_user_form_validator" enctype="multipart/form-data">
-
+                  <form action="{{Route('admin.update.admin')}}" method="POST" class="update_user_form_validator"  id="update_user_form_validator" enctype="multipart/form-data">
+                     @csrf
                      <div class="row">
                         <!-- Main Content -->
                         <aside class="col-md-3">
                            <div class="mb-3 border rounded bg-white profile-box text-center w-10">
                               <div class="p-3 d-flex align-items-center">
-                                 <img src="{{asset('assets/img/avatars/profile.png')}}" id='profileimg' class="img-fluid rounded-circle" width="500" height="500">
+                                 <img src="{{asset('storage/'. $user->get('profileImg'))}}" id='profileimg' class="img-fluid rounded-circle" width="500" height="500">
                               </div>
                            </div>
-                           <div class="form-group">
+                           <div class="form-group" {{($action == 'readonly') ? 'hidden' : ''}}>
                               <div class="form-file">
-                                    <input type="file" class="form-file-input" name="profileImg" id="profilefile01" onchange="readImg(this);">
+                                    <input type="file" class="form-file-input" name="profileImg" id="profilefile01" onchange="readImg(this);" >
                                     <label class="form-file-label" for="profilefile01" aria-describedby="inputGroupFileAddon02">
                               </div>
                            </div> 
@@ -47,7 +47,7 @@
                                           <span class="text-danger">*</span>
                                           </label>
                                           <div class="form-group">
-                                             <input type="text" class="form-control" name="name" id="name" value="{{$user->get('fullName')}}" placeholder="Full Name" >
+                                             <input type="text" class="form-control" name="name" id="name" value="{{$user->get('fullName')}}" placeholder="Full Name"  {{$action}}>
                                           </div>
                                        </div>
                                     </div>
@@ -60,7 +60,7 @@
                                           <span class="text-danger">*</span>
                                           </label>
                                           <div class="form-group">
-                                             <input type="text" class="form-control nric" name="nric" id="nric" value="{{$user->get('nric')}}" onChange="DobAutoFill()">
+                                             <input type="text" class="form-control nric" name="nric" id="nric" value="{{$user->get('nric')}}" onChange="DobAutoFill()"  readonly>
                                           </div>
                                        </div>
                                     </div>                                          
@@ -104,7 +104,7 @@
                                              <span class="text-danger">*</span>
                                              </label>
                                              <div class="form-group">
-                                                <input type="email" class="form-control" name="email" id="email" value="{{$user->get('email')}}" placeholder="Email">
+                                                <input type="email" class="form-control" name="email" id="email" value="{{$user->get('email')}}" placeholder="Email" {{$action}}>
                                              </div>
                                           </div>
                                     </div>
@@ -117,7 +117,7 @@
                                           <span class="text-danger">*</span>
                                           </label>
                                           <div class="form-group">
-                                             <input type="text" class="form-control" type="tel" name="phoneNumber" id="phoneNumber" value="{{$user->get('phoneNumber')}}" >
+                                             <input type="text" class="form-control" type="tel" name="phoneNumber" id="phoneNumber" value="{{$user->get('phoneNumber')}}" {{$action}} >
                                           </div>
                                        </div>
                                     </div>
@@ -127,96 +127,34 @@
                                  <div class="row">
                                     <!-- Input -->
                                     <div class="col-sm-6 mb-2">
-                                       <div class="form-group">
+                                       <div class="form-group" {{($action == '') ? 'hidden' : ''}} >
                                              <label id="password" class="form-label font-weight-bold">
                                              Password
                                              </label>
                                              <div class="form-group">
-                                                <input type="password" class="form-control" name="password" id="password" value="" placeholder="Password">
+                                                <input type="password" class="form-control" name="password" id="password" value="" placeholder="Password" required>
                                              </div>
                                           </div>
                                     </div>
                                     <!-- End Input -->
                                     <!-- Input -->
                                     <div class="col-sm-6 mb-2">
-                                       <div class="form-group">
+                                       <div class="form-group" {{($action == '') ? 'hidden' : ''}} >
                                           <label id="confirmpassword" class="form-label font-weight-bold">
                                           Confirm Password
                                           </label>
                                           <div class="form-group">
-                                             <input class="form-control" type="password" name="confirmpassword" id="confirmpassword" value="" placeholder="Confim Password">
+                                             <input class="form-control" type="password" name="confirmpassword" id="confirmpassword" value="" placeholder="Confim Password"  required>
                                           </div>
                                        </div>
                                     </div>
                                     <!-- End Input -->
                                  
                                  </div>
-                                 <div class="row">
-                                    <!-- Input -->
-                                    <div class="col-sm-12 mb-2">
-                                       <div class="form-group">
-                                          <label id="address" class="form-label font-weight-bold">
-                                          Address
-                                          </label>
-                                          <div class="form-group">
-                                             <textarea class="form-control" rows=5  name="address" value="{{$user->get('address')}}">{{$user->get('address')}}</textarea>
-                                          </div>
-                                       </div>
-                                       
-                                    </div>
-                                    <!-- End Input -->
-                                 
-                                 </div>
-                                 <div class="row">
-                                    <!-- Input -->
-                                    <div class="col-sm-6 mb-2">
-                                    <div class="form-group">
-                                          <label id="lblstate" class="form-label font-weight-bold">
-                                          State
-                                          </label>
-                                          <div class="form-group">
-                                             <select class="form-control custom-select" id="state" name="state_id">
-                                                <option value=""></option>
-                                                @foreach ($states as $state)
-                                                   <option value="{{ $state->_id }}" {{($state->_id == $user->get('state_id') ? 'selected' :'' )}}>{{ ucfirst($state->name)}}</option>
-                                                @endforeach
-                                             </select>
-                                          </div>
-                                       </div>
-                                    </div>
-                                    <!-- End Input -->
-                                    <!-- Input -->
-                                    <div class="col-sm-6 mb-2">
-                                       <div class="form-group">
-                                          <label id="lblregion" class="form-label font-weight-bold">
-                                          Region
-                                          </label>
-                                          <div class="form-group">
-                                             <select class="form-control custom-select" id="region" name="region_id">
-                                                   <option></option>
-                                                </select>
-                                          </div>
-                                       </div>
-                                    </div>
-                                    <!-- End Input -->
-                                 </div>
-                                 <div class="row">
-                                    <!-- Input -->
-                                    <div class="col-sm-6 mb-2">
-                                       <div class="form-group">
-                                          <label id="postcode" class="form-label font-weight-bold">
-                                          Postcode
-                                          </label>
-                                          <div class="form-group">
-                                             <input type="text" class="form-control" name="postcode" id="postcode" value="{{$user->get('postcode')}}" >
-                                          </div>
-                                       </div>
-                                    </div>
-                                    <!-- End Input -->
-                                 </div>
+                               
                               </div>
                            </div>
-                           <div class="mb-3 text-right">
+                           <div class="mb-3 text-right" >
                               <button class="font-weight-bold btn btn-success rounded p-3" form="update_user_form_validator" type="submit" value="Submit">
                               &nbsp;&nbsp;&nbsp;&nbsp;  Submit &nbsp;&nbsp;&nbsp;&nbsp;
 

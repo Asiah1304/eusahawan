@@ -71,8 +71,9 @@ class RegisterController extends Controller
 
         $admin =Roles::select('_id as id',)->where('name', 'admin')->first();
         $user = User::where([
-            ['nric', '=', $request->nric],
-            ['roles_id', '=', $admin['_id']],
+            'nric' => $request->nric,
+            'email' => $request->email,
+            'roles_id'=> $admin['_id'],
          ])->first();
 
          if ($user ==null){
@@ -91,8 +92,5 @@ class RegisterController extends Controller
         }else{
             return back()->with('errors','User already Exist!');
         }
-
-        
-        return $admin_id['_id'];
     }
 }
