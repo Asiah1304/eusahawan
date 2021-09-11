@@ -83,21 +83,11 @@ class UserController extends Controller
     public function userDetail($id){
         
         $user = User::findOrFail($id);
-        $collection = collect($user);
-        $collection= $collection->merge(collect([
-            'role' => $user->role->name
-        ]));
-        $collection = $collection->merge(collect($user->details)->map(function($details){
-            return $details;
-        }));
-        $collection = $collection->merge(collect($user->occupation)->map(function($occupation){
-            return $occupation;
-        }));
-
+        $usercollection = User::getUser($user);
         //check if users did upload nric before
         $nric_pdf = Upload::retrieve_file('users',$user->_id)->first();
-
-        return view('eusahawan.user.detail')->with('user',$collection)
+   
+        return view('eusahawan.user.detail')->with('user',$usercollection)
                                             ->with('states',State::get())
                                             ->with('nric_file',collect($nric_pdf));
     }

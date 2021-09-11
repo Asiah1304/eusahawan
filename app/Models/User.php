@@ -103,7 +103,12 @@ class User extends Authenticatable
 
     public static function getUser($user){
         $collection = collect($user);
-        $collection= $collection->merge(collect(['role' => $user->role->name]))
+        $collection= $collection->merge(collect(
+            ['role' => $user->role->name,
+             "institution" => collect($user->institution)->get('name'), 
+             'state_name'=> collect($user->details->state)->get('name'), 
+             'region_name' =>collect($user->details->region)->get('name')
+        ]))
         ->merge(collect($user->details)->map(function($details){
             return $details;
         }))

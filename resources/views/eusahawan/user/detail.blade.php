@@ -160,11 +160,7 @@
                                           <span class="text-danger">*</span>
                                           </label>
                                           <div class="form-group">
-                                             <select class="form-control custom-select" id="state" name="state_id" disabled>
-                                                @foreach ($states as $state)
-                                                   <option value="{{ $state->_id }}" {{($state->_id == $user->get('state_id') ? 'selected' :'' )}}>{{ ucfirst($state->name)}}</option>
-                                                @endforeach
-                                             </select>
+                                          <input type="text" class="form-control" name="state" id="state" value="{{$user->get('state_name')}}" disabled >
                                           </div>
                                        </div>
                                     </div>
@@ -177,9 +173,7 @@
                                           <span class="text-danger">*</span>
                                           </label>
                                           <div class="form-group">
-                                             <select class="form-control custom-select" id="region" name="region_id" disabled>
-                                                <option></option>
-                                             </select>
+                                          <input type="text" class="form-control" name="region" id="region" value="{{$user->get('region_name')}}" disabled >
                                           </div>
                                        </div>
                                     </div>
@@ -229,7 +223,7 @@
                                           Institution Name
                                           </label>
                                           <div class="form-group">
-                                             <input type="text" class="form-control" name="institution" id="institution" value="" disabled >
+                                             <input type="text" class="form-control" name="institution" id="institution" value="{{$user->get('institution')}}" disabled >
                                           </div>
                                        </div>
                                     </div>
@@ -374,29 +368,10 @@
    }
 
    $(document).ready(function() {
-      get_region();
+      
       showData(1);
 
 
-      $('#state').change(function(){
-         get_region();
-      }); 
-
-      function get_region(){
-         var state = $('#state').val();
-            var $select = $('#region');
-            var option;
-            $select.empty();
-            $.get( "/get-region", { state_id : state} )
-               .done(function( data ) {
-                  for (var index in data) {
-                     $option = $("<option value='" + data[index]._id + "'>" + data[index].name + '</option>'); 
-                     $select.append($option);
-                     if(data[index]._id == '{{$user->get("region_id")}}')
-                     $('option[value='+data[index]._id+']').attr('selected','selected');
-                  }
-               });
-      }
    });
 </script>
 
