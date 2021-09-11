@@ -18,7 +18,7 @@ class FileTransferController extends Controller
     }
    
 
-    public function upload_profileImg($file,$user_id){
+    public static function upload_profileImg($file,$user_id){
        
         $extension = $file->extension();
         $filename =$user_id.'.'.$extension;
