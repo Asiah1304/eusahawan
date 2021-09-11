@@ -92,6 +92,11 @@ class AdminController extends Controller
     public function activeUsers(){
         $route_name = Route::currentRouteName(); 
         $role = substr($route_name, strrpos($route_name, '.' )+1);
+        if($role == 'student' || $role == 'entreprenuer')
+            return view('eusahawan.user.'.$role.'-active')->with('mentors',User::whereHas('role', function ($q){
+                $q->whereIn('name',['teacher','instructor','secretariat']);
+            })->get());
+
         return view('eusahawan.user.'.$role.'-active');
     }
     public function listUsers($role){
@@ -125,18 +130,29 @@ class AdminController extends Controller
                             'nric'=> $user->nric,
                             'email' => $user->email,
                             'state' => collect($user->details->state)->get('name'),
-                            'region'=> collect($user->details->region)->get('name')
+                            'region'=> collect($user->details->region)->get('name'),
+                            'role' => $user->role->name
                      ]);
                     return $data;
                             
         });
+
+
         return DataTables::of($users)
         ->escapeColumns([])
         ->addIndexColumn()
         ->addColumn('action','
         <a  class="btn btn-labeled btn-primary" type="button" data-toggle="tooltip" data-placement="top" title="View" href="/mye-usahawan/user/{{$id}}">
             <i class="fa fa-eye"></i>
-        </a>')
+        </a>
+        @if($role == "student" || $role == "entreprenuer")
+        <a  class="btn btn-labeled btn-success pull-right text-white" type="button"  data-placement="top" data-title="Assign" data-toggle="modal" data-target="#assign-mentor" data-value="{{$fullName}}" data-href="/mentoradded/{{$id}}">
+            <i class="fa fa-user"></i>
+        </a>  
+
+        @endif
+        
+        ')
         ->make(true);
 
     }
