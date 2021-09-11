@@ -220,93 +220,93 @@
                               @if(url()->current() == Route('account-setting'))
                               <div class=" rounded  col-sm-4">
                              
-                              <div class="border rounded bg-white mb-3 mt-0">
-                                 <div class="box-title border-bottom p-3">
-                                    <h6 class="m-0">Education</h6>
-                                 </div>
-                                 <div class="box-body p-3">
-                                   
-                                    <div class="col">
-                                       <div class="form-group">
-                                          <label id="name" class="form-label">
-                                          Institution Name
-                                          </label>
+                                 <div class="border rounded bg-white mb-3 mt-0">
+                                    <div class="box-title border-bottom p-3">
+                                       <h6 class="m-0">Education</h6>
+                                    </div>
+                                    <div class="box-body p-3">
+                                    
+                                       <div class="col">
                                           <div class="form-group">
-                                             <input type="text" class="form-control" name="institution" id="institution" value="" placeholder="Ex. Software Developer" >
+                                             <label id="name" class="form-label">
+                                             Institution Name
+                                             </label>
+                                             <div class="form-group">
+                                                <input type="text" class="form-control" name="institution" id="institution" value="" placeholder="Ex. Software Developer" >
+                                             </div>
                                           </div>
                                        </div>
                                     </div>
                                  </div>
-                              </div>
-                              
-                              <div class="border rounded bg-white mb-3">
-                                 <div class="box-title border-bottom p-3">
-                                    <h6 class="m-0">Experience</h6>
+                                 
+                                 <div class="border rounded bg-white mb-3">
+                                    <div class="box-title border-bottom p-3">
+                                       <h6 class="m-0">Experience</h6>
+                                    </div>
+                                    <div class="box-body p-3">
+                                    <div class="col">
+                                          <div class="form-group">
+                                             <label id="name" class="form-label">
+                                             Highest Education Level
+                                             </label>
+                                             <div class="form-group">
+                                                <input type="text" class="form-control" name="eduLevel" id="eduLevel" value="{{$user->get('eduLevel')}}" placeholder="Ex. Software Developer" >
+                                             </div>
+                                          </div>
+                                       </div>
+                                       <div class="col">
+                                          <div class="form-group">
+                                             <label id="name" class="form-label">
+                                             Occupation
+                                             </label>
+                                             <div class="form-group">
+                                                <input type="text" class="form-control" name="occupation" id="occupation" value="" placeholder="Ex. Software Developer" >
+                                             </div>
+                                          </div>
+                                       </div>
+                                       <div class="col">
+                                          <div class="form-group">
+                                             <label id="name" class="form-label">
+                                             Postion
+                                             </label>
+                                             <div class="form-group">
+                                                <input type="text" class="form-control" name="position" id="position" value="{{$user->get('position')}}" placeholder="Ex. Software Developer" >
+                                             </div>
+                                          </div>
+                                       </div>
+                                       <div class="col">
+                                          <div class="form-group">
+                                             <label id="name" class="form-label">
+                                             Expertise
+                                             </label>
+                                             <div class="form-group">
+                                                <input type="text" class="form-control" name="expertise" id="expertise" value="{{$user->get('expertise')}}" placeholder="Ex. Manager" >
+                                             </div>
+                                          </div>
+                                       </div>
+                                       <div class="col">
+                                          <div class="form-group">
+                                             <label id="name" class="form-label">
+                                             Start Year
+                                             </label>
+                                             <div class="form-group">
+                                                <input type="text" class="form-control" name="start_year" id="start_year" value="{{$user->get('start_year')}}" placeholder="2020" >
+                                             </div>
+                                          </div>
+                                       </div>
+                                       <div class="col">
+                                          <div class="form-group">
+                                             <label id="name" class="form-label">
+                                             End Year
+                                             </label>
+                                             <div class="form-group">
+                                                <input type="text" class="form-control" name="end_year" id="end_year" value="{{$user->get('end_year')}}" placeholder="2021" >
+                                             </div>
+                                          </div>
+                                       </div>
+                                    
+                                    </div>
                                  </div>
-                                 <div class="box-body p-3">
-                                 <div class="col">
-                                       <div class="form-group">
-                                          <label id="name" class="form-label">
-                                          Highest Education Level
-                                          </label>
-                                          <div class="form-group">
-                                             <input type="text" class="form-control" name="eduLevel" id="eduLevel" value="{{$user->get('eduLevel')}}" placeholder="Ex. Software Developer" >
-                                          </div>
-                                       </div>
-                                    </div>
-                                    <div class="col">
-                                       <div class="form-group">
-                                          <label id="name" class="form-label">
-                                          Occupation
-                                          </label>
-                                          <div class="form-group">
-                                             <input type="text" class="form-control" name="occupation" id="occupation" value="" placeholder="Ex. Software Developer" >
-                                          </div>
-                                       </div>
-                                    </div>
-                                    <div class="col">
-                                       <div class="form-group">
-                                          <label id="name" class="form-label">
-                                          Postion
-                                          </label>
-                                          <div class="form-group">
-                                             <input type="text" class="form-control" name="position" id="position" value="{{$user->get('position')}}" placeholder="Ex. Software Developer" >
-                                          </div>
-                                       </div>
-                                    </div>
-                                    <div class="col">
-                                       <div class="form-group">
-                                          <label id="name" class="form-label">
-                                          Expertise
-                                          </label>
-                                          <div class="form-group">
-                                             <input type="text" class="form-control" name="expertise" id="expertise" value="{{$user->get('expertise')}}" placeholder="Ex. Manager" >
-                                          </div>
-                                       </div>
-                                    </div>
-                                    <div class="col">
-                                       <div class="form-group">
-                                          <label id="name" class="form-label">
-                                          Start Year
-                                          </label>
-                                          <div class="form-group">
-                                             <input type="text" class="form-control" name="start_year" id="start_year" value="{{$user->get('start_year')}}" placeholder="2020" >
-                                          </div>
-                                       </div>
-                                    </div>
-                                    <div class="col">
-                                       <div class="form-group">
-                                          <label id="name" class="form-label">
-                                          End Year
-                                          </label>
-                                          <div class="form-group">
-                                             <input type="text" class="form-control" name="end_year" id="end_year" value="{{$user->get('end_year')}}" placeholder="2021" >
-                                          </div>
-                                       </div>
-                                    </div>
-                                   
-                                 </div>
-                              </div>
                           
                               </div>
                               @endif

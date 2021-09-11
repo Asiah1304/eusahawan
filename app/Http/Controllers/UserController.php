@@ -114,8 +114,25 @@ class UserController extends Controller
     }
 
     public function userDetail($id){
+        
         $user = User::findOrFail($id);
-        return view('eusahawan.user.detail')->with('user',$user);
+        $collection = collect($user);
+        $collection= $collection->merge(collect([
+            'role' => $user->role->name
+        ]));
+        $collection = $collection->merge(collect($user->details)->map(function($details){
+            return $details;
+        }));
+        $collection = $collection->merge(collect($user->occupation)->map(function($occupation){
+            return $occupation;
+        }));
+
+        //check if users did upload nric before
+        $nric_pdf = Upload::retrieve_file('users',$user->_id)->first();
+
+        return view('eusahawan.user.detail')->with('user',$collection)
+                                            ->with('states',State::get())
+                                            ->with('nric_file',collect($nric_pdf));
     }
 
 
@@ -127,14 +144,6 @@ class UserController extends Controller
         User::where('_id',$user_id)->update(['registerComplete'=>1]);
         return true;
        
-    }
-
-    public function accountSetting(Request $request){
-
-        return view('user.userProfile')->with('states',State::get())
-                                        ->with('user',collect())
-                                        ->with('nric_file',collect());
-
     }
    
 }
