@@ -14,6 +14,7 @@ use  App\Models\User_details as Details;
 
 use  App\Models\Institution_status;
 use  App\Models\System_settings;
+use  App\Models\Supervision;
 
 
 
@@ -92,7 +93,8 @@ class AdminController extends Controller
     public function activeUsers(){
         $route_name = Route::currentRouteName(); 
         $role = substr($route_name, strrpos($route_name, '.' )+1);
-        if($role == 'student' || $role == 'entreprenuer')
+        // return $role;
+        if(in_array($role, array('student','entrepreneur')))
             return view('eusahawan.user.'.$role.'-active')->with('mentors',User::whereHas('role', function ($q){
                 $q->whereIn('name',['teacher','instructor','secretariat']);
             })->get());
@@ -146,7 +148,7 @@ class AdminController extends Controller
             <i class="fa fa-eye"></i>
         </a>
         @if($role == "student" || $role == "entreprenuer")
-        <a  class="btn btn-labeled btn-success pull-right text-white" type="button"  data-placement="top" data-title="Assign" data-toggle="modal" data-target="#assign-mentor" data-value="{{$fullName}}" data-href="/mentoradded/{{$id}}">
+        <a  class="btn btn-labeled btn-success text-white" type="button"  data-placement="top" data-title="Assign" data-toggle="modal" data-target="#assign-mentor" data-value="{{$fullName}}" data-href="/mye-usahawan/assign-supervision/{{$id}}">
             <i class="fa fa-user"></i>
         </a>  
 
@@ -197,6 +199,18 @@ class AdminController extends Controller
         ')->make(true);
 
     }
+
+    public function assignSupervision(Request $request, $id){
+
+       Supervision::create([
+           "mentor_id" => $request->mentor_id,
+           "mentee_id" => $id
+       ]);
+
+        return back();
+
+    }
+
     public function listActiveInstitution(){
 
         $institutions = Institution_status::where('isApproved',1)->get();

@@ -46,7 +46,7 @@
         </div>
         <div class="modal fade" id="assign-mentor" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true">
             <div class="modal-dialog" role="document">   
-            <form action="/mentor" method="POST" class="modal_form"  id="modal_form">
+            <form  method="POST" class="modal_form"  id="modal_form">
                 @csrf
                 <div class="modal-content">
                 
@@ -62,12 +62,12 @@
                         </div> 
                         <div class="form-group">
                         <label  data-success="right" for="defaultForm-email">Mentor</label>
-                        <select class="form-control custom-select" id="state" name="state_id" required>
-                         <option value=""></option>
-                         @foreach ($mentors as $mentor)
-                             <option value="{{ $mentor->_id }}">{{ ucfirst($mentor->details->fullName)}}</option>
-                          @endforeach                       
-                        </select>
+                            <select class="form-control custom-select" id="mentor" name="mentor_id" required>
+                                <option value=""></option>
+                                @foreach ($mentors as $mentor)
+                                    <option value="{{ $mentor->_id }}">{{ ucfirst($mentor->details->fullName)}}</option>
+                                @endforeach                       
+                            </select>
                     </div>                  
                     </div>
                     
@@ -101,7 +101,7 @@
             $('#assign-mentor').on('show.bs.modal', function(e) {
                 var name = $(e.relatedTarget).data('value');
                 $('.name').val(name);
-                $(this).find('.btn-ok').attr('href', $(e.relatedTarget).data('href'));
+                $(this).find('#modal_form').attr('action', $(e.relatedTarget).data('href'));
             });
         });
          

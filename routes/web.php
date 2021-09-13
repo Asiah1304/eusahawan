@@ -91,6 +91,8 @@ Route::middleware(['auth','auth.lock'])->group(function () {
                 Route::get('/secretariats', [AdminController::class, 'activeUsers'])->name('eusahawan.active.secretariat'); 
                 Route::get('/teachers', [AdminController::class, 'activeUsers'])->name('eusahawan.active.teacher'); 
 
+                Route::post('/assign-supervision/{id}', [AdminController::class, 'assignSupervision'])->name('eusahawan.assign.supervision'); 
+
                 Route::get('/list-active-user/{category}', [AdminController::class, 'listUsers'])->name('myeusahawan.user.list-users');
                 Route::get('/user/{id}', [UserController::class, 'userDetail'])->name('view.user.detail'); 
 

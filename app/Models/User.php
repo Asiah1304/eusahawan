@@ -15,6 +15,7 @@ use App\Models\User_occupation as Occupation;
 use App\Models\Institution;
 use App\Models\Company;
 use App\Models\Document_upload;
+use App\Models\Supervision;
 
 
 
@@ -85,7 +86,16 @@ class User extends Authenticatable
 
     public function company(){
         return $this->hasOne(Company::class,'user_id','_id');
-    }   
+    }
+
+    public function mentor(){
+        return $this->hasOne(Supervision::class,'mentor_id','_id');
+    }
+    
+    public function mentee(){
+        return $this->hasMany(Supervision::class,'mentee_id','_id');
+    } 
+
 
 
     public static function deleteRecord($id){
