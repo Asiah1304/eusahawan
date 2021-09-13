@@ -13,6 +13,7 @@ use App\Http\Controllers\AdminController;
 use App\Http\Controllers\InstitutionController;
 use App\Http\Controllers\FilterController;
 use App\Http\Controllers\DocumentController;
+use App\Http\Controllers\CompanyController;
 
 use App\Http\Controllers\FileTransferController;
 
@@ -76,7 +77,6 @@ Route::middleware(['auth','auth.lock'])->group(function () {
         Route::post('login/locked', [LockController::class, 'unlock'])->withoutMiddleware('auth.lock')->name('login.unlock');
         Route::post('/update-profile/{id}', [UserController::class, 'updateProfile'])->name('update.profile'); 
         Route::get('/get-region', [UserController::class, 'getRegion']);
-
         Route::get('/general-document', [DocumentController::class, 'index'])->name('general.document');
 
 
@@ -129,7 +129,7 @@ Route::middleware(['auth','auth.lock'])->group(function () {
             Route::get('/system-settings', [AdminController::class, 'systemSettings'])->name('admin.settings.system'); 
             Route::post('/system-settings', [AdminController::class, 'createSystemSettings'])->name('admin.settings.system.post'); 
             Route::get('/list-system-settings/{category}', [AdminController::class, 'listSystemSettings'])->name('admin.settings.system.list'); 
-            Route::get('/delete-system-settings/{category}/{id}', [AdminController::class, 'deleteSystemSettngs'])->name('admin.settings.system.delete'); 
+            Route::get('/delete-system-settings/{category}/{id}', [AdminController::class, 'deleteSystemSettings'])->name('admin.settings.system.delete'); 
 
             Route::get('/create-admin', [AdminController::class, 'createAdminView'])->name('admin.create.admin.new');
             Route::post('/create-admin', [AdminController::class, 'createAdmin'])->name('admin.create.admin.post'); 
@@ -143,6 +143,12 @@ Route::middleware(['auth','auth.lock'])->group(function () {
             Route::post('/finance-settings', [AdminController::class, 'createFinanceSettings'])->name('admin.finance.setting.post'); 
 
 
+
+        });
+
+        Route::middleware('can:isUser')->group(function () {
+            Route::get('/company', [CompanyController::class, 'index'])->name('get.company');
+            Route::post('/company', [CompanyController::class, 'create'])->name('post.company');
 
         });
 

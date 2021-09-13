@@ -308,7 +308,7 @@ class AdminController extends Controller
     }
 
 
-    public function deleteSystemSettngs($category,$id){
+    public function deleteSystemSettings($category,$id){
         if($category == 'state') State::find($id)->delete();
         else if ($category == 'region') Region::find($id)->delete();
         else System_settings::find($id)->delete();

@@ -130,12 +130,14 @@ if(!function_exists('renderDropdown')){
             </li>
         
         <li class="c-sidebar-nav-title">Settings</li>
-           
-            <li class="c-sidebar-nav-item"><a class="c-sidebar-nav-link" href="/">
+
+            @can('isUser')
+            <li class="c-sidebar-nav-item"><a class="c-sidebar-nav-link" href="/company">
                 <svg class="c-sidebar-nav-icon">
                 <use xlink:href="vendors/@coreui/icons/svg/free.svg#cil-drop"></use>
                 </svg> Company Profile</a>
             </li>
+            @endcan
 
             @can('isAdmin')
             <!-- Admin -->
@@ -166,7 +168,6 @@ if(!function_exists('renderDropdown')){
                 <use xlink:href="/assets/icons/coreui/fly.svg"></use>
                 </svg> Account Setting</a>
             </li>
-
         </ul>
     <button class="c-sidebar-minimizer c-class-toggler" type="button" data-target="_parent" data-class="c-sidebar-minimized"></button>
 </div>
