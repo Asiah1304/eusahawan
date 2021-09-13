@@ -10,13 +10,32 @@
 <div class="container-fluid ">
     <div class="fade-in">
         <div class="card">
-            <div class="card-body">
-                <form action="">
-                    <div class="custom-file">
-                        <input type="file" class="custom-file-input" id="validatedCustomFile" required>
-                        <label class="custom-file-label" for="validatedCustomFile">Choose file...</label>
-                        <div class="invalid-feedback">Example invalid custom file feedback</div>
+            <div class="card-header">
+                <div class="float-left"><strong>Upload in Multi Selection</strong> </div>
+            </div>
+            <div class="card-body card-block">
+                <form action="general-uploads" method="post" enctype="multipart/form-data" class="form-horizontal">   
+                    @csrf
+                <div class="row form-group">
+                    <div class="col-12 col-md-12">
+                         <div class="control-group" id="fields">
+                            <label class="control-label" for="field1"> File  </label>
+                            <div class="controls">
+                                <div class="entry input-group upload-input-group">
+                                    <input type='hidden' name="type" value='general'>
+                                    <input class="form-control" name="fields[]" type="file" accept="application/pdf">
+                                    <button class="btn btn-upload btn-success btn-add" type="button">
+                                        <i class="fa fa-plus"></i>
+                                    </button>
+                                </div>
+                            </div>
+                            <button class="btn btn-primary pull-right mt-4">Upload</button>
+                        </div>
+
                     </div>
+                </div>
+                     
+                 
                 </form>
             </div>
         </div>
@@ -60,7 +79,25 @@
                     {data: 'fullName', name: 'fullName', title: "File Name"},
                     {data: 'action', name: 'action', title: "Action"}
                 ]
-                    });
+            });
+
+            $(document).on('click', '.btn-add', function (e) {
+                e.preventDefault();
+                var controlForm = $('.controls:first'),
+                    currentEntry = $(this).parents('.entry:first'),
+                    newEntry = $(currentEntry.clone()).appendTo(controlForm);
+                    newEntry.find('input[type=file]').val('');
+
+                controlForm.find('.entry:not(:last) .btn-add')
+                    .removeClass('btn-add').addClass('btn-remove')
+                    .removeClass('btn-success').addClass('btn-danger')
+                    .html('<span class="fa fa-trash"></span>');
+            }).on('click', '.btn-remove', function (e) {
+                $(this).parents('.entry:first').remove();
+
+                e.preventDefault();
+                return false;
+            });
         });        
     </script>
 

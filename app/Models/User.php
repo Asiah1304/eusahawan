@@ -1,7 +1,7 @@
 <?php
 
 namespace App\Models;
-use  App\Http\Controllers\FileTransferController;
+use  App\Http\Controllers\DocumentController;
 
 use Illuminate\Contracts\Auth\MustVerifyEmail;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -152,7 +152,7 @@ class User extends Authenticatable
 
         //Upload File
         if($nric_file) $storage= Document_upload::upload_file('users',$id,'private','nric',$request->file('uploadNRIC'));
-        if($profile_img) FileTransferController::upload_profileImg($request->file('profileImg'),$id);
+        if($profile_img) DocumentController::upload_profileImg($request->file('profileImg'),$id);
 
         if(User::where(['_id' => $id, 'isApproved'=>1,'registerComplete'=>0])->first()){
             User::where(['_id' => $id, 'isApproved'=>1,'registerComplete'=>0])->update(['isApproved' => 0]);
