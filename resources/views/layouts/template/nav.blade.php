@@ -118,7 +118,7 @@ if(!function_exists('renderDropdown')){
             </li>
 
         <li class="c-sidebar-nav-title">My Documents</li>
-            <li class="c-sidebar-nav-item"><a class="c-sidebar-nav-link" href="/">
+            <li class="c-sidebar-nav-item"><a class="c-sidebar-nav-link" href="/general-document">
                 <svg class="c-sidebar-nav-icon">
                 <use xlink:href="vendors/@coreui/icons/svg/free.svg#cil-drop"></use>
                 </svg> Documents</a>

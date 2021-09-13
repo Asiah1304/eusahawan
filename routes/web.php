@@ -12,6 +12,7 @@ use App\Http\Controllers\AdminController;
 
 use App\Http\Controllers\InstitutionController;
 use App\Http\Controllers\FilterController;
+use App\Http\Controllers\DocumentController;
 
 use App\Http\Controllers\FileTransferController;
 
@@ -75,6 +76,8 @@ Route::middleware(['auth','auth.lock'])->group(function () {
         Route::post('login/locked', [LockController::class, 'unlock'])->withoutMiddleware('auth.lock')->name('login.unlock');
         Route::post('/update-profile/{id}', [UserController::class, 'updateProfile'])->name('update.profile'); 
         Route::get('/get-region', [UserController::class, 'getRegion']);
+
+        Route::get('/general-document', [DocumentController::class, 'index'])->name('general.document');
 
 
         Route::prefix('/mye-usahawan')->group(function () {     
