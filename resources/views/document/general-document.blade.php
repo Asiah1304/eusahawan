@@ -9,36 +9,38 @@
 @section('content')
 <div class="container-fluid ">
     <div class="fade-in">
-        <div class="card">
-            <div class="card-header">
-                <div class="float-left"><strong>Upload in Multi Selection</strong> </div>
-            </div>
-            <div class="card-body card-block">
-                <form action="general-uploads" method="post" enctype="multipart/form-data" class="form-horizontal">   
-                    @csrf
-                <div class="row form-group">
-                    <div class="col-12 col-md-12">
-                         <div class="control-group" id="fields">
-                            <label class="control-label" for="field1"> File  </label>
-                            <div class="controls">
-                                <div class="entry input-group upload-input-group">
-                                    <input type='hidden' name="type" value='general'>
-                                    <input class="form-control" name="fields[]" type="file" accept="application/pdf">
-                                    <button class="btn btn-upload btn-success btn-add" type="button">
-                                        <i class="fa fa-plus"></i>
-                                    </button>
-                                </div>
-                            </div>
-                            <button class="btn btn-primary pull-right mt-4">Upload</button>
-                        </div>
-
-                    </div>
+        @can('isAdmin')
+            <div class="card">
+                <div class="card-header">
+                    <div class="float-left"><strong>Upload in Multi Selection</strong> </div>
                 </div>
-                     
-                 
-                </form>
+                <div class="card-body card-block">
+                    <form action="general-uploads" method="post" enctype="multipart/form-data" class="form-horizontal">   
+                        @csrf
+                    <div class="row form-group">
+                        <div class="col-12 col-md-12">
+                            <div class="control-group" id="fields">
+                                <label class="control-label" for="field1"> File  </label>
+                                <div class="controls">
+                                    <div class="entry input-group upload-input-group">
+                                        <input type='hidden' name="type" value='general'>
+                                        <input class="form-control" name="fields[]" type="file" accept="application/pdf">
+                                        <button class="btn btn-upload btn-success btn-add" type="button">
+                                            <i class="fa fa-plus"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                                <button class="btn btn-primary pull-right mt-4">Upload</button>
+                            </div>
+
+                        </div>
+                    </div>
+                        
+                    
+                    </form>
+                </div>
             </div>
-        </div>
+        @endcan
         <div class="card">
             <div class="card-header">
                 <h4 class="card-title">List</h4>
