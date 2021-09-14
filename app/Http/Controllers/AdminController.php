@@ -2,7 +2,7 @@
 
 namespace App\Http\Controllers;
 
-use  App\Http\Controllers\FileTransferController;
+use  App\Http\Controllers\DocumentController;
 use Illuminate\Http\Request;
 use Yajra\DataTables\Facades\DataTables;
 use Illuminate\Support\Facades\Auth;
@@ -28,7 +28,7 @@ class AdminController extends Controller
     //
 
    
-    public function __construct(FileTransferController $filetransfer){
+    public function __construct(DocumentController $filetransfer){
        $this->filetransfer = $filetransfer;
        $this->id = Roles::where('name','admin')->first()['_id'];
        $this->middleware('auth');
@@ -102,9 +102,6 @@ class AdminController extends Controller
         return view('eusahawan.user.'.$role.'-active');
     }
     public function listUsers($role){
-
-        // $id = Roles::where('name',$role)->first()['_id'];
-
 
         $users = User::whereHas('role', function ($q) use ($role){
             $q->where('name',$role);

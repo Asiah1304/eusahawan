@@ -15,9 +15,6 @@ use App\Http\Controllers\FilterController;
 use App\Http\Controllers\DocumentController;
 use App\Http\Controllers\CompanyController;
 
-use App\Http\Controllers\FileTransferController;
-
-
 use App\Http\Middleware\AuthLock;
 
 use Illuminate\Support\Facades\Auth;
@@ -68,7 +65,7 @@ Route::middleware(['auth','auth.lock'])->group(function () {
 
     Route::get('/user-profile', [UserController::class, 'profile'])->name('profile'); 
     Route::get('/account-pending', function () { return view('user.accountPending');})->name('account-pending');
-    Route::get('/download/{folder}/{path}', [FileTransferController::class, 'downloadFile'])->name('file.download'); 
+    Route::get('/download/{folder}/{path}', [DocumentController::class, 'downloadFile'])->name('file.download'); 
 
         Route::get('/home', [UserController::class, 'index'])->name('home'); 
         Route::get('/account-setting', [UserController::class, 'profile'])->name('account-setting');
@@ -78,6 +75,12 @@ Route::middleware(['auth','auth.lock'])->group(function () {
         Route::post('/update-profile/{id}', [UserController::class, 'updateProfile'])->name('update.profile'); 
         Route::get('/get-region', [UserController::class, 'getRegion']);
         Route::get('/general-document', [DocumentController::class, 'index'])->name('general.document');
+        Route::get('/list-document/{type}/{refer}/{id}', [DocumentController::class, 'listDocument'])->name('list.document');
+
+        Route::middleware('can:isAdmin')->group(function(){
+            Route::post('general-uploads', [DocumentController::class, 'uploadFile'])->name('upload.post.file.general'); 
+
+        });
 
 
         Route::prefix('/mye-usahawan')->group(function () {     

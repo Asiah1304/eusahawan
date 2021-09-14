@@ -1,14 +1,98 @@
 <?php
 
 namespace App\Http\Controllers;
+use  App\Models\User_details as UserDetails;
+use  App\Models\Document_upload as Upload;
+
+use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Facades\Auth;
+use Carbon\Carbon;
+
 
 use Illuminate\Http\Request;
+use Yajra\DataTables\Facades\DataTables;
+
 
 class DocumentController extends Controller
 {
-    
+    public function __construct()
+    {
+       $this->middleware('auth');
+    }
+
     public function index(){
         return view('document.general-document');       
        
+    }
+
+    public static function upload_profileImg($file,$user_id){
+       
+        $extension = $file->extension();
+        $filename =$user_id.'.'.$extension;
+        $path='public/profileImg';
+        $storage = Storage::disk('local')->putFileAs(
+            $path,
+            $file,
+            $filename
+        );
+
+        UserDetails::where('user_id',$user_id)->update(['profileImg'=>'profileImg/'.$filename]);
+
+       
+    }
+
+    public function downloadFile($type,$path){
+     
+        $folder =  explode("_",$path);
+        $download_path = $type.'/'.$folder[0].'/'.$path;
+        $file = Storage::disk('local')->get($download_path);
+       
+        return Response($file)
+                ->header('Content-Type', 'application/octet-stream');
+    }
+
+    public function uploadFile(Request $request){
+        if(Auth::user()->role->name =='admin' && $request->type == 'general')
+        {
+            $files = $request->file('fields');
+            foreach ($files as $file) {
+                Upload::upload_file('users',Auth::id(),'general','general',$file);
+            }
+        }
+        return back()->with('message','Upload Successfully!!');
+    }
+
+    public function listDocument($type,$tableName,$refer_id){
+
+
+        $documents = ($type == 'general') ? Upload::where('type',$type)->get() : 
+                                            Upload::where(['type'      => $type,
+                                                            'tableName'=> $tableName,
+                                                            'refer_id' => $refer_id
+                                                        ])->get();
+
+
+       // return $documents;
+        return DataTables::of($documents)
+        ->editColumn('created_at', function ($user) {
+            return [
+                'display' => Carbon::parse($user->created_at)->format('D,d M Y'),
+            ];
+        })
+        ->escapeColumns([])
+        ->addIndexColumn()
+        ->addColumn('action','
+        <a  class="btn btn-labeled btn-success" type="button" data-toggle="tooltip" data-placement="top" title="View" href="#">
+            <i class="fa fa-download"></i>
+        </a>
+        @can("isAdmin")
+        <a  class="btn btn-labeled btn-danger text-white" type="button"  data-placement="top" data-title="Assign" data-toggle="modal" data-target="#assign-mentor" data-href="#">
+            <i class="fa fa-trash"></i>
+        </a>  
+        @endcan
+        
+        ')
+        ->make(true);
+
     }
 }
