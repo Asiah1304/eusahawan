@@ -75,6 +75,7 @@ Route::middleware(['auth','auth.lock'])->group(function () {
         Route::get('/get-region', [UserController::class, 'getRegion']);
 
         Route::get('/general-document', [DocumentController::class, 'index'])->name('general.document');
+        Route::get('/list-document/{type}/{refer}/{id}', [DocumentController::class, 'listDocument'])->name('list.document');
 
         Route::middleware('can:isAdmin')->group(function(){
             Route::post('general-uploads', [DocumentController::class, 'uploadFile'])->name('upload.post.file.general'); 

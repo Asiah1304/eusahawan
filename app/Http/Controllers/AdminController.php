@@ -103,9 +103,6 @@ class AdminController extends Controller
     }
     public function listUsers($role){
 
-        // $id = Roles::where('name',$role)->first()['_id'];
-
-
         $users = User::whereHas('role', function ($q) use ($role){
             $q->where('name',$role);
         })

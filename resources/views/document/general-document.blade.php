@@ -61,7 +61,6 @@
     <script src="{{asset('/app-assets/vendors/js/tables/datatable/datatables.min.js')}}"></script>
     <script src="{{asset('/app-assets/vendors/js/jquery-toast/jquery.toast.min.js')}}"></script>
     <script src="{{asset('/app-assets/vendors/js/forms/select/select2.full.min.js')}}"></script>
-
     
     <script>
         $(".select2").select2({
@@ -71,15 +70,18 @@
          
         $(function () {
             var table = $('.table').DataTable({
+                
                 processing: true,
                 serverSide: true,
-                ajax: "{{ route('myeusahawan.user.list-users',['entreprenuer']) }}",
+                ajax: "{{ route('list.document',['general','none','none']) }}",
                 columns: [
                     {data: 'DT_RowIndex', name: 'DT_RowIndex', title: "#", searchable: false, orderable: false},
-                    {data: 'fullName', name: 'fullName', title: "File Name"},
+                    {data: 'name', name: 'DocumentName', title: "File Name"},
+                    {data: 'created_at.display', name: 'created_at', title: "Created On"},
                     {data: 'action', name: 'action', title: "Action"}
                 ]
             });
+          
 
             $(document).on('click', '.btn-add', function (e) {
                 e.preventDefault();

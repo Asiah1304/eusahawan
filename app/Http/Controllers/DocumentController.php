@@ -10,6 +10,8 @@ use Carbon\Carbon;
 
 
 use Illuminate\Http\Request;
+use Yajra\DataTables\Facades\DataTables;
+
 
 class DocumentController extends Controller
 {
@@ -58,5 +60,39 @@ class DocumentController extends Controller
             }
         }
         return back()->with('message','Upload Successfully!!');
+    }
+
+    public function listDocument($type,$tableName,$refer_id){
+
+
+        $documents = ($type == 'general') ? Upload::where('type',$type)->get() : 
+                                            Upload::where(['type'      => $type,
+                                                            'tableName'=> $tableName,
+                                                            'refer_id' => $refer_id
+                                                        ])->get();
+
+
+       // return $documents;
+        return DataTables::of($documents)
+        ->editColumn('created_at', function ($user) {
+            return [
+                'display' => Carbon::parse($user->created_at)->format('D,d M Y'),
+            ];
+        })
+        ->escapeColumns([])
+        ->addIndexColumn()
+        ->addColumn('action','
+        <a  class="btn btn-labeled btn-success" type="button" data-toggle="tooltip" data-placement="top" title="View" href="#">
+            <i class="fa fa-download"></i>
+        </a>
+        @can("isAdmin")
+        <a  class="btn btn-labeled btn-danger text-white" type="button"  data-placement="top" data-title="Assign" data-toggle="modal" data-target="#assign-mentor" data-href="#">
+            <i class="fa fa-trash"></i>
+        </a>  
+        @endcan
+        
+        ')
+        ->make(true);
+
     }
 }
