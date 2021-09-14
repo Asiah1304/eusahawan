@@ -130,13 +130,13 @@ if(!function_exists('renderDropdown')){
             </li>
         
         <li class="c-sidebar-nav-title">Settings</li>
-           
+           @can('isUser')
             <li class="c-sidebar-nav-item"><a class="c-sidebar-nav-link" href="/">
                 <svg class="c-sidebar-nav-icon">
                 <use xlink:href="vendors/@coreui/icons/svg/free.svg#cil-drop"></use>
                 </svg> Company Profile</a>
             </li>
-
+            @endcan
             @can('isAdmin')
             <!-- Admin -->
             <li class="c-sidebar-nav-item c-sidebar-nav-dropdown"><a class="c-sidebar-nav-link c-sidebar-nav-dropdown-toggle" href="#">
