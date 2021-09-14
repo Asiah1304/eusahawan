@@ -166,7 +166,6 @@ if(!function_exists('renderDropdown')){
                 <use xlink:href="/assets/icons/coreui/fly.svg"></use>
                 </svg> Account Setting</a>
             </li>
-
         </ul>
     <button class="c-sidebar-minimizer c-class-toggler" type="button" data-target="_parent" data-class="c-sidebar-minimized"></button>
 </div>
