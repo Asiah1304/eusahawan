@@ -46,7 +46,7 @@ class DocumentController extends Controller
         $folder =  explode("_",$path);
         $download_path = $type.'/'.$folder[0].'/'.$path;
         $file = Storage::disk('local')->get($download_path);
-       
+         
         return Response($file)
                 ->header('Content-Type', 'application/octet-stream');
     }
@@ -72,7 +72,6 @@ class DocumentController extends Controller
                                                         ])->get();
 
 
-       // return $documents;
         return DataTables::of($documents)
         ->editColumn('created_at', function ($user) {
             return [
@@ -82,17 +81,23 @@ class DocumentController extends Controller
         ->escapeColumns([])
         ->addIndexColumn()
         ->addColumn('action','
-        <a  class="btn btn-labeled btn-success" type="button" data-toggle="tooltip" data-placement="top" title="View" href="#">
+        <a  class="btn btn-labeled btn-success" type="button" data-toggle="tooltip" data-placement="top" title="View" href="/download/{{$path}}">
             <i class="fa fa-download"></i>
         </a>
         @can("isAdmin")
-        <a  class="btn btn-labeled btn-danger text-white" type="button"  data-placement="top" data-title="Assign" data-toggle="modal" data-target="#assign-mentor" data-href="#">
+        <a  class="btn btn-labeled btn-danger text-white" type="button"  data-placement="top" data-toggle="tooltip" href="/deleteFileUpload/{{$_id}}">
             <i class="fa fa-trash"></i>
         </a>  
         @endcan
         
         ')
         ->make(true);
+
+    }
+
+    public function deleteDocumentById($id){
+        if(Upload::find($id)->exists()) Upload::find($id)->delete();
+        return back()->with('message','Delete Successfully!!');
 
     }
 }
