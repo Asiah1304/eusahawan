@@ -14,6 +14,7 @@ use App\Http\Controllers\InstitutionController;
 use App\Http\Controllers\FilterController;
 use App\Http\Controllers\DocumentController;
 use App\Http\Controllers\CompanyController;
+use App\Http\Controllers\EventController;
 
 use App\Http\Middleware\AuthLock;
 
@@ -80,7 +81,10 @@ Route::middleware(['auth','auth.lock'])->group(function () {
 
         Route::middleware('can:isAdmin')->group(function(){
             Route::post('general-uploads', [DocumentController::class, 'uploadFile'])->name('upload.post.file.general'); 
+            Route::get('/events', [EventController::class, 'index'])->name('get-list-events'); 
+            Route::get('/create-events', [EventController::class, 'create'])->name('create-events'); 
 
+        
         });
 
 

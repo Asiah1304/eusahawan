@@ -36,7 +36,7 @@ if(!function_exists('renderDropdown')){
         </li>
 
         <li class="c-sidebar-nav-title">Events</li>
-            <li class="c-sidebar-nav-item"><a class="c-sidebar-nav-link" href="/">
+            <li class="c-sidebar-nav-item"><a class="c-sidebar-nav-link" href="/events">
                 <svg class="c-sidebar-nav-icon">
                 <use xlink:href="vendors/@coreui/icons/svg/git.svg#cil-drop"></use>
                 </svg> Events</a>
