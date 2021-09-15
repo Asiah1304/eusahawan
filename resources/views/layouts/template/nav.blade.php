@@ -86,7 +86,7 @@ if(!function_exists('renderDropdown')){
                         <span class="c-sidebar-nav-icon"></span> Student</a>
                     </li>
                     <li class="c-sidebar-nav-item"><a class="c-sidebar-nav-link" href="/mye-usahawan/entrepreneurs">
-                        <span class="c-sidebar-nav-icon"></span> Entreprenuer</a>
+                        <span class="c-sidebar-nav-icon"></span> Entrepreneur</a>
                     </li>
                     <li class="c-sidebar-nav-item"><a class="c-sidebar-nav-link" href="/mye-usahawan/teachers">
                         <span class="c-sidebar-nav-icon"></span> Teacher</a>
@@ -103,7 +103,7 @@ if(!function_exists('renderDropdown')){
 
         @endcanany
             <li class="c-sidebar-nav-title">My Reports</li>
-            <!-- Student/Entreprenuer -->
+            <!-- Student/Entrepreneur -->
             <li class="c-sidebar-nav-item"><a class="c-sidebar-nav-link" href="/">
                 <svg class="c-sidebar-nav-icon">
                 <use xlink:href="vendors/@coreui/icons/svg/free.svg#cil-drop"></use>
@@ -131,7 +131,7 @@ if(!function_exists('renderDropdown')){
         
         <li class="c-sidebar-nav-title">Settings</li>
            @can('isUser')
-            <li class="c-sidebar-nav-item"><a class="c-sidebar-nav-link" href="/">
+            <li class="c-sidebar-nav-item"><a class="c-sidebar-nav-link" href="/company">
                 <svg class="c-sidebar-nav-icon">
                 <use xlink:href="vendors/@coreui/icons/svg/free.svg#cil-drop"></use>
                 </svg> Company Profile</a>

@@ -84,11 +84,17 @@ class DocumentController extends Controller
         <a  class="btn btn-labeled btn-success" type="button" data-toggle="tooltip" data-placement="top" title="View" href="/download/{{$path}}">
             <i class="fa fa-download"></i>
         </a>
-        @can("isAdmin")
-        <a  class="btn btn-labeled btn-danger text-white" type="button"  data-placement="top" data-toggle="tooltip" href="/deleteFileUpload/{{$_id}}">
-            <i class="fa fa-trash"></i>
-        </a>  
-        @endcan
+        @if(  $type=="general")
+            @can("isAdmin")
+                <a  class="btn btn-labeled btn-danger text-white" type="button"  data-placement="top" data-toggle="tooltip" href="/deleteFileUpload/{{$_id}}">
+                    <i class="fa fa-trash"></i>
+                </a>  
+            @endcan
+        @else
+            <a  class="btn btn-labeled btn-danger text-white" type="button"  data-placement="top" data-toggle="tooltip" href="/deleteFileUpload/{{$_id}}">
+                <i class="fa fa-trash"></i>
+            </a>  
+        @endif
         
         ')
         ->make(true);

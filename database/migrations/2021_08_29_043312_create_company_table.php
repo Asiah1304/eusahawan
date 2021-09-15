@@ -20,11 +20,12 @@ class CreateCompanyDetailsTable extends Migration
             $table->int('region_id');
             $table->int('system_settings_id');  # tableName :: service_sector
             $table->string('name');
-            $table->string('ssmNumber');
+            $table->string('SSMNo');
             $table->int('postcode');
             $table->text('address');
             $table->string('phoneNumber');
             $table->string('email');
+            $table->date('dateEstablished');
             $table->timestamps();
         });
     }

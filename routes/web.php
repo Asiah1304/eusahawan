@@ -80,6 +80,17 @@ Route::middleware(['auth','auth.lock'])->group(function () {
 
         Route::middleware('can:isAdmin')->group(function(){
             Route::post('general-uploads', [DocumentController::class, 'uploadFile'])->name('upload.post.file.general'); 
+        });
+
+        Route::middleware('can:isUser')->group(function () {
+            Route::get('/company', [CompanyController::class, 'index'])->name('company.details.get');
+            Route::post('/company', [CompanyController::class, 'create'])->name('company.details.post');
+            Route::post('/company-uploads', [CompanyController::class, 'uploadFile'])->name('upload.post.file.company'); 
+            Route::post('/company/create-product', [CompanyController::class, 'createProduct'])->name('company.product.create');
+            Route::get('/company/list-product/{company_id}', [CompanyController::class, 'listProducts'])->name('company.product.list');
+            Route::get('/company/delete-product/{id}', [CompanyController::class, 'deleteProducts'])->name('company.product.delete');
+
+
 
         });
 
@@ -150,11 +161,7 @@ Route::middleware(['auth','auth.lock'])->group(function () {
 
         });
 
-        Route::middleware('can:isUser')->group(function () {
-            Route::get('/company', [CompanyController::class, 'index'])->name('get.company');
-            Route::post('/company', [CompanyController::class, 'create'])->name('post.company');
-
-        });
+       
 
 });
 

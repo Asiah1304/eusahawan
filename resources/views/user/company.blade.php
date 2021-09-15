@@ -4,6 +4,11 @@
 <link type="text/css" rel="stylesheet" href="{{asset('/vendor/admire/bootstrapvalidator/css/bootstrapValidator.min.css')}}"/>
 <link type="text/css" rel="stylesheet" href="{{asset('/css/admire/login.css')}}"/>
 <link type="text/css" rel="stylesheet" href="{{asset('/vendor/admire/wow/css/animate.css')}}"/>
+<link rel="stylesheet" type="text/css" href="{{asset('/app-assets/vendors/css/tables/datatable/datatables.min.css')}}">
+    <link rel="stylesheet" type="text/css" href="{{asset('/app-assets/vendors/css/forms/selects/select2.css')}}">
+    <link rel="stylesheet" type="text/css" href="{{asset('/css/filter-style.css')}}">
+
+<link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-datepicker/1.2.0/css/datepicker.min.css" rel="stylesheet">
 
 @endsection
 
@@ -17,12 +22,14 @@
                     <button class="btn btn-ghost-primary" id="buttonCompany" onclick="showData(1)">
                     Company
                     </button>
-                    <button class="btn btn-ghost-primary" id="buttonFile" onclick="showData(2)">
-                    File
-                    </button>
-                    <button class="btn btn-ghost-primary" id="buttonProduct" onclick="showData(3)">
-                    Product
-                    </button>
+                    @if(Auth::user()->company)
+                        <button class="btn btn-ghost-primary" id="buttonFile" onclick="showData(2)">
+                        File
+                        </button>
+                        <button class="btn btn-ghost-primary" id="buttonProduct" onclick="showData(3)">
+                        Product
+                        </button>
+                    @endif
                 </div>
                 <form action="/company" method="POST" class="company_validator"  id="company_validator" enctype="multipart/form-data">
 
@@ -45,7 +52,7 @@
                                                 <span class="text-danger">*</span>
                                                 </label>
                                                 <div class="form-group">
-                                                    <input type="text" class="form-control" name="name" id="name" value="" placeholder="Company Name">            
+                                                    <input type="text" class="form-control" name="name" id="name" value="{{$company->get('name')}}" placeholder="Company Name" >            
                                                 </div>
                                             </div>
                                         </div>
@@ -61,7 +68,7 @@
                                                 <span class="text-danger">*</span>
                                             </label>
                                                 <div class="form-group">
-                                                    <input type="text" class="form-control" name="nossm" value="" placeholder="202101XXXXXX">
+                                                    <input type="text" class="form-control" name="SSMNo" value="{{$company->get('SSMNo')}}" placeholder="202101XXXXXX" >
                                                 </div>
                                             </div>
                                         </div>
@@ -69,12 +76,12 @@
                                         
                                         <div class="col-sm-6 mb-2">
                                             <div class="form-group">
-                                            <label id="established" class="form-label font-weight-bold">
+                                            <label  class="form-label font-weight-bold">
                                             Established Date
                                             <span class="text-danger">*</span>
                                             </label>
                                             <div class="form-group">
-                                                <input type="text" class="form-control" name="established" id="established" value="" placeholder="01/01/2020">
+                                                <input type="text" class="form-control" name="dateEstablished" id="established" value="{{$company->get('dateEstablished')}}" placeholder="01/01/2020">
                                             </div>
                                             </div>
                             
@@ -91,7 +98,7 @@
                                                 <span class="text-danger">*</span>
                                                 </label>
                                                 <div class="form-group">
-                                                <textarea class="form-control" rows=5  name="address" value="" required></textarea>
+                                                <textarea class="form-control" rows=5  name="address" value="{{$company->get('address')}}" required>{{$company->get('address')}}</textarea>
                                                 </div>
                                             </div>
                                             
@@ -111,7 +118,7 @@
                                                     <select class="form-control custom-select" id="state" name="state_id" required>
                                                         <option value=""></option>
                                                         @foreach ($states as $state)
-                                                            <option value="{{ $state->_id }}" >{{ ucfirst($state->name)}}</option>
+                                                            <option value="{{ $state->_id }}" {{($state->_id == $company->get('state_id') ? 'selected' :'' )}}>{{ ucfirst($state->name)}}</option>
                                                         @endforeach
                                                     </select>
                                                 </div>
@@ -143,7 +150,7 @@
                                                 <span class="text-danger">*</span>
                                                 </label>
                                                 <div class="form-group">
-                                                <input type="text" class="form-control" name="postcode" id="postcode" value="" place>
+                                                <input type="text" class="form-control" name="postcode" id="postcode" value="{{$company->get('postcode')}}" place>
                                                 </div>
                                             </div>
                                         </div>
@@ -156,10 +163,10 @@
                                                 <span class="text-danger">*</span>
                                                 </label>
                                                 <div class="form-group">
-                                                    <select class="form-control custom-select" id="sector" name="sector_id" required>
+                                                    <select class="form-control custom-select" id="sector" name="system_settings_id" required>
                                                         <option value=""></option>
                                                         @foreach ($sectors as $sector)
-                                                            <option value="{{ $sector->_id }}" >{{ ucfirst($sector->name)}}</option>
+                                                            <option value="{{ $sector->_id }}" {{( $sector->_id == $company->get('system_settings_id') ? 'selected' :'' )}}>{{ ucfirst($sector->name)}}</option>
                                                         @endforeach
                                                     </select>
                                                 </div>
@@ -176,7 +183,7 @@
                                                 <span class="text-danger">*</span>
                                                 </label>
                                                 <div class="form-group">
-                                                    <input type="text" class="form-control" name="email" value="">
+                                                    <input type="text" class="form-control" name="email" value="{{$company->get('email')}}">
                                                 </div>
                                                 </div>
                                         </div>
@@ -189,7 +196,7 @@
                                             <span class="text-danger">*</span>
                                             </label>
                                             <div class="form-group">
-                                                <input type="text" class="form-control" name="phoneNumber" id="phoneNumber" value="" >
+                                                <input type="text" class="form-control" name="phoneNumber" id="phoneNumber" value="{{$company->get('phoneNumber')}}" >
                                             </div>
                                             </div>
                             
@@ -209,16 +216,16 @@
                         </div>               
                 </div>
                 </form>  
+
                 <div class="row" id="file_upload">
-                    <div class="col-12">
+                    <div class="col-12 ">
                         <div class="border rounded bg-white col-md-auto">
                             <div class="box-title border-bottom p-3">
                                 <h6 class="m-0">File Upload</h6>
                             </div>
                             <div class="box-body p-3">
-                                <form action="general-uploads" method="post" enctype="multipart/form-data" class="form-horizontal">   
-
-                                @csrf
+                                <form action="/company-uploads" method="post" enctype="multipart/form-data"  class="company_uploads"  id="company_uploads">   
+                                    @csrf
                                 <div class="row">
                                     <!-- Input -->
                                     <div class="col-sm-12 mb-2">
@@ -228,14 +235,14 @@
                                             </label>
                                             <div class="controls">
                                                 <div class="entry input-group upload-input-group">
-                                                    <input type='hidden' name="type" value='general'>
-                                                    <input class="form-control" name="fields[]" type="file" accept="application/pdf">
+                                                    <input type="hidden"  name="id" value="{{$company->get('_id')}}">            
+                                                    <input class="form-control" name="fields[]" type="file" accept="application/pdf" required>
                                                     <button class="btn btn-upload btn-success btn-add" type="button">
                                                         <i class="fa fa-plus"></i>
                                                     </button>
                                                 </div>
                                             </div>
-                                            <button class="btn btn-primary pull-right mt-4">Upload</button>
+                                            <button class="btn btn-primary pull-right mt-4" form="company_uploads" type="submit">Upload</button>
                                         </div>
                                     </div>
                                     <!-- End Input -->
@@ -245,8 +252,27 @@
 
                             
                             </div>
+
                         </div>
-                    </div>               
+                    </div> 
+                    <div class="col-12 ">
+                        <div class="border rounded bg-white col-md-auto">
+                            <div class="box-title border-bottom p-3">
+                                <h6 class="m-0">File Upload</h6>
+                            </div>
+                           
+                            <div class="card-body">
+                                <div class="row">
+                                    <div class="col s12" style="overflow: auto">
+                                        <table id="table" class="table table-striped table-bordered dataTable no-footer" style="width: 100% !important;"></table>
+                                    </div>
+                                </div>  
+                            </div>
+                        </div>
+
+                        
+                    </div> 
+                                
                 </div>
                         
                     
@@ -259,8 +285,7 @@
                                 <h6 class="m-0">Product</h6>
                             </div>
                             <div class="box-body p-3">
-                                <form action="product" method="post" enctype="multipart/form-data" class="form-horizontal" >   
-
+                                <form action="/company/create-product" method="post" enctype="multipart/form-data" class="form-horizontal" >   
                                 @csrf
                                 <div class="row">
                                     <!-- Input -->
@@ -271,7 +296,8 @@
                                             </label>
                                             <div class="product-controls">
                                                 <div class="product-entry input-group upload-input-group">
-                                                    <input type="text" class="form-control product" name="products[]" placeholder="Product Name">            
+                                                    <input type="text" class="form-control product" name="products[]" placeholder="Product Name" required>   
+                                                    <input type="hidden"  name="id" value="{{$company->get('_id')}}">                     
                                                     <button class="btn btn-upload btn-success product-add" type="button">
                                                         <i class="fa fa-plus"></i>
                                                     </button>
@@ -285,7 +311,27 @@
                                 </form> 
                             </div>
                         </div>
-                    </div>   
+                    </div>  
+                    
+                    <div class="col-12 ">
+                        <div class="border rounded bg-white col-md-auto">
+                            <div class="box-title border-bottom p-3">
+                                <h6 class="m-0">File Upload</h6>
+                            </div>
+                           
+                            <div class="card-body">
+                                <div class="row">
+                                    <div class="col s12" style="overflow: auto">
+                                        <table id="table2" class="table table-striped table-bordered dataTable no-footer" style="width: 100% !important;"></table>
+                                    </div>
+                                </div>  
+                            </div>
+                        </div>
+
+                        
+                    </div> 
+
+                    
 
                 </div>
                         
@@ -299,101 +345,103 @@
 
 @section('javascript')
 <script type="text/javascript" src="{{asset('/js/admire/jquery.min.js')}}"></script>
+<script type="text/javascript" src="{{asset('/js/admire/popper.min.js')}}"></script>
 <script type="text/javascript" src="{{asset('/vendor/admire/bootstrapvalidator/js/bootstrapValidator.min.js')}}"></script>
 <script type="text/javascript" src="{{asset('/vendor/admire/wow/js/wow.min.js')}}"></script>
 <script type="text/javascript" src="{{asset('/js/admire/company.js')}}"></script>
+<script src="{{asset('/app-assets/vendors/js/tables/datatable/datatables.min.js')}}"></script>
+
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-datepicker/1.2.0/js/bootstrap-datepicker.min.js"></script>
 
 <script>
-   
-   $(document).ready(function() {
-      get_region();
-      showData(1);
-
-
-      $('#state').change(function(){
-         get_region();
-      }); 
-
-      function get_region(){
-         var state = $('#state').val();
-            var $select = $('#region');
-            var option;
-            $select.empty();
-            $.get( "/get-region", { state_id : state} )
-               .done(function( data ) {
-                  for (var index in data) {
-                     $option = $("<option value='" + data[index]._id + "'>" + data[index].name + '</option>'); 
-                     $select.append($option);
-                  }
-               });
-      }
-
-      $(document).on('click', '.btn-add', function (e) {
-            e.preventDefault();
-            var controlForm = $('.controls:first'),
-                currentEntry = $(this).parents('.entry:first'),
-                newEntry = $(currentEntry.clone()).appendTo(controlForm);
-                newEntry.find('input[type=file]').val('');
-
-            controlForm.find('.entry:not(:last) .btn-add')
-                .removeClass('btn-add').addClass('btn-remove')
-                .removeClass('btn-success').addClass('btn-danger')
-                .html('<span class="fa fa-trash"></span>');
-        }).on('click', '.btn-remove', function (e) {
-            $(this).parents('.entry:first').remove();
-
-            e.preventDefault();
-            return false;
-        });
-
-        $(document).on('click', '.product-add', function (e) {
-            e.preventDefault();
-            var controlForm = $('.product-controls:first'),
-                currentEntry = $(this).parents('.product-entry:first'),
-                newEntry = $(currentEntry.clone()).appendTo(controlForm);
-                newEntry.find('input[type=text]').val('');
-
-            controlForm.find('.product-entry:not(:last) .product-add')
-                .removeClass('product-add').addClass('btn-remove')
-                .removeClass('btn-success').addClass('btn-danger')
-                .html('<span class="fa fa-trash"></span>');
-        }).on('click', '.btn-remove', function (e) {
-            $(this).parents('.product-entry:first').remove();
-
-            e.preventDefault();
-            return false;
-        });
-
-   });
 
    
 
+    $(document).ready(function() {
+       
+        var table = $('#table').DataTable({
+                
+                processing: true,
+                serverSide: true,
+                ajax: "{{ route('list.document',['private','company', $company->get('_id') ?? 'none']) }}",
+                columns: [
+                    {data: 'DT_RowIndex', name: 'DT_RowIndex', title: "#", searchable: false, orderable: false},
+                    {data: 'name', name: 'DocumentName', title: "File Name"},
+                    {data: 'created_at.display', name: 'created_at', title: "Created On"},
+                    {data: 'action', name: 'action', title: "Action"}
+                ]
+        });
 
-   function showData($selected) {
-      if($selected == 1){
-         $("#company_validator").show();
-         $("#file_upload").hide();
-         $("#product").hide();
-         $("#buttonCompany").addClass("active");
-         $("#buttonFile").removeClass("active");
-         $("#buttonProduct").removeClass("active");
+        var table = $('#table2').DataTable({
+                
+                processing: true,
+                serverSide: true,
+                ajax: "{{ route('company.product.list',[$company->get('_id') ?? 'none']) }}",
+                columns: [
+                    {data: 'DT_RowIndex', name: 'DT_RowIndex', title: "#", searchable: false, orderable: false},
+                    {data: 'name', name: 'DocumentName', title: "File Name"},
+                    {data: 'created_at.display', name: 'created_at', title: "Created On"},
+                    {data: 'action', name: 'action', title: "Action"}
+                ]
+        });
+       
+       
+        get_region();
 
-      }
-      else if($selected == 2){
-         $("#company_validator").hide();
-         $("#file_upload").show();
-         $("#product").hide();
-         $("#buttonCompany").removeClass("active");
-         $("#buttonFile").addClass("active");
-         $("#buttonProduct").removeClass("active");
-      }else{
-         $("#company_validator").hide();
-         $("#file_upload").hide();
-         $("#product").show();
-         $("#buttonCompany").removeClass("active");
-         $("#buttonFile").removeClass("active");
-         $("#buttonProduct").addClass("active");
-      }
-   }
+        $('#state').change(function(){
+            get_region();
+        });
+
+        function get_region(){
+          var state = $('#state').val();
+          var $select = $('#region');
+          var option;
+          $select.empty();
+          $.get( "/get-region", { state_id : state} )
+             .done(function( data ) {
+                for (var index in data) {
+                   option = $("<option value='" + data[index]._id + "'>" + data[index].name + '</option>'); 
+                   $select.append(option);
+                   if(data[index]._id == '{{$company->get("region_id")}}')
+                        $('option[value='+data[index]._id+']').attr('selected','selected');
+                  
+                }
+             });
+    }
+    });
+
+
+    showData(1);
+
+    function showData($selected) {
+        if($selected == 1){
+           $("#company_validator").show();
+           $("#file_upload").hide();
+           $("#product").hide();
+           $("#buttonCompany").addClass("active");
+           $("#buttonFile").removeClass("active");
+           $("#buttonProduct").removeClass("active");
+  
+        }
+        else if($selected == 2){
+           $("#company_validator").hide();
+           $("#file_upload").show();
+           $("#product").hide();
+           $("#buttonCompany").removeClass("active");
+           $("#buttonFile").addClass("active");
+           $("#buttonProduct").removeClass("active");
+        }else{
+           $("#company_validator").hide();
+           $("#file_upload").hide();
+           $("#product").show();
+           $("#buttonCompany").removeClass("active");
+           $("#buttonFile").removeClass("active");
+           $("#buttonProduct").addClass("active");
+        }
+     }
+   
+   
+
 </script>
 @endsection

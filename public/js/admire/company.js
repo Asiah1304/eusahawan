@@ -7,6 +7,47 @@ $(window).on("load", function() {
 
 $(document).ready(function() {
     new WOW().init();
+   
+    $('#established').datepicker({ format: 'dd-mm-yyyy'});  
+
+    $(document).on('click', '.btn-add', function (e) {
+        e.preventDefault();
+        var controlForm = $('.controls:first'),
+            currentEntry = $(this).parents('.entry:first'),
+            newEntry = $(currentEntry.clone()).appendTo(controlForm);
+            newEntry.find('input[type=file]').val('');
+
+        controlForm.find('.entry:not(:last) .btn-add')
+            .removeClass('btn-add').addClass('btn-remove')
+            .removeClass('btn-success').addClass('btn-danger')
+            .html('<span class="fa fa-trash"></span>');
+    }).on('click', '.btn-remove', function (e) {
+        $(this).parents('.entry:first').remove();
+
+        e.preventDefault();
+        return false;
+    });
+
+    $(document).on('click', '.product-add', function (e) {
+        e.preventDefault();
+        var controlForm = $('.product-controls:first'),
+            currentEntry = $(this).parents('.product-entry:first'),
+            newEntry = $(currentEntry.clone()).appendTo(controlForm);
+            newEntry.find('input[type=text]').val('');
+
+        controlForm.find('.product-entry:not(:last) .product-add')
+            .removeClass('product-add').addClass('btn-remove')
+            .removeClass('btn-success').addClass('btn-danger')
+            .html('<span class="fa fa-trash"></span>');
+    }).on('click', '.btn-remove', function (e) {
+        $(this).parents('.product-entry:first').remove();
+
+        e.preventDefault();
+        return false;
+    });
+
+    
+
 
     $('.company_validator').bootstrapValidator({
         fields: {
