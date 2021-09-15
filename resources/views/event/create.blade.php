@@ -83,12 +83,12 @@
                                             <span class="text-danger">*</span>
                                             </label>
                                             <div class="form-group">
-                                            <select name="roles" class="select2 form-control" multiple="multiple" id="participants">
-                                            <option value=""></option>
-                                            @foreach ($participants as $participant)
-                                                <option value="{{ $participant->_id }}" >{{ ucfirst($participant->name)}}</option>
-                                            @endforeach
-                                            </select>
+                                                <select name="roles" class="select2 form-control" multiple="multiple" id="participants">
+                                                    <option value=""></option>
+                                                @foreach ($participants as $participant)
+                                                    <option value="{{ $participant->_id }}" >{{ ucfirst($participant->name)}}</option>
+                                                @endforeach
+                                                </select>
                                             </div>
                                             </div>
                             
@@ -226,11 +226,49 @@
                                             <div class="form-group">
                                                 <label class="checkbox-inline font-weight-bold">
                                                 Anugerah Event?
-                                                    <input type="checkbox" name="event" value="">
+                                                    <input type="checkbox" id="eventcheckbox" checked>
                                                 </label>
                                             </div>
                                         </div>
                                         <!-- End Input -->
+                                    </div>
+                                    <div id="penaziran_form">
+                                    <div class="row">
+                                            <div class="col-sm-12">
+                                                <div class="form-group">
+                                                    <label class="form-label font-weight-bold">
+                                                    Penaziran List
+                                                    <span class="text-danger">*</span>
+                                                    </label>
+                                                    <div class="penaziran-controls">
+                                                        <div class="penaziran-entry input-group upload-input-group">
+                                                            <input type="text" class="form-control penaziran" name="penazirans[]" placeholder="List Penaziran" required>                     
+                                                            <button class="btn btn-upload btn-success penaziran-add" type="button">
+                                                                <i class="fa fa-plus"></i>
+                                                            </button>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="row">
+                                            <div class="col-sm-12">
+                                                <div class="form-group">
+                                                    <label class="form-label font-weight-bold">
+                                                    Penazir
+                                                    <span class="text-danger">*</span>
+                                                    </label>
+                                                    <div class="form-group">
+                                                        <select name="roles" class="select2 form-control" multiple="multiple" id="penazir">
+                                                            <option value=""></option>
+                                                        @foreach ($penazirs as $penazir)
+                                                            <option value="{{ $penazir->_id }}" >{{ ucfirst($penazir->details->fullName)}}</option>
+                                                        @endforeach
+                                                        </select>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
                                     </div>
                                 </div>
                             </div>
@@ -239,15 +277,22 @@
                                 <h6 class="m-0">Budget Details</h6>
                                 </div>
                                 <div class="box-body p-3">                                        
-                                    <div class="row">
+                                    <div class="row expenses-controls">
                                         <!-- Input -->
-                                        <div class="col-sm-6">
-                                            <div class="form-group">
-                                                <label class="checkbox-inline font-weight-bold">
-                                                Anugerah Event?
-                                                    <input type="checkbox" name="event" value="">
-                                                </label>
+                                        <div class="input-group col-sm-12 expenses-entry">
+                                            <select name="expenses-type[]" class="form-control input-group-prepend col-sm-4 expenses">
+                                                <option value=""></option>
+                                            @foreach ($expenses as $expense)
+                                                <option value="{{ $expense->_id }}" >{{ ucfirst($expense->name)}}</option>
+                                            @endforeach
+                                            </select>
+                                            <div class="input-group-prepend expenses">
+                                                <span class="input-group-text">RM </span>
                                             </div>
+                                            <input class="form-control expenses" name="expenses-fee[]" type="number" placeholder="100">
+                                            <button class="btn btn-upload btn-success expenses-add" type="button">
+                                                <i class="fa fa-plus"></i>
+                                            </button>                                             
                                         </div>
                                         <!-- End Input -->
                                     </div>
@@ -278,7 +323,6 @@
 <script type="text/javascript" src="{{asset('/js/admire/jquery.min.js')}}"></script>
 <script type="text/javascript" src="{{asset('/vendor/admire/bootstrapvalidator/js/bootstrapValidator.min.js')}}"></script>
 <script type="text/javascript" src="{{asset('/vendor/admire/wow/js/wow.min.js')}}"></script>
-<script type="text/javascript" src="{{asset('/js/admire/company.js')}}"></script>
 <script type="text/javascript" src="{{asset('/app-assets/vendors/js/forms/select/select2.full.min.js')}}"></script>
 <script type="text/javascript" src="{{asset('/app-assets/vendors/js/pickers/dateTime/moment-with-locales.min.js')}}"></script>
 <script type="text/javascript" src="{{asset('/app-assets/vendors/js/tables/datatable/datatables.min.js')}}"></script>
@@ -291,6 +335,8 @@
 
     
    $(document).ready(function() {
+        $('#penaziran_form').show();
+
 
         $('.date_start').daterangepicker({
             locale: {
@@ -338,6 +384,52 @@
         });
 
         
+    });
+
+    $( "#eventcheckbox" ).change(function() {
+        var $penaziranform = $('#penaziran_form');
+        if($(this).is(":checked")){
+            $('#penaziran_form').show();
+        }
+        else if($(this).is(":not(:checked)")){
+            $('#penaziran_form').hide();
+        }        
+    });
+
+    $(document).on('click', '.penaziran-add', function (e) {
+        e.preventDefault();
+        var controlForm = $('.penaziran-controls:first'),
+            currentEntry = $(this).parents('.penaziran-entry:first'),
+            newEntry = $(currentEntry.clone()).appendTo(controlForm);
+            newEntry.find('input[type=text]').val('');
+
+        controlForm.find('.penaziran-entry:not(:last) .penaziran-add')
+            .removeClass('penaziran-add').addClass('btn-remove')
+            .removeClass('btn-success').addClass('btn-danger')
+            .html('<span class="fa fa-trash"></span>');
+    }).on('click', '.btn-remove', function (e) {
+        $(this).parents('.penaziran-entry:first').remove();
+
+        e.preventDefault();
+        return false;
+    });
+
+    $(document).on('click', '.expenses-add', function (e) {
+        e.preventDefault();
+        var controlForm = $('.expenses-controls:first'),
+            currentEntry = $(this).parents('.expenses-entry:first'),
+            newEntry = $(currentEntry.clone()).appendTo(controlForm);
+            newEntry.find('input[type=number]').val('');
+            
+        controlForm.find('.expenses-entry:not(:last) .expenses-add')
+            .removeClass('expenses-add').addClass('btn-remove')
+            .removeClass('btn-success').addClass('btn-danger')
+            .html('<span class="fa fa-trash"></span>');
+    }).on('click', '.btn-remove', function (e) {
+        $(this).parents('.expenses-entry:first').remove();
+
+        e.preventDefault();
+        return false;
     });
 </script>
 @endsection
