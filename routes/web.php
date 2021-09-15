@@ -20,8 +20,6 @@ use App\Http\Middleware\AuthLock;
 
 use Illuminate\Support\Facades\Auth;
 
-use Yajra\DataTables\Facades\DataTables;
-
 /*
 |--------------------------------------------------------------------------
 | Web Routes
@@ -94,8 +92,6 @@ Route::middleware(['auth','auth.lock'])->group(function () {
             Route::get('/company/delete-product/{id}', [CompanyController::class, 'deleteProducts'])->name('company.product.delete');
 
 
-
-        
         });
 
 
@@ -105,7 +101,6 @@ Route::middleware(['auth','auth.lock'])->group(function () {
                 Route::get('/list-pending-user', [AdminController::class, 'listPendingUser'])->name('myeusahawan.user-pending'); 
                 Route::get('/admin-action/{action}/{id}', [AdminController::class, 'AdminActionUser'])->name('myeusahawan.admin-action'); 
                 Route::get('/admin-action/institute/{action}/{id}', [AdminController::class, 'AdminActionInstitute'])->name('myeusahawan.admin-action.Institute'); 
-
 
                 Route::get('/students', [AdminController::class, 'activeUsers'])->name('eusahawan.active.student');
                 Route::get('/entrepreneurs', [AdminController::class, 'activeUsers'])->name('eusahawan.active.entrepreneur');
@@ -160,8 +155,6 @@ Route::middleware(['auth','auth.lock'])->group(function () {
             Route::get('/finance-settings', [AdminController::class, 'financeSettings'])->name('admin.finance.system.view'); 
             Route::get('/list-finance-settings/{category}', [AdminController::class, 'listFinanceSettings'])->name('admin.finance.system.list'); 
             Route::post('/finance-settings', [AdminController::class, 'createFinanceSettings'])->name('admin.finance.setting.post'); 
-
-
 
         });
 
