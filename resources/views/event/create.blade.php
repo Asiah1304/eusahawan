@@ -37,7 +37,7 @@
                                                 <span class="text-danger">*</span>
                                                 </label>
                                                 <div class="form-group">
-                                                    <input class="form-control" id="name" name="name" required>
+                                                    <input class="form-control" id="name" name="name" placeholder="Eg. Seminar" required>
                                                 </div>
                                             </div>
                                         </div>
@@ -195,7 +195,11 @@
                                                 <span class="text-danger">*</span>
                                                 </label>
                                                 <div class="form-group">
-                                                    <img src="..." class="rounded" alt="..."  class="img-fluid rounded-circle" width="200" height="200">
+                                                    <div class="p-3 d-flex align-items-center">
+                                                        <img src="{{asset('storage/')}}" id='bannerimg' class="img-fluid" width="400" height="320">
+                                                    </div>
+                                                    <input type="file" class="form-file-input button" name="bannerimg" onchange="readBannerImg(this);">
+
                                                 </div>
                                             </div>
                                         </div>
@@ -207,7 +211,12 @@
                                                     <span class="text-danger">*</span>
                                                 </label>
                                                 <div class="form-group">
-                                                    <img src="..." class="rounded" alt="..."  class="img-fluid rounded-circle" width="200" height="200">
+                                                    <div class="p-3 d-flex align-items-center">
+                                                        <img src="{{asset('storage/')}}" id='logoimg' class="img-fluid" width="200" height="200">
+                                                    </div>
+                                                    <input type="file" class="form-file-input button" name="logoimg" onchange="readLogoImg(this);">
+
+
                                                 </div>
                                             </div>
                                         </div>
@@ -242,7 +251,7 @@
                                                     </label>
                                                     <div class="penaziran-controls">
                                                         <div class="penaziran-entry input-group upload-input-group">
-                                                            <input type="text" class="form-control penaziran" name="penazirans[]" placeholder="List Penaziran" required>                     
+                                                            <input type="text" class="form-control penaziran" name="penazirans[]" placeholder="Eg. Creativity, Presentation Performance" required>                     
                                                             <button class="btn btn-upload btn-success penaziran-add" type="button">
                                                                 <i class="fa fa-plus"></i>
                                                             </button>
@@ -420,7 +429,7 @@
             currentEntry = $(this).parents('.expenses-entry:first'),
             newEntry = $(currentEntry.clone()).appendTo(controlForm);
             newEntry.find('input[type=number]').val('');
-            
+
         controlForm.find('.expenses-entry:not(:last) .expenses-add')
             .removeClass('expenses-add').addClass('btn-remove')
             .removeClass('btn-success').addClass('btn-danger')
@@ -431,5 +440,35 @@
         e.preventDefault();
         return false;
     });
+
+    function readBannerImg(input){
+    if(input.files && input.files[0]){
+        var reader = new FileReader();
+
+        reader.onload = function (e) {
+            $('#bannerimg')
+                .attr('src', e.target.result)
+                .width(400)
+                .height(320);
+        };
+
+        reader.readAsDataURL(input.files[0]);
+    }
+} 
+
+    function readLogoImg(input){
+    if(input.files && input.files[0]){
+        var reader = new FileReader();
+
+        reader.onload = function (e) {
+            $('#logoimg')
+                .attr('src', e.target.result)
+                .width(200)
+                .height(200);
+        };
+
+        reader.readAsDataURL(input.files[0]);
+    } 
+}
 </script>
 @endsection
