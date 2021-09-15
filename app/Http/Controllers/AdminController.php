@@ -116,7 +116,7 @@ class AdminController extends Controller
                     if (in_array($user->role->name, array('student','teacher','instructor'),true)) {
                         $data['institution'] = ($user->institution ) ? $user->institution->name :'Not Assigned' ;
                     }
-                    else if ($user->role->name == 'entreprenuer'){
+                    else if ($user->role->name == 'entrepreneur'){
                         $data['company'] = ($user->company) ? $user->company->name :'No Company Name' ;
                         $data['sector'] = ($user->company) ? $user->company->sector->name :'No Sector' ;
                         $data['created_at'] = ($user->company) ? $user->company->created_at : 0000;
@@ -144,12 +144,12 @@ class AdminController extends Controller
         <a  class="btn btn-labeled btn-primary" type="button" data-toggle="tooltip" data-placement="top" title="View" href="/mye-usahawan/user/{{$id}}">
             <i class="fa fa-eye"></i>
         </a>
-        @if($role == "student" || $role == "entreprenuer")
+        @can("isUser")
         <a  class="btn btn-labeled btn-success text-white" type="button"  data-placement="top" data-title="Assign" data-toggle="modal" data-target="#assign-mentor" data-value="{{$fullName}}" data-href="/mye-usahawan/assign-supervision/{{$id}}">
             <i class="fa fa-user"></i>
         </a>  
 
-        @endif
+        @endcan
         
         ')
         ->make(true);

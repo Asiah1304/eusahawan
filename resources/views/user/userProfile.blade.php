@@ -362,7 +362,7 @@
                      $option = $("<option value='" + data[index]._id + "'>" + data[index].name + '</option>'); 
                      $select.append($option);
                      if(data[index]._id == '{{$user->get("region_id")}}')
-                     $('option[value='+data[index]._id+']').attr('selected','selected');
+                        $('option[value='+data[index]._id+']').attr('selected','selected');
                   }
                });
       }

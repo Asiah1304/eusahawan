@@ -110,6 +110,8 @@ class User extends Authenticatable
         return $this->hasOne(Document_upload::class, 'refer_id', '_id');
     }
 
+  
+
 
     public static function getUser($user){
         $collection = collect($user);
