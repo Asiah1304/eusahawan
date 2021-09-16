@@ -7,8 +7,6 @@ $(window).on("load", function() {
 
 $(document).ready(function() {
     new WOW().init();
-   
-    $('#established').datepicker({ format: 'dd-mm-yyyy'});  
 
     $(document).on('click', '.btn-add', function (e) {
         e.preventDefault();
