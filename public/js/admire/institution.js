@@ -45,7 +45,15 @@ $(document).ready(function() {
                         message: 'The input is not a valid postcode'
                     }
                 }
-            }
+            },
+
+            type: {
+                validators: {
+                    notEmpty: {
+                        message: 'Please select at least one type'
+                    }
+                }
+            },
         }
     });
 

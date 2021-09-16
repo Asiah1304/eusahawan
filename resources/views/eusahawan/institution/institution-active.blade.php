@@ -66,12 +66,12 @@
             var table = $('.table').DataTable({
                 processing: true,
                 serverSide: true,
-                ajax: "{{ route('myeusahawan.user.list-users',['student']) }}",
+                ajax: "{{ route('myeusahawan.institution.active.list') }}",
                 columns: [
                     {data: 'DT_RowIndex', name: 'DT_RowIndex', title: "#", searchable: false, orderable: false},
-                    {data: 'details.fullName', name: 'fullName', title: "Name"},
-                    {data: 'nric', name: 'nric', title: "NRIC"},
-                    {data: 'email', name: 'email', title: "Email"},
+                    {data: 'name', name: 'name', title: "Name"},
+                    {data: 'type', name: 'type', title: "Type"},
+                    {data: 'postcode', name: 'postcode', title: "Postcode"},
                     {data: 'region', name: 'region', title: "Region"},
                     {data: 'state', name: 'state', title: "State"},
                     {data: 'action', name: 'action', title: "Action"}

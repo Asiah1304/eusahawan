@@ -18,6 +18,7 @@ class CreateInstitutionTable extends Migration
             $table->int('state_id');
             $table->int('region_id');
             $table->string('name');
+            $table->string('type');
             $table->int('postcode');
             $table->text('address');
             $table->timestamps();
@@ -31,6 +32,6 @@ class CreateInstitutionTable extends Migration
      */
     public function down()
     {
-        Schema::dropIfExists('institution');
+        Schema::dropIfExists('institutions');
     }
 }

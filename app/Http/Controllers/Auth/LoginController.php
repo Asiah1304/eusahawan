@@ -48,7 +48,7 @@ class LoginController extends Controller
         $credentials = $request->only('nric','roles_id', 'password');
 
         if (Auth::attempt($credentials)){
-            Notify::success("Successfully login", "Success",["closeButton" => true]);
+            Notify::success("Successfully login.", "Success",["closeButton" => true]);
             return redirect('home');
         } 
 

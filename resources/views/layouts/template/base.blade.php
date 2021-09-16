@@ -26,6 +26,7 @@
     <meta name="msapplication-TileColor" content="#ffffff">
     <meta name="msapplication-TileImage" content="assets/favicon/ms-icon-144x144.png">
     <meta name="theme-color" content="#ffffff">
+
     <!-- Icons-->
     <link href="{{ asset('css/free.min.css') }}" rel="stylesheet">
     <link href="{{ asset('css/brand.min.css') }}" rel="stylesheet">
@@ -52,19 +53,14 @@
       gtag('config', 'UA-118965717-5');
     </script>
     <link href="{{ asset('css/coreui-chartjs.css') }}" rel="stylesheet">
-    {!! Notify::render() !!}
-
   </head>
-
-
-
   <body class="c-app">
+  {!! Notify::render() !!}
 
   @if(Auth()->user()->isApproved && Auth()->user()->registerComplete)
       <div class="c-sidebar c-sidebar-dark c-sidebar-fixed c-sidebar-lg-show" id="sidebar">
     @include('layouts.template.nav')
-    @endif
-
+    @endif  
     @include('layouts.template.header')
 
       <div class="c-body">

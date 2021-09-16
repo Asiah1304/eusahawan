@@ -30,11 +30,18 @@ class AuthServiceProvider extends ServiceProvider
          });
 
         Gate::define('isUser', function($user) {
-            return $user->role->name == ('student' || 'entrepreneur');
+            return in_array($user->role->name, array('student','entrepreneur'),true);
+            
         });
 
         Gate::define('isTutor', function($user) {
-            return $user->role->name == ('instructor' || 'teacher' || 'secretariat');
+            return in_array($user->role->name, array('instructor','teacher','secretariat'),true);
+        
+        });
+
+        Gate::define('isNotUser', function($user) {
+            return in_array($user->role->name, array('instructor','teacher','secretariat','admin'),true);
+        
         });
         //
     }

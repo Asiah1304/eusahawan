@@ -5,6 +5,7 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Support\Facades\Storage;
 use Jenssegers\Mongodb\Eloquent\Model;
+use Carbon\Carbon;
 
 class Document_upload extends Model
 {
@@ -26,8 +27,8 @@ class Document_upload extends Model
     ];
 
     protected $hidden = [
-        '_id',
-        'created_at',
+        'tableName',
+        'refer_id',
         'updated_at'
     ];
 
@@ -35,7 +36,7 @@ class Document_upload extends Model
         return Document_upload::where('tableName',$tableName)->where('refer_id',$refer_id)->get();
     }
 
-    public static function upload_file($tableName, $refer_id, $type, $path, $file){
+    public static function upload_file($tableName, $refer_id, $type, $folder, $file){
 
         #path example :: /nric/user_id
         #event/user_id
@@ -53,14 +54,16 @@ class Document_upload extends Model
          */
         $name = $file->getClientOriginalName();
         $extension = $file->extension();
-        $path =  join('/', array($type,$path));
-        $filename= explode("/",$path)[1].'_'.$refer_id.'.'.$extension;
+        $path =  join('/', array($type,$folder));
+        $filename= ($folder == 'nric') ? explode("/",$path)[1].'_'.$refer_id.'.'.$extension :  explode("/",$path)[1].'_'.Carbon::now()->format("m-d-Y H:i:s.u").'.'.$extension;
+        
         $storage = Storage::disk('local')->putFileAs(
             $path,
             $file,
             $filename
         );
-        if(Document_upload::where('tableName',$tableName)->where('refer_id',$refer_id,)->first())
+        //only nric replace the old nric pdf
+        if(Document_upload::where('tableName',$tableName)->where('refer_id',$refer_id,)->first() && $path =='nric')
         {
             $results=Document_upload::where('tableName',$tableName)->where('refer_id',$refer_id)
                 ->update([

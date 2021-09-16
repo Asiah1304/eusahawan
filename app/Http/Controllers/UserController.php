@@ -1,13 +1,14 @@
 <?php
 
 namespace App\Http\Controllers;
-use  App\Http\Controllers\FileTransferController;
 use Illuminate\Http\Request;
 use  App\Models\User_roles as Roles;
 use  App\Models\User_details as UserDetails;
+use  App\Models\User_occupation as Occupation;
 use  App\Models\User;
 use  App\Models\State;
 use  App\Models\Region;
+use App\Models\Institution_status;
 use  App\Models\Document_upload as Upload;
 
 
@@ -20,8 +21,7 @@ class UserController extends Controller
     //
     
 
-    public function __construct(FileTransferController $filetransfer){
-        $this->filetransfer = $filetransfer;
+    public function __construct(){
         $this->middleware('auth.lock');
 
     }
@@ -41,31 +41,24 @@ class UserController extends Controller
     public function profile()
     {
         if(Auth::check()){
-
-            $user = Auth::User();
-
-            $collection = collect($user);
-            $collection= $collection->merge(collect([
-                'role' => $user->role->name
-            ]));
-            $collection = $collection->merge(collect($user->details)->map(function($details){
-                return $details;
-            }));
+            $user =Auth::User();
+            $usercollection = User::getUser($user);
+            $instcollection = Institution_status::where('isApproved',1)->get();
             //check if users did upload nric before
             $nric_pdf = Upload::retrieve_file('users',$user->_id)->first();
-            return view('user.userProfile')->with('user',$collection)
+
+            return view('user.userProfile')->with('user',$usercollection)
                                             ->with('states',State::get())
                                             ->with('nric_file',collect($nric_pdf))
+                                            ->with('institutions', $instcollection)
                                             ->withSuccess('You have signed-in');
         }
-       
         return redirect("login")->withSuccess('You are not allowed to access');
     } 
 
 
     public function updateProfile(Request $request, $id){
 
-      
        $data =$request->validate([
         'fullName' => 'required',
         'phoneNumber' => 'required',
@@ -75,21 +68,9 @@ class UserController extends Controller
         'region_id' => 'required',
         'postcode' => 'required',
     ]);
-   
-     User::where('_id',$id)
-                ->update($request->only('email'), 
-                ['upsert' => true]);
 
-    if(UserDetails::where('user_id',$id)->first()) UserDetails::where('user_id',$id)->update($data);
-    else UserDetails::create(array_merge(['user_id'=>$id],$data));
-    //upload file
-    if($request->file('uploadNRIC')) $storage= Upload::upload_file('users',$id,'private','nric',$request->file('uploadNRIC'));
-    //upload profileImg
-    if($request->file('profileImg')) $this->filetransfer->upload_profileImg($request->file('profileImg'),$id);
-
-    $status = $this->updateStatus($id);
-
-    return redirect("user-profile"); 
+    $results = User::updateUser($request,$id);
+    return redirect()->back(); 
     }
 
 
@@ -100,21 +81,18 @@ class UserController extends Controller
     }
 
     public function userDetail($id){
+        
         $user = User::findOrFail($id);
-        return view('eusahawan.user.detail')->with('user',$user);
-    }
-
-
+        $usercollection = User::getUser($user);
+        //check if users did upload nric before
+        $nric_pdf = Upload::retrieve_file('users',$user->_id)->first();
    
-
-    public function updateStatus($user_id){
-        //where user is been rejected for approval
-        User::where('_id',$user_id)->where('isApproved',1)->where('registerComplete',0)->update(['isApproved' => 0]);
-
-        //normal action
-        User::where('_id',$user_id)->update(['registerComplete'=>1]);
-        return true;
-       
+        return view('eusahawan.user.detail')->with('user',$usercollection)
+                                            ->with('states',State::get())
+                                            ->with('nric_file',collect($nric_pdf));
     }
+
+
+
    
 }

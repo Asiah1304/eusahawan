@@ -15,6 +15,7 @@
             <div class="container">
                 <div class="col-md-12">
                 <form action="/mye-usahawan/register-institution" method="POST" class="institution_validator"  id="institution_validator">
+                    @csrf
                     <div class="border rounded bg-white mb-3" id="profile">
                         <div class="box-title border-bottom p-3">
                             <h6 class="m-0">Institution Registration Form</h6>
@@ -38,6 +39,40 @@
                                 <!-- End Input -->
                             </div>
                             <div class="row">
+                                  <!-- Input -->
+                                  <div class="col-sm-6 mb-2">
+                                    <div class="form-group">
+                                        <label id="postcode" class="form-label font-weight-bold">
+                                            Institution Type
+                                            <span class="text-danger">*</span>
+                                        </label>
+                                        <div class="form-group">
+                                        <select class="form-control custom-select" id="type" name="type" required>
+                                            <option value=""></option>
+                                                <option value="JPN" >JPN</option>
+                                                <option value="YIK" >YIK</option>
+                                                <option value="Others" >Others</option>
+                                        </select>
+                                        </div>
+                                    </div>
+                                </div>
+                                <!-- End Input -->
+                                <!-- Input -->
+                                <div class="col-sm-6 mb-2">
+                                    <div class="form-group">
+                                        <label id="postcode" class="form-label font-weight-bold">
+                                            Postcode
+                                            <span class="text-danger">*</span>
+                                        </label>
+                                        <div class="form-group">
+                                            <input type="text" class="form-control" name="postcode" id="postcode" value="" >
+                                        </div>
+                                    </div>
+                                </div>
+                                <!-- End Input -->
+                               
+                            </div>  
+                            <div class="row">
                                 <!-- Input -->
                                 <div class="col-sm-12 mb-2">
                                     <div class="form-group">
@@ -46,8 +81,7 @@
                                         <span class="text-danger">*</span>
                                         </label>
                                         <div class="form-group">
-                                            <textarea rows=5 class="form-control"  name="address" id="address" value="" >
-                                            </textarea>
+                                            <textarea rows=5 class="form-control"  name="address" id="address" value="" ></textarea>
                                         </div>
                                     </div>
                                 </div>
@@ -88,23 +122,19 @@
                                 </div>
                                 <!-- End Input -->
                             </div>
-                            <div class="row">
-                                <!-- Input -->
-                                <div class="col-sm-6 mb-2">
-                                    <div class="form-group">
-                                        <label id="postcode" class="form-label font-weight-bold">
-                                            Postcode
-                                            <span class="text-danger">*</span>
-                                        </label>
-                                        <div class="form-group">
-                                            <input type="text" class="form-control" name="postcode" id="postcode" value="" >
-                                        </div>
-                                    </div>
-                                </div>
-                                <!-- End Input -->
-                            </div>
+                         
+                           
                         </div>
                     </div>
+                    @if ($errors->any())
+                    <div class="alert alert-danger">
+                        <ul>
+                            @foreach ($errors->all() as $error)
+                                <li>{{ $error }}</li>
+                            @endforeach
+                        </ul>
+                    </div>
+                    @endif
                     <div class="mb-3 text-right">
                         <button class="font-weight-bold btn btn-success rounded p-3" form="institution_validator" type="submit" value="Submit">
                         &nbsp;&nbsp;&nbsp;&nbsp;  Submit &nbsp;&nbsp;&nbsp;&nbsp;

@@ -16,6 +16,7 @@ class CreateUserOccupationTable extends Migration
         Schema::create('user_occupation', function (Blueprint $table) {
             $table->id();
             $table->int('user_id');
+            $table->string('eduLevel')->nullable();
             $table->string('occupation')->nullable();
             $table->string('position')->nullable();
             $table->string('expertise')->nullable();

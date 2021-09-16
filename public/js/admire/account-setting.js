@@ -11,8 +11,8 @@ function DobAutoFill(){
 
     if(parseInt(nric.substring(0,2)) > parseInt(d)) year ='19' + nric.substring(0,2);
     else year ='20' + nric.substring(0,2);
-    month =nric.substring(3,4);
-    day=nric.substring(5,6);
+    month =nric.substring(2,4);
+    day=nric.substring(4,6);
 
     $('#dob').val(day+'/'+month+'/'+year)       
 }
@@ -39,7 +39,7 @@ $(document).ready(function() {
     DobAutoFill();
     $('.account_setting_validator').bootstrapValidator({
         fields: {
-            name : {
+            fullName : {
                 validators: {
                     notEmpty: {
                         message: 'The name is required'

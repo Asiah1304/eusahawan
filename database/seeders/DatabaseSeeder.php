@@ -32,7 +32,7 @@ class DatabaseSeeder extends Seeder
         $roles->save();
 
         $roles = new Roles();
-        $roles->name = 'entreprenuer';
+        $roles->name = 'entrepreneur';
         $roles->save();
 
         $roles = new Roles();

@@ -36,7 +36,7 @@ if(!function_exists('renderDropdown')){
         </li>
 
         <li class="c-sidebar-nav-title">Events</li>
-            <li class="c-sidebar-nav-item"><a class="c-sidebar-nav-link" href="/">
+            <li class="c-sidebar-nav-item"><a class="c-sidebar-nav-link" href="/events">
                 <svg class="c-sidebar-nav-icon">
                 <use xlink:href="vendors/@coreui/icons/svg/git.svg#cil-drop"></use>
                 </svg> Events</a>
@@ -46,22 +46,21 @@ if(!function_exists('renderDropdown')){
                 <use xlink:href="vendors/@coreui/icons/svg/free.svg#cil-pencil"></use>
                 </svg> My Events</a>
             </li>
-
+        @canany(['isAdmin','isTutor'])
         <li class="c-sidebar-nav-title">My E-Usahawan</li>
-            
-            <li class="c-sidebar-nav-item c-sidebar-nav-dropdown"><a class="c-sidebar-nav-link c-sidebar-nav-dropdown-toggle" href="#">
+       
+            <li class="c-sidebar-nav-item c-sidebar-nav-dropdown"><a class="c-sidebar-nav-link c-sidebar-nav-dropdown-toggle" >
             <svg class="c-sidebar-nav-icon">
             <use xlink:href="vendors/@coreui/icons/svg/free.svg#cil-cursor"></use>
             </svg> Institution</a>
                 <ul class="c-sidebar-nav-dropdown-items">
+                @can('isTutor')
                     <!-- Teacher/Instructor/Secratariat -->
-                    <li class="c-sidebar-nav-item"><a class="c-sidebar-nav-link" href="buttons/buttons.html">
+                    <li class="c-sidebar-nav-item"><a class="c-sidebar-nav-link" href="/mye-usahawan/my-institution">
                         <span class="c-sidebar-nav-icon"></span> My Institution</a>
                     </li>
-                    <li class="c-sidebar-nav-item"><a class="c-sidebar-nav-link" href="/mye-usahawan/register-institution">
-                        <span class="c-sidebar-nav-icon"></span> Registration</a>
-                    </li>
-
+                @endcan
+                @can('isAdmin')
                     <!-- Admin -->
                     <li class="c-sidebar-nav-item"><a class="c-sidebar-nav-link" href="/mye-usahawan/institutions">
                         <span class="c-sidebar-nav-icon"></span> Active Institution</a>
@@ -69,8 +68,10 @@ if(!function_exists('renderDropdown')){
                     <li class="c-sidebar-nav-item"><a class="c-sidebar-nav-link" href="/mye-usahawan/pending-institution">
                         <span class="c-sidebar-nav-icon"></span> Pending Institution</a>
                     </li>
+                @endcan
                 </ul>
             </li>
+           
             @can('isAdmin')
             <!-- Admin -->
             <li class="c-sidebar-nav-item c-sidebar-nav-dropdown"><a class="c-sidebar-nav-link c-sidebar-nav-dropdown-toggle" href="#">
@@ -85,7 +86,7 @@ if(!function_exists('renderDropdown')){
                         <span class="c-sidebar-nav-icon"></span> Student</a>
                     </li>
                     <li class="c-sidebar-nav-item"><a class="c-sidebar-nav-link" href="/mye-usahawan/entrepreneurs">
-                        <span class="c-sidebar-nav-icon"></span> Entreprenuer</a>
+                        <span class="c-sidebar-nav-icon"></span> Entrepreneur</a>
                     </li>
                     <li class="c-sidebar-nav-item"><a class="c-sidebar-nav-link" href="/mye-usahawan/teachers">
                         <span class="c-sidebar-nav-icon"></span> Teacher</a>
@@ -100,8 +101,9 @@ if(!function_exists('renderDropdown')){
             </li>
             @endcan
 
-        <li class="c-sidebar-nav-title">My Reports</li>
-            <!-- Student/Entreprenuer -->
+        @endcanany
+            <li class="c-sidebar-nav-title">My Reports</li>
+            <!-- Student/Entrepreneur -->
             <li class="c-sidebar-nav-item"><a class="c-sidebar-nav-link" href="/">
                 <svg class="c-sidebar-nav-icon">
                 <use xlink:href="vendors/@coreui/icons/svg/free.svg#cil-drop"></use>
@@ -116,7 +118,7 @@ if(!function_exists('renderDropdown')){
             </li>
 
         <li class="c-sidebar-nav-title">My Documents</li>
-            <li class="c-sidebar-nav-item"><a class="c-sidebar-nav-link" href="/">
+            <li class="c-sidebar-nav-item"><a class="c-sidebar-nav-link" href="/general-document">
                 <svg class="c-sidebar-nav-icon">
                 <use xlink:href="vendors/@coreui/icons/svg/free.svg#cil-drop"></use>
                 </svg> Documents</a>
@@ -128,45 +130,42 @@ if(!function_exists('renderDropdown')){
             </li>
         
         <li class="c-sidebar-nav-title">Settings</li>
-            <li class="c-sidebar-nav-item"><a class="c-sidebar-nav-link" href="/">
-                <svg class="c-sidebar-nav-icon">
-                <use xlink:href="/assets/icons/coreui/fly.svg"></use>
-                </svg> Account Setting</a>
-            </li>
-            <li class="c-sidebar-nav-item"><a class="c-sidebar-nav-link" href="/">
+           @can('isUser')
+            <li class="c-sidebar-nav-item"><a class="c-sidebar-nav-link" href="/company">
                 <svg class="c-sidebar-nav-icon">
                 <use xlink:href="vendors/@coreui/icons/svg/free.svg#cil-drop"></use>
                 </svg> Company Profile</a>
             </li>
-
+            @endcan
+            @can('isAdmin')
             <!-- Admin -->
-            <li class="c-sidebar-nav-item"><a class="c-sidebar-nav-link" href="/">
-                <svg class="c-sidebar-nav-icon">
-                <use xlink:href="vendors/@coreui/icons/svg/free.svg#cil-drop"></use>
-                </svg> Administrator</a>
-            </li>
             <li class="c-sidebar-nav-item c-sidebar-nav-dropdown"><a class="c-sidebar-nav-link c-sidebar-nav-dropdown-toggle" href="#">
             <svg class="c-sidebar-nav-icon">
             <use xlink:href="vendors/@coreui/icons/svg/free.svg#cil-cursor"></use>
-            </svg> Systems</a>
+            </svg> Administrative Tools</a>
                 <ul class="c-sidebar-nav-dropdown-items">
-                    <li class="c-sidebar-nav-item"><a class="c-sidebar-nav-link" href="buttons/buttons.html">
-                        <span class="c-sidebar-nav-icon"></span> Program Category</a>
+                    <li class="c-sidebar-nav-item"><a class="c-sidebar-nav-link" href="/admin-tools/list-admin">
+                        <span class="c-sidebar-nav-icon"></span> Admin Users</a>
                     </li>
-                    <li class="c-sidebar-nav-item"><a class="c-sidebar-nav-link" href="buttons/button-group.html">
-                        <span class="c-sidebar-nav-icon"></span> Service Sector</a>
+                    <li class="c-sidebar-nav-item"><a class="c-sidebar-nav-link"  href="/admin-tools/system-settings">
+                        <span class="c-sidebar-nav-icon"></span>System Settings</a>
                     </li>
-                    <li class="c-sidebar-nav-item"><a class="c-sidebar-nav-link" href="buttons/button-group.html">
-                        <span class="c-sidebar-nav-icon"></span> Region-State</a>
+                    <li class="c-sidebar-nav-item"><a class="c-sidebar-nav-link" href="/admin-tools/finance-settings">
+                        <span class="c-sidebar-nav-icon"></span> Accounting</a>
                     </li>
+                  
                 </ul>
             </li>
-            <li class="c-sidebar-nav-item"><a class="c-sidebar-nav-link" href="/">
+            @endcan
+            @if(Auth::user()->role->name == 'admin')
+            <li class="c-sidebar-nav-item"><a class="c-sidebar-nav-link" href="{{Route('admin.view.admin.update',[Auth::id()])}}">
+            @else
+            <li class="c-sidebar-nav-item"><a class="c-sidebar-nav-link" href="{{Route('account-setting')}}">
+            @endif
                 <svg class="c-sidebar-nav-icon">
-                <use xlink:href="vendors/@coreui/icons/svg/free.svg#cil-drop"></use>
-                </svg> Finance</a>
+                <use xlink:href="/assets/icons/coreui/fly.svg"></use>
+                </svg> Account Setting</a>
             </li>
-
         </ul>
     <button class="c-sidebar-minimizer c-class-toggler" type="button" data-target="_parent" data-class="c-sidebar-minimized"></button>
 </div>

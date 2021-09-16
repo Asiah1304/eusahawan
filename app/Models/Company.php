@@ -18,18 +18,20 @@ class Company extends Model
         'user_id',
         'name',
         'system_settings_id',
-        'ssmNumber',
         'email',
         'phoneNumber',
         'state_id',
         'region_id',
         'postcode',
-        'address'
+        'address',
+        'dateEstablished',
+        'SSMNo'
     ];
 
 
     protected $hidden = [
-        'updated_at'
+        'updated_at',
+        'created_at'
     ];
 
 

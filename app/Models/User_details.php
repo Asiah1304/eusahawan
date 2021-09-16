@@ -44,7 +44,7 @@ class User_details extends Model
     }
 
     public function region(){
-        return $this->hasOne(Region::class,'_id','region_id')->select(array('name'));
+        return $this->hasOne(Region::class,'_id','region_id');
     }
 
 

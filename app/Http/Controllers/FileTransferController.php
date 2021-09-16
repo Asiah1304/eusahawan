@@ -11,12 +11,14 @@ use Illuminate\Http\Request;
 
 class FileTransferController extends Controller
 {
-    
-    public function download(Request $request){
-
+    public function __construct()
+    {
+       $this->middleware('auth');
+     
     }
+   
 
-    public function upload_profileImg($file,$user_id){
+    public static function upload_profileImg($file,$user_id){
        
         $extension = $file->extension();
         $filename =$user_id.'.'.$extension;
@@ -30,5 +32,15 @@ class FileTransferController extends Controller
         UserDetails::where('user_id',$user_id)->update(['profileImg'=>'profileImg/'.$filename]);
 
        
+    }
+
+    public function downloadFile($type,$path){
+        
+        $folder =  explode("_",$path);
+        $download_path = $type.'/'.$folder[0].'/'.$path;
+        $file = Storage::disk('local')->get($download_path);
+       
+        return Response($file)
+                ->header('Content-Type', 'application/octet-stream');
     }
 }
