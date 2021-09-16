@@ -15,10 +15,10 @@
     <!--End of Plugin styles-->
     <link type="text/css" rel="stylesheet" href="{{asset('/css/admire/login.css')}}"/>
     <link href="{{ asset('css/font-awesome.min.css') }}" rel="stylesheet">
-    {!! Notify::render() !!}
 
 </head>
 <body>
+{!! Notify::render() !!}
 <div class="preloader" style=" position: fixed;
   width: 100%;
   height: 100%;
@@ -107,8 +107,8 @@ z-index: 999999">
     </div>
     <!-- global js -->
     <script type="text/javascript" src="{{asset('/js/admire/jquery.min.js')}}"></script>
-    <script type="text/javascript" src="{{asset('/js/admire/popper.min.js')}}"></script>
-    <script type="text/javascript" src="{{asset('/js/admire/bootstrap.min.js')}}"></script>
+    <!-- <script type="text/javascript" src="{{asset('/js/admire/popper.min.js')}}"></script> -->
+    <!-- <script type="text/javascript" src="{{asset('/js/admire/bootstrap.min.js')}}"></script> -->
     <!-- end of global js-->
     <!--Plugin js-->
     <script type="text/javascript" src="{{asset('/vendor/admire/bootstrapvalidator/js/bootstrapValidator.min.js')}}"></script>

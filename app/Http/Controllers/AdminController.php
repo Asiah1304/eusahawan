@@ -11,15 +11,13 @@ use  App\Models\State;
 use  App\Models\Region;
 use  App\Models\User_roles as Roles;
 use  App\Models\User_details as Details;
-
 use  App\Models\Institution_status;
 use  App\Models\System_settings;
 use  App\Models\Supervision;
 
-
-
 use Hash;
 use Illuminate\Support\Facades\Route;
+use Helmesvs\Notify\Facades\Notify;
 
 
 
@@ -27,7 +25,6 @@ class AdminController extends Controller
 {
     //
 
-   
     public function __construct(DocumentController $filetransfer){
        $this->filetransfer = $filetransfer;
        $this->id = Roles::where('name','admin')->first()['_id'];
@@ -43,10 +40,19 @@ class AdminController extends Controller
 
     public function AdminActionUser($action,$user_id){
 
-        if ($action == 'approve') User::where('_id',$user_id)->update(['isApproved'=> 1]);
-        else if($action == 'reject') User::where('_id',$user_id)->update(['isApproved'=> 1,'registerComplete'=> 0]);
+        if ($action == 'approve'){
+            User::where('_id',$user_id)->update(['isApproved'=> 1]);
+            Notify::success("Successfully approve user.", "Success",["closeButton" => true]);
+
+        } 
+        else if($action == 'reject'){
+            User::where('_id',$user_id)->update(['isApproved'=> 1,'registerComplete'=> 0]);
+            Notify::success("Successfully reject user.", "Success",["closeButton" => true]);
+
+        } 
         else if($action == 'cancel') {
             User::deleteRecord($user_id);
+            Notify::success("Successfully cancel user.", "Success",["closeButton" => true]);
         }
 
         return view('eusahawan.user.pending');
@@ -148,9 +154,7 @@ class AdminController extends Controller
         <a  class="btn btn-labeled btn-success text-white" type="button"  data-placement="top" data-title="Assign" data-toggle="modal" data-target="#assign-mentor" data-value="{{$fullName}}" data-href="/mye-usahawan/assign-supervision/{{$id}}">
             <i class="fa fa-user"></i>
         </a>  
-
         @endcan
-        
         ')
         ->make(true);
 
@@ -167,17 +171,18 @@ class AdminController extends Controller
 
         $institutecollection = collect($institutions);
         $institutions= $institutecollection->map(function($institute) use ($institutecollection){
-                    $data=
-                    [
-                            'id' => $institute->_id,
-                            'name' => ucwords($institute->institution->name),
-                            'type' => $institute->institution->type,
-                            'createdBy' => $institute->user->details->fullName,
-                            'postcode'=> $institute->institution->postcode,
-                            'state' => collect($institute->institution->state)->get('name'),
-                            'region'=> collect($institute->institution->region)->get('name')
-                     ];
-                    return $data;
+                                                $data=
+                                                    [
+                                                            'id' => $institute->_id,
+                                                            'name' => ucwords($institute->institution->name),
+                                                            'type' => $institute->institution->type,
+                                                            'createdBy' => $institute->user->details->fullName,
+                                                            'postcode'=> $institute->institution->postcode,
+                                                            'state' => collect($institute->institution->state)->get('name'),
+                                                            'region'=> collect($institute->institution->region)->get('name')
+                                                    ];
+                                                
+                                                    return $data;
                             
         });
         return DataTables::of($institutions)
@@ -199,10 +204,11 @@ class AdminController extends Controller
 
     public function assignSupervision(Request $request, $id){
 
-       Supervision::create([
-           "mentor_id" => $request->mentor_id,
-           "mentee_id" => $id
-       ]);
+        Supervision::create([
+            "mentor_id" => $request->mentor_id,
+            "mentee_id" => $id
+        ]);
+        Notify::success("Successfully assign mentor.", "Success",["closeButton" => true]);
 
         return back();
 
@@ -242,10 +248,18 @@ class AdminController extends Controller
 
     public function AdminActionInstitute($action,$id){
 
-        if ($action == 'approve') Institution_status::find($id)->update(['isApproved'=> 1]);
-        else if($action == 'reject') Institution_status::find($id)->update(['isApproved'=> -1]);
+        if ($action == 'approve'){
+            Institution_status::find($id)->update(['isApproved'=> 1]);
+            Notify::success("Successfully approve .", "Success",["closeButton" => true]);
+        } 
+        else if($action == 'reject'){
+            Institution_status::find($id)->update(['isApproved'=> -1]);
+            Notify::success("Successfully reject institution.", "Success",["closeButton" => true]);
+        } 
         else if($action == 'cancel') {
             Institution_status::deleteRecord($id);
+            Notify::success("Successfully cancel institution.", "Success",["closeButton" => true]);
+
         }
         return redirect("mye-usahawan/pending-institution");
     }
@@ -270,6 +284,9 @@ class AdminController extends Controller
             ]);
         }
         else System_settings::create($data);
+
+        Notify::success("Successfully create item in " . strtolower($request->tableName) . ".", "Success",["closeButton" => true]);
+
         return redirect('admin-tools/system-settings');
     }
 
@@ -308,7 +325,10 @@ class AdminController extends Controller
     public function deleteSystemSettings($category,$id){
         if($category == 'state') State::find($id)->delete();
         else if ($category == 'region') Region::find($id)->delete();
-        else System_settings::find($id)->delete();
+        else System_settings::find($id)->delete(); 
+
+        Notify::error("Delete item in " . strtolower($category) . ".", "Delete",["closeButton" => true]);
+
         return back()->with('message', "Delete Successfull");
     }
 

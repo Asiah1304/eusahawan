@@ -8,7 +8,6 @@ use  App\Models\System_settings;
 use  App\Models\Document_upload as Upload;
 use App\Models\Company;
 use App\Models\Company_product as Product;
-
 use Illuminate\Support\Facades\Auth;
 use Yajra\DataTables\Facades\DataTables;
 use Carbon\Carbon;
