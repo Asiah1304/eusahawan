@@ -49,9 +49,9 @@
                                                 Participants Seat 
                                                 <span class="text-danger">*</span>
                                                 </label>
-                                                <input type="checkbox" name="unlimited" value="unlimited" checked> Unlimited
+                                                <input type="checkbox" id="unlimited" name="unlimited" value="unlimited" checked> Unlimited
                                                 <div class="form-group">
-                                                    <input class="form-control" id="seat" name="seat" value=""  type="number" placeholder="100">
+                                                    <input class="form-control" id="seat" name="seat" value=""  type="number" placeholder="100" disabled>
                                                 </div>
                                             </div>
                                         </div>
@@ -196,9 +196,10 @@
                                                 </label>
                                                 <div class="form-group">
                                                     <div class="p-3 d-flex align-items-center">
-                                                        <img src="{{asset('storage/')}}" id='bannerimg' class="img-fluid" width="400" height="320">
+                                                        <img src="{{asset('img/banner.jpg')}}" id='bannerimg' class="img-fluid" width="400" height="320">
                                                     </div>
-                                                    <input type="file" class="form-file-input button" name="bannerimg" onchange="readBannerImg(this);">
+                                                    <!-- <input type="file" class="form-file-input button" name="bannerimg" onchange="readBannerImg(this);"> -->
+                                                    <input type="file" class="form-control" name="bannerimg" onchange="readBannerImg(this);" />  
 
                                                 </div>
                                             </div>
@@ -212,9 +213,9 @@
                                                 </label>
                                                 <div class="form-group">
                                                     <div class="p-3 d-flex align-items-center">
-                                                        <img src="{{asset('storage/')}}" id='logoimg' class="img-fluid" width="200" height="200">
+                                                        <img src="{{asset('img/logo.png')}}" id='logoimg' class="img-fluid" width="50" height="50">
                                                     </div>
-                                                    <input type="file" class="form-file-input button" name="logoimg" onchange="readLogoImg(this);">
+                                                    <input type="file" class="form-control"name="logoimg" onchange="readLogoImg(this);" />
 
 
                                                 </div>
@@ -405,6 +406,17 @@
         }        
     });
 
+    $( "#unlimited" ).change(function() {
+        // var $seatinput = $('#seat');
+        if($(this).is(":checked")){
+            $('#seat').prop('disabled', true);
+        }
+        else if($(this).is(":not(:checked)")){
+            $('#seat').prop('disabled', false);
+
+        }        
+    });
+
     $(document).on('click', '.penaziran-add', function (e) {
         e.preventDefault();
         var controlForm = $('.penaziran-controls:first'),
@@ -463,8 +475,8 @@
         reader.onload = function (e) {
             $('#logoimg')
                 .attr('src', e.target.result)
-                .width(200)
-                .height(200);
+                .width(50)
+                .height(50);
         };
 
         reader.readAsDataURL(input.files[0]);
