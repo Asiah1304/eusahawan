@@ -13,17 +13,18 @@ class CreateEventDetailsTable extends Migration
      */
     public function up()
     {
-        Schema::create('event_details', function (Blueprint $table) {
+        Schema::create('events', function (Blueprint $table) {
             $table->id();
             $table->int('system_settings_id'); #tableName :: program_category
             $table->string('name');
             $table->string('logo');
-            $table->string('iconImg');
+            $table->string('event_mode');
+            $table->string('location');
             $table->string('bannerImg');
             $table->int('seats');
             $table->double('fee');
             $table->boolean('isAward');
-            $table->timestamp('registerBefore');
+            $table->timestamp('register_before');
             $table->timestamp('date_start');
             $table->timestamp('date_end');
             $table->timestamps();
@@ -37,6 +38,6 @@ class CreateEventDetailsTable extends Migration
      */
     public function down()
     {
-        Schema::dropIfExists('event_details');
+        Schema::dropIfExists('events');
     }
 }

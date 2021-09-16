@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 use  App\Models\User_details as UserDetails;
 use  App\Models\Document_upload as Upload;
+use App\Models\Event\Event;
 
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Facades\Auth;
@@ -39,6 +40,19 @@ class DocumentController extends Controller
         UserDetails::where('user_id',$user_id)->update(['profileImg'=>'profileImg/'.$filename]);
 
        
+    }
+    public static function upload_eventImg($type,$file,$event_id){
+       
+        $extension = $file->extension();
+        $filename =$type.'_'.$event_id.'.'.$extension;
+        $path='public/eventImg';
+        $storage = Storage::disk('local')->putFileAs(
+            $path,
+            $file,
+            $filename
+        );
+
+        Event::find($event_id)->update([$type =>'eventImg/'.$filename]);       
     }
 
     public function downloadFile($type,$path){

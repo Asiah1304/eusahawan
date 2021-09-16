@@ -17,8 +17,8 @@
         <div class="py-4">
         
             <div class="container">
-                <form action="/company" method="POST" class="event_validator"  id="event_validator" enctype="multipart/form-data">
-
+                <form action="/create-events" method="POST" class="event_validator"  id="event_validator" enctype="multipart/form-data">
+                    @csrf
                 <div class="row">
                     <!-- Main Content -->
                         <div class="col-12">
@@ -49,9 +49,9 @@
                                                 Participants Seat 
                                                 <span class="text-danger">*</span>
                                                 </label>
-                                                <input type="checkbox" id="unlimited" name="unlimited" value="unlimited" checked> Unlimited
+                                                <input type="checkbox" id="unlimited" name="seats" value="-1" checked> Unlimited
                                                 <div class="form-group">
-                                                    <input class="form-control" id="seat" name="seat" value=""  type="number" placeholder="100" disabled>
+                                                    <input class="form-control" id="seat" name="seats" value=""  type="number" placeholder="100"  required disabled>
                                                 </div>
                                             </div>
                                         </div>
@@ -66,7 +66,7 @@
                                                 <span class="text-danger">*</span>
                                                 </label>
                                                 <div class="form-group">
-                                                    <select class="select2 form-control" id="sector" name="sector_id" required>
+                                                    <select class="select2 form-control" id="sector" name="system_settings_id" required>
                                                         <option value=""></option>
                                                         @foreach ($programs as $program)
                                                             <option value="{{ $program->_id }}" >{{ ucfirst($program->name)}}</option>
@@ -83,7 +83,7 @@
                                             <span class="text-danger">*</span>
                                             </label>
                                             <div class="form-group">
-                                                <select name="roles" class="select2 form-control" multiple="multiple" id="participants">
+                                                <select name="participants[]" class="select2 form-control" multiple="multiple" id="participants">
                                                     <option value=""></option>
                                                 @foreach ($participants as $participant)
                                                     <option value="{{ $participant->_id }}" >{{ ucfirst($participant->name)}}</option>
@@ -215,7 +215,7 @@
                                                     <div class="p-3 d-flex align-items-center">
                                                         <img src="{{asset('img/logo.png')}}" id='logoimg' class="img-fluid" width="50" height="50">
                                                     </div>
-                                                    <input type="file" class="form-control"name="logoimg" onchange="readLogoImg(this);" />
+                                                    <input type="file" class="form-control" name="logoimg" onchange="readLogoImg(this);" />
 
 
                                                 </div>
@@ -236,14 +236,14 @@
                                             <div class="form-group">
                                                 <label class="checkbox-inline font-weight-bold">
                                                 Anugerah Event?
-                                                    <input type="checkbox" id="eventcheckbox" checked>
+                                                    <input type="checkbox" id="eventcheckbox" name='isAward' value="1" checked>
                                                 </label>
                                             </div>
                                         </div>
                                         <!-- End Input -->
                                     </div>
                                     <div id="penaziran_form">
-                                    <div class="row">
+                                     <div class="row">
                                             <div class="col-sm-12">
                                                 <div class="form-group">
                                                     <label class="form-label font-weight-bold">
@@ -269,7 +269,7 @@
                                                     <span class="text-danger">*</span>
                                                     </label>
                                                     <div class="form-group">
-                                                        <select name="roles" class="select2 form-control" multiple="multiple" id="penazir">
+                                                        <select name="penazir[]" class="select2 form-control" multiple="multiple" id="penazir" required>
                                                             <option value=""></option>
                                                         @foreach ($penazirs as $penazir)
                                                             <option value="{{ $penazir->_id }}" >{{ ucfirst($penazir->details->fullName)}}</option>
@@ -284,22 +284,30 @@
                             </div>
                             <div class="border rounded bg-white col-md-auto mb-3 mt-3">
                                 <div class="box-title border-bottom p-3">
-                                <h6 class="m-0">Budget Details</h6>
+                                <h6 class="m-0">Budget Details   <span class="text-danger">*</span>
+                                </h6>
                                 </div>
                                 <div class="box-body p-3">                                        
                                     <div class="row expenses-controls">
                                         <!-- Input -->
                                         <div class="input-group col-sm-12 expenses-entry">
-                                            <select name="expenses-type[]" class="form-control input-group-prepend col-sm-4 expenses">
-                                                <option value=""></option>
+                                            <select name="expenses-type[]" class="form-control input-group-prepend col-sm-4 expenses" required>
+                                                <option disabled selected hidden>Expenses Type</option>
                                             @foreach ($expenses as $expense)
                                                 <option value="{{ $expense->_id }}" >{{ ucfirst($expense->name)}}</option>
                                             @endforeach
                                             </select>
+                                            <select name="reasons-type[]" class="form-control input-group-prepend col-sm-4 expenses" required> 
+                                                <option disabled selected hidden>Payment Reason</option>
+                                                @foreach ($reasons as $reason)
+                                                    <option value="{{ $reason->_id }}" >{{ ucfirst($reason->name)}}</option>
+                                                @endforeach
+                                            </select>
                                             <div class="input-group-prepend expenses">
                                                 <span class="input-group-text">RM </span>
                                             </div>
-                                            <input class="form-control expenses" name="expenses-fee[]" type="number" placeholder="100">
+                                            <input class="form-control expenses" name="expenses-fee[]" type="number" placeholder="100" required>
+                                            
                                             <button class="btn btn-upload btn-success expenses-add" type="button">
                                                 <i class="fa fa-plus"></i>
                                             </button>                                             
@@ -333,6 +341,7 @@
 <script type="text/javascript" src="{{asset('/js/admire/jquery.min.js')}}"></script>
 <script type="text/javascript" src="{{asset('/vendor/admire/bootstrapvalidator/js/bootstrapValidator.min.js')}}"></script>
 <script type="text/javascript" src="{{asset('/vendor/admire/wow/js/wow.min.js')}}"></script>
+<script type="text/javascript" src="{{asset('/js/admire/event.js')}}"></script>
 <script type="text/javascript" src="{{asset('/app-assets/vendors/js/forms/select/select2.full.min.js')}}"></script>
 <script type="text/javascript" src="{{asset('/app-assets/vendors/js/pickers/dateTime/moment-with-locales.min.js')}}"></script>
 <script type="text/javascript" src="{{asset('/app-assets/vendors/js/tables/datatable/datatables.min.js')}}"></script>
@@ -343,79 +352,7 @@
         closeOnSelect: false
     });
 
-    
-   $(document).ready(function() {
-        $('#penaziran_form').show();
-
-
-        $('.date_start').daterangepicker({
-            locale: {
-                format: 'DD/MM/YYYY'
-            },
-            singleDatePicker: true,
-            minDate: new Date()
-        });
-
-        $('.date_end').daterangepicker({
-            locale: {
-                format: 'DD/MM/YYYY'
-            },
-            singleDatePicker: true,
-            minDate: new Date()
-        });
-
-        $('.register_before').daterangepicker({
-            locale: {
-                format: 'DD/MM/YYYY'
-            },
-            singleDatePicker: true,
-            minDate: new Date()
-        });
-
-        
-   }); 
-
-    $( ".date_start" ).change(function() {
-        var parts = $( this ).val().split("/");
-        $('.date_end').daterangepicker({
-            locale: {
-                format: 'DD/MM/YYYY'
-            },
-            singleDatePicker: true,
-            minDate: new Date(parts[2], parts[1] - 1, parts[0])
-        });
-        $('.register_before').daterangepicker({
-            locale: {
-                format: 'DD/MM/YYYY'
-            },
-            singleDatePicker: true,
-            maxDate: new Date(parts[2], parts[1] - 1, parts[0]),
-            minDate: new Date()
-        });
-
-        
-    });
-
-    $( "#eventcheckbox" ).change(function() {
-        var $penaziranform = $('#penaziran_form');
-        if($(this).is(":checked")){
-            $('#penaziran_form').show();
-        }
-        else if($(this).is(":not(:checked)")){
-            $('#penaziran_form').hide();
-        }        
-    });
-
-    $( "#unlimited" ).change(function() {
-        // var $seatinput = $('#seat');
-        if($(this).is(":checked")){
-            $('#seat').prop('disabled', true);
-        }
-        else if($(this).is(":not(:checked)")){
-            $('#seat').prop('disabled', false);
-
-        }        
-    });
+   
 
     $(document).on('click', '.penaziran-add', function (e) {
         e.preventDefault();

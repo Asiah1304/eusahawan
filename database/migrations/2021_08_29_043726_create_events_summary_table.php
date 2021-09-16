@@ -16,7 +16,7 @@ class CreateEventsSummaryTable extends Migration
         Schema::create('events_summary', function (Blueprint $table) {
             $table->id();
             $table->int('event_id');
-            $table->int('expenses_alloc_id');
+            $table->int('expenses_id');
             $table->double('allocationUsed');
             $table->double('overBudget');
             $table->timestamps();

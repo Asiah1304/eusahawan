@@ -1,0 +1,34 @@
+<?php
+
+namespace App\Models\Event;
+
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Jenssegers\Mongodb\Eloquent\Model;
+use App\Models\User;
+use App\Models\Event\Event;
+
+
+class Event_status extends Model
+{
+    protected $connection = 'mongodb';
+    protected $table = 'event_status';
+
+    protected $fillable = [
+        'event_id',
+        'created_by',
+        'status',
+    ];
+
+    protected $hidden = [
+        'updated_at',
+        'created_at'
+    ];
+    
+    public function event(){
+        return $this->belongsTo(Event::class, 'event_id', '_id');
+    }
+
+    public function user(){
+        return $this->hasOne(User::class, '_id', 'created_by');
+    }
+}

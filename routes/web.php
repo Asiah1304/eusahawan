@@ -79,8 +79,10 @@ Route::middleware(['auth','auth.lock'])->group(function () {
 
         Route::middleware('can:isAdmin')->group(function(){
             Route::post('general-uploads', [DocumentController::class, 'uploadFile'])->name('upload.post.file.general'); 
-            Route::get('/events', [EventController::class, 'index'])->name('get-list-events'); 
-            Route::get('/create-events', [EventController::class, 'create'])->name('create-events'); 
+            Route::get('/events', [EventController::class, 'index'])->name('get.list.events'); 
+            Route::get('/create-events', [EventController::class, 'create'])->name('create.events'); 
+            Route::post('/create-events', [EventController::class, 'createEvent'])->name('create.events.post'); 
+
         });
 
         Route::middleware('can:isUser')->group(function () {

@@ -13,7 +13,7 @@ class CreateEventsExpensesAllocTable extends Migration
      */
     public function up()
     {
-        Schema::create('events_expenses_alloc', function (Blueprint $table) {
+        Schema::create('events_expenses', function (Blueprint $table) {
             $table->id();
             $table->int('event_id');
             $table->int('expenses_type_id');
@@ -30,6 +30,6 @@ class CreateEventsExpensesAllocTable extends Migration
      */
     public function down()
     {
-        Schema::dropIfExists('events_expenses_alloc');
+        Schema::dropIfExists('events_expenses');
     }
 }
