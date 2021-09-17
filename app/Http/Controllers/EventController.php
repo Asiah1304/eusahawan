@@ -34,14 +34,12 @@ class EventController extends Controller
 
     }
 
-<<<<<<< HEAD
     public function createEvent(Request $request){
         if($request->status) $results = Event::createEvent($request);
         return back()->with('message', 'Event Added!');
     }
 
     
-=======
 
     public function pendingEvent(){
         return view('event.pending-event');
@@ -131,5 +129,4 @@ class EventController extends Controller
     public function myEvents(){
         return view('event.my-events');
     }
->>>>>>> 5e82450e9eca7f3c01ad38074e9dba5d211c79c5
 }
