@@ -86,10 +86,12 @@ Route::middleware(['auth','auth.lock'])->group(function () {
             Route::get('/events', [EventController::class, 'index'])->name('get-list-events'); 
             Route::get('/create-events', [EventController::class, 'create'])->name('create-events'); 
             Route::get('/events/pending-events', [EventController::class, 'pendingEvent'])->name('pending.events'); 
-            Route::get('/list-pending-events', [EventController::class, 'listPendingEvent'])->name('event.list-pending'); 
+            Route::get('/list-pending-events', [EventController::class, 'listPendingEvent'])->name('event.list.pending'); 
+            Route::get('/events/list-draft-events', [EventController::class, 'draftEvent'])->name('event.list.draft'); 
+
             Route::get('/events/reports', [EventController::class, 'reportEvent'])->name('event.report'); 
-            Route::get('/list-report-events', [EventController::class, 'listReportEvent'])->name('event.list-report'); 
-            Route::get('/events/create-report', [EventController::class, 'createReport'])->name('event.create-report'); 
+            Route::get('/list-report-events', [EventController::class, 'listReportEvent'])->name('event.list.report'); 
+            Route::get('/events/create-report', [EventController::class, 'createReport'])->name('event.create.report'); 
         });
 
         Route::middleware('can:isNotAdmin')->group(function(){

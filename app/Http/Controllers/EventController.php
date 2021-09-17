@@ -7,6 +7,8 @@ use Yajra\DataTables\Facades\DataTables;
 use  App\Models\System_settings;
 use  App\Models\User;
 use  App\Models\Event\Event;
+use  App\Models\Event\Event_status;
+
 
 use  App\Models\User_roles as Roles;
 
@@ -39,6 +41,35 @@ class EventController extends Controller
         return back()->with('message', 'Event Added!');
     }
 
+    public function draftEvent(){
+        $statuscollection = collect(Event_status::where('status','draft')->get());
+        $events = $statuscollection->map(function($status) use ($statuscollection){
+
+            return [
+                'id' => $status->event_id,
+                'name' => ucwords($status->event->name),
+                'create_by' => $status->pendingBy->details->fullName,
+                'category' => ($status->event->category) ? $status->event->category->name : 'No Category',
+                'type' => ($status->event->event_mode) ? $status->event->event_mode : 'No Type',               
+            ];
+            
+        }); 
+        
+
+        return DataTables::of($events)
+        ->escapeColumns([])
+        ->addIndexColumn()
+        ->addColumn('action','
+        <a  class="btn btn-labeled btn-primary" type="button" data-toggle="tooltip" data-placement="top" title="View" href="/mye-usahawan/user/{{$id}}">
+            <i class="fa fa-eye"></i>
+        </a>
+        <a  class="btn btn-labeled btn-danger" type="button"  data-placement="top" href="">
+            <i class="fa fa-trash"></i>
+        </a>   
+        ')
+        ->make(true);
+       
+    }
     
 
     public function pendingEvent(){
@@ -80,6 +111,15 @@ class EventController extends Controller
         ')->make(true);
     }
 
+
+
+
+
+
+
+
+
+    /*********************REPORT EVENT****************************** */
     public function reportEvent(){
         return view('event.report');
     }

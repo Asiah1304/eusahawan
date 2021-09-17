@@ -32,7 +32,7 @@ class Event_status extends Model
         return $this->belongsTo(Event::class, 'event_id', '_id');
     }
 
-    public function user(){
-        return $this->hasOne(User::class, '_id', 'created_by');
+    public function pendingBy(){
+        return $this->hasOne(User::class, '_id', 'pending_by');
     }
 }

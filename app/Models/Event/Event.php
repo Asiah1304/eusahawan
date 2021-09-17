@@ -67,11 +67,16 @@ class Event extends Model
         return $this->hasMany(Attendees::class, 'event_id','_id');
     }
 
+    public function category(){
+        return $this->hasOne(System_settings::class, 'system_settings_id','_id');
+
+    }
+
    
     public static function createEvent(Request $request){
        
         $event = $request->only('name' ,'event_mode' ,'location' ,'seats' ,
-            'fee' ,'register_before','date_start','date_end',
+            'fee' ,'register_before','date_start','date_end','system_settings_id',
         );
         $event_id = $request->event_id;
         $participants = $request->participants;
