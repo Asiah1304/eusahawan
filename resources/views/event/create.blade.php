@@ -51,7 +51,7 @@
                                                 </label>
                                                 <input type="checkbox" id="unlimited" name="seats" value="-1" checked> Unlimited
                                                 <div class="form-group">
-                                                    <input class="form-control" id="seat" name="seats" value=""  type="number" placeholder="100"  required disabled>
+                                                    <input class="form-control" id="seat" name="seats"   type="number" placeholder="100"  required disabled>
                                                 </div>
                                             </div>
                                         </div>
@@ -307,12 +307,13 @@
                                                 <span class="input-group-text">RM </span>
                                             </div>
                                             <input class="form-control expenses" name="expenses-fee[]" type="number" placeholder="100" required>
-                                            
                                             <button class="btn btn-upload btn-success expenses-add" type="button">
                                                 <i class="fa fa-plus"></i>
                                             </button>                                             
                                         </div>
                                         <!-- End Input -->
+                                        <input type="hidden" id='status' name="status" value="pending" />
+                                        <input type='hidden' name="event_id" value=""/>
                                     </div>
                                 </div>
                             </div>
@@ -320,7 +321,7 @@
                                 <button class="font-weight-bold btn btn-success rounded p-3 pull-right" form="event_validator" type="submit" value="Submit">
                                     &nbsp;&nbsp;&nbsp;&nbsp;  Submit &nbsp;&nbsp;&nbsp;&nbsp;
                                 </button>
-                                <button class="font-weight-bold btn btn-info rounded p-3 pull-right mr-3" form="event_validator" type="submit" value="Submit">
+                                <button class="font-weight-bold btn btn-info rounded p-3 pull-right mr-3" id='save' form="event_validator"  type="submit" value="Submit">
                                     &nbsp;&nbsp;&nbsp;
                                     <i class="fa fa-save"></i>
                                     &nbsp;  
@@ -351,6 +352,18 @@
    $(".select2").select2({
         closeOnSelect: false
     });
+    
+
+    $('#save').on("click",function() {
+        //change event status to draft
+        $('#status').val("draft");
+        //remove all required
+        $('input').prop('required', false);
+        $('select').prop('required', false);
+        //only name event is required
+        $('#name').prop('required', true);
+    }); 
+
 
    
 

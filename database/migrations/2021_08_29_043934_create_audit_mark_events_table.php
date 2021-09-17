@@ -15,10 +15,10 @@ class CreateAuditMarkEventsTable extends Migration
     {
         Schema::create('audit_mark_events', function (Blueprint $table) {
             $table->id();
+            $table->int('event_id');
             $table->int('auditor_id');
             $table->int('user_id');
             $table->int('audit_item_id');
-            $table->int('document_id')->nullable();
             $table->int('mark');
             $table->text('comment')->nullable();
             $table->timestamps();

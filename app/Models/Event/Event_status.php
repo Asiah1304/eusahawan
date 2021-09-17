@@ -15,7 +15,11 @@ class Event_status extends Model
 
     protected $fillable = [
         'event_id',
-        'created_by',
+        'pending_by',
+        'approve_by',
+        'reject_by',
+        'close_by',
+        'finish_by',
         'status',
     ];
 

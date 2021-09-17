@@ -9,12 +9,14 @@ use App\Models\Event\Event_status;
 use App\Models\Event\Event_expense as Expenses;
 use App\Models\Event\Event_summary as Summary;
 use App\Models\Event\Event_attendees as Attendees;
+
+use App\Models\Event\Audit\Auditor_event;
+use App\Models\Event\Audit\Audit_item;
+
+
 use Illuminate\Http\Request;
 use  App\Http\Controllers\DocumentController;
-
-
-
-
+use Illuminate\Support\Facades\Auth;
 
 
 class Event extends Model
@@ -34,7 +36,8 @@ class Event extends Model
         'isAward',
         'register_before',
         'date_start',
-        'date_end'
+        'date_end',
+        
     ];
 
     protected $hidden = [
@@ -64,11 +67,13 @@ class Event extends Model
         return $this->hasMany(Attendees::class, 'event_id','_id');
     }
 
+   
     public static function createEvent(Request $request){
-     
+       
         $event = $request->only('name' ,'event_mode' ,'location' ,'seats' ,
             'fee' ,'register_before','date_start','date_end',
         );
+        $event_id = $request->event_id;
         $participants = $request->participants;
         $expensestype = $request->only('expenses-type');
         $reasontype = $request->only('reasons-type');
@@ -76,15 +81,23 @@ class Event extends Model
         $bannerImg =  $request->file('bannerimg');
         $logoImg = $request->file('logoimg');
         $isAward = ($request->exists('isAward')) ? 1 : 0;
-        
-        $event_id =Event::create(array_merge(['isAward'=> $isAward],$event))['_id'];
+       
+        if(empty($event_id)){
+            $event_id =Event::create(array_merge(['isAward'=> $isAward],$event))['_id'];
+            Event_status::create(['event_id'=>$event_id , 'pending_by' => Auth::id(), 'status' => $request->status]);
+        }else{
+            Event::find($event_id)->update(array_merge(['isAward'=> $isAward],$event));
+            Event_status::where('event_id',$event_id)->update(['pending_by' => Auth::id(), 'status' => $request->status]);    
+        }
+
 
         if(!empty($event_id)){
             if($bannerImg)  DocumentController::upload_eventImg('bannerImg',$bannerImg,$event_id);
             if($logoImg)  DocumentController::upload_eventImg('logo',$logoImg,$event_id);
 
-            foreach ($participants as $participant) { Event_participant::create(['event_id' => $event_id,'roles_id' => $participant ]); }
-            for ($x = 0; $x <= count($expensestype) ; $x++) {
+            if(!empty($participants)) foreach ($participants as $participant) { Event_participant::create(['event_id' => $event_id,'roles_id' => $participant ]); }
+           
+            for ($x = 0; $x < count($expensestype) ; $x++) {
                 Expenses::create(['event_id' => $event_id,
                                    'expenses_type_id' => $expensestype['expenses-type'][$x],
                                    'payment_details_id' => $reasontype['reasons-type'][$x],
@@ -93,12 +106,21 @@ class Event extends Model
                                 
             }
             
-        }
-        //is award not complete
-       
+            if($isAward){
+                $penazirans = $request->penazirans;
+                $penazirs = $request->penazir;
 
-        return $event_id;
+                if(!is_null($penazirans[0])) foreach ($penazirans as $penaziran) { Audit_item::create(['event_id' => $event_id,'name' => $penaziran ]); }
+                if(!empty($penazirs)) foreach ($penazirs as $penazir) { Auditor_event::create(['event_id' => $event_id,'user_id' => $penazir ]); }
+
+            }
+            
+        }
+      return $event_id;
     }
+
+   
+
    
 }
 

@@ -11,6 +11,12 @@ use  App\Models\User_roles as Roles;
 
 class EventController extends Controller
 {
+    public function __construct()
+    {
+       $this->middleware('auth');
+       $this->middleware('can:isAdmin');
+    }
+
     public function index(){
         return view('event.index');
     }
@@ -28,22 +34,9 @@ class EventController extends Controller
     }
 
     public function createEvent(Request $request){
-
-        $event =$request->validate([
-            'name' => 'required',
-            'seats' => 'required',
-            'system_settings_id'=> 'required',
-            'date_start' => 'required',
-            'date_end' => 'required',
-            'register_before' => 'required',
-            'fee' => 'required',
-            'logoimg' => 'required',
-            'event_mode' => 'required',
-            'location' => 'required',
-            'bannerimg' => 'required',
-        ]);
-
-        $results = Event::createEvent($request);
-        return $results;
+        if($request->status) $results = Event::createEvent($request);
+        return back()->with('message', 'Event Added!');
     }
+
+    
 }
