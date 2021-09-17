@@ -9,7 +9,7 @@ use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Facades\Auth;
 use Carbon\Carbon;
 
-
+use Helmesvs\Notify\Facades\Notify;
 use Illuminate\Http\Request;
 use Yajra\DataTables\Facades\DataTables;
 
@@ -117,7 +117,10 @@ class DocumentController extends Controller
 
     public function deleteDocumentById($id){
         if(Upload::find($id)->exists()) Upload::find($id)->delete();
-        return back()->with('message','Delete Successfully!!');
+        Notify::error("Successfully delete file.", "Delete",["closeButton" => true]);
+
+
+        return back();
 
     }
 }

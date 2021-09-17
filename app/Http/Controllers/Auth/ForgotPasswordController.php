@@ -20,7 +20,6 @@ use Illuminate\Http\Request;
 class ForgotPasswordController extends Controller
 {
     //
-
     public function __construct()
     {
         $this->roles=Roles::select('_id as id', 'name')->where('name', '<>', 'admin')->get();

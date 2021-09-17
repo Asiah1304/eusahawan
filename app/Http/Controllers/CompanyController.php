@@ -8,10 +8,11 @@ use  App\Models\System_settings;
 use  App\Models\Document_upload as Upload;
 use App\Models\Company;
 use App\Models\Company_product as Product;
-
 use Illuminate\Support\Facades\Auth;
 use Yajra\DataTables\Facades\DataTables;
 use Carbon\Carbon;
+use Helmesvs\Notify\Facades\Notify;
+use Illuminate\Support\Facades\Validator;
 
 
 
@@ -45,17 +46,40 @@ class CompanyController extends Controller
             'dateEstablished' => 'required',
             'SSMNo' => 'required',
         ]);
-        if(Company::where(['user_id'=>Auth::id()])->first()) $companydetails= Company::where(['user_id'=>Auth::id()])->update($company);
-        else $companydetails=Company::create(array_merge(['user_id'=>Auth::id()],$company));
+        if(Company::where(['user_id'=>Auth::id()])->first()){
+            $companydetails= Company::where(['user_id'=>Auth::id()])->update($company);
+            Notify::success("Successfully update company details.", "Success",["closeButton" => true]);
+        } 
+        else{
+            $companydetails=Company::create(array_merge(['user_id'=>Auth::id()],$company));
+            Notify::success("Successfully create company details.", "Success",["closeButton" => true]);
+
+        } 
         return back()->with('company',$companydetails);
     }
 
     public function uploadFile(Request $request){
+
+        $validationRules = array(
+            "fields"    => "required|array",
+            "fields.*"  => "required|file|max:5120",
+        );
+        $validator = Validator::make($request->all(), $validationRules);
+
+        if ($validator->fails())
+        {
+            Notify::error("Failed upload files.", "Failed",["closeButton" => true]);
+            return back()->withErrors($validator);
+        }
+
         $files = $request->file('fields');
+
         foreach ($files as $file) {
             Upload::upload_file('company',$request->id,'private','company',$file);
         }
-        return back()->with('message','Upload Successfully!!');
+        Notify::success("Successfully upload files.", "Success",["closeButton" => true]);
+
+        return back();
     }
 
     public function createProduct(Request $request){
@@ -65,7 +89,8 @@ class CompanyController extends Controller
                              'name' => $product
                             ]);
         }
-        return back()->with('message','Products Create Successfully!!');
+        Notify::success("Successfully create product.", "Success",["closeButton" => true]);
+        return back();
 
     }
 
@@ -91,7 +116,9 @@ class CompanyController extends Controller
 
     public function deleteProducts($id){
         Product::find($id)->delete();
-        return back()->with('message','Delete Product Successfully! ');
+        Notify::error("Successfully delete item in products.", "Delete",["closeButton" => true]);
+
+        return back();
     }
 
     

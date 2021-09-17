@@ -16,6 +16,7 @@
     <link type="text/css" rel="stylesheet" href="{{asset('/css/admire/login.css')}}"/>
 </head>
 <body>
+{!! Notify::render() !!}
 <div class="preloader" style=" position: fixed;
   width: 100%;
   height: 100%;

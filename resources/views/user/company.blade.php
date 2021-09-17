@@ -1,14 +1,13 @@
 
 @extends('layouts.template.base')
 @section('css')
-<link type="text/css" rel="stylesheet" href="{{asset('/vendor/admire/bootstrapvalidator/css/bootstrapValidator.min.css')}}"/>
-<link type="text/css" rel="stylesheet" href="{{asset('/css/admire/login.css')}}"/>
-<link type="text/css" rel="stylesheet" href="{{asset('/vendor/admire/wow/css/animate.css')}}"/>
-<link rel="stylesheet" type="text/css" href="{{asset('/app-assets/vendors/css/tables/datatable/datatables.min.css')}}">
+    <link type="text/css" rel="stylesheet" href="{{asset('/vendor/admire/bootstrapvalidator/css/bootstrapValidator.min.css')}}"/>
+    <link type="text/css" rel="stylesheet" href="{{asset('/css/admire/login.css')}}"/>
+    <link type="text/css" rel="stylesheet" href="{{asset('/vendor/admire/wow/css/animate.css')}}"/>
+    <link rel="stylesheet" type="text/css" href="{{asset('/app-assets/vendors/css/tables/datatable/datatables.min.css')}}">
     <link rel="stylesheet" type="text/css" href="{{asset('/app-assets/vendors/css/forms/selects/select2.css')}}">
     <link rel="stylesheet" type="text/css" href="{{asset('/css/filter-style.css')}}">
-
-<link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-datepicker/1.2.0/css/datepicker.min.css" rel="stylesheet">
+    <link rel="stylesheet" type="text/css" href="/app-assets/vendors/css/pickers/daterange/daterangepicker.css">
 
 @endsection
 
@@ -32,11 +31,9 @@
                     @endif
                 </div>
                 <form action="/company" method="POST" class="company_validator"  id="company_validator" enctype="multipart/form-data">
-
-                <div class="row">
-                    <!-- Main Content -->
-                        <div class="col-12">
-                            <!-- <div class="row"> -->
+                    <div class="row">
+                        <!-- Main Content -->
+                            <div class="col-12">
                                 <div class="border rounded bg-white col-md-auto">
                                     <div class="box-title border-bottom p-3">
                                     <h6 class="m-0">Company Profile</h6>
@@ -204,17 +201,15 @@
                                         <!-- End Input -->
                                     </div>
                                     </div>
-                                </div>                           
-                            <!-- </div> -->
-                            <div class="mb-3 mt-3 ml-3">
-                                <button class="font-weight-bold btn btn-success rounded p-3 pull-right" form="company_validator" type="submit" value="Submit">
-                                &nbsp;&nbsp;&nbsp;&nbsp;  Submit &nbsp;&nbsp;&nbsp;&nbsp;
+                                </div>
+                                <div class="mb-3 mt-3 ml-3">
+                                    <button class="font-weight-bold btn btn-success rounded p-3 pull-right" form="company_validator" type="submit" value="Submit">
+                                    &nbsp;&nbsp;&nbsp;&nbsp;  Submit &nbsp;&nbsp;&nbsp;&nbsp;
+                                    </button>
+                                </div>
 
-                                </button>
-                            </div>
-
-                        </div>               
-                </div>
+                            </div>               
+                    </div>
                 </form>  
 
                 <div class="row" id="file_upload">
@@ -248,14 +243,22 @@
                                     <!-- End Input -->
                                 </div>
                                 </form> 
+                                @if ($errors->any())
+                                    <div class="alert alert-danger">
+                                        <ul>
+                                            @foreach ($errors->all() as $error)
+                                                <li>{{ $error }}</li>
+                                            @endforeach
+                                        </ul>
+                                    </div>
+                                @endif
                             </div>
-
                         </div>
                     </div> 
-                    <div class="col-12 ">
+                    <div class="col-12 mt-3">
                         <div class="border rounded bg-white col-md-auto">
                             <div class="box-title border-bottom p-3">
-                                <h6 class="m-0">File Upload</h6>
+                                <h6 class="m-0">File List</h6>
                             </div>
                            
                             <div class="card-body">
@@ -272,10 +275,7 @@
                                 
                 </div>
                         
-                    
-
                 <div class="row" id="product">
-
                     <div class="col-12">
                         <div class="border rounded bg-white col-md-auto">
                             <div class="box-title border-bottom p-3">
@@ -309,13 +309,11 @@
                             </div>
                         </div>
                     </div>  
-                    
-                    <div class="col-12 ">
+                    <div class="col-12 mt-3">
                         <div class="border rounded bg-white col-md-auto">
                             <div class="box-title border-bottom p-3">
-                                <h6 class="m-0">File Upload</h6>
+                                <h6 class="m-0">Product List</h6>
                             </div>
-                           
                             <div class="card-body">
                                 <div class="row">
                                     <div class="col s12" style="overflow: auto">
@@ -324,16 +322,8 @@
                                 </div>  
                             </div>
                         </div>
-
-                        
                     </div> 
-
-                    
-
                 </div>
-                        
-                    
-
             </div>
         </div>
     </div>
@@ -347,15 +337,18 @@
 <script type="text/javascript" src="{{asset('/vendor/admire/wow/js/wow.min.js')}}"></script>
 <script type="text/javascript" src="{{asset('/js/admire/company.js')}}"></script>
 <script src="{{asset('/app-assets/vendors/js/tables/datatable/datatables.min.js')}}"></script>
-
-
-<script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-datepicker/1.2.0/js/bootstrap-datepicker.min.js"></script>
+<script type="text/javascript" src="{{asset('/app-assets/vendors/js/pickers/dateTime/moment-with-locales.min.js')}}"></script>
+<script type="text/javascript" src="{{asset('/app-assets/vendors/js/pickers/daterange/daterangepicker.js')}}"></script>
 
 <script>
-
-   
-
     $(document).ready(function() {
+
+        $('#established').daterangepicker({
+            locale: {
+                format: 'DD/MM/YYYY'
+            },
+            singleDatePicker: true
+        });
        
         var table = $('#table').DataTable({
                 

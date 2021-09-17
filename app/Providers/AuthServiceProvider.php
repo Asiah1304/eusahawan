@@ -43,6 +43,11 @@ class AuthServiceProvider extends ServiceProvider
             return in_array($user->role->name, array('instructor','teacher','secretariat','admin'),true);
         
         });
+
+        Gate::define('isNotAdmin', function($user) {
+            return in_array($user->role->name, array('student','entrepreneur','instructor','teacher','secretariat'),true);
+        
+        });
         //
     }
 }

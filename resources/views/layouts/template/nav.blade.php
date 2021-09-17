@@ -36,16 +36,35 @@ if(!function_exists('renderDropdown')){
         </li>
 
         <li class="c-sidebar-nav-title">Events</li>
+        @can('isAdmin')
             <li class="c-sidebar-nav-item"><a class="c-sidebar-nav-link" href="/events">
                 <svg class="c-sidebar-nav-icon">
                 <use xlink:href="vendors/@coreui/icons/svg/git.svg#cil-drop"></use>
                 </svg> Events</a>
             </li>
+            <li class="c-sidebar-nav-item"><a class="c-sidebar-nav-link" href="/events/pending-events">
+                <svg class="c-sidebar-nav-icon">
+                <use xlink:href="vendors/@coreui/icons/svg/git.svg#cil-drop"></use>
+                </svg> Pending Events</a>
+            </li>
+            <li class="c-sidebar-nav-item"><a class="c-sidebar-nav-link" href="/events/reports">
+                <svg class="c-sidebar-nav-icon">
+                <use xlink:href="vendors/@coreui/icons/svg/git.svg#cil-drop"></use>
+                </svg> Reports</a>
+            </li>
+        @endcan
+        @can('isNotAdmin')
             <li class="c-sidebar-nav-item"><a class="c-sidebar-nav-link" href="/">
+                <svg class="c-sidebar-nav-icon">
+                <use xlink:href="vendors/@coreui/icons/svg/git.svg#cil-drop"></use>
+                </svg> Events</a>
+            </li>
+            <li class="c-sidebar-nav-item"><a class="c-sidebar-nav-link" href="/events/my-events">
                 <svg class="c-sidebar-nav-icon">
                 <use xlink:href="vendors/@coreui/icons/svg/free.svg#cil-pencil"></use>
                 </svg> My Events</a>
             </li>
+        @endcan
         @canany(['isAdmin','isTutor'])
         <li class="c-sidebar-nav-title">My E-Usahawan</li>
        
