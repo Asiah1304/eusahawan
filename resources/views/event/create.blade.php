@@ -146,7 +146,7 @@
                                                     <div class="input-group-prepend">
                                                         <span class="input-group-text">RM </span>
                                                     </div>
-                                                    <input class="form-control" id="fee" name="fee" type="number" placeholder="100">
+                                                    <input class="form-control" id="fee" name="fee" type="number" step="0.01" placeholder="100" required>
                                                 </div>
                                             </div>                               
                                         </div>
@@ -306,7 +306,7 @@
                                             <div class="input-group-prepend expenses">
                                                 <span class="input-group-text">RM </span>
                                             </div>
-                                            <input class="form-control expenses" name="expenses-fee[]" type="number" placeholder="100" required>
+                                            <input class="form-control expenses" name="expenses-fee[]" type="number" step="0.01" placeholder="100.00" required>
                                             <button class="btn btn-upload btn-success expenses-add" type="button">
                                                 <i class="fa fa-plus"></i>
                                             </button>                                             

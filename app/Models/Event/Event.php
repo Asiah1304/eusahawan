@@ -68,7 +68,7 @@ class Event extends Model
     }
 
     public function category(){
-        return $this->hasOne(System_settings::class, 'system_settings_id','_id');
+        return $this->hasOne(System_settings::class, '_id','system_settings_id');
 
     }
 
@@ -102,7 +102,7 @@ class Event extends Model
 
             if(!empty($participants)) foreach ($participants as $participant) { Event_participant::create(['event_id' => $event_id,'roles_id' => $participant ]); }
            
-            for ($x = 0; $x < count($expensestype) ; $x++) {
+            for ($x = 0; $x < count($expensestype['expenses-type']) ; $x++) {
                 Expenses::create(['event_id' => $event_id,
                                    'expenses_type_id' => $expensestype['expenses-type'][$x],
                                    'payment_details_id' => $reasontype['reasons-type'][$x],
