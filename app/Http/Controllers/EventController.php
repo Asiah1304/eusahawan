@@ -20,7 +20,6 @@ class EventController extends Controller
     public function __construct()
     {
        $this->middleware('auth');
-       $this->middleware('can:isAdmin');
     }
 
     public function index(){

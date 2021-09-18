@@ -109,9 +109,9 @@ Route::middleware(['auth','auth.lock'])->group(function () {
         });
 
         Route::middleware('can:isNotAdmin')->group(function(){
-            Route::get('/events/my-events', [EventController::class, 'myEvents'])->name('event.my-events'); 
-            
+            Route::get('/events/my-events', [EventController::class, 'myEvents'])->name('event.my-events');   
         });
+
 
         Route::middleware('can:isUser')->group(function () {
             Route::get('/company', [CompanyController::class, 'index'])->name('company.details.get');
