@@ -140,7 +140,7 @@ class EventController extends Controller
                 'id' => $status->event_id,
                 'name' => ucwords($status->event->name),
                 'create_by' => ucwords($status->pendingBy->details->fullName),
-                'reject_by' => ucwords($status->pendingBy->details->fullName),
+                'reject_by' => ($status->rejectBy) ? ucwords($status->rejectBy->details->fullName) : ucwords($status->cancelBy->details->fullName),
                 'category' => ($status->event->category) ? $status->event->category->name : 'No Category',
                 'type' => ($status->event->event_mode) ? ucwords($status->event->event_mode) : 'No Type',
                 'location'  => $status->event->location,              
