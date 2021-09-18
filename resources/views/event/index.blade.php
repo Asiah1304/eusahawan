@@ -10,7 +10,7 @@
     <div class="fade-in">
         <div class="card">
             <div class="card-header">
-                <h4 class="card-title">List
+                <h4 class="card-title">List Events
                 <a  class="btn btn-labeled btn-info pull-right text-white" type="button" href="/create-events">
                 <i class="fa fa-plus"></i>    
                 New Event</a>  
@@ -42,15 +42,13 @@
             var table = $('.table').DataTable({
                 processing: true,
                 serverSide: true,
-                ajax: "{{ route('myeusahawan.user.list-users',['entrepreneur']) }}",
+                ajax: "{{ route('event.list.draft') }}",
                 columns: [
                     {data: 'DT_RowIndex', name: 'DT_RowIndex', title: "#", searchable: false, orderable: false},
-                    {data: 'fullName', name: 'fullName', title: "Name"},
-                    {data: 'company', name: 'company', title: "Company"},
-                    {data: 'sector', name: 'sector', title: "Sector"},
-                    {data: 'created_at', name: 'year', title: "Year"},
-                    {data: 'region', name: 'region', title: "Region"},
-                    {data: 'state', name: 'state', title: "State"},
+                    {data: 'name', name: 'fullName', title: "Name"},
+                    {data: 'type', name: 'company', title: "Type"},
+                    {data: 'category', name: 'sector', title: "Program Category"},
+                    {data: 'create_by', name: 'year', title: "Created By"},
                     {data: 'action', name: 'action', title: "Action"}
                 ]
                     });
