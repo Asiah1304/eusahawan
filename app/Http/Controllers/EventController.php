@@ -2,13 +2,16 @@
 
 namespace App\Http\Controllers;
 
+
 use Illuminate\Http\Request;
+use Helmesvs\Notify\Facades\Notify;
+
 use Yajra\DataTables\Facades\DataTables;
 use  App\Models\System_settings;
 use  App\Models\User;
 use  App\Models\Event\Event;
 use  App\Models\Event\Event_status;
-
+use Illuminate\Support\Facades\Auth;
 
 use  App\Models\User_roles as Roles;
 
@@ -71,43 +74,100 @@ class EventController extends Controller
     }
     
 
+    
+
     public function pendingEvent(){
-        return view('event.pending-event');
-    }
-
-    public function listPendingEvent(){
-        $users = User::where('isActive',1)
-                        ->where('registerComplete',1)->get();
-
-        $usercollection = collect($users);
-
-        $users= $usercollection->map(function($user) use ($usercollection){
+        $statuscollection = collect(Event_status::where('status','pending')->get());
+        $events = $statuscollection->map(function($status) use ($statuscollection){
 
             return [
-                'id' => $user->_id,
-                'fullName' => ucwords($user->details->fullName),
-                'nric'=> $user->nric,
-                'roles' => ucwords($user->role->name),
-                'email' => $user->email,
-                'state' => collect($user->details->state)->get('name'),
-                'region'=> collect($user->details->region)->get('name'),
+                'id' => $status->event_id,
+                'name' => ucwords($status->event->name),
+                'create_by' => ucwords($status->pendingBy->details->fullName),
+                'category' => ($status->event->category) ? $status->event->category->name : 'No Category',
+                'type' => ($status->event->event_mode) ? ucwords($status->event->event_mode) : 'No Type',
+                'location'  => $status->event->location,              
             ];
             
         }); 
-        return DataTables::of($users)
+        return DataTables::of($events)
         ->escapeColumns([])
         ->addIndexColumn()
         ->addColumn('action', '
-        <a  class="btn btn-labeled btn-success" type="button" data-toggle="tooltip" data-placement="top" title="Approve" href="">
+        <a  class="btn btn-labeled btn-success" type="button" data-toggle="tooltip" data-placement="top"  href="/events/event-action/approve/{{$id}}">
             <i class="fa fa-check"></i>
         </a>  
-        <a  class="btn btn-labeled btn-warning" type="button"  data-placement="top" title="Reject"  data-title="Reject"   data-toggle="modal" data-target="#confirm-delete" data-value="{{$fullName}},{{$nric}}" data-href="">
-            <i class="fa fa-remove"></i>
+        <a  class="btn btn-labeled btn-warning" type="button"  data-placement="top"  href="/events/event-action/reject/{{$id}}">
+            <i class="fa fa-close"></i>
         </a>  
-        <a  class="btn btn-labeled btn-danger" type="button"  data-placement="top" title="Cancel" data-title="Cancel"  data-toggle="modal" data-target="#confirm-delete" data-value="{{$fullName}},{{$nric}}" data-href="">
-            <i class="fa fa-trash"></i>
-        </a>
         ')->make(true);
+    }
+
+    public function approveEvent(){
+        $statuscollection = collect(Event_status::where('status','approve')->get());
+        $events = $statuscollection->map(function($status) use ($statuscollection){
+
+            return [
+                'id' => $status->event_id,
+                'name' => ucwords($status->event->name),
+                'create_by' => ucwords($status->pendingBy->details->fullName),
+                'approve_by' => ucwords($status->approveBy->details->fullName),
+                'start_date' => $status->event->date_start,
+                'end_date' => $status->event->date_end,                
+                'category' => ($status->event->category) ? $status->event->category->name : 'No Category',
+                'type' => ($status->event->event_mode) ? ucwords($status->event->event_mode) : 'No Type',
+                'location'  => $status->event->location,              
+            ];
+            
+        }); 
+        return DataTables::of($events)
+        ->escapeColumns([])
+        ->addIndexColumn()
+        ->addColumn('action', '
+        <a  class="btn btn-labeled btn-warning" type="button" data-toggle="tooltip" data-placement="top" title="Cancel"  href="/events/event-action/cancel/{{$id}}">
+            <i class="fa fa-ban"></i>
+        </a>    
+        ')
+       ->make(true);
+    }
+
+    public function rejectEvent(){
+        $statuscollection = collect(Event_status::whereIn('status',['reject','cancel'])->get());
+        $events = $statuscollection->map(function($status) use ($statuscollection){
+
+            return [
+                'id' => $status->event_id,
+                'name' => ucwords($status->event->name),
+                'create_by' => ucwords($status->pendingBy->details->fullName),
+                'reject_by' => ucwords($status->pendingBy->details->fullName),
+                'category' => ($status->event->category) ? $status->event->category->name : 'No Category',
+                'type' => ($status->event->event_mode) ? ucwords($status->event->event_mode) : 'No Type',
+                'location'  => $status->event->location,              
+            ];
+            
+        }); 
+        return DataTables::of($events)
+        ->escapeColumns([])
+        ->addIndexColumn()
+        ->addColumn('action', '
+        <a  class="btn btn-labeled btn-warning" type="button" data-toggle="tooltip" data-placement="top" title="Cancel"  href="/events/event-action/cancel/{{$id}}">
+            <i class="fa fa-ban"></i>
+        </a>    
+        ')
+       ->make(true);
+    }
+
+
+    public function EventAction(Request $request,$action,$event_id){
+        if(!in_array($action,['approve','reject','finish','cancel'])){
+            Notify::error("Unrecognize Action Method.", "Failed",["closeButton" => true]);
+            return back()->withErrors('Unrecognize Action Method.');
+        }
+      
+        Event_status::where('event_id',$event_id)->update([$action.'_by' => Auth::id(), 'status'=> $action]);
+        Notify::success("Event Successfully Updated!", ucwords($action),["closeButton" => true]);
+        return back();
+
     }
 
 

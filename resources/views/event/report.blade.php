@@ -61,7 +61,7 @@
             var table = $('.table').DataTable({
                 processing: true,
                 serverSide: true,
-                ajax: "{{ route('event.list-report') }}",
+                ajax: "{{ route('event.list.report') }}",
                 columns: [
                     {data: 'DT_RowIndex', name: 'DT_RowIndex', title: "#", searchable: false, orderable: false},
                     {data: 'fullName', name: 'fullName', title: "Title"},

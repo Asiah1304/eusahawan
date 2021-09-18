@@ -18,6 +18,7 @@ class Event_status extends Model
         'pending_by',
         'approve_by',
         'reject_by',
+        'cancel_by',
         'close_by',
         'finish_by',
         'status',
@@ -34,5 +35,17 @@ class Event_status extends Model
 
     public function pendingBy(){
         return $this->hasOne(User::class, '_id', 'pending_by');
+    }
+
+    public function approveBy(){
+        return $this->hasOne(User::class, '_id', 'approve_by');
+    }
+
+    public function rejectBy(){
+        return $this->hasOne(User::class, '_id', 'reject_by');
+    }
+
+    public function cancelBy(){
+        return $this->hasOne(User::class, '_id', 'cancel_by');
     }
 }
