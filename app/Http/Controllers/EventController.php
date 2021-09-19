@@ -23,7 +23,32 @@ class EventController extends Controller
     }
 
     public function index(){
-        return view('event.index');
+        // return Auth::user()->role->name;
+        if(Auth::user()->role->name == 'admin')
+            return view('event.index');
+
+        $statuscollection = collect(Event_status::get());
+        $events = $statuscollection->map(function($status) use ($statuscollection){
+
+            return [
+                'id' => $status->event_id,
+                'name' => ucwords($status->event->name),
+                'create_by' => ucwords($status->pendingBy->details->fullName),
+                // 'approve_by' => ucwords($status->approveBy->details->fullName),
+                'start_date' => $status->event->date_start,
+                'end_date' => $status->event->date_end,                
+                'category' => ($status->event->category) ? $status->event->category->name : 'No Category',
+                'type' => ($status->event->event_mode) ? ucwords($status->event->event_mode) : 'No Type',
+                'location'  => $status->event->location,              
+                'banner'  => $status->event->bannerImg,              
+                'logo'  => $status->event->logo,              
+                'seats'  => ($status->event->seats == -1) ? "Unlimited" : $status->event->seats,              
+            ];
+            
+        });
+            return view('event.all-events')
+            ->with('events',$events);
+
     }
 
     public function create(){
@@ -226,6 +251,27 @@ class EventController extends Controller
     }
 
     public function myEvents(){
-        return view('event.my-events');
+        $statuscollection = collect(Event_status::get());
+        $events = $statuscollection->map(function($status) use ($statuscollection){
+
+            return [
+                'id' => $status->event_id,
+                'name' => ucwords($status->event->name),
+                // 'create_by' => ucwords($status->pendingBy->details->fullName),
+                // 'approve_by' => ucwords($status->approveBy->details->fullName),
+                'start_date' => $status->event->date_start,
+                'end_date' => $status->event->date_end,                
+                'category' => ($status->event->category) ? $status->event->category->name : 'No Category',
+                'type' => ($status->event->event_mode) ? ucwords($status->event->event_mode) : 'No Type',
+                'location'  => $status->event->location,              
+                'banner'  => $status->event->bannerImg,              
+                'logo'  => $status->event->logo,              
+                'seats'  => ($status->event->seats == -1) ? "Unlimited" : $status->event->seats,              
+            ];
+            
+        }); 
+        return view('event.my-events')
+        ->with('events', $events);
     }
+
 }
