@@ -77,14 +77,15 @@ Route::middleware(['auth','auth.lock'])->group(function () {
         Route::get('/general-document', [DocumentController::class, 'index'])->name('general.document');
         Route::get('/list-document/{type}/{refer}/{id}', [DocumentController::class, 'listDocument'])->name('list.document');
 
+        Route::get('/events', [EventController::class, 'index'])->name('get.list.events'); 
+
+
         Route::middleware('can:isAdmin')->group(function(){
             Route::post('general-uploads', [DocumentController::class, 'uploadFile'])->name('upload.post.file.general'); 
-            Route::get('/events', [EventController::class, 'index'])->name('get.list.events'); 
             Route::get('/create-events', [EventController::class, 'create'])->name('create.events'); 
             Route::post('/create-events', [EventController::class, 'createEvent'])->name('create.events.post'); 
 
             Route::prefix('/events')->group(function () {   
-                Route::get('/', [EventController::class, 'index'])->name('get-list-events'); 
                 Route::get('/update-events/{id}', [EventController::class, 'updateEvent'])->name('update.events'); 
 
                 Route::get('/list-draft-events', [EventController::class, 'draftEvent'])->name('event.list.draft'); 
@@ -114,7 +115,7 @@ Route::middleware(['auth','auth.lock'])->group(function () {
         });
 
         Route::middleware('can:isNotAdmin')->group(function(){
-            Route::get('/events/my-events', [EventController::class, 'myEvents'])->name('event.my-events');   
+            Route::get('/events/my-events', [EventController::class, 'myEvents'])->name('event.my.events'); 
         });
 
 

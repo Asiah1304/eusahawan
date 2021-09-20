@@ -27,21 +27,24 @@ if(!function_exists('renderDropdown')){
 }
 ?>
 
-<div class="c-sidebar-brand"><img class="c-sidebar-brand-full" src="/assets/brand/coreui-base-white.svg" width="118" height="46" alt="CoreUI Logo"><img class="c-sidebar-brand-minimized" src="assets/brand/coreui-signet-white.svg" width="118" height="46" alt="CoreUI Logo"></div>
+<div class="c-sidebar-brand"><img class="c-sidebar-brand-full" src="{{asset('img/BUIPA-nav.png')}}" width="118" height="46" alt="BUIPA Logo">
+    <img class="c-sidebar-brand-minimized" src="{{asset('img/BUIPA-nav-minimized.png')}}" width="118" height="46" alt="BUIPA Logo"></div>
     <ul class="c-sidebar-nav ps">
-        <li class="c-sidebar-nav-item"><a class="c-sidebar-nav-link" href="index.html">
-            <svg class="c-sidebar-nav-icon">
-            <use xlink:href="vendors/@coreui/icons/svg/free.svg#cil-speedometer"></use>
-            </svg> Dashboard<span class="badge badge-info">NEW</span></a>
+        <li class="c-sidebar-nav-item">
+            <a class="c-sidebar-nav-link" href="/home">
+                <i class=" c-sidebar-nav-icon fa fa-dashboard"></i>
+                Dashboard
+            </a>
         </li>
 
         <li class="c-sidebar-nav-title">Events</li>
-        @can('isAdmin')
-            <li class="c-sidebar-nav-item"><a class="c-sidebar-nav-link" href="/events">
-                <svg class="c-sidebar-nav-icon">
-                <use xlink:href="vendors/@coreui/icons/svg/git.svg#cil-drop"></use>
-                </svg> Events</a>
+            <li class="c-sidebar-nav-item">
+                <a class="c-sidebar-nav-link" href="/events">
+                    <i class=" c-sidebar-nav-icon fa fa-joomla"></i>
+                    Events
+            </a>
             </li>
+        @can('isAdmin')
             <li class="c-sidebar-nav-item"><a class="c-sidebar-nav-link" href="/events/pending-events">
                 <svg class="c-sidebar-nav-icon">
                 <use xlink:href="vendors/@coreui/icons/svg/git.svg#cil-drop"></use>
@@ -54,15 +57,11 @@ if(!function_exists('renderDropdown')){
             </li>
         @endcan
         @can('isNotAdmin')
-            <li class="c-sidebar-nav-item"><a class="c-sidebar-nav-link" href="/">
-                <svg class="c-sidebar-nav-icon">
-                <use xlink:href="vendors/@coreui/icons/svg/git.svg#cil-drop"></use>
-                </svg> Events</a>
-            </li>
-            <li class="c-sidebar-nav-item"><a class="c-sidebar-nav-link" href="/events/my-events">
-                <svg class="c-sidebar-nav-icon">
-                <use xlink:href="vendors/@coreui/icons/svg/free.svg#cil-pencil"></use>
-                </svg> My Events</a>
+            <li class="c-sidebar-nav-item">
+                <a class="c-sidebar-nav-link" href="/events/my-events">
+                    <i class=" c-sidebar-nav-icon fa fa-star"></i>
+                    My Events
+                </a>
             </li>
         @endcan
         @canany(['isAdmin','isTutor'])
@@ -123,37 +122,42 @@ if(!function_exists('renderDropdown')){
         @endcanany
             <li class="c-sidebar-nav-title">My Reports</li>
             <!-- Student/Entrepreneur -->
-            <li class="c-sidebar-nav-item"><a class="c-sidebar-nav-link" href="/">
-                <svg class="c-sidebar-nav-icon">
-                <use xlink:href="vendors/@coreui/icons/svg/free.svg#cil-drop"></use>
-                </svg> Reports</a>
+            <li class="c-sidebar-nav-item">
+                <a class="c-sidebar-nav-link" href="/">
+                    <i class=" c-sidebar-nav-icon fa fa-list-alt"></i>
+                    Reports
+                </a>
             </li>
 
             <!-- Teacher/Instructor/Secratariat -->
-            <li class="c-sidebar-nav-item"><a class="c-sidebar-nav-link" href="/">
-                <svg class="c-sidebar-nav-icon">
-                <use xlink:href="vendors/@coreui/icons/svg/free.svg#cil-drop"></use>
-                </svg> Penaziran</a>
+            <li class="c-sidebar-nav-item">
+                <a class="c-sidebar-nav-link" href="/">
+                    <i class=" c-sidebar-nav-icon fa fa-trophy"></i>
+                    Penaziran
+                </a>
             </li>
 
         <li class="c-sidebar-nav-title">My Documents</li>
-            <li class="c-sidebar-nav-item"><a class="c-sidebar-nav-link" href="/general-document">
-                <svg class="c-sidebar-nav-icon">
-                <use xlink:href="vendors/@coreui/icons/svg/free.svg#cil-drop"></use>
-                </svg> Documents</a>
+            <li class="c-sidebar-nav-item">
+                <a class="c-sidebar-nav-link" href="/general-document">
+                    <i class=" c-sidebar-nav-icon fa fa-folder"></i>
+                    Documents
+                </a>
             </li>
-            <li class="c-sidebar-nav-item"><a class="c-sidebar-nav-link" href="/">
-                <svg class="c-sidebar-nav-icon">
-                <use xlink:href="vendors/@coreui/icons/svg/free.svg#cil-drop"></use>
-                </svg> Certificates</a>
+            <li class="c-sidebar-nav-item">
+                <a class="c-sidebar-nav-link" href="/">
+                    <i class=" c-sidebar-nav-icon fa fa-certificate"></i>
+                    Certificates
+                </a>
             </li>
         
         <li class="c-sidebar-nav-title">Settings</li>
            @can('isUser')
-            <li class="c-sidebar-nav-item"><a class="c-sidebar-nav-link" href="/company">
-                <svg class="c-sidebar-nav-icon">
-                <use xlink:href="vendors/@coreui/icons/svg/free.svg#cil-drop"></use>
-                </svg> Company Profile</a>
+            <li class="c-sidebar-nav-item">
+                <a class="c-sidebar-nav-link" href="/company">
+                    <i class=" c-sidebar-nav-icon fa fa-industry"></i>
+                    Company Profile
+                </a>
             </li>
             @endcan
             @can('isAdmin')
@@ -181,9 +185,9 @@ if(!function_exists('renderDropdown')){
             @else
             <li class="c-sidebar-nav-item"><a class="c-sidebar-nav-link" href="{{Route('account-setting')}}">
             @endif
-                <svg class="c-sidebar-nav-icon">
-                <use xlink:href="/assets/icons/coreui/fly.svg"></use>
-                </svg> Account Setting</a>
+                <i class=" c-sidebar-nav-icon fa fa-cogs"></i>
+                    Account Setting
+                </a>
             </li>
         </ul>
     <button class="c-sidebar-minimizer c-class-toggler" type="button" data-target="_parent" data-class="c-sidebar-minimized"></button>
