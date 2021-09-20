@@ -54,6 +54,7 @@ class EventController extends Controller
 
     public function create(){
         return view('event.create')
+        ->with('event',collect())
         ->with('programs',System_settings::where('tableName','Program Category')->get())
         ->with('participants',Roles::whereIn('name',['student','entrepreneur'])->get())
         ->with('penazirs',User::whereHas('role', function ($q){
@@ -64,7 +65,22 @@ class EventController extends Controller
 
     }
 
+    public function updateEvent($event_id){
+        $event = Event::getEvent($event_id);
+      //  return $event;
+        return view('event.create')
+        ->with('event',collect($event))
+        ->with('programs',System_settings::where('tableName','Program Category')->get())
+        ->with('participants',Roles::whereIn('name',['student','entrepreneur'])->get())
+        ->with('penazirs',User::whereHas('role', function ($q){
+            $q->whereIn('name',['teacher','instructor','secretariat']);
+        })->get())
+        ->with('expenses',System_settings::where('tableName','Budget Expenses Type')->get())
+        ->with('reasons',System_settings::where('tableName','Payment Reason')->get());
+    }
+
     public function createEvent(Request $request){
+       
         if($request->status) $results = Event::createEvent($request);
         return back()->with('message', 'Event Added!');
     }
@@ -74,7 +90,7 @@ class EventController extends Controller
         $events = $statuscollection->map(function($status) use ($statuscollection){
 
             return [
-                'id' => $status->event_id,
+                'id' => $status->event->_id,
                 'name' => ucwords($status->event->name),
                 'create_by' => $status->pendingBy->details->fullName,
                 'category' => ($status->event->category) ? $status->event->category->name : 'No Category',
@@ -88,10 +104,10 @@ class EventController extends Controller
         ->escapeColumns([])
         ->addIndexColumn()
         ->addColumn('action','
-        <a  class="btn btn-labeled btn-primary" type="button" data-toggle="tooltip" data-placement="top" title="View" href="/mye-usahawan/user/{{$id}}">
+        <a  class="btn btn-labeled btn-primary" type="button" data-toggle="tooltip" data-placement="top" title="View" href="events/update-events/{{$id}}">
             <i class="fa fa-eye"></i>
         </a>
-        <a  class="btn btn-labeled btn-danger" type="button"  data-placement="top" href="">
+        <a  class="btn btn-labeled btn-danger" type="button"  data-placement="top" href="events/delete-event/{{$id}}">
             <i class="fa fa-trash"></i>
         </a>   
         ')
@@ -123,7 +139,7 @@ class EventController extends Controller
         <a  class="btn btn-labeled btn-success" type="button" data-toggle="tooltip" data-placement="top"  href="/events/event-action/approve/{{$id}}">
             <i class="fa fa-check"></i>
         </a>  
-        <a  class="btn btn-labeled btn-warning" type="button"  data-placement="top"  href="/events/event-action/reject/{{$id}}">
+        <a  class="btn btn-labeled btn-warning" type="button"  data-placement="top" title="reject" href="/events/event-action/reject/{{$id}}">
             <i class="fa fa-close"></i>
         </a>  
         ')->make(true);
@@ -160,14 +176,15 @@ class EventController extends Controller
     public function rejectEvent(){
         $statuscollection = collect(Event_status::whereIn('status',['reject','cancel'])->get());
         $events = $statuscollection->map(function($status) use ($statuscollection){
-
             return [
                 'id' => $status->event_id,
                 'name' => ucwords($status->event->name),
+                'fee' => ucwords($status->event->fee),
                 'create_by' => ucwords($status->pendingBy->details->fullName),
-                'reject_by' => ucwords($status->pendingBy->details->fullName),
+                'reject_by' => ($status->rejectBy) ? ucwords($status->rejectBy->details->fullName) : ucwords($status->cancelBy->details->fullName),
                 'category' => ($status->event->category) ? $status->event->category->name : 'No Category',
                 'type' => ($status->event->event_mode) ? ucwords($status->event->event_mode) : 'No Type',
+                'status' => ucwords($status->status),
                 'location'  => $status->event->location,              
             ];
             
@@ -175,16 +192,11 @@ class EventController extends Controller
         return DataTables::of($events)
         ->escapeColumns([])
         ->addIndexColumn()
-        ->addColumn('action', '
-        <a  class="btn btn-labeled btn-warning" type="button" data-toggle="tooltip" data-placement="top" title="Cancel"  href="/events/event-action/cancel/{{$id}}">
-            <i class="fa fa-ban"></i>
-        </a>    
-        ')
        ->make(true);
     }
 
 
-    public function EventAction(Request $request,$action,$event_id){
+    public function EventAction($action,$event_id){
         if(!in_array($action,['approve','reject','finish','cancel'])){
             Notify::error("Unrecognize Action Method.", "Failed",["closeButton" => true]);
             return back()->withErrors('Unrecognize Action Method.');
@@ -194,6 +206,18 @@ class EventController extends Controller
         Notify::success("Event Successfully Updated!", ucwords($action),["closeButton" => true]);
         return back();
 
+    }
+
+    public function deleteEvent($event_id){
+        $status = Event::deleteEvent($event_id);
+        if($status){
+            Notify::success("Event Successfully Deleted!", "Delete",["closeButton" => true]);
+            return back();
+        }else{
+            Notify::error("Event not Found.", "Failed",["closeButton" => true]);
+            return back()->withErrors('Unrecognize Action Method.');
+        }
+        
     }
 
 

@@ -157,16 +157,17 @@
                     var table = $('#table4').DataTable({
                 processing: true,
                 serverSide: true,
-                ajax: "{{ route('event.list.pending') }}",
+                ajax: "{{ route('event.list.reject') }}",
                 columns: [
                     {data: 'DT_RowIndex', name: 'DT_RowIndex', title: "#", searchable: false, orderable: false},
                     {data: 'name', name: 'fullName', title: "Name"},
-                    {data: 'type', name: 'company', title: "Type"},
+                    {data: 'type', name: 'type', title: "Type"},
+                    {data: 'fee', name: 'fee', title: "Fee"},
                     {data: 'category', name: 'sector', title: "Program Category"},
                     {data: 'location', name: 'location', title: "Location"},
+                    {data: 'status', name: 'fee', title: "Status"},
                     {data: 'create_by', name: 'year', title: "Created By"},
-                    {data: 'create_by', name: 'year', title: "Rejected By"},
-                    {data: 'action', name: 'action', title: "Action"}
+                    {data: 'reject_by', name: 'reject_by', title: "Rejected/Cancel By"},
                 ]
                     });
         });      

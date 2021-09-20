@@ -37,7 +37,7 @@
                                                 <span class="text-danger">*</span>
                                                 </label>
                                                 <div class="form-group">
-                                                    <input class="form-control" id="name" name="name" placeholder="Eg. Seminar" required>
+                                                    <input class="form-control " id="name" name="name" placeholder="Eg. Seminar" value="{{$event->get('name')}}" required>
                                                 </div>
                                             </div>
                                         </div>
@@ -49,9 +49,9 @@
                                                 Participants Seat 
                                                 <span class="text-danger">*</span>
                                                 </label>
-                                                <input type="checkbox" id="unlimited" name="seats" value="-1" checked> Unlimited
+                                                <input type="checkbox" id="unlimited" name="seats" value="-1"  {{($event->get('seats') == -1) ? 'checked' : 'unchecked' }}> Unlimited
                                                 <div class="form-group">
-                                                    <input class="form-control" id="seat" name="seats"   type="number" placeholder="100"  required disabled>
+                                                    <input class="form-control" id="seat" name="seats"   type="number" placeholder="100"  value="{{$event->get('seats')}}" required   {{($event->get('seats') == -1) ? 'disabled' : '' }}>
                                                 </div>
                                             </div>
                                         </div>
@@ -69,7 +69,7 @@
                                                     <select class="select2 form-control" id="sector" name="system_settings_id" required>
                                                         <option value=""></option>
                                                         @foreach ($programs as $program)
-                                                            <option value="{{ $program->_id }}" >{{ ucfirst($program->name)}}</option>
+                                                            <option value="{{ $program->_id }}"  {{($program->_id == $event->get('system_settings_id') ? 'selected' :'' )}} >{{ ucfirst($program->name)}}</option>
                                                         @endforeach
                                                     </select>
                                                 </div>
@@ -85,9 +85,23 @@
                                             <div class="form-group">
                                                 <select name="participants[]" class="select2 form-control" multiple="multiple" id="participants">
                                                     <option value=""></option>
-                                                @foreach ($participants as $participant)
-                                                    <option value="{{ $participant->_id }}" >{{ ucfirst($participant->name)}}</option>
-                                                @endforeach
+                                                @if(!empty($event->get('participants')))
+                                                    @foreach ($participants as $index => $participant)
+                                                    @if(in_array($participant->_id, $event->get('participants')->toArray()))
+                                                                  
+                                                                  <option value="{{ $participant->_id }}"  selected>
+                                                                  {{ ucfirst($participant->name)}}</option>
+                                                                  @else
+                                                                  <option value="{{ $participant->_id }}" >
+                                                                  {{ ucfirst($participant->name)}}</option>
+                                                    @endif
+                                                    @endforeach
+                                                @else
+                                                    @foreach ($participants as $index => $participant)
+                                                        <option value="{{ $participant->_id }}" >
+                                                            {{ ucfirst($participant->name)}}</option>
+                                                    @endforeach
+                                                @endif
                                                 </select>
                                             </div>
                                             </div>
@@ -104,7 +118,7 @@
                                                     <span class="text-danger">*</span>
                                                 </label>
                                                 <div class="form-group">
-                                                    <input class="form-control date_start" name="date_start" type="text" id="date_start">
+                                                    <input class="form-control date_start" name="date_start" value="{{$event->get('date_start')}}" type="text" id="date_start">
                                                 </div>
                                                 </div>
                                         </div>
@@ -116,7 +130,7 @@
                                                     <span class="text-danger">*</span>
                                                 </label>
                                                 <div class="form-group">
-                                                    <input class="form-control date_end" name="date_end" type="text" id="date_end">
+                                                    <input class="form-control date_end" name="date_end" type="text" value="{{$event->get('date_end')}}" id="date_end">
                                                 </div>
                                                 </div>
                                         </div>
@@ -130,7 +144,7 @@
                                                     <span class="text-danger">*</span>
                                                 </label>
                                                 <div class="form-group">
-                                                    <input class="form-control register_before" name="register_before" type="text" id="register_before">
+                                                    <input class="form-control register_before" name="register_before" type="text" value="{{$event->get('register_before')}}" id="register_before">
                                                 </div>
                                             </div>
                                         </div>
@@ -146,7 +160,7 @@
                                                     <div class="input-group-prepend">
                                                         <span class="input-group-text">RM </span>
                                                     </div>
-                                                    <input class="form-control" id="fee" name="fee" type="number" step="0.01" placeholder="100" required>
+                                                    <input class="form-control" id="fee" name="fee" type="number" step="0.01" value="{{$event->get('fee')}}" placeholder="100" required>
                                                 </div>
                                             </div>                               
                                         </div>
@@ -162,11 +176,11 @@
                                                 </label>
                                                 <div class="form-group">
                                                     <div class="form-check form-check-inline">
-                                                        <input class="form-check-input" type="radio" name="event_mode" id="event_mode1" value="physical">
+                                                        <input class="form-check-input" type="radio" name="event_mode" id="event_mode1" value="physical" {{("physical" == $event->get('event_mode') ? 'checked' :'' )}} required>
                                                         <label class="form-check-label" for="physical">Physical</label>
                                                     </div>
                                                     <div class="form-check form-check-inline">
-                                                        <input class="form-check-input" type="radio" name="event_mode" id="event_mode2" value="online">
+                                                        <input class="form-check-input" type="radio" name="event_mode" id="event_mode2" value="online" {{("online" == $event->get('event_mode') ? 'checked' :'' )}} required>
                                                         <label class="form-check-label" for="online">Online </label>
                                                     </div>
                                                 </div>
@@ -180,7 +194,7 @@
                                                     <span class="text-danger">*</span>
                                                 </label>
                                                 <div class="form-group">
-                                                    <input class="form-control" id="location" name="location" required>
+                                                    <input class="form-control" id="location" name="location" value="{{$event->get('location')}}" required>
                                                 </div>
                                             </div>
                                         </div>
@@ -236,7 +250,7 @@
                                             <div class="form-group">
                                                 <label class="checkbox-inline font-weight-bold">
                                                 Anugerah Event?
-                                                    <input type="checkbox" id="eventcheckbox" name='isAward' value="1" checked>
+                                                    <input type="checkbox" id="eventcheckbox" name='isAward' value="1"  {{( $event->get('isAward') == 0 ? '' :'checked' )}} >
                                                 </label>
                                             </div>
                                         </div>
@@ -251,11 +265,21 @@
                                                     <span class="text-danger">*</span>
                                                     </label>
                                                     <div class="penaziran-controls">
+                                                        @if($event->get('penaziran'))
+                                                            @foreach( $event->get('penaziran') as $penaziran)
+                                                                <div class="penaziran-entry input-group upload-input-group">
+                                                                    <input type="text" class="form-control penaziran" name="penazirans[]" value= "{{$penaziran}}" placeholder="Eg. Creativity, Presentation Performance" required>                     
+                                                                    <button class="btn btn-upload btn-danger btn-remove" type="button">
+                                                                        <i class="fa fa-trash"></i>
+                                                                    </button>
+                                                                </div>
+                                                            @endforeach
+                                                        @endif
                                                         <div class="penaziran-entry input-group upload-input-group">
-                                                            <input type="text" class="form-control penaziran" name="penazirans[]" placeholder="Eg. Creativity, Presentation Performance" required>                     
-                                                            <button class="btn btn-upload btn-success penaziran-add" type="button">
-                                                                <i class="fa fa-plus"></i>
-                                                            </button>
+                                                                <input type="text" class="form-control penaziran" name="penazirans[]" placeholder="Eg. Creativity, Presentation Performance" value='' required>                     
+                                                                <button class="btn btn-upload btn-success penaziran-add" type="button">
+                                                                    <i class="fa fa-plus"></i>
+                                                                </button>
                                                         </div>
                                                     </div>
                                                 </div>
@@ -271,9 +295,22 @@
                                                     <div class="form-group">
                                                         <select name="penazir[]" class="select2 form-control" multiple="multiple" id="penazir" required>
                                                             <option value=""></option>
-                                                        @foreach ($penazirs as $penazir)
-                                                            <option value="{{ $penazir->_id }}" >{{ ucfirst($penazir->details->fullName)}}</option>
-                                                        @endforeach
+                                                            @if(!empty($event->get('penazirs')))
+                                                                @foreach ($penazirs as $penazir)
+                                                                    @if(in_array($penazir->_id, $event->get('penazirs')->toArray()))
+                                                                  
+                                                                    <option value="{{ $penazir->_id }}"  selected>
+                                                                        {{ ucfirst($penazir->details->fullName)}}</option>
+                                                                    @else
+                                                                    <option value="{{ $penazir->_id }}" >
+                                                                        {{ ucfirst($penazir->details->fullName)}}</option>
+                                                                    @endif
+                                                                @endforeach
+                                                            @else
+                                                                @foreach ($penazirs as $penazir)
+                                                                    <option value="{{ $penazir->_id }}" >{{ ucfirst($penazir->details->fullName)}}</option>
+                                                                @endforeach
+                                                             @endif
                                                         </select>
                                                     </div>
                                                 </div>
@@ -290,30 +327,57 @@
                                 <div class="box-body p-3">                                        
                                     <div class="row expenses-controls">
                                         <!-- Input -->
-                                        <div class="input-group col-sm-12 expenses-entry">
-                                            <select name="expenses-type[]" class="form-control input-group-prepend col-sm-4 expenses" required>
-                                                <option disabled selected hidden>Expenses Type</option>
-                                            @foreach ($expenses as $expense)
-                                                <option value="{{ $expense->_id }}" >{{ ucfirst($expense->name)}}</option>
+                                        @if($event->get('expenses'))
+                                            @foreach( $event->get('expenses') as $expensess)
+                                                <div class="input-group col-sm-12 expenses-entry">
+                                                    <select name="expenses-type[]" class="form-control input-group-prepend col-sm-4 expenses" required>
+                                                        <option disabled selected hidden>Expenses Type</option>
+                                                    @foreach ($expenses as $expense)
+                                                        <option value="{{ $expense->_id }}"  {{($expense->_id == $expensess['type'] ? 'selected' :'' )}} >{{ ucfirst($expense->name)}}</option>
+                                                    @endforeach
+                                                    </select>
+
+                                                    <select name="reasons-type[]" class="form-control input-group-prepend col-sm-4 expenses" required> 
+                                                            <option disabled selected hidden>Payment Reason</option>
+                                                    @foreach ($reasons as $reason)
+                                                        <option value="{{ $reason->_id }}" {{($reason->_id == $expensess['reason'] ? 'selected' :'' )}}>{{ ucfirst($reason->name)}}</option>
+                                                    @endforeach
+                                                    </select>
+                                                    <div class="input-group-prepend expenses">
+                                                        <span class="input-group-text">RM </span>
+                                                    </div>
+                                                    <input class="form-control expenses" name="expenses-fee[]" type="number" step="0.01" placeholder="100.00" value="{{$expensess['value']}}" required>
+                                                    <button class="btn btn-upload btn-danger btn-remove" type="button">
+                                                        <i class="fa fa-trash"></i>
+                                                    </button>  
+                                                </div>
                                             @endforeach
-                                            </select>
-                                            <select name="reasons-type[]" class="form-control input-group-prepend col-sm-4 expenses" required> 
-                                                <option disabled selected hidden>Payment Reason</option>
-                                                @foreach ($reasons as $reason)
-                                                    <option value="{{ $reason->_id }}" >{{ ucfirst($reason->name)}}</option>
+                                        @endif
+                                            <div class="input-group col-sm-12 expenses-entry">
+                                                <select name="expenses-type[]" class="form-control input-group-prepend col-sm-4 expenses" required>
+                                                    <option disabled selected hidden>Expenses Type</option>
+                                                @foreach ($expenses as $expense)
+                                                    <option value="{{ $expense->_id }}" >{{ ucfirst($expense->name)}}</option>
                                                 @endforeach
-                                            </select>
-                                            <div class="input-group-prepend expenses">
-                                                <span class="input-group-text">RM </span>
+                                                </select>
+                                                <select name="reasons-type[]" class="form-control input-group-prepend col-sm-4 expenses" required> 
+                                                    <option disabled selected hidden>Payment Reason</option>
+                                                    @foreach ($reasons as $reason)
+                                                        <option value="{{ $reason->_id }}" >{{ ucfirst($reason->name)}}</option>
+                                                    @endforeach
+                                                </select>
+                                                <div class="input-group-prepend expenses">
+                                                    <span class="input-group-text">RM </span>
+                                                </div>
+                                                <input class="form-control expenses" name="expenses-fee[]" type="number" step="0.01" placeholder="100.00" required>
+                                                <button class="btn btn-upload btn-success expenses-add" type="button">
+                                                    <i class="fa fa-plus"></i>
+                                                </button>                                             
                                             </div>
-                                            <input class="form-control expenses" name="expenses-fee[]" type="number" step="0.01" placeholder="100.00" required>
-                                            <button class="btn btn-upload btn-success expenses-add" type="button">
-                                                <i class="fa fa-plus"></i>
-                                            </button>                                             
-                                        </div>
+                                        
                                         <!-- End Input -->
                                         <input type="hidden" id='status' name="status" value="pending" />
-                                        <input type='hidden' name="event_id" value=""/>
+                                        <input type='hidden' name="event_id" value="{{$event->get('_id')}}"/>
                                     </div>
                                 </div>
                             </div>
