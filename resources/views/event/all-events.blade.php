@@ -301,15 +301,15 @@
                                 <div class="row">
                                     <div class="col-auto">
                                         <h5>Date</h5>
-                                        <p>{{$event['start_date']}} - {{$event['end_date']}}</p>
+                                        <p class="text-body">{{$event['start_date']}} - {{$event['end_date']}}</p>
                                     </div>
                                     <div class="col-auto">
                                         <h5>Location</h5>
-                                        <p>{{$event['location']}}</p>
+                                        <p class="text-body">{{$event['location']}}</p>
                                     </div>
                                     <div class="col-auto">
                                         <h5>Seat Left</h5>
-                                        <p>{{$event['seats']}}</p>
+                                        <p class="text-body">{{$event['seats']}}</p>
                                     </div>
                                 </div>
                             </div>
@@ -319,7 +319,7 @@
                                             @if($event['fee'] < 1)
                                             <p class="text-danger">Free</p>
                                             @else
-                                            <p>Fee : RM {{number_format($event['fee'], 2) }}</p>
+                                            <p class="text-body">Fee : RM {{number_format($event['fee'], 2) }}</p>
                                             @endif
                                         </li>
                                     </ul>
