@@ -72,6 +72,46 @@ class Event extends Model
 
     }
 
+    public function audit(){
+        return $this->hasMany(Auditor_event::class, 'event_id','_id');
+    }
+    public function audit_item(){
+        return $this->hasMany(Audit_item::class, 'event_id','_id');
+    }
+
+    public static function getEvent($event_id){
+        $event = Event::find($event_id);
+        $eventcollection = collect($event);
+        $eventcollection->put('participants',
+            collect($event->participants)->map(function($participant){
+                return $participant->roles_id;
+            })
+        )
+        ->put('program',$event->category->name)
+        ->put('penazirs',
+                collect($event->audit)->map(function($collect){
+                    return $collect->user_id;
+                })
+        )
+        ->put('penaziran',
+                collect($event->audit_item)->map(function($collect){
+                    return $collect->name;
+                })
+        )
+        ->put('expenses',
+            collect($event->expenses)->map(function($collect){
+                return [
+                    'type' => $collect->expenses_type_id,
+                    'reason'=>$collect->payment_details_id,
+                    'value' => $collect->expenses
+                ];
+            })
+    );
+
+
+
+       return $eventcollection;
+    }
    
     public static function createEvent(Request $request){
        
@@ -92,7 +132,9 @@ class Event extends Model
             Event_status::create(['event_id'=>$event_id , 'pending_by' => Auth::id(), 'status' => $request->status]);
         }else{
             Event::find($event_id)->update(array_merge(['isAward'=> $isAward],$event));
-            Event_status::where('event_id',$event_id)->update(['pending_by' => Auth::id(), 'status' => $request->status]);    
+            Event_status::where('event_id',$event_id)->update(['pending_by' => Auth::id(), 'status' => $request->status]); 
+            Event::deleteRelatedEventUtils($event_id);
+
         }
 
 
@@ -101,27 +143,54 @@ class Event extends Model
             if($logoImg)  DocumentController::upload_eventImg('logo',$logoImg,$event_id);
 
             if(!empty($participants)) foreach ($participants as $participant) { Event_participant::create(['event_id' => $event_id,'roles_id' => $participant ]); }
-           
-            for ($x = 0; $x < count($expensestype['expenses-type']) ; $x++) {
-                Expenses::create(['event_id' => $event_id,
-                                   'expenses_type_id' => $expensestype['expenses-type'][$x],
-                                   'payment_details_id' => $reasontype['reasons-type'][$x],
-                                   'expenses' => $expensesfee['expenses-fee'][$x],
-                                 ]);
-                                
+            if($expensestype){
+                for ($x = 0; $x < count($expensestype['expenses-type']) ; $x++) {
+                    Expenses::create(['event_id' => $event_id,
+                                    'expenses_type_id' => $expensestype['expenses-type'][$x],
+                                    'payment_details_id' => $reasontype['reasons-type'][$x],
+                                    'expenses' => $expensesfee['expenses-fee'][$x],
+                                    ]);
+                                    
+                }
             }
             
             if($isAward){
-                $penazirans = $request->penazirans;
+                $penazirans = array_filter($request->penazirans);
                 $penazirs = $request->penazir;
-
-                if(!is_null($penazirans[0])) foreach ($penazirans as $penaziran) { Audit_item::create(['event_id' => $event_id,'name' => $penaziran ]); }
+              
+                if(!empty($penazirans)) foreach ($penazirans as $penaziran) { Audit_item::create(['event_id' => $event_id,'name' => $penaziran ]); }
                 if(!empty($penazirs)) foreach ($penazirs as $penazir) { Auditor_event::create(['event_id' => $event_id,'user_id' => $penazir ]); }
 
             }
             
         }
       return $event_id;
+    }
+
+    private static function deleteRelatedEventUtils($event_id){
+        Event_participant::where('event_id', $event_id)->delete();
+        Expenses::where('event_id', $event_id)->delete();
+        Audit_item::where('event_id', $event_id)->delete();
+        Auditor_event::where('event_id', $event_id)->delete();
+        
+    }
+
+    public static function deleteEvent($event_id){
+        try {
+            $event = Event::find($event_id);
+            $event->participants()->delete();
+            $event->status()->delete();
+            $event->expenses()->delete();
+            $event->attendees()->delete();
+            $event->audit()->delete();
+            $event->audit_item()->delete();
+            $event->delete();
+            return true;
+
+        } catch (Throwable $e) {
+            return false;
+        }
+
     }
 
    
