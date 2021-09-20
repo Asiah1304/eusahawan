@@ -30,7 +30,7 @@ class EventController extends Controller
         return view('event.create')
         ->with('event',collect())
         ->with('programs',System_settings::where('tableName','Program Category')->get())
-        ->with('participants',Roles::whereIn('name',['student','entrepreneur'])->get())
+        ->with('participants',Roles::whereNotIn('name',['admin'])->get())
         ->with('penazirs',User::whereHas('role', function ($q){
             $q->whereIn('name',['teacher','instructor','secretariat']);
         })->get())
@@ -45,7 +45,7 @@ class EventController extends Controller
         return view('event.create')
         ->with('event',collect($event))
         ->with('programs',System_settings::where('tableName','Program Category')->get())
-        ->with('participants',Roles::whereIn('name',['student','entrepreneur'])->get())
+        ->with('participants',Roles::whereNotIn('name',['admin'])->get())
         ->with('penazirs',User::whereHas('role', function ($q){
             $q->whereIn('name',['teacher','instructor','secretariat']);
         })->get())
@@ -78,10 +78,10 @@ class EventController extends Controller
         ->escapeColumns([])
         ->addIndexColumn()
         ->addColumn('action','
-        <a  class="btn btn-labeled btn-primary" type="button" data-toggle="tooltip" data-placement="top" title="View" href="events/update-events/{{$id}}">
-            <i class="fa fa-eye"></i>
+        <a  class="btn btn-labeled btn-info" type="button" data-toggle="tooltip" data-placement="top" title="Update" href="events/update-events/{{$id}}">
+            <i class="fa fa-edit"></i>
         </a>
-        <a  class="btn btn-labeled btn-danger" type="button"  data-placement="top" href="events/delete-event/{{$id}}">
+        <a  class="btn btn-labeled btn-danger" type="button"  data-placement="top" title="Remove" href="events/delete-event/{{$id}}">
             <i class="fa fa-trash"></i>
         </a>   
         ')
@@ -102,6 +102,10 @@ class EventController extends Controller
                 'create_by' => ucwords($status->pendingBy->details->fullName),
                 'category' => ($status->event->category) ? $status->event->category->name : 'No Category',
                 'type' => ($status->event->event_mode) ? ucwords($status->event->event_mode) : 'No Type',
+                'start_date' => $status->event->date_start,
+                'end_date' => $status->event->date_end,
+                'fee' => ($status->event->fee) > 0 ? 'RM '.number_format($status->event->fee ,2): 'Free',    
+                'anugerah' => ($status->event->isAward) > 0 ? 'Yes' : 'No',         
                 'location'  => $status->event->location,              
             ];
             
@@ -110,10 +114,10 @@ class EventController extends Controller
         ->escapeColumns([])
         ->addIndexColumn()
         ->addColumn('action', '
-        <a  class="btn btn-labeled btn-success" type="button" data-toggle="tooltip" data-placement="top"  href="/events/event-action/approve/{{$id}}">
+        <a  class="btn btn-labeled btn-success" type="button" data-toggle="tooltip" data-placement="top" title="Approve" href="/events/event-action/approve/{{$id}}">
             <i class="fa fa-check"></i>
         </a>  
-        <a  class="btn btn-labeled btn-warning" type="button"  data-placement="top" title="reject" href="/events/event-action/reject/{{$id}}">
+        <a  class="btn btn-labeled btn-warning" type="button"  data-placement="top" title="Reject" href="/events/event-action/reject/{{$id}}">
             <i class="fa fa-close"></i>
         </a>  
         ')->make(true);
@@ -153,7 +157,7 @@ class EventController extends Controller
             return [
                 'id' => $status->event_id,
                 'name' => ucwords($status->event->name),
-                'fee' => ucwords($status->event->fee),
+                'fee' => ($status->event->fee) > 0 ? 'RM '.number_format($status->event->fee,2) : 'Free',    
                 'create_by' => ucwords($status->pendingBy->details->fullName),
                 'reject_by' => ($status->rejectBy) ? ucwords($status->rejectBy->details->fullName) : ucwords($status->cancelBy->details->fullName),
                 'category' => ($status->event->category) ? $status->event->category->name : 'No Category',
@@ -166,6 +170,17 @@ class EventController extends Controller
         return DataTables::of($events)
         ->escapeColumns([])
         ->addIndexColumn()
+        ->addColumn('action', '
+        @if($status == "Reject")
+        <a  class="btn btn-labeled btn-info" type="button" data-toggle="tooltip" data-placement="top" title="Update" href="events/update-events/{{$id}}">
+            <i class="fa fa-edit"></i>
+        </a> 
+        @else
+        <a  class="btn btn-labeled btn-danger" type="button"  data-placement="top" title="Remove" href="events/delete-event/{{$id}}">
+            <i class="fa fa-trash"></i>
+        </a>
+        @endif
+        ')
        ->make(true);
     }
 
