@@ -16,15 +16,16 @@
             <div class="c-avatar"><img class="c-avatar-img" src="{{ url('/assets/img/avatars/profile.png') }}" alt="{{Auth()->user()->nric}}">
 
         @endif
-        </div>
+            </div>
         </a>
         <div class="dropdown-menu dropdown-menu-right pt-0">
+            @can('isAdmin')
             <a class="dropdown-item" href="{{route('login.locked')}}">
                 <svg class="c-icon mr-2">
                   <use xlink:href="{{ url('/icons/sprites/free.svg#cil-lock-locked') }}"></use>
                 </svg> Lock Account
             </a>
-            
+            @endcan            
             <a class="dropdown-item" onclick="event.preventDefault(); document.getElementById('logout-form').submit();">
             <svg class="c-icon mr-2">
                 <use xlink:href="{{ url('/icons/sprites/free.svg#cil-account-logout') }}"></use>

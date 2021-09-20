@@ -259,23 +259,7 @@
                             </div>
                             <div class="card-sponsor">
                                 <div class="row justify-content-between">
-                                    <div class="col-auto">
-                                        <h4>Sponsor by</h4>
-                                        <div class="card-sponsor-img">
-                                            <a href="#">
-                                                <img class="img-fluid" src="../assets/images/events/card-foot1.png" alt="placeholder image">
-                                            </a>
-                                            <a href="#">
-                                                <img class="img-fluid" src="../assets/images/events/card-foot2.png" alt="placeholder image">
-                                            </a>
-                                            <a href="#">
-                                                <img class="img-fluid" src="../assets/images/events/card-foot3.png" alt="placeholder image">
-                                            </a>
-                                            <a href="#">
-                                                <img class="img-fluid" src="../assets/images/events/card-foot4.png" alt="placeholder image">
-                                            </a>
-                                        </div>
-                                    </div>
+                                    
                                     <div class="col-auto">
                                         <p>Free</p>
                                     </div>

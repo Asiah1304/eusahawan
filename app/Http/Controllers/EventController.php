@@ -42,6 +42,7 @@ class EventController extends Controller
                 'location'  => $status->event->location,              
                 'banner'  => $status->event->bannerImg,              
                 'logo'  => $status->event->logo,              
+                'fee'  => $status->event->fee,              
                 'seats'  => ($status->event->seats == -1) ? "Unlimited" : $status->event->seats,              
             ];
             
@@ -265,7 +266,8 @@ class EventController extends Controller
                 'type' => ($status->event->event_mode) ? ucwords($status->event->event_mode) : 'No Type',
                 'location'  => $status->event->location,              
                 'banner'  => $status->event->bannerImg,              
-                'logo'  => $status->event->logo,              
+                'logo'  => $status->event->logo,   
+                'fee'  => $status->event->fee,              
                 'seats'  => ($status->event->seats == -1) ? "Unlimited" : $status->event->seats,              
             ];
             

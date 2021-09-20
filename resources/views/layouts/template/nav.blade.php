@@ -31,7 +31,7 @@ if(!function_exists('renderDropdown')){
     <img class="c-sidebar-brand-minimized" src="{{asset('img/BUIPA-nav-minimized.png')}}" width="118" height="46" alt="BUIPA Logo"></div>
     <ul class="c-sidebar-nav ps">
         <li class="c-sidebar-nav-item">
-            <a class="c-sidebar-nav-link" href="index.html">
+            <a class="c-sidebar-nav-link" href="/home">
                 <i class=" c-sidebar-nav-icon fa fa-dashboard"></i>
                 Dashboard
             </a>
