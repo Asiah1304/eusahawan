@@ -32,7 +32,7 @@ class UserController extends Controller
         if (Auth::check()){
             $status = Auth::user()->registerComplete;
             if (!$status) return redirect('account-pending')->withSuccess('Pending Approval from Admin');
-            return view('dashboard.homepage')
+            return view('dashboard')
                         ->withSuccess('Signed in');
         }        
        
