@@ -286,21 +286,21 @@ class EventController extends Controller
     }
 
     public function myEvents(){
-        $statuscollection = collect(Event_status::get());
-        $events = $statuscollection->map(function($status) use ($statuscollection){
+        $eventcollection= collect(Event_attendees::where(['user_id'=> Auth::id(),'status'=>'approve'])->get());
+        $events = $eventcollection->map(function($attendees) use ($eventcollection){
 
             return [
-                'id' => $status->event_id,
-                'name' => ucwords($status->event->name),
-                'start_date' => $status->event->date_start,
-                'end_date' => $status->event->date_end,                
-                'category' => ($status->event->category) ? $status->event->category->name : 'No Category',
-                'type' => ($status->event->event_mode) ? ucwords($status->event->event_mode) : 'No Type',
-                'location'  => $status->event->location,              
-                'banner'  => $status->event->bannerImg,              
-                'logo'  => $status->event->logo,   
-                'fee'  => $status->event->fee,              
-                'seats'  => ($status->event->seats == -1) ? "Unlimited" : $status->event->seats,              
+                'id' => $attendees->event_id,
+                'name' => ucwords($attendees->event->name),
+                'start_date' => $attendees->event->date_start,
+                'end_date' => $attendees->event->date_end,                
+                'category' => ($attendees->event->category) ? $attendees->event->category->name : 'No Category',
+                'type' => ($attendees->event->event_mode) ? ucwords($attendees->event->event_mode) : 'No Type',
+                'location'  => $attendees->event->location,              
+                'banner'  => $attendees->event->bannerImg,              
+                'logo'  => $attendees->event->logo,   
+                'fee'  => $attendees->event->fee,              
+                'seats'  => ($attendees->event->seats == -1) ? "Unlimited" : $attendees->event->seats,              
             ];
             
         }); 
