@@ -6,16 +6,18 @@
 @endsection
 
 @section('content')
+
+
 <div class="container-fluid ">
     <div class="fade-in">        
         <div id="accordion-2" role="tablist" aria-multiselectable="true" class="o-accordion">
             <div class="card multi">
-                <div class="card-header" role="tab" id="headingPending" class="collapsed" data-toggle="collapse" data-parent="#accordion" href="#collapsePending" aria-expanded="false" aria-controls="collapsePending">
+                <div class="card-header pull-left" data-bs-toggle="collapse" data-bs-target="#multiCollapseExample2" aria-expanded="false" aria-controls="multiCollapseExample2">
                     <h4 class="card-title" > <i class="fa fa-angle-down"></i> 
                             List Pending Registrations
                     </h4>
                 </div>
-                <div id="collapsePending" class="collapse show" role="tabpanel" aria-labelledby="headingPending">
+                <div class="collapse multi-collapse" id="multiCollapseExample2">
                 <div class="card-body accordion-body">
                         <div class="row">
                             <div class="col s12" style="overflow: auto">
@@ -27,12 +29,12 @@
             </div>
 
             <div class="card multi">
-                <div class="card-header" role="tab" id="headingApprove" class="collapsed" data-toggle="collapse" data-parent="#accordion" href="#collapseApprove" aria-expanded="false" aria-controls="collapseApprove">
+                <div class="card-header" data-bs-toggle="collapse" data-bs-target="#collapseApprove" aria-expanded="false" aria-controls="collapseApprove">
                     <h4 class="card-title" > <i class="fa fa-angle-down"></i> 
                         List Approve Registrations
                     </h4>
                 </div>
-                <div id="collapseApprove" class="collapse" role="tabpanel" aria-labelledby="headingApprove">
+                <div id="collapseApprove" class="collapse multi-collapse" >
                 <div class="card-body accordion-body">
                         <div class="row">
                             <div class="col s12" style="overflow: auto">
@@ -44,12 +46,12 @@
             </div>
 
             <div class="card multi">
-                <div class="card-header mb-0" role="tab" id="headingReject" class="collapsed" data-toggle="collapse" data-parent="#accordion" href="#collapseReject" aria-expanded="false" aria-controls="collapseReject">
+                <div class="card-header mb-0" data-bs-toggle="collapse" data-bs-target="#collapseReject" aria-expanded="false" aria-controls="collapseReject">
                     <h4 class="card-title" > <i class="fa fa-angle-down"></i> 
                         List Reject/Cancel Registrations
                     </h4>
                 </div>
-                <div id="collapseReject" class="collapse" role="tabpanel" aria-labelledby="headingReject">
+                <div id="collapseReject" class="collapse multi-collapse" role="tabpanel" aria-labelledby="headingReject">
                     <div class="card-body accordion-body">
                             <div class="row">
                                 <div class="col s12" style="overflow: auto">
@@ -72,8 +74,8 @@
     <script type="text/javascript" src="{{asset('/js/admire/popper.min.js')}}"></script>
     <script src="{{asset('/app-assets/vendors/js/tables/datatable/datatables.min.js')}}"></script>
     <script src="{{asset('/app-assets/vendors/js/jquery-toast/jquery.toast.min.js')}}"></script>
-    <!-- <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/js/bootstrap.min.js"></script> -->
-    
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.1/dist/js/bootstrap.bundle.min.js" 
+    integrity="sha384-/bQdsTh/da6pkI1MST/rWKFNjaCP5gBSY4sEBT38Q/9RBh9AH40zEOg7Hlq2THRZ" crossorigin="anonymous"></script>    
     <script>
 
         $(document).ready(function(){
