@@ -11,6 +11,8 @@ use  App\Models\System_settings;
 use  App\Models\User;
 use  App\Models\Event\Event;
 use  App\Models\Event\Event_status;
+use  App\Models\Event\Event_attendees;
+
 use Illuminate\Support\Facades\Auth;
 
 use  App\Models\User_roles as Roles;
@@ -27,14 +29,13 @@ class EventController extends Controller
         if(Auth::user()->role->name == 'admin')
             return view('event.index');
 
-        $statuscollection = collect(Event_status::get());
+        $statuscollection = collect(Event_status::where('status','approve')->get());
         $events = $statuscollection->map(function($status) use ($statuscollection){
 
             return [
                 'id' => $status->event_id,
                 'name' => ucwords($status->event->name),
                 'create_by' => ucwords($status->pendingBy->details->fullName),
-                // 'approve_by' => ucwords($status->approveBy->details->fullName),
                 'start_date' => $status->event->date_start,
                 'end_date' => $status->event->date_end,                
                 'category' => ($status->event->category) ? $status->event->category->name : 'No Category',
@@ -297,8 +298,6 @@ class EventController extends Controller
             return [
                 'id' => $status->event_id,
                 'name' => ucwords($status->event->name),
-                // 'create_by' => ucwords($status->pendingBy->details->fullName),
-                // 'approve_by' => ucwords($status->approveBy->details->fullName),
                 'start_date' => $status->event->date_start,
                 'end_date' => $status->event->date_end,                
                 'category' => ($status->event->category) ? $status->event->category->name : 'No Category',
@@ -313,6 +312,19 @@ class EventController extends Controller
         }); 
         return view('event.my-events')
         ->with('events', $events);
+    }
+
+    public function registerEvent($event_id,$user_id){
+        
+       $participated=Event_attendees::where(['user_id'=>$user_id,'event_id'=>$event_id])->first();
+       if($participated) Notify::error("User already on List Registered", "Registered",["closeButton" => true]);
+       else {
+            $registered= Event_attendees::create(['event_id' => $event_id, "user_id"=>$user_id, 'isPresent' => 0]);
+            if($registered) Notify::success("Event Successfully Registered!", "Register",["closeButton" => true]);
+                else  Notify::error("Failed to Registered! Please Contact Admin.", "Register",["closeButton" => true]);
+       }
+       
+        return back();
     }
 
 }
