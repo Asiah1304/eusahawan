@@ -129,13 +129,15 @@ if(!function_exists('renderDropdown')){
                 </a>
             </li>
 
+            @can('isNotUser')
             <!-- Teacher/Instructor/Secratariat -->
             <li class="c-sidebar-nav-item">
-                <a class="c-sidebar-nav-link" href="/">
+                <a class="c-sidebar-nav-link" href="/penazirans">
                     <i class=" c-sidebar-nav-icon fa fa-trophy"></i>
                     Penaziran
                 </a>
             </li>
+            @endcan
 
         <li class="c-sidebar-nav-title">My Documents</li>
             <li class="c-sidebar-nav-item">

@@ -15,6 +15,7 @@ use App\Http\Controllers\FilterController;
 use App\Http\Controllers\DocumentController;
 use App\Http\Controllers\CompanyController;
 use App\Http\Controllers\EventController;
+use App\Http\Controllers\PenaziranController;
 
 use App\Http\Middleware\AuthLock;
 
@@ -82,21 +83,16 @@ Route::middleware(['auth','auth.lock'])->group(function () {
 
         Route::middleware('can:isAdmin')->group(function(){
             Route::post('general-uploads', [DocumentController::class, 'uploadFile'])->name('upload.post.file.general'); 
-            Route::get('/create-events', [EventController::class, 'create'])->name('create.events'); 
+            Route::get('/create-events', [EventController::class, 'create'])->name('create.events');
             Route::post('/create-events', [EventController::class, 'createEvent'])->name('create.events.post'); 
 
             Route::prefix('/events')->group(function () {   
                 Route::get('/update-events/{id}', [EventController::class, 'updateEvent'])->name('update.events'); 
-
                 Route::get('/list-draft-events', [EventController::class, 'draftEvent'])->name('event.list.draft'); 
                 Route::get('/list-pending-events', [EventController::class, 'pendingEvent'])->name('event.list.pending'); 
                 Route::get('/list-approve-events', [EventController::class, 'approveEvent'])->name('event.list.approve'); 
                 Route::get('/list-reject-events', [EventController::class, 'rejectEvent'])->name('event.list.reject'); 
-                
-
-
                 Route::get('/list-report-events', [EventController::class, 'listReportEvent'])->name('event.list.report'); 
-
                 Route::get('/create-report', [EventController::class, 'createReport'])->name('event.create.report'); 
                 Route::get('/reports', [EventController::class, 'reportEvent'])->name('event.report'); 
                 Route::get('/pending-events', [EventController::class, 'pendingEvent'])->name('pending.events');
@@ -104,14 +100,7 @@ Route::middleware(['auth','auth.lock'])->group(function () {
                 Route::get('/delete-event/{id}',[EventController::class, 'deleteEvent'])->name('events.method.delete');
                 Route::get('/registrations',[EventController::class, 'registrations'])->name('events.registrations');
 
-
-
-
-            });
-          
-            Route::get('/create-events', [EventController::class, 'create'])->name('create-events'); 
-         //   Route::get('/list-pending-events', [EventController::class, 'listPendingEvent'])->name('event.list.pending'); 
-        
+            });        
           
         });
 
@@ -131,6 +120,9 @@ Route::middleware(['auth','auth.lock'])->group(function () {
 
 
         });
+        Route::middleware('can:isNotUser')->group(function () {
+            Route::get('/penazirans', [PenaziranController::class, 'index'])->name('penaziran.index'); 
+        }); 
 
 
         Route::prefix('/mye-usahawan')->group(function () {     

@@ -317,7 +317,7 @@ class EventController extends Controller
     public function registrations(){
         return view('event.registrations');
     }
-    
+
     public function registerEvent($event_id,$user_id){
         
        $participated=Event_attendees::where(['user_id'=>$user_id,'event_id'=>$event_id, 'status'=> 'pending'])->first();
@@ -329,6 +329,33 @@ class EventController extends Controller
        }
        
         return back();
+    }
+
+    public function listEventAnugerah(){
+
+        $statuscollection = collect(Event_status::whereIn('status',['approve'])->get());
+        $events = $statuscollection->map(function($status) use ($statuscollection){
+            if($status->event->isAward){
+                return [
+                    'id' => $status->event_id,
+                    'name' => ucwords($status->event->name),
+                    'category' => ($status->event->category) ? $status->event->category->name : 'No Category',
+                    'type' => ($status->event->event_mode) ? ucwords($status->event->event_mode) : 'No Type',
+                    'status' => ucwords($status->status),
+                    'location'  => $status->event->location,              
+                ];
+            }
+        }); 
+
+        return DataTables::of($events)
+        ->escapeColumns([])
+        ->addIndexColumn()
+        ->addColumn('action', '
+        <a  class="btn btn-labeled btn-view" type="button"  data-placement="top" title="View" href="penazirans/{{$id}}">
+            <i class="fa fa-trash"></i>
+        </a>
+        ')
+       ->make(true);
     }
 
 }
