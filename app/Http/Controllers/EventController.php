@@ -300,4 +300,8 @@ class EventController extends Controller
         ->with('events', $events);
     }
 
+    public function registrations(){
+        return view('event.registrations');
+    }
+
 }

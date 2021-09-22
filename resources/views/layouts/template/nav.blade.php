@@ -45,15 +45,15 @@ if(!function_exists('renderDropdown')){
             </a>
             </li>
         @can('isAdmin')
-            <li class="c-sidebar-nav-item"><a class="c-sidebar-nav-link" href="/events/pending-events">
-                <svg class="c-sidebar-nav-icon">
-                <use xlink:href="vendors/@coreui/icons/svg/git.svg#cil-drop"></use>
-                </svg> Pending Events</a>
+            <li class="c-sidebar-nav-item"><a class="c-sidebar-nav-link" href="/events/registrations">
+                <i class=" c-sidebar-nav-icon fa fa-registered"></i>
+                </svg> Registrations</a>
             </li>
-            <li class="c-sidebar-nav-item"><a class="c-sidebar-nav-link" href="/events/reports">
-                <svg class="c-sidebar-nav-icon">
-                <use xlink:href="vendors/@coreui/icons/svg/git.svg#cil-drop"></use>
-                </svg> Reports</a>
+            <li class="c-sidebar-nav-item">
+                <a class="c-sidebar-nav-link" href="/events/reports">
+                    <i class=" c-sidebar-nav-icon fa fa-list-alt"></i>
+                    Reports
+                </a>
             </li>
         @endcan
         @can('isNotAdmin')

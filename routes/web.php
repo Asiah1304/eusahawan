@@ -102,6 +102,7 @@ Route::middleware(['auth','auth.lock'])->group(function () {
                 Route::get('/pending-events', [EventController::class, 'pendingEvent'])->name('pending.events');
                 Route::get('/event-action/{action}/{id}',[EventController::class, 'EventAction'])->name('events.method.action');
                 Route::get('/delete-event/{id}',[EventController::class, 'deleteEvent'])->name('events.method.delete');
+                Route::get('/registrations',[EventController::class, 'registrations'])->name('events.registrations');
 
 
 
