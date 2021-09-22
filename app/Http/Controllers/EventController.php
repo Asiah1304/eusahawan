@@ -320,7 +320,7 @@ class EventController extends Controller
     
     public function registerEvent($event_id,$user_id){
         
-       $participated=Event_attendees::where(['user_id'=>$user_id,'event_id'=>$event_id])->first();
+       $participated=Event_attendees::where(['user_id'=>$user_id,'event_id'=>$event_id, 'status'=> 'pending'])->first();
        if($participated) Notify::error("User already on List Registered", "Registered",["closeButton" => true]);
        else {
             $registered= Event_attendees::create(['event_id' => $event_id, "user_id"=>$user_id, 'isPresent' => 0]);

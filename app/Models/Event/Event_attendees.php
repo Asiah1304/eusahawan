@@ -19,6 +19,7 @@ class Event_attendees extends Model
         'event_id',
         'user_id',  
         'isPresent', 
+        'status'
     ];
 
     protected $hidden = [
