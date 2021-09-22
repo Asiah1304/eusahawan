@@ -19,7 +19,7 @@ class Event_attendees extends Model
         'event_id',
         'user_id',  
         'isPresent', 
-        'status'
+        'status',
     ];
 
     protected $hidden = [
@@ -32,7 +32,7 @@ class Event_attendees extends Model
     }
 
 
-    public function participants(){
+    public function participant(){
         return $this->hasOne(User::class, '_id', 'user_id');
     }
 }

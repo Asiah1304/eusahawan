@@ -238,12 +238,6 @@ class EventController extends Controller
 
 
 
-
-
-
-
-
-
     /*********************REPORT EVENT****************************** */
     public function reportEvent(){
         return view('event.report');
@@ -320,14 +314,66 @@ class EventController extends Controller
     
     public function registerEvent($event_id,$user_id){
         
-       $participated=Event_attendees::where(['user_id'=>$user_id,'event_id'=>$event_id, 'status'=> 'pending'])->first();
+       $participated=Event_attendees::where(['user_id'=>$user_id,'event_id'=>$event_id])->first();
        if($participated) Notify::error("User already on List Registered", "Registered",["closeButton" => true]);
        else {
-            $registered= Event_attendees::create(['event_id' => $event_id, "user_id"=>$user_id, 'isPresent' => 0]);
+            $registered= Event_attendees::create(['event_id' => $event_id, "user_id"=>$user_id, 'isPresent' => 0, 'status'=> 'pending']);
             if($registered) Notify::success("Event Successfully Registered!", "Register",["closeButton" => true]);
                 else  Notify::error("Failed to Registered! Please Contact Admin.", "Register",["closeButton" => true]);
        }
        
+        return back();
+    }
+
+    /*********************Registering Event Approval **********************/
+
+    public function ApprovalAttendees($action){
+        if(!in_array($action,['pending','approve','reject'])){
+            Notify::error("Unrecognize Action Method.", "Failed",["closeButton" => true]);
+            return back()->withErrors('Unrecognize Action Method.');
+        }
+
+        $attendeescollection = collect(Event_attendees::where(['status'=>$action])->get());
+        $pending = $attendeescollection->map(function($attendees) use ($attendeescollection){
+
+            return [
+                'id' => $attendees->_id,
+                'event'=>$attendees->event->name,
+                'status'=> $attendees->status,
+                'name' => ucwords($attendees->participant->details->fullName),
+                'nric' => $attendees->participant->nric,
+                'role' => $attendees->participant->role->name,
+                'phone' => $attendees->participant->details->phoneNumber,
+                'email' => $attendees->participant->email,   
+            ];
+            
+        });
+
+        return DataTables::of($pending)
+        ->escapeColumns([])
+        ->addIndexColumn()
+        ->addColumn('action', '
+        @if($status == "pending")
+        <a  class="btn btn-labeled btn-success" type="button" data-toggle="tooltip" data-placement="top" title="Approve" href="/events/registerAction/approve/{{$id}}">
+            <i class="fa fa-check"></i>
+        </a>  
+        <a  class="btn btn-labeled btn-warning" type="button"  data-placement="top" title="Reject" href="/events/registerAction/reject/{{$id}}">
+            <i class="fa fa-close"></i>
+        </a>
+        @endif
+        ')->make(true);
+
+    }
+
+
+    public function RegisterAction($action,$attendees_id){
+        if(!in_array($action,['approve','reject'])){
+            Notify::error("Unrecognize Action Method.", "Failed",["closeButton" => true]);
+            return back()->withErrors('Unrecognize Action Method.');
+        }
+
+        Event_attendees::find($attendees_id)->update(['status'=> $action]);
+        Notify::success("Attendees Successfully Updated!", ucwords($action),["closeButton" => true]);
         return back();
     }
 
