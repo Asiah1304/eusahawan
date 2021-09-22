@@ -14,7 +14,7 @@
             <div class="card multi">
                 <div class="card-header pull-left" data-bs-toggle="collapse" data-bs-target="#multiCollapseExample2" aria-expanded="false" aria-controls="multiCollapseExample2">
                     <h4 class="card-title" > <i class="fa fa-angle-down"></i> 
-                            List Pending Registrations
+                            List Pending Participants
                     </h4>
                 </div>
                 <div class="collapse multi-collapse" id="multiCollapseExample2">
@@ -31,7 +31,7 @@
             <div class="card multi">
                 <div class="card-header" data-bs-toggle="collapse" data-bs-target="#collapseApprove" aria-expanded="false" aria-controls="collapseApprove">
                     <h4 class="card-title" > <i class="fa fa-angle-down"></i> 
-                        List Approve Registrations
+                        List Approve Participants
                     </h4>
                 </div>
                 <div id="collapseApprove" class="collapse multi-collapse" >
@@ -48,7 +48,7 @@
             <div class="card multi">
                 <div class="card-header mb-0" data-bs-toggle="collapse" data-bs-target="#collapseReject" aria-expanded="false" aria-controls="collapseReject">
                     <h4 class="card-title" > <i class="fa fa-angle-down"></i> 
-                        List Reject/Cancel Registrations
+                        List Reject Participants
                     </h4>
                 </div>
                 <div id="collapseReject" class="collapse multi-collapse" role="tabpanel" aria-labelledby="headingReject">
@@ -100,14 +100,15 @@
                 var table = $('#table').DataTable({
                 processing: true,
                 serverSide: true,
-                ajax: "{{ route('event.list.pending') }}",
+                ajax: "{{ route('events.register.attendees.approval',['pending']) }}",
                 columns: [
                     {data: 'DT_RowIndex', name: 'DT_RowIndex', title: "#", searchable: false, orderable: false},
-                    {data: 'name', name: 'fullName', title: "Name"},
-                    {data: 'type', name: 'company', title: "Type"},
-                    {data: 'category', name: 'sector', title: "Program Category"},
-                    {data: 'location', name: 'location', title: "Location"},
-                    {data: 'create_by', name: 'year', title: "Created By"},
+                    {data: 'event', name: 'event', title: "Event Name"},
+                    {data: 'name', name: 'fullName', title: "Participant Name"},
+                    {data: 'nric', name: 'nric', title: "Identity Number"},
+                    {data: 'role', name: 'role', title: " Category"},
+                    {data: 'email', name: 'email', title: "Email"},
+                    {data: 'phone', name: 'phone', title: "Phone Number"},
                     {data: 'action', name: 'action', title: "Action"}
                 ]
                     });
@@ -115,35 +116,30 @@
                 var table = $('#table2').DataTable({
                 processing: true,
                 serverSide: true,
-                ajax: "{{ route('event.list.approve') }}",
+                ajax: "{{ route('events.register.attendees.approval',['approve']) }}",
                 columns: [
                     {data: 'DT_RowIndex', name: 'DT_RowIndex', title: "#", searchable: false, orderable: false},
-                    {data: 'name', name: 'fullName', title: "Name"},
-                    {data: 'category', name: 'sector', title: "Program Category"},
-                    {data: 'type', name: 'company', title: "Type"},
-                    {data: 'location', name: 'location', title: "Location"},
-                    {data: 'create_by', name: 'year', title: "Created By"},
-                    {data: 'approve_by', name: 'year', title: "Approved By"},
-                    {data: 'start_date', name: 'action', title: "Event Start"},
-                    {data: 'end_date', name: 'action', title: "Event End"},
-                    {data: 'action', name: 'action', title: "Action"}
-                ]
+                    {data: 'event', name: 'event', title: "Event Name"},
+                    {data: 'name', name: 'fullName', title: "Participant Name"},
+                    {data: 'nric', name: 'nric', title: "Identity Number"},
+                    {data: 'role', name: 'role', title: " Category"},
+                    {data: 'email', name: 'email', title: "Email"},
+                    {data: 'phone', name: 'phone', title: "Phone Number"},
+                    ]
                     });
 
                 var table = $('#table3').DataTable({
                 processing: true,
                 serverSide: true,
-                ajax: "{{ route('event.list.reject') }}",
+                ajax: "{{ route('events.register.attendees.approval',['reject']) }}",
                 columns: [
                     {data: 'DT_RowIndex', name: 'DT_RowIndex', title: "#", searchable: false, orderable: false},
-                    {data: 'name', name: 'fullName', title: "Name"},
-                    {data: 'type', name: 'type', title: "Type"},
-                    {data: 'fee', name: 'fee', title: "Fee"},
-                    {data: 'category', name: 'sector', title: "Program Category"},
-                    {data: 'location', name: 'location', title: "Location"},
-                    {data: 'status', name: 'fee', title: "Status"},
-                    {data: 'create_by', name: 'year', title: "Created By"},
-                    {data: 'reject_by', name: 'reject_by', title: "Rejected/Cancel By"},
+                    {data: 'event', name: 'event', title: "Event Name"},
+                    {data: 'name', name: 'fullName', title: "Participant Name"},
+                    {data: 'nric', name: 'nric', title: "Identity Number"},
+                    {data: 'role', name: 'role', title: " Category"},
+                    {data: 'email', name: 'email', title: "Email"},
+                    {data: 'phone', name: 'phone', title: "Phone Number"},
                 ]
                     });
         });    

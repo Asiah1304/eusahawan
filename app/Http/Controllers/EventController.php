@@ -238,12 +238,6 @@ class EventController extends Controller
 
 
 
-
-
-
-
-
-
     /*********************REPORT EVENT****************************** */
     public function reportEvent(){
         return view('event.report');
@@ -292,21 +286,21 @@ class EventController extends Controller
     }
 
     public function myEvents(){
-        $statuscollection = collect(Event_status::get());
-        $events = $statuscollection->map(function($status) use ($statuscollection){
+        $eventcollection= collect(Event_attendees::where(['user_id'=> Auth::id(),'status'=>'approve'])->get());
+        $events = $eventcollection->map(function($attendees) use ($eventcollection){
 
             return [
-                'id' => $status->event_id,
-                'name' => ucwords($status->event->name),
-                'start_date' => $status->event->date_start,
-                'end_date' => $status->event->date_end,                
-                'category' => ($status->event->category) ? $status->event->category->name : 'No Category',
-                'type' => ($status->event->event_mode) ? ucwords($status->event->event_mode) : 'No Type',
-                'location'  => $status->event->location,              
-                'banner'  => $status->event->bannerImg,              
-                'logo'  => $status->event->logo,   
-                'fee'  => $status->event->fee,              
-                'seats'  => ($status->event->seats == -1) ? "Unlimited" : $status->event->seats,              
+                'id' => $attendees->event_id,
+                'name' => ucwords($attendees->event->name),
+                'start_date' => $attendees->event->date_start,
+                'end_date' => $attendees->event->date_end,                
+                'category' => ($attendees->event->category) ? $attendees->event->category->name : 'No Category',
+                'type' => ($attendees->event->event_mode) ? ucwords($attendees->event->event_mode) : 'No Type',
+                'location'  => $attendees->event->location,              
+                'banner'  => $attendees->event->bannerImg,              
+                'logo'  => $attendees->event->logo,   
+                'fee'  => $attendees->event->fee,              
+                'seats'  => ($attendees->event->seats == -1) ? "Unlimited" : $attendees->event->seats,              
             ];
             
         }); 
@@ -320,10 +314,10 @@ class EventController extends Controller
 
     public function registerEvent($event_id,$user_id){
         
-       $participated=Event_attendees::where(['user_id'=>$user_id,'event_id'=>$event_id, 'status'=> 'pending'])->first();
+       $participated=Event_attendees::where(['user_id'=>$user_id,'event_id'=>$event_id])->first();
        if($participated) Notify::error("User already on List Registered", "Registered",["closeButton" => true]);
        else {
-            $registered= Event_attendees::create(['event_id' => $event_id, "user_id"=>$user_id, 'isPresent' => 0]);
+            $registered= Event_attendees::create(['event_id' => $event_id, "user_id"=>$user_id, 'isPresent' => 0, 'status'=> 'pending']);
             if($registered) Notify::success("Event Successfully Registered!", "Register",["closeButton" => true]);
                 else  Notify::error("Failed to Registered! Please Contact Admin.", "Register",["closeButton" => true]);
        }
@@ -331,6 +325,7 @@ class EventController extends Controller
         return back();
     }
 
+<<<<<<< HEAD
     public function listEventAnugerah(){
 
         $statuscollection = collect(Event_status::whereIn('status',['approve'])->get());
@@ -356,6 +351,58 @@ class EventController extends Controller
         </a>
         ')
        ->make(true);
+=======
+    /*********************Registering Event Approval **********************/
+
+    public function ApprovalAttendees($action){
+        if(!in_array($action,['pending','approve','reject'])){
+            Notify::error("Unrecognize Action Method.", "Failed",["closeButton" => true]);
+            return back()->withErrors('Unrecognize Action Method.');
+        }
+
+        $attendeescollection = collect(Event_attendees::where(['status'=>$action])->get());
+        $pending = $attendeescollection->map(function($attendees) use ($attendeescollection){
+
+            return [
+                'id' => $attendees->_id,
+                'event'=>ucwords($attendees->event->name),
+                'status'=> $attendees->status,
+                'name' => ucwords($attendees->participant->details->fullName),
+                'nric' => $attendees->participant->nric,
+                'role' => ucwords($attendees->participant->role->name),
+                'phone' => $attendees->participant->details->phoneNumber,
+                'email' => $attendees->participant->email,   
+            ];
+            
+        });
+
+        return DataTables::of($pending)
+        ->escapeColumns([])
+        ->addIndexColumn()
+        ->addColumn('action', '
+        @if($status == "pending")
+        <a  class="btn btn-labeled btn-success" type="button" data-toggle="tooltip" data-placement="top" title="Approve" href="/events/registerAction/approve/{{$id}}">
+            <i class="fa fa-check"></i>
+        </a>  
+        <a  class="btn btn-labeled btn-warning" type="button"  data-placement="top" title="Reject" href="/events/registerAction/reject/{{$id}}">
+            <i class="fa fa-close"></i>
+        </a>
+        @endif
+        ')->make(true);
+
+    }
+
+
+    public function RegisterAction($action,$attendees_id){
+        if(!in_array($action,['approve','reject'])){
+            Notify::error("Unrecognize Action Method.", "Failed",["closeButton" => true]);
+            return back()->withErrors('Unrecognize Action Method.');
+        }
+
+        Event_attendees::find($attendees_id)->update(['status'=> $action]);
+        Notify::success("Attendees Successfully Updated!", ucwords($action),["closeButton" => true]);
+        return back();
+>>>>>>> 1fb96e26cbef7e196c92c562798589deb2d5f0ae
     }
 
 }

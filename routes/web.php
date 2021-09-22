@@ -85,6 +85,7 @@ Route::middleware(['auth','auth.lock'])->group(function () {
             Route::post('general-uploads', [DocumentController::class, 'uploadFile'])->name('upload.post.file.general'); 
             Route::get('/create-events', [EventController::class, 'create'])->name('create.events');
             Route::post('/create-events', [EventController::class, 'createEvent'])->name('create.events.post'); 
+       
 
             Route::prefix('/events')->group(function () {   
                 Route::get('/update-events/{id}', [EventController::class, 'updateEvent'])->name('update.events'); 
@@ -99,6 +100,9 @@ Route::middleware(['auth','auth.lock'])->group(function () {
                 Route::get('/event-action/{action}/{id}',[EventController::class, 'EventAction'])->name('events.method.action');
                 Route::get('/delete-event/{id}',[EventController::class, 'deleteEvent'])->name('events.method.delete');
                 Route::get('/registrations',[EventController::class, 'registrations'])->name('events.registrations');
+                Route::get('/attendees-approval/{action}',[EventController::class, 'ApprovalAttendees'])->name('events.register.attendees.approval');
+
+                Route::get('/registerAction/{action}/{id}',[EventController::class, 'RegisterAction'])->name('events.registrations.action');
 
             });        
           
