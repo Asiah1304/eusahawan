@@ -338,11 +338,11 @@ class EventController extends Controller
 
             return [
                 'id' => $attendees->_id,
-                'event'=>$attendees->event->name,
+                'event'=>ucwords($attendees->event->name),
                 'status'=> $attendees->status,
                 'name' => ucwords($attendees->participant->details->fullName),
                 'nric' => $attendees->participant->nric,
-                'role' => $attendees->participant->role->name,
+                'role' => ucwords($attendees->participant->role->name),
                 'phone' => $attendees->participant->details->phoneNumber,
                 'email' => $attendees->participant->email,   
             ];
