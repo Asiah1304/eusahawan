@@ -325,7 +325,6 @@ class EventController extends Controller
         return back();
     }
 
-<<<<<<< HEAD
     public function listEventAnugerah(){
 
         $statuscollection = collect(Event_status::whereIn('status',['approve'])->get());
@@ -351,7 +350,7 @@ class EventController extends Controller
         </a>
         ')
        ->make(true);
-=======
+    }
     /*********************Registering Event Approval **********************/
 
     public function ApprovalAttendees($action){
@@ -402,7 +401,6 @@ class EventController extends Controller
         Event_attendees::find($attendees_id)->update(['status'=> $action]);
         Notify::success("Attendees Successfully Updated!", ucwords($action),["closeButton" => true]);
         return back();
->>>>>>> 1fb96e26cbef7e196c92c562798589deb2d5f0ae
     }
 
 }
