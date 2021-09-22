@@ -210,7 +210,11 @@
                                                 </label>
                                                 <div class="form-group">
                                                     <div class="p-3 d-flex align-items-center">
+                                                        @if($event->get('bannerImg'))
+                                                        <img src="{{asset('storage/'. $event->get('bannerImg'))}}" id='bannerimg' class="img" width="400" height="320">
+                                                        @else
                                                         <img src="{{asset('img/banner.jpg')}}" id='bannerimg' class="img-fluid" width="400" height="320">
+                                                        @endif
                                                     </div>
                                                     <!-- <input type="file" class="form-file-input button" name="bannerimg" onchange="readBannerImg(this);"> -->
                                                     <input type="file" class="form-control" name="bannerimg" onchange="readBannerImg(this);" />  
@@ -227,7 +231,11 @@
                                                 </label>
                                                 <div class="form-group">
                                                     <div class="p-3 d-flex align-items-center">
+                                                        @if($event->get('logo'))
+                                                        <img src="{{asset('storage/'. $event->get('logo'))}}" id='logoimg' class="img" width="50" height="50">
+                                                        @else
                                                         <img src="{{asset('img/logo.png')}}" id='logoimg' class="img-fluid" width="50" height="50">
+                                                        @endif
                                                     </div>
                                                     <input type="file" class="form-control" name="logoimg" onchange="readLogoImg(this);" />
 
@@ -276,7 +284,7 @@
                                                             @endforeach
                                                         @endif
                                                         <div class="penaziran-entry input-group upload-input-group">
-                                                                <input type="text" class="form-control penaziran" name="penazirans[]" placeholder="Eg. Creativity, Presentation Performance" value='' required>                     
+                                                                <input type="text" class="form-control penaziran" name="penazirans[]" placeholder="Eg. Creativity, Presentation Performance" value='' {{empty($event->get('penaziran')) ? 'required' : ''}} >                     
                                                                 <button class="btn btn-upload btn-success penaziran-add" type="button">
                                                                     <i class="fa fa-plus"></i>
                                                                 </button>
@@ -354,13 +362,13 @@
                                             @endforeach
                                         @endif
                                             <div class="input-group col-sm-12 expenses-entry">
-                                                <select name="expenses-type[]" class="form-control input-group-prepend col-sm-4 expenses" required>
+                                                <select name="expenses-type[]" class="form-control input-group-prepend col-sm-4 expenses"  {{empty($event->get('expenses')) ? 'required' : ''}}>
                                                     <option disabled selected hidden>Expenses Type</option>
                                                 @foreach ($expenses as $expense)
                                                     <option value="{{ $expense->_id }}" >{{ ucfirst($expense->name)}}</option>
                                                 @endforeach
                                                 </select>
-                                                <select name="reasons-type[]" class="form-control input-group-prepend col-sm-4 expenses" required> 
+                                                <select name="reasons-type[]" class="form-control input-group-prepend col-sm-4 expenses" {{empty($event->get('expenses')) ? 'required' : ''}}> 
                                                     <option disabled selected hidden>Payment Reason</option>
                                                     @foreach ($reasons as $reason)
                                                         <option value="{{ $reason->_id }}" >{{ ucfirst($reason->name)}}</option>
@@ -369,7 +377,7 @@
                                                 <div class="input-group-prepend expenses">
                                                     <span class="input-group-text">RM </span>
                                                 </div>
-                                                <input class="form-control expenses" name="expenses-fee[]" type="number" step="0.01" placeholder="100.00" required>
+                                                <input class="form-control expenses" name="expenses-fee[]" type="number" step="0.01" placeholder="100.00" {{empty($event->get('expenses'))? 'required' : ''}}>
                                                 <button class="btn btn-upload btn-success expenses-add" type="button">
                                                     <i class="fa fa-plus"></i>
                                                 </button>                                             

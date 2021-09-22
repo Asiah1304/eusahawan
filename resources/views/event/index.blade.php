@@ -3,6 +3,7 @@
 @section('css')
     <link rel="stylesheet" type="text/css" href="{{asset('/app-assets/vendors/css/tables/datatable/datatables.min.css')}}">
     <link rel="stylesheet" type="text/css" href="{{asset('/css/filter-style.css')}}">
+
 @endsection
 
 @section('content')
@@ -15,7 +16,7 @@
         
         <div class="card" id="accordion">
            
-            <div class="card-header" data-toggle="collapse" data-target="#collapseOne" aria-expanded="true" aria-controls="collapseOne">
+            <div class="card-header" data-toggle="collapse" data-target="#collapseOne" aria-expanded="false" aria-controls="collapseOne">
             
                 <h4 class="card-title" > <i class="fa fa-angle-down"></i> 
                         List Draft Events
@@ -100,8 +101,8 @@
     <script type="text/javascript" src="{{asset('js/admire/components.js')}}"></script>
     <script src="{{asset('/app-assets/vendors/js/tables/datatable/datatables.min.js')}}"></script>
     <script src="{{asset('/app-assets/vendors/js/jquery-toast/jquery.toast.min.js')}}"></script>
-    <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/js/bootstrap.min.js"></script>
-
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.1/dist/js/bootstrap.bundle.min.js" 
+    integrity="sha384-/bQdsTh/da6pkI1MST/rWKFNjaCP5gBSY4sEBT38Q/9RBh9AH40zEOg7Hlq2THRZ" crossorigin="anonymous"></script>
 
     
     <script>
@@ -128,10 +129,14 @@
                 columns: [
                     {data: 'DT_RowIndex', name: 'DT_RowIndex', title: "#", searchable: false, orderable: false},
                     {data: 'name', name: 'fullName', title: "Name"},
-                    {data: 'type', name: 'company', title: "Type"},
+                    {data: 'anugerah', name: 'anugerah', title: "Anugerah"},
                     {data: 'category', name: 'sector', title: "Program Category"},
+                    {data: 'type', name: 'type', title: "Type"},
                     {data: 'location', name: 'location', title: "Location"},
-                    {data: 'create_by', name: 'year', title: "Created By"},
+                    {data: 'start_date', name: 'start_date', title: "Event Start"},
+                    {data: 'end_date', name: 'end_date', title: "Event End"},
+                    {data: 'fee', name: 'fee', title: "Fee"},
+                    {data: 'create_by', name: 'create_by', title: "Created By"},
                     {data: 'action', name: 'action', title: "Action"}
                 ]
                     });
@@ -148,8 +153,8 @@
                     {data: 'location', name: 'location', title: "Location"},
                     {data: 'create_by', name: 'year', title: "Created By"},
                     {data: 'approve_by', name: 'year', title: "Approved By"},
-                    {data: 'start_date', name: 'action', title: "Event Start"},
-                    {data: 'end_date', name: 'action', title: "Event End"},
+                    {data: 'start_date', name: 'start_date', title: "Event Start"},
+                    {data: 'end_date', name: 'end_date', title: "Event End"},
                     {data: 'action', name: 'action', title: "Action"}
                 ]
                     });
@@ -168,6 +173,7 @@
                     {data: 'status', name: 'fee', title: "Status"},
                     {data: 'create_by', name: 'year', title: "Created By"},
                     {data: 'reject_by', name: 'reject_by', title: "Rejected/Cancel By"},
+                    {data: 'action', name: 'action', title: "Action"}
                 ]
                     });
         });      
