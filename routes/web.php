@@ -160,6 +160,7 @@ Route::middleware(['auth','auth.lock'])->group(function () {
                 Route::get('/list-pending-institution', [AdminController::class, 'listPendingInstitution'])->name('myeusahawan.institution.pending.list'); 
                 Route::get('/list-active-institution', [AdminController::class, 'listActiveInstitution'])->name('myeusahawan.institution.active.list'); 
 
+
             });
 
             Route::middleware('can:isTutor')->group(function () {
@@ -169,6 +170,8 @@ Route::middleware(['auth','auth.lock'])->group(function () {
                 Route::get('/view-institution/{id}', [InstitutionController::class, 'viewInstitution'])->name('myeusahawan.institution.view-institution');
                 Route::get('/update-institution/{id}', [InstitutionController::class, 'updateInstitution'])->name('myeusahawan.institution.update-institution');
                 Route::post('/update-institution/{id}', [InstitutionController::class, 'updateInstitution'])->name('myeusahawan.institution.update-post-institution');
+                Route::get('/list-student-teacher/{id}', [InstitutionController::class, 'listStudentTeacher'])->name('myeusahawan.institution.students.list'); 
+
 
             }); 
 

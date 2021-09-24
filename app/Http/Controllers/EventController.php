@@ -288,7 +288,6 @@ class EventController extends Controller
     public function myEvents(){
         $eventcollection= collect(Event_attendees::where(['user_id'=> Auth::id(),'status'=>'approve'])->get());
         $events = $eventcollection->map(function($attendees) use ($eventcollection){
-
             return [
                 'id' => $attendees->event_id,
                 'name' => ucwords($attendees->event->name),
@@ -302,7 +301,6 @@ class EventController extends Controller
                 'fee'  => $attendees->event->fee,              
                 'seats'  => ($attendees->event->seats == -1) ? "Unlimited" : $attendees->event->seats,              
             ];
-            
         }); 
         return view('event.my-events')
         ->with('events', $events);
