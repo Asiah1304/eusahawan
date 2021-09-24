@@ -1,6 +1,7 @@
 
 @extends('layouts.template.base')
 @section('css')
+<link rel="stylesheet" type="text/css" href="{{asset('/app-assets/vendors/css/tables/datatable/datatables.min.css')}}">
 <link type="text/css" rel="stylesheet" href="{{asset('/vendor/admire/bootstrapvalidator/css/bootstrapValidator.min.css')}}"/>
 <link type="text/css" rel="stylesheet" href="{{asset('/css/admire/login.css')}}"/>
 <link type="text/css" rel="stylesheet" href="{{asset('/vendor/admire/wow/css/animate.css')}}"/>
@@ -14,7 +15,6 @@
         <div class="py-4">
             <div class="container">
                 <div class="col-md-12">
-
                 @if(Auth::user()->institution || !empty($institution))
 
                 <!-- Has school registered -->
@@ -40,7 +40,22 @@
                                     You dont have any institution registered yet. Please update your institution in your account setting.
                                 </p>
                             @else
-                            List students and teachers 
+                            <div class="card mt-5 ">
+                                <div class="card-header">
+                                    <h4 class="card-title" ></i> 
+                                        List Teacher And  Students
+                                    </h4>
+                                </div>
+                            <div >
+                            <div class="card-body accordion-body">
+                                    <div class="row">
+                                        <div class="col s12" style="overflow: auto">
+                                            <table id="table2" class="table table-striped table-bordered dataTable no-footer" style="width: 100%;"></table>
+                                        </div>
+                                    </div>  
+                                </div>
+                            </div>
+                            </div>
                             @endif
                             
                         </div>
@@ -104,6 +119,7 @@
 <script type="text/javascript" src="{{asset('/vendor/admire/bootstrapvalidator/js/bootstrapValidator.min.js')}}"></script>
 <script type="text/javascript" src="{{asset('/vendor/admire/wow/js/wow.min.js')}}"></script>
 <script type="text/javascript" src="{{asset('/js/admire/institution.js')}}"></script>
+<script src="{{asset('/app-assets/vendors/js/tables/datatable/datatables.min.js')}}"></script>
 
 <script>
    
@@ -128,6 +144,23 @@
                   }
                });
       }
+
+      var table = $('#table2').DataTable({
+                processing: true,
+                serverSide: true,
+                ajax: "{{ route('myeusahawan.institution.students.list',[$institution->_id]) }}",
+                columns: [
+                    {data: 'DT_RowIndex', name: 'DT_RowIndex', title: "#", searchable: false, orderable: false},
+                    {data: 'name', name: 'fullName', title: "FullName"},
+                    {data: 'nric', name: 'nric', title: "Identity Number"},
+                    {data: 'role', name: 'role', title: " Category"},
+                    {data: 'email', name: 'email', title: "Email"},
+                    {data: 'phone', name: 'phone', title: "Phone Number"},
+                    {data: 'state', name: 'state', title: "State"},
+                    {data: 'region', name: 'region', title: "Region"},
+
+                ]
+                    });
 
    });
 </script>

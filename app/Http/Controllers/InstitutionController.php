@@ -4,11 +4,13 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use  App\Models\State;
+use  App\Models\User;
 use  App\Models\Institution;
 use  App\Models\Institution_status;
 use Illuminate\Support\Facades\Auth;
 use Helmesvs\Notify\Facades\Notify;
-
+use Yajra\DataTables\Facades\DataTables;
+    
 
 
 class InstitutionController extends Controller
@@ -88,6 +90,29 @@ class InstitutionController extends Controller
             ]);
             return back()->with('states',State::get())->with('message','Institution Successfully Registered!');
         }
+
+    }
+
+    public function listStudentTeacher($institution_id){
+        $institudeUser = collect(User::where(['institution_id' => $institution_id])->get());
+       
+        $usercollection = $institudeUser->map(function($user) use ($institudeUser){
+
+            return [
+                'name' => ucwords($user->details->fullName),
+                'nric' => $user->nric,
+                'role' => ucwords($user->role->name),
+                'phone' => $user->details->phoneNumber,
+                'email' => $user->email,   
+                'state' => $user->details->state->name,
+                'region' => $user->details->region->name,
+            ];
+            
+        });
+        return DataTables::of($usercollection)
+        ->escapeColumns([])
+        ->addIndexColumn()
+       ->make(true);
 
     }
 }
