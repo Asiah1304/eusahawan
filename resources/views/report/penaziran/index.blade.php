@@ -34,13 +34,11 @@
 @endsection
 
 @section('javascript')
-    <script type="text/javascript" src="{{asset('js/admire/components.js')}}"></script> 
-    <script type="text/javascript" src="{{asset('/js/admire/bootstrap.min.js')}}"></script>
-    <script type="text/javascript" src="{{asset('/js/admire/popper.min.js')}}"></script>
+    <script type="text/javascript" src="{{asset('js/admire/components.js')}}"></script>
     <script src="{{asset('/app-assets/vendors/js/tables/datatable/datatables.min.js')}}"></script>
     <script src="{{asset('/app-assets/vendors/js/jquery-toast/jquery.toast.min.js')}}"></script>
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.1/dist/js/bootstrap.bundle.min.js" 
-    integrity="sha384-/bQdsTh/da6pkI1MST/rWKFNjaCP5gBSY4sEBT38Q/9RBh9AH40zEOg7Hlq2THRZ" crossorigin="anonymous"></script>    
+    integrity="sha384-/bQdsTh/da6pkI1MST/rWKFNjaCP5gBSY4sEBT38Q/9RBh9AH40zEOg7Hlq2THRZ" crossorigin="anonymous"></script>
     <script>
 
         $(document).ready(function(){
@@ -60,19 +58,18 @@
 
   
         $(function () {
-       
-            
                 var table = $('#table').DataTable({
                 processing: true,
                 serverSide: true,
-                ajax: "{{ route('event.list.pending') }}",
+                ajax: "{{ route('event.list.anugerah') }}",
                 columns: [
                     {data: 'DT_RowIndex', name: 'DT_RowIndex', title: "#", searchable: false, orderable: false},
                     {data: 'name', name: 'fullName', title: "Name"},
                     {data: 'type', name: 'company', title: "Type"},
                     {data: 'category', name: 'sector', title: "Program Category"},
                     {data: 'location', name: 'location', title: "Location"},
-                    {data: 'create_by', name: 'year', title: "Created By"},
+                    {data: 'start_date', name: 'year', title: "Event Start"},
+                    {data: 'end_date', name: 'year', title: "Event End"},
                     {data: 'action', name: 'action', title: "Action"}
                 ]
                     });

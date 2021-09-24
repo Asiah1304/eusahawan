@@ -5,11 +5,10 @@ use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\Auth\RegisterController;
 use App\Http\Controllers\Auth\ForgotPasswordController;
 use App\Http\Controllers\Auth\LogoutController;
-
 use App\Http\Controllers\LockController;
+
 use App\Http\Controllers\UserController;
 use App\Http\Controllers\AdminController;
-
 use App\Http\Controllers\InstitutionController;
 use App\Http\Controllers\FilterController;
 use App\Http\Controllers\DocumentController;
@@ -18,7 +17,6 @@ use App\Http\Controllers\EventController;
 use App\Http\Controllers\PenaziranController;
 
 use App\Http\Middleware\AuthLock;
-
 use Illuminate\Support\Facades\Auth;
 
 /*
@@ -36,18 +34,15 @@ Route::get('/', function () {
     return redirect('login');
 });
 
-
 Route::get('/login', [LoginController::class, 'index'])->name('login');
 Route::post('/login', [LoginController::class, 'Login'])->name('user-login');
 
 Route::get('/buipa/login', [LoginController::class, 'adminLogin'])->name('adminLogin');
 Route::post('/login/admin', [LoginController::class, 'LoginAdmin'])->name('admin-login'); 
 
-
 Route::get('/sign-up', [RegisterController::class, 'Registration'])->name('sign-up');
 Route::post('/register', [RegisterController::class, 'Register'])->name('register');
 Route::get('/buipa/register',[RegisterController::class, 'registerAdmin'])->name('register-admin');
-
 
 Route::post('/signout', [LogoutController::class, 'signOut'])->name('signout');
 
@@ -55,10 +50,6 @@ Route::get('/forgot-password', [ForgotPasswordController::class, 'forgotPassword
 Route::post('/forgot-password', [ForgotPasswordController::class, 'submitForgetPassword'])->name('forgot.password.post'); 
 Route::get('reset-password/{token}', [ForgotPasswordController::class, 'showResetPasswordForm'])->name('reset.password.get');
 Route::post('reset-password', [ForgotPasswordController::class, 'submitResetPasswordForm'])->name('reset.password.post');
-
-
-
-
 
 
 Route::middleware(['auth','auth.lock'])->group(function () {
@@ -101,7 +92,6 @@ Route::middleware(['auth','auth.lock'])->group(function () {
                 Route::get('/delete-event/{id}',[EventController::class, 'deleteEvent'])->name('events.method.delete');
                 Route::get('/registrations',[EventController::class, 'registrations'])->name('events.registrations');
                 Route::get('/attendees-approval/{action}',[EventController::class, 'ApprovalAttendees'])->name('events.register.attendees.approval');
-
                 Route::get('/registerAction/{action}/{id}',[EventController::class, 'RegisterAction'])->name('events.registrations.action');
 
             });        
@@ -125,7 +115,10 @@ Route::middleware(['auth','auth.lock'])->group(function () {
 
         });
         Route::middleware('can:isNotUser')->group(function () {
-            Route::get('/penazirans', [PenaziranController::class, 'index'])->name('penaziran.index'); 
+            Route::get('/penazirans', [PenaziranController::class, 'index'])->name('penaziran.index');
+            Route::get('/penazirans/{id}', [PenaziranController::class, 'penaziranProcess'])->name('penaziran.event.index');
+            Route::get('/list-anugerah-event', [EventController::class, 'listEventAnugerah'])->name('event.list.anugerah');
+            Route::get('/list-anugerah-event/{id}', [PenaziranController::class, 'listPenaziranProcess'])->name('penaziran.event.list.anugerah');
         }); 
 
 

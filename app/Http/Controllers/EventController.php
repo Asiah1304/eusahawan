@@ -4,17 +4,17 @@ namespace App\Http\Controllers;
 
 
 use Illuminate\Http\Request;
+use Yajra\DataTables\Facades\DataTables;
+
+use Illuminate\Support\Facades\Auth;
+
 use Helmesvs\Notify\Facades\Notify;
 
-use Yajra\DataTables\Facades\DataTables;
 use  App\Models\System_settings;
 use  App\Models\User;
 use  App\Models\Event\Event;
 use  App\Models\Event\Event_status;
 use  App\Models\Event\Event_attendees;
-
-use Illuminate\Support\Facades\Auth;
-
 use  App\Models\User_roles as Roles;
 
 class EventController extends Controller
@@ -326,30 +326,36 @@ class EventController extends Controller
     }
 
     public function listEventAnugerah(){
+        if(Auth::user()->role->name == 'admin'){
 
-        $statuscollection = collect(Event_status::whereIn('status',['approve'])->get());
-        $events = $statuscollection->map(function($status) use ($statuscollection){
-            if($status->event->isAward){
+            $eventcollection = collect(Event::where('isAward',1)->whereHas('status', function($q){
+                return $q->where('status','approve');
+            })->get());
+
+            $events = $eventcollection->map(function($event) use ($eventcollection){
                 return [
-                    'id' => $status->event_id,
-                    'name' => ucwords($status->event->name),
-                    'category' => ($status->event->category) ? $status->event->category->name : 'No Category',
-                    'type' => ($status->event->event_mode) ? ucwords($status->event->event_mode) : 'No Type',
-                    'status' => ucwords($status->status),
-                    'location'  => $status->event->location,              
+                    'id' => $event->_id,
+                    'name' => ucwords($event->name),
+                    'category' => ($event->category) ? $event->category->name : 'No Category',
+                    'type' => ($event->event_mode) ? ucwords($event->event_mode) : 'No Type',
+                    'location'  => $event->location, 
+                    'start_date' => $event->date_start,
+                    'end_date' => $event->date_end,             
                 ];
-            }
-        }); 
+            }); 
+    
+            return DataTables::of($events)
+            ->escapeColumns([])
+            ->addIndexColumn()
+            ->addColumn('action', '
+            <a  class="btn btn-labeled btn-info" type="button" data-toggle="tooltip" data-placement="top" title="Penazirans" href="/penazirans/{{$id}}">
+            <i class="fa fa-clipboard "></i>
+            </a>  
+            ')
+           ->make(true);
+        }
 
-        return DataTables::of($events)
-        ->escapeColumns([])
-        ->addIndexColumn()
-        ->addColumn('action', '
-        <a  class="btn btn-labeled btn-view" type="button"  data-placement="top" title="View" href="penazirans/{{$id}}">
-            <i class="fa fa-trash"></i>
-        </a>
-        ')
-       ->make(true);
+        
     }
     /*********************Registering Event Approval **********************/
 
