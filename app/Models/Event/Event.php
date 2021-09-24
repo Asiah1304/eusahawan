@@ -12,6 +12,7 @@ use App\Models\Event\Event_attendees as Attendees;
 
 use App\Models\Event\Audit\Auditor_event;
 use App\Models\Event\Audit\Audit_item;
+use App\Models\Event\Audit\Audit_mark;
 
 
 use Illuminate\Http\Request;
@@ -77,6 +78,10 @@ class Event extends Model
     }
     public function audit_item(){
         return $this->hasMany(Audit_item::class, 'event_id','_id');
+    }
+
+    public function audit_mark(){
+        return $this->hasMany(Audit_mark::class, 'event_id','_id');
     }
 
     public static function getEvent($event_id){

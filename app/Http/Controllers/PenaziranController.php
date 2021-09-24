@@ -35,7 +35,8 @@ class PenaziranController extends Controller
 
     public function listPenaziranProcess($id){
         
-        $attandeescollection = collect(Event_attendees::where('event_id',$id)->where('status','approve')->get());
+        $attandeescollection = collect(Event_attendees::where('event_id',$id)
+        ->where('status','approve')->get());
 
         $attandees = $attandeescollection->map(function($attandee) use ($attandeescollection){
             return [
@@ -44,7 +45,9 @@ class PenaziranController extends Controller
                 'nric' => ucwords($attandee->participant->nric),
                 'role' => ucwords($attandee->participant->role->name),
                 'phone' => $attandee->participant->details->phoneNumber,
-                'email' => $attandee->participant->email,            
+                'email' => $attandee->participant->email, 
+                // 'mark' => ($attandee->event->audit_mark) ? 'Ada' : 'Takde',           
+
             ];
         }); 
 
@@ -52,10 +55,22 @@ class PenaziranController extends Controller
         ->escapeColumns([])
         ->addIndexColumn()
         ->addColumn('action', '
-        <a  class="btn btn-labeled btn-info" type="button" data-toggle="tooltip" data-placement="top" title="Penazirans" href="/penazirans/{{$id}}">
-        <i class="fa fa-clipboard "></i>
+        <a  class="btn btn-labeled btn-success" type="button" data-toggle="tooltip" data-placement="top" title="New" href="/penazirans/create-penaziran/{{$id}}">
+        <i class="fa fa-plus "></i>
         </a>  
+
+        <a  class="btn btn-labeled btn-info" type="button" data-toggle="tooltip" data-placement="top" title="Draft" href="/penaziran/update-penaziran/{{$id}}">
+        <i class="fa fa-clipboard "></i>
+        </a> 
         ')
        ->make(true);
+    }
+
+    public function create(Request $request,$id){
+
+        $attandee = Event_attendees::where('_id',$id)->first();
+
+        return view('report.penaziran.create-penaziran')->with('attandee',$attandee);
+
     }
 }

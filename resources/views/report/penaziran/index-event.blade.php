@@ -12,12 +12,12 @@
     <div class="fade-in">        
         <div id="accordion-2" role="tablist" aria-multiselectable="true" class="o-accordion">
             <div class="card multi">
-                <div class="card-header pull-left" data-bs-toggle="collapse" data-bs-target="#multiCollapseExample2" aria-expanded="false" aria-controls="multiCollapseExample2">
+                <div class="card-header pull-left" data-bs-toggle="collapse" data-bs-target="#multiCollapseExample" aria-expanded="false" aria-controls="multiCollapseExample">
                     <h4 class="card-title" > <i class="fa fa-angle-down"></i> 
                             List Participants
                     </h4>
                 </div>
-                <div class="collapse multi-collapse show" id="multiCollapseExample2">
+                <div class="collapse multi-collapse show" id="multiCollapseExample">
                 <div class="card-body accordion-body">
                         <div class="row">
                             <div class="col s12" style="overflow: auto">
