@@ -3,7 +3,7 @@
 namespace App\Models\Event\Audit;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
-use Illuminate\Database\Eloquent\Model;
+use Jenssegers\Mongodb\Eloquent\Model;
 use App\Models\Event\Event;
 use App\Models\User;
 use App\Models\Event\Audit\Audit_item;
@@ -16,11 +16,11 @@ class Audit_mark extends Model
 
     protected $fillable = [
         'event_id',
-        'auditor_id',   #user_id
+        'auditor_id',   
         'user_id',  
         'audit_item_id',
         'mark',
-        'comment', 
+        'status'
     ];
 
     protected $hidden = [
@@ -44,5 +44,7 @@ class Audit_mark extends Model
     public function auditee(){
         return $this->hasOne(User::class,'user_id','_id');
     }
+
+  
 
 }

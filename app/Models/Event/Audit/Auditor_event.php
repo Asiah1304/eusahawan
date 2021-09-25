@@ -28,8 +28,8 @@ class Auditor_event extends Model
         return $this->belongsTo(Event::class, 'event_id', '_id');
     }
 
-    public function details(){
-        return $this->hasOne(User::class,'user_id','_id');
+    public function user(){
+        return $this->hasOne(User::class,'_id','user_id');
     }
 
 }

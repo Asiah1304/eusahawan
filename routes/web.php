@@ -114,13 +114,13 @@ Route::middleware(['auth','auth.lock'])->group(function () {
 
 
         });
-        Route::middleware('can:isNotUser')->group(function () {
-            Route::get('/penazirans', [PenaziranController::class, 'index'])->name('penaziran.index');
-            Route::get('/penazirans/{id}', [PenaziranController::class, 'penaziranProcess'])->name('penaziran.event.index');
-            Route::get('/penazirans/create-penaziran/{id}', [PenaziranController::class, 'create'])->name('penaziran.event.create');
-            // Route::post('/penazirans/create-penaziran', [PenaziranController::class, 'create'])->name('penaziran.event.create.post');
-            Route::get('/list-anugerah-event', [EventController::class, 'listEventAnugerah'])->name('event.list.anugerah');
-            Route::get('/list-anugerah-event/{id}', [PenaziranController::class, 'listPenaziranProcess'])->name('penaziran.event.list.anugerah');
+        Route::prefix('/penazirans')->middleware('can:isNotUser')->group(function () {
+            Route::get('/', [PenaziranController::class, 'index'])->name('penaziran.index');
+            Route::get('list-partipant/{event_id}', [PenaziranController::class, 'penaziranProcess'])->name('penaziran.event.index');
+            Route::get('/create-penaziran/{id}', [PenaziranController::class, 'create'])->name('penaziran.event.create');
+            Route::post('/penaziran-mark', [PenaziranController::class, 'createAttendessMark'])->name('event.penaziran.mark.post');
+            Route::get('/list-event', [PenaziranController::class, 'listEventAnugerah'])->name('event.list.anugerah');
+            Route::get('/list-attendees-event/{event_id}', [PenaziranController::class, 'listPenaziranProcess'])->name('event.penaziran.attendees.list');
         }); 
 
 

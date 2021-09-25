@@ -323,38 +323,7 @@ class EventController extends Controller
         return back();
     }
 
-    public function listEventAnugerah(){
-        if(Auth::user()->role->name == 'admin'){
-
-            $eventcollection = collect(Event::where('isAward',1)->whereHas('status', function($q){
-                return $q->where('status','approve');
-            })->get());
-
-            $events = $eventcollection->map(function($event) use ($eventcollection){
-                return [
-                    'id' => $event->_id,
-                    'name' => ucwords($event->name),
-                    'category' => ($event->category) ? $event->category->name : 'No Category',
-                    'type' => ($event->event_mode) ? ucwords($event->event_mode) : 'No Type',
-                    'location'  => $event->location, 
-                    'start_date' => $event->date_start,
-                    'end_date' => $event->date_end,             
-                ];
-            }); 
-    
-            return DataTables::of($events)
-            ->escapeColumns([])
-            ->addIndexColumn()
-            ->addColumn('action', '
-            <a  class="btn btn-labeled btn-info" type="button" data-toggle="tooltip" data-placement="top" title="Penazirans" href="/penazirans/{{$id}}">
-            <i class="fa fa-clipboard "></i>
-            </a>  
-            ')
-           ->make(true);
-        }
-
-        
-    }
+   
     /*********************Registering Event Approval **********************/
 
     public function ApprovalAttendees($action){
