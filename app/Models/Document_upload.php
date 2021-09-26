@@ -50,27 +50,30 @@ class Document_upload extends Model
          *  for private stuff
          * Certficate ::
          * events /{event_id} - certificate only
-         * 
+         * Penaziran ::
+         * penaziran/{{audit_mark_id}}
          */
         $name = $file->getClientOriginalName();
         $extension = $file->extension();
         $path =  join('/', array($type,$folder));
-        $filename= ($folder == 'nric') ? explode("/",$path)[1].'_'.$refer_id.'.'.$extension :  explode("/",$path)[1].'_'.Carbon::now()->format("m-d-Y H:i:s.u").'.'.$extension;
+        $filename= (in_array($folder,array('nric','penaziran'))) ? explode("/",$path)[1].'_'.$refer_id.'.'.$extension 
+                :  explode("/",$path)[1].'_'.Carbon::now()->format("m-d-Y H:i:s.u").'.'.$extension;
         
         $storage = Storage::disk('local')->putFileAs(
             $path,
             $file,
             $filename
         );
-        //only nric replace the old nric pdf
-        if(Document_upload::where('tableName',$tableName)->where('refer_id',$refer_id,)->first() && $path =='nric')
+        //replace 
+        if(Document_upload::where('tableName',$tableName)->where('refer_id',$refer_id,)->first() &&  in_array($folder,array('nric','penaziran')))
         {
             $results=Document_upload::where('tableName',$tableName)->where('refer_id',$refer_id)
                 ->update([
                     'name' => $name,
                     'path' => explode("/",$path)[0].'/'.$filename
                 ]);
-        }else{
+        }
+        else{
             $results= Document_upload::create([
                     'type' => $type,
                     'tableName'=> $tableName,

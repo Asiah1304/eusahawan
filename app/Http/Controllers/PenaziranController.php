@@ -13,6 +13,9 @@ use  App\Models\User;
 use  App\Models\Event\Event;
 use  App\Models\Event\Event_status;
 use  App\Models\Event\Event_attendees;
+use  App\Models\Document_upload as Upload;
+
+use App\Models\Event\Audit\Audit_mark;
 use  App\Models\User_roles as Roles;
 
 class PenaziranController extends Controller
@@ -34,10 +37,13 @@ class PenaziranController extends Controller
     }
 
     public function listPenaziranProcess($id){
-        
-        $attandeescollection = collect(Event_attendees::where('event_id',$id)
-        ->where('status','approve')->get());
 
+        $attandeescollection = collect(Event_attendees::where('event_id',$id)
+         ->where('status','approve')->
+         doesntHave('markStatus',function($q){
+            return $q->where('status','complete');
+        })
+        ->get());
         $attandees = $attandeescollection->map(function($attandee) use ($attandeescollection){
             return [
                 'id' => $attandee->_id,
@@ -55,11 +61,7 @@ class PenaziranController extends Controller
         ->escapeColumns([])
         ->addIndexColumn()
         ->addColumn('action', '
-        <a  class="btn btn-labeled btn-success" type="button" data-toggle="tooltip" data-placement="top" title="New" href="/penazirans/create-penaziran/{{$id}}">
-        <i class="fa fa-plus "></i>
-        </a>  
-
-        <a  class="btn btn-labeled btn-info" type="button" data-toggle="tooltip" data-placement="top" title="Draft" href="/penaziran/update-penaziran/{{$id}}">
+        <a  class="btn btn-labeled btn-info" type="button" data-toggle="tooltip" data-placement="top" title="Menazir" href="/penazirans/create-penaziran/{{$id}}">
         <i class="fa fa-clipboard "></i>
         </a> 
         ')
@@ -69,8 +71,81 @@ class PenaziranController extends Controller
     public function create(Request $request,$id){
 
         $attandee = Event_attendees::where('_id',$id)->first();
+        $event_id = $attandee->event_id;
+        $user_id = $attandee->user_id;
+        $audit = collect(Audit_mark::where(['event_id'=>$event_id,
+                                    'auditor_id' => Auth::id(),
+                                    'user_id'=> $user_id])->first());
+        
+        return view('report.penaziran.create-penaziran')->with('attandee',$attandee)
+                                                        ->with('audit', ($audit) ? $audit: collect());
 
-        return view('report.penaziran.create-penaziran')->with('attandee',$attandee);
+    }
 
+    public function listEventAnugerah(){
+
+            $eventcollection = collect(Event::where('isAward',1)->
+            whereHas('audit',function($q){
+                return $q->where('user_id',Auth::id());
+            })->
+            whereHas('status', function($q){
+                return $q->where('status','approve');
+            })->get());
+            
+
+            $events = $eventcollection->map(function($event) use ($eventcollection){
+                return [
+                    'id' => $event->_id,
+                    'name' => ucwords($event->name),
+                    'category' => ($event->category) ? $event->category->name : 'No Category',
+                    'type' => ($event->event_mode) ? ucwords($event->event_mode) : 'No Type',
+                    'location'  => $event->location, 
+                    'start_date' => $event->date_start,
+                    'end_date' => $event->date_end,             
+                ];
+            }); 
+    
+            return DataTables::of($events)
+            ->escapeColumns([])
+            ->addIndexColumn()
+            ->addColumn('action', '
+            <a  class="btn btn-labeled btn-info" type="button" data-toggle="tooltip" data-placement="top" title="Penazirans" href="/penazirans/list-partipant/{{$id}}">
+            <i class="fa fa-clipboard "></i>
+            </a>  
+            ')
+           ->make(true);
+        
+    }
+
+    public function createAttendessMark(Request $request){
+
+        if(!in_array($request->status,['complete','draft'])){
+            Notify::error("Unrecognize Action Method.", "Failed",["closeButton" => true]);
+            return back()->withErrors('Unrecognize Action Method.');
+        }
+        $audit_mark = $request->validate([
+            'event_id' => 'required',
+            'auditor_id' => 'required',
+            'audit_item_id' => 'required',
+            'user_id' => 'required',
+            'status' => 'required',
+            'mark' => 'required',
+        ]);
+        $audit_mark_id;
+        if($request->has('audit_id')) {
+            $audit_mark_id=$request->audit_id;
+            Audit_mark::find($request->audit_id)->update($audit_mark);
+            Notify::success("Update Penaziran Success.", "Penaziran",["closeButton" => true]);
+        }
+        else {
+            $audit_mark_id= Audit_mark::create($audit_mark)['_id'];
+            Notify::success("Create Penaziran Success.", "Penaziran",["closeButton" => true]);
+        }
+        //document upload refer Model
+        if($request->has('penaziran_doc')){
+            Upload::upload_file('audit_mark',$audit_mark_id,'private','penaziran',$request->penaziran_doc);
+        }
+        if($request->status =='draft') return back();
+        else return redirect('/penazirans/list-partipant/'.$request->event_id);
     }
 }

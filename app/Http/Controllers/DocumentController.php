@@ -73,6 +73,7 @@ class DocumentController extends Controller
                 Upload::upload_file('users',Auth::id(),'general','general',$file);
             }
         }
+        //for private type please refer Document_upload Model
         return back()->with('message','Upload Successfully!!');
     }
 

@@ -14,148 +14,158 @@
         <div class="py-4">
         
             <div class="container">
-                <form action="/penazirans/create-penaziran" method="POST" class="penaziran_event_validator"  id="penaziran_event_validator" enctype="multipart/form-data">
+                <form action="{{route('event.penaziran.mark.post')}}" method="POST" class="penaziran_event_validator"  id="penaziran_event_validator" enctype="multipart/form-data">
                     @csrf
-                <div class="row">
-                    <!-- Main Content -->
-                        <div class="col-12">
-                            
-                            <div class="border rounded bg-white col-md-auto">
-                                <div class="box-title border-bottom p-3">
-                                <h6 class="m-0">Participant Details</h6>
-                                </div>
-                                <div class="box-body p-3">                                        
-                                    <div class="row">
-                                        <!-- Input -->
-                                        <div class="col-md-6 mb-3 mb-sm-6">
-                                            <div class="form-group">
-                                                <label for="name" class="form-label font-weight-bold">
-                                                Name
-                                                <span class="text-danger">*</span>
-                                                </label>
-                                                <div class="form-group">
-                                                    <input class="form-control " id="name" name="name" value="{{$attandee->participant->details->fullName}}" readonly>
-                                                </div>
-                                            </div>
-                                        </div>
-                                        <!-- End Input -->
-                                        <!-- Input -->
-                                        <div class="col-md-6 mb-3 mb-sm-6">
-                                            <div class="form-group">
-                                                <label for="nric" class="form-label font-weight-bold">
-                                                Identity Number
-                                                <span class="text-danger">*</span>
-                                                </label>
-                                                <div class="form-group">
-                                                    <input class="form-control" id="nric" name="nric"   value="{{substr($attandee->participant->nric,0,6)}}-{{substr($attandee->participant->nric,6,2)}}-{{substr($attandee->participant->nric,8,4) }}" required readonly>
-                                                </div>
-                                            </div>
-                                        </div>
-                                        <!-- End Input -->
+                    <div class="row">
+                        <!-- Main Content -->
+                            <div class="col-12">
+                                
+                                <div class="border rounded bg-white col-md-auto">
+                                    <div class="box-title border-bottom p-3">
+                                    <h6 class="m-0">Participant Details</h6>
                                     </div>
-                                    <div class="row">
-                                        <!-- Input -->
-                                        <div class="col-md-6 mb-3 mb-sm-6">
-                                            <div class="form-group">
-                                                <label for="email" class="form-label font-weight-bold">
-                                                Email
-                                                <span class="text-danger">*</span>
-                                                </label>
+                                    <div class="box-body p-3">                                        
+                                        <div class="row">
+                                            <!-- Input -->
+                                            <div class="col-md-6 mb-3 mb-sm-6">
                                                 <div class="form-group">
-                                                    <input class="form-control " id="email" name="email" value="{{$attandee->participant->email}}" readonly>
-                                                </div>
-                                            </div>
-                                        </div>
-                                        <!-- End Input -->
-                                        <!-- Input -->
-                                        <div class="col-md-6 mb-3 mb-sm-6">
-                                            <div class="form-group">
-                                                <label for="phone" class="form-label font-weight-bold">
-                                                Phone Number
-                                                <span class="text-danger">*</span>
-                                                </label>
-                                                <div class="form-group">
-                                                    <input class="form-control" id="phone" name="phon"   value="{{$attandee->participant->details->phoneNumber}}" required readonly>
-                                                </div>
-                                            </div>
-                                        </div>
-                                        <!-- End Input -->
-                                    </div> 
-                                </div>
-                            </div>
-                            <div class="border rounded bg-white col-md-auto mb-3 mt-3">
-                                <div class="box-title border-bottom p-3">
-                                <h6 class="m-0">Penaziran Details</h6>
-                                </div>
-                                <div class="box-body p-3">
-                                    <div id="penaziran_form">
-                                     <div class="row">
-                                            <div class="col-sm-12">
-                                                <div class="form-group">
-                                                    <label class="form-label font-weight-bold">
-                                                    Penaziran List
+                                                    <label for="name" class="form-label font-weight-bold">
+                                                    Name
                                                     <span class="text-danger">*</span>
                                                     </label>
-                                                    <div class="row penaziran-controls">
-                                                        <div class="input-group col-sm-12">
-                                                        @if($attandee->event->audit_item)
-                                                            @foreach( $attandee->event->audit_item as $penaziran)
-                                                                <div class="col-sm-6 mt-2">
-                                                                    <input type="text" class="form-control penaziran" name="penazirans[]" value= "{{$penaziran->name}}" readonly>                     
-                                                                </div>
-                                                                <div class="col-sm-6 mt-2">
-                                                                    <input type="number" class="form-control penaziran" name="penazirans_mark[]" value= "" placeholder="100">                     
-                                                                </div>
-                                                            @endforeach
-                                                        @endif
-
+                                                    <div class="form-group">
+                                                        <input class="form-control " id="name" value="{{$attandee->participant->details->fullName}}" readonly>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <!-- End Input -->
+                                            <!-- Input -->
+                                            <div class="col-md-6 mb-3 mb-sm-6">
+                                                <div class="form-group">
+                                                    <label for="nric" class="form-label font-weight-bold">
+                                                    Identity Number
+                                                    <span class="text-danger">*</span>
+                                                    </label>
+                                                    <div class="form-group">
+                                                        <input class="form-control" id="nric"  value="{{substr($attandee->participant->nric,0,6)}}-{{substr($attandee->participant->nric,6,2)}}-{{substr($attandee->participant->nric,8,4) }}" required readonly>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <!-- End Input -->
+                                        </div>
+                                        <div class="row">
+                                            <!-- Input -->
+                                            <div class="col-md-6 mb-3 mb-sm-6">
+                                                <div class="form-group">
+                                                    <label for="email" class="form-label font-weight-bold">
+                                                    Email
+                                                    <span class="text-danger">*</span>
+                                                    </label>
+                                                    <div class="form-group">
+                                                        <input class="form-control " id="email"  value="{{$attandee->participant->email}}" readonly>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <!-- End Input -->
+                                            <!-- Input -->
+                                            <div class="col-md-6 mb-3 mb-sm-6">
+                                                <div class="form-group">
+                                                    <label for="phone" class="form-label font-weight-bold">
+                                                    Phone Number
+                                                    <span class="text-danger">*</span>
+                                                    </label>
+                                                    <div class="form-group">
+                                                        <input class="form-control" id="phone"   value="{{$attandee->participant->details->phoneNumber}}" required readonly>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <!-- End Input -->
+                                        </div> 
+                                    </div>
+                                </div>
+                                <div class="border rounded bg-white col-md-auto mb-3 mt-3">
+                                    <div class="box-title border-bottom p-3">
+                                    <h6 class="m-0">Marking Details</h6>
+                                    </div>
+                                    <div class="box-body p-3">
+                                        <div id="penaziran_form">
+                                        <div class="row">
+                                                <div class="col-sm-12">
+                                                    <div class="form-group">
+                                                        <label class="form-label font-weight-bold">
+                                                        Penaziran List
+                                                        <span class="text-danger">*</span>
+                                                        </label>
+                                                        <div class="row penaziran-controls">
+                                                            <div class="input-group col-sm-12">
+                                                            @if($attandee->event->audit_item)
+                                                                @foreach( $attandee->event->audit_item as $index => $penaziran )
+                                                                    <div class="col-sm-6 mt-2">
+                                                                        <input type='hidden' value="{{$penaziran->_id}}" name="audit_item_id[]">
+                                                                        
+                                                                        <input type="text" class="form-control penaziran" value="{{$penaziran->name}}" readonly>                     
+                                                                    </div>
+                                                                    <div class="col-sm-6 mt-2">
+                                                                        @if(!empty($audit->get('mark')))
+                                                                            <input type="number" class="form-control penaziran" name="mark[]" value="{{$audit->get('mark')[$index]}}" placeholder="100" required>                     
+                                                                        @else
+                                                                        <input type="number" class="form-control penaziran" name="mark[]" value="" placeholder="100" required>                     
+                                                                        @endif
+                                                                    </div>
+                                                                @endforeach
+                                                            @endif
                                                         </div>
-                                                        
+                                                            
+                                                        </div>
                                                     </div>
                                                 </div>
                                             </div>
                                         </div>
                                     </div>
                                 </div>
-                            </div>
-
-                            <div class="border rounded bg-white col-md-auto mb-3 mt-3">
-                                <div class="box-title border-bottom p-3">
-                                <h6 class="m-0">Penaziran Attachment</h6>
-                                </div>
-                                <div class="box-body p-3">
-                                    <div class="row form-group">
-                                        <div class="col-12 col-md-12">
-                                            <div class="control-group" id="fields">
-                                                <label class="control-label" for="field1"> File  </label>
-                                                <div class="controls">
-                                                    <div class="entry input-group upload-input-group">
-                                                        <input type='hidden' name="type" value='general'>
-                                                        <input class="form-control" name="fields[]" type="file" accept="application/pdf">
-                                                        <button class="btn btn-upload btn-success btn-add" type="button">
-                                                            <i class="fa fa-plus"></i>
-                                                        </button>
+                                    <input type="hidden" name="auditor_id" value="{{Auth::id()}}">
+                                <div class="border rounded bg-white col-md-auto mb-3 mt-3">
+                                    <div class="box-title border-bottom p-3">
+                                    <h6 class="m-0">Penaziran Attachment</h6>
+                                    </div>
+                                    <div class="box-body p-3">
+                                        <div class="row form-group">
+                                            <div class="col-12 col-md-12">
+                                                <div class="control-group" id="fields">
+                                                    <label class="control-label" for="field1"> File  
+                                                        <span class="text-danger">*</span>
+                                                    </label>
+                                                    <div class="controls">
+                                                        <div class="entry input-group upload-input-group">
+                                                            <input type='hidden' id='status' name="status" value='complete'>
+                                                            <input type='hidden' name="type" value='private'>
+                                                            <input type='hidden' name="event_id" value='{{$attandee->event_id}}'>
+                                                            <input type="hidden" name="user_id" value="{{$attandee->user_id}}">
+                                                            @if(count($audit)>0 )
+                                                                <input type="hidden" name="audit_id" value="{{$audit->get('_id')}}">
+                                                            @endif
+                                                            <input class="form-control" id="attachment" name="penaziran_doc" type="file" accept="application/pdf" required>
+                                                        </div>
                                                     </div>
                                                 </div>
                                             </div>
                                         </div>
                                     </div>
                                 </div>
-                            </div>
-                            <div class="mb-3 mt-3 ml-3">
-                                <button class="font-weight-bold btn btn-success rounded p-3 pull-right" form="penaziran_event_validator" type="submit" value="Submit">
-                                    &nbsp;&nbsp;&nbsp;&nbsp;  Submit &nbsp;&nbsp;&nbsp;&nbsp;
-                                </button>
-                                <button class="font-weight-bold btn btn-info rounded p-3 pull-right mr-3" id='save' form="penaziran_event_validator"  type="submit" value="Submit">
-                                    &nbsp;&nbsp;&nbsp;
-                                    <i class="fa fa-save"></i>
-                                    &nbsp;  
-                                    Save &nbsp;&nbsp;&nbsp;&nbsp;
-                                </button>
-                            </div>
+                                <div class="mb-3 mt-3 ml-3">
+                                    <button class="font-weight-bold btn btn-success rounded p-3 pull-right" form="penaziran_event_validator" type="submit" value="Submit">
+                                        &nbsp;&nbsp;&nbsp;&nbsp;  Submit &nbsp;&nbsp;&nbsp;&nbsp;
+                                    </button>
+                                    <button class="font-weight-bold btn btn-info rounded p-3 pull-right mr-3" id='save' form="penaziran_event_validator"  type="submit" value="Submit">
+                                        &nbsp;&nbsp;&nbsp;
+                                        <i class="fa fa-save"></i>
+                                        &nbsp;  
+                                        Save &nbsp;&nbsp;&nbsp;&nbsp;
+                                    </button>
+                                </div>
 
-                        </div>               
-                </div>
+                            </div>               
+                    </div>
                 </form>
             </div>
         </div>
@@ -181,13 +191,9 @@
     $('#save').on("click",function() {
         //change event status to draft
         $('#status').val("draft");
-        //remove all required
-        $('input').prop('required', false);
-        $('select').prop('required', false);
-        //only name event is required
-        $('#name').prop('required', true);
+        $('#attachment').prop('required', false);
+    
     }); 
-
     $(document).on('click', '.btn-add', function (e) {
         e.preventDefault();
         var controlForm = $('.controls:first'),
