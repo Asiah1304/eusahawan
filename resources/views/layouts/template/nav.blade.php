@@ -38,13 +38,28 @@ if(!function_exists('renderDropdown')){
         </li>
 
         <li class="c-sidebar-nav-title">Events</li>
+        @can('isNotAdmin')
+
             <li class="c-sidebar-nav-item">
                 <a class="c-sidebar-nav-link" href="/events">
                     <i class=" c-sidebar-nav-icon fa fa-joomla"></i>
                     Events
             </a>
             </li>
+        @endcan
         @can('isAdmin')
+            <li class="c-sidebar-nav-item c-sidebar-nav-dropdown"><a class="c-sidebar-nav-link c-sidebar-nav-dropdown-toggle" >
+            <i class=" c-sidebar-nav-icon fa fa-joomla"></i>
+                 Events</a>
+                <ul class="c-sidebar-nav-dropdown-items">
+                    <li class="c-sidebar-nav-item"><a class="c-sidebar-nav-link" href="/events">
+                        <span class="c-sidebar-nav-icon"></span> All Events</a>
+                    </li>
+                    <li class="c-sidebar-nav-item"><a class="c-sidebar-nav-link" href="/events/ongoing-events">
+                        <span class="c-sidebar-nav-icon"></span> Ongoing Events</a>
+                    </li>
+                </ul>
+            </li>
             <li class="c-sidebar-nav-item"><a class="c-sidebar-nav-link" href="/events/registrations">
                 <i class=" c-sidebar-nav-icon fa fa-registered"></i>
                 </svg> Registrations</a>
@@ -177,8 +192,7 @@ if(!function_exists('renderDropdown')){
                     </li>
                     <li class="c-sidebar-nav-item"><a class="c-sidebar-nav-link" href="/admin-tools/finance-settings">
                         <span class="c-sidebar-nav-icon"></span> Accounting</a>
-                    </li>
-                  
+                    </li>                  
                 </ul>
             </li>
             @endcan

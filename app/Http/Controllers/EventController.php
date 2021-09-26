@@ -16,6 +16,9 @@ use  App\Models\Event\Event;
 use  App\Models\Event\Event_status;
 use  App\Models\Event\Event_attendees;
 use  App\Models\User_roles as Roles;
+use Carbon\Carbon;
+use PDF;
+// use QRCode;
 
 class EventController extends Controller
 {
@@ -59,7 +62,7 @@ class EventController extends Controller
         ->with('programs',System_settings::where('tableName','Program Category')->get())
         ->with('participants',Roles::whereNotIn('name',['admin'])->get())
         ->with('penazirs',User::whereHas('role', function ($q){
-            $q->whereIn('name',['teacher','instructor','secretariat']);
+            $q->whereIn('name',['teacher','instructor','secretariat','admin']);
         })->get())
         ->with('expenses',System_settings::where('tableName','Budget Expenses Type')->get())
         ->with('reasons',System_settings::where('tableName','Payment Reason')->get());
@@ -212,7 +215,7 @@ class EventController extends Controller
     }
 
 
-    public function EventAction($action,$event_id){
+    public function eventAction($action,$event_id){
         if(!in_array($action,['approve','reject','finish','cancel'])){
             Notify::error("Unrecognize Action Method.", "Failed",["closeButton" => true]);
             return back()->withErrors('Unrecognize Action Method.');
@@ -357,7 +360,7 @@ class EventController extends Controller
     }
     /*********************Registering Event Approval **********************/
 
-    public function ApprovalAttendees($action){
+    public function approvalAttendees($action){
         if(!in_array($action,['pending','approve','reject'])){
             Notify::error("Unrecognize Action Method.", "Failed",["closeButton" => true]);
             return back()->withErrors('Unrecognize Action Method.');
@@ -384,10 +387,10 @@ class EventController extends Controller
         ->addIndexColumn()
         ->addColumn('action', '
         @if($status == "pending")
-        <a  class="btn btn-labeled btn-success" type="button" data-toggle="tooltip" data-placement="top" title="Approve" href="/events/registerAction/approve/{{$id}}">
+        <a  class="btn btn-labeled btn-success" type="button" data-toggle="tooltip" data-placement="top" title="Approve" href="/events/register-action/approve/{{$id}}">
             <i class="fa fa-check"></i>
         </a>  
-        <a  class="btn btn-labeled btn-warning" type="button"  data-placement="top" title="Reject" href="/events/registerAction/reject/{{$id}}">
+        <a  class="btn btn-labeled btn-warning" type="button"  data-placement="top" title="Reject" href="/events/register-action/reject/{{$id}}">
             <i class="fa fa-close"></i>
         </a>
         @endif
@@ -396,7 +399,7 @@ class EventController extends Controller
     }
 
 
-    public function RegisterAction($action,$attendees_id){
+    public function registerAction($action,$attendees_id){
         if(!in_array($action,['approve','reject'])){
             Notify::error("Unrecognize Action Method.", "Failed",["closeButton" => true]);
             return back()->withErrors('Unrecognize Action Method.');
@@ -405,6 +408,101 @@ class EventController extends Controller
         Event_attendees::find($attendees_id)->update(['status'=> $action]);
         Notify::success("Attendees Successfully Updated!", ucwords($action),["closeButton" => true]);
         return back();
+    }
+
+
+    public function ongoingEvent(){
+        return view('event.ongoing-events');
+    }
+
+    public function listOngoingEvent(){
+        $todayDate = Carbon::now();
+        $statuscollection = collect(Event_status::where('status','approve')
+        ->whereHas('event', function($q) use ($todayDate){
+            return $q->where('date_start', '<=', $todayDate->format("d/m/Y"))
+            ->where('date_end', '>=', $todayDate->format("d/m/Y"))->get();
+        })->get());
+
+        $events = $statuscollection->map(function($status) use ($statuscollection){
+
+            return [
+                'id' => $status->event_id,
+                'name' => ucwords($status->event->name),
+                'create_by' => ucwords($status->pendingBy->details->fullName),
+                'approve_by' => ucwords($status->approveBy->details->fullName),
+                'start_date' => $status->event->date_start,
+                'end_date' => $status->event->date_end,                
+                'category' => ($status->event->category) ? $status->event->category->name : 'No Category',
+                'type' => ($status->event->event_mode) ? ucwords($status->event->event_mode) : 'No Type',
+                'location'  => $status->event->location,              
+            ];
+            
+        }); 
+
+        return DataTables::of($events)
+        ->escapeColumns([])
+        ->addIndexColumn()
+        ->addColumn('action', '
+        <a  class="btn btn-labeled btn-info" type="button" data-toggle="tooltip" data-placement="top" title="List Attendance"  href="/events/attendance-links/{{$id}}">
+            <i class="fa fa-qrcode"></i>
+        </a>    
+        ')
+       ->make(true);
+    }
+
+    public function attendanceLink($event_id){
+
+        $event = Event::where('_id',$event_id)->firstOrFail();
+        return view('event.attendance.index')->with('event',$event);
+    }
+
+    public function listAttendanceLink($event_id){
+        $todayDate = Carbon::now();
+        $statuscollection = collect(Event_status::where('status','approve')
+        ->whereHas('event', function($q) use ($todayDate){
+            return $q->where('date_start', '<=', $todayDate->format("d/m/Y"))
+            ->where('date_end', '>=', $todayDate->format("d/m/Y"))->get();
+        })->get());
+
+        $events = $statuscollection->map(function($status) use ($statuscollection){
+
+            return [
+                'id' => $status->event_id,
+                'name' => ucwords($status->event->name),
+                'create_by' => ucwords($status->pendingBy->details->fullName),
+                'approve_by' => ucwords($status->approveBy->details->fullName),
+                'start_date' => $status->event->date_start,
+                'end_date' => $status->event->date_end,                
+                'category' => ($status->event->category) ? $status->event->category->name : 'No Category',
+                'type' => ($status->event->event_mode) ? ucwords($status->event->event_mode) : 'No Type',
+                'location'  => $status->event->location,              
+            ];
+            
+        }); 
+
+        return DataTables::of($events)
+        ->escapeColumns([])
+        ->addIndexColumn()
+        ->addColumn('action', '
+        <a  class="btn btn-labeled btn-info" type="button" data-toggle="tooltip" data-placement="top" title="View Attendance"  href="/events/view-attandence/">
+            <i class="fa fa-list-ol"></i>
+        </a>    
+        ')
+       ->make(true);
+    }
+
+    public function createAttendance($event_id){
+
+        $event = Event::where('_id',$event_id)->firstOrFail();
+        return view('event.attendance.create')
+        ->with('event',$event);
+    }
+
+    public function printQRCodeAttendance($event_id){
+        $event = Event::where('_id',$event_id)->firstOrFail();
+        // $qrcode = base64_encode(QrCode::format('svg')->size(200)->errorCorrection('H')->generate('string'));
+        $invoice = PDF::loadView('event.attendance.print-qrcode-attendance',compact('event'));
+        return $invoice->stream();
     }
 
 }
