@@ -439,7 +439,7 @@ class AdminController extends Controller
     }
     public function listFinanceSettings($tableName){
 
-        $data = System_settings::where('tableName',$tableName)->get();
+        $data = System_settings::where('tableName',$tableName)->orderBy('created_at','DESC')->get();
         $datacollection = collect($data);
         $data = $datacollection->map(function($datum) use ($datacollection,$tableName){
             
