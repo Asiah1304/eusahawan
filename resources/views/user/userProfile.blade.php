@@ -19,7 +19,11 @@
                         <aside class="col-md-2">
                            <div class="mb-3 border rounded bg-white profile-box text-center w-10">
                               <div class="p-3 d-flex align-items-center">
+                                 @if($user->get('profileImg'))
                                  <img src="{{asset('storage/'. $user->get('profileImg'))}}" id='profileimg' class="img-fluid rounded-circle" width="500" height="500">
+                                 @else
+                                 <img src="{{asset('assets/img/avatars/profile.png')}}" id='profileimg' class="img-fluid rounded-circle" width="500" height="500">
+                                 @endif
                               </div>
                            </div>
                            <div class="form-group">

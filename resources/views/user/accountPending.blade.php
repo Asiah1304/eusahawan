@@ -9,7 +9,12 @@
                 <br><br><br>
                 <h2 class="text-center"> Alert!</h2>
                 <br>
+                @if(Auth::user()->registerComplete)
                 <h2 class="text-center"> Your account still pending from admin approval.</h2>
+                @else
+                <h2 class="text-center"> Your account need to be completed for futher action.</h2>
+                @endif
+
                 <br>
                 <p class="text-center">
                     You can update your profile.
