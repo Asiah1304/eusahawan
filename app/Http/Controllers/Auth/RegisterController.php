@@ -8,6 +8,7 @@ use Hash;
 use Illuminate\Support\Facades\Auth;
 use App\Models\User;
 use App\Models\User_roles as Roles;
+use Helmesvs\Notify\Facades\Notify;
 
 
 class RegisterController extends Controller
@@ -26,7 +27,9 @@ class RegisterController extends Controller
            
         $data = $request->all();
         $check = $this->create($data);
-        return redirect("account-pending");
+
+        if($check) return redirect("account-pending");
+        else return redirect("sign-up");
     }
 
     public function registration()
@@ -53,10 +56,13 @@ class RegisterController extends Controller
                 'lockout_time' => 0,
                 'password' => Hash::make($data['password'])
             ]);
-            
-            return Auth::login($user);
+            Auth::login($user);
+            Notify::success("Successfully create user!", "Success",["closeButton" => true]);
+
+            return true;
         }else{
-            return redirect("sign-up")->withSuccess('User already Exist!');
+            Notify::error("User already exist!", "Error",["closeButton" => true]);
+            return false;
         }
      
     } 
