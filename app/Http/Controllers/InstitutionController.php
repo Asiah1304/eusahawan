@@ -28,6 +28,12 @@ class InstitutionController extends Controller
     public function myInstitution(){
         $user = Auth::user()->_id;
 
+        $institution = Institution::where('_id',Auth::user()->institution_id)->first();
+
+        if($institution){
+            return view('eusahawan.institution.my-institution')->with('institution',$institution);
+        }
+
         $institution = Institution::whereHas('status', function ($q) use ($user){
             $q->where('created_by',$user);
         })->first();
@@ -36,11 +42,7 @@ class InstitutionController extends Controller
             return view('eusahawan.institution.my-institution')->with('institution',$institution);
         }
 
-        $institution = Institution::where('_id',Auth::user()->institution_id)->first();
-
-        if($institution){
-            return view('eusahawan.institution.my-institution')->with('institution',$institution);
-        }
+        
 
         return view('eusahawan.institution.my-institution')->with('institution',[]);
 
