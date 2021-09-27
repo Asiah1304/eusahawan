@@ -83,9 +83,8 @@ if(!function_exists('renderDropdown')){
         <li class="c-sidebar-nav-title">My E-Usahawan</li>
        
             <li class="c-sidebar-nav-item c-sidebar-nav-dropdown"><a class="c-sidebar-nav-link c-sidebar-nav-dropdown-toggle" >
-            <svg class="c-sidebar-nav-icon">
-            <use xlink:href="vendors/@coreui/icons/svg/free.svg#cil-cursor"></use>
-            </svg> Institution</a>
+                <i class=" c-sidebar-nav-icon fa fa-institution"></i>
+                Institution</a>
                 <ul class="c-sidebar-nav-dropdown-items">
                 @can('isTutor')
                     <!-- Teacher/Instructor/Secratariat -->
@@ -108,9 +107,8 @@ if(!function_exists('renderDropdown')){
             @can('isAdmin')
             <!-- Admin -->
             <li class="c-sidebar-nav-item c-sidebar-nav-dropdown"><a class="c-sidebar-nav-link c-sidebar-nav-dropdown-toggle" href="#">
-            <svg class="c-sidebar-nav-icon">
-            <use xlink:href="vendors/@coreui/icons/svg/free.svg#cil-cursor"></use>
-            </svg> User</a>
+                <i class=" c-sidebar-nav-icon fa fa-users"></i>
+                    User</a>
                 <ul class="c-sidebar-nav-dropdown-items">
                     <li class="c-sidebar-nav-item"><a class="c-sidebar-nav-link" href="/mye-usahawan/pending-user">
                         <span class="c-sidebar-nav-icon"><i></i></span> Pending User</a>
@@ -180,9 +178,8 @@ if(!function_exists('renderDropdown')){
             @can('isAdmin')
             <!-- Admin -->
             <li class="c-sidebar-nav-item c-sidebar-nav-dropdown"><a class="c-sidebar-nav-link c-sidebar-nav-dropdown-toggle" href="#">
-            <svg class="c-sidebar-nav-icon">
-            <use xlink:href="vendors/@coreui/icons/svg/free.svg#cil-cursor"></use>
-            </svg> Administrative Tools</a>
+                <i class=" c-sidebar-nav-icon fa fa-gamepad"></i> 
+                Administrative Tools</a>
                 <ul class="c-sidebar-nav-dropdown-items">
                     <li class="c-sidebar-nav-item"><a class="c-sidebar-nav-link" href="/admin-tools/list-admin">
                         <span class="c-sidebar-nav-icon"></span> Admin Users</a>

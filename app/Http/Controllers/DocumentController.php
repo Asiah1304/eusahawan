@@ -80,11 +80,11 @@ class DocumentController extends Controller
     public function listDocument($type,$tableName,$refer_id){
 
 
-        $documents = ($type == 'general') ? Upload::where('type',$type)->get() : 
+        $documents = ($type == 'general') ? Upload::where('type',$type)->orderBy('created_at','DESC')->get() : 
                                             Upload::where(['type'      => $type,
                                                             'tableName'=> $tableName,
                                                             'refer_id' => $refer_id
-                                                        ])->get();
+                                                        ])->orderBy('created_at','DESC')->get();
 
 
         return DataTables::of($documents)
