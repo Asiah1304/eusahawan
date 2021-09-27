@@ -83,6 +83,7 @@ z-index: 999999">
                                 <div class="form-group">
                                     <div class="row">
                                         <div class="col-lg-12">
+                                            <input type="hidden" value="{{url()->previous()}}" name='previous'>
                                             <input type="submit" value="Log In" class="btn btn-primary btn-block login_button">
                                         </div>
                                     </div>

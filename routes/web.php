@@ -13,6 +13,8 @@ use App\Http\Controllers\InstitutionController;
 use App\Http\Controllers\DocumentController;
 use App\Http\Controllers\CompanyController;
 use App\Http\Controllers\EventController;
+use App\Http\Controllers\EventAttendanceController;
+
 use App\Http\Controllers\PenaziranController;
 
 use App\Http\Middleware\AuthLock;
@@ -51,6 +53,11 @@ Route::get('reset-password/{token}', [ForgotPasswordController::class, 'showRese
 Route::post('reset-password', [ForgotPasswordController::class, 'submitResetPasswordForm'])->name('reset.password.post');
 
 
+Route::get('/events/attendance/{event_id}/{token}', [EventAttendanceController::class, 'attendance'])->name('events.attendance');
+Route::post('/events/attendance/check-in', [EventAttendanceController::class, 'checkInWithoutLogin'])->name('events.attendance.post');
+
+
+
 Route::middleware(['auth','auth.lock'])->group(function () {
 
     Route::get('/user-profile', [UserController::class, 'profile'])->name('profile'); 
@@ -79,11 +86,17 @@ Route::middleware(['auth','auth.lock'])->group(function () {
 
             Route::prefix('/events')->group(function () {   
                 Route::get('/ongoing-events', [EventController::class, 'ongoingEvent'])->name('events.ongoing'); 
+                /***************QR LINK */
                 Route::get('/attendance-links/{event_id}', [EventController::class, 'attendanceLink'])->name('events.attendance.link'); 
                 Route::get('/create-attendance/{event_id}',[EventController::class, 'createAttendance'])->name('events.ongoing.attendance.create');
                 Route::get('/print-qrcode-attendance/{event_id}',[EventController::class, 'printQRCodeAttendance'])->name('events.print.qrcode.attendance');
-                Route::get('/update-events/{id}', [EventController::class, 'updateEvent'])->name('update.events'); 
                 Route::get('/list-attendance-links/{event_id}', [EventController::class, 'listAttendanceLink'])->name('events.list.attendance.link'); 
+                Route::get('/view-attendance-link/{qr_id}',[EventController::class, 'viewAttendanceLink'])->name('events.attendance.link.view');
+                Route::get('/view-attendance-participants/{event_id}/{date}',[EventController::class, 'viewAttendanceParticipants'])->name('events.attendance.participants.view');
+                Route::get('/list-attendance-participants/{event_id}/{date}',[EventController::class, 'listAttendanceParticipants'])->name('events.attendance.participants.list');
+
+                /******************** */
+                Route::get('/update-events/{id}', [EventController::class, 'updateEvent'])->name('update.events'); 
                 Route::get('/list-ongoing-events', [EventController::class, 'listOngoingEvent'])->name('events.list.ongoing'); 
                 Route::get('/list-draft-events', [EventController::class, 'draftEvent'])->name('event.list.draft'); 
                 Route::get('/list-pending-events', [EventController::class, 'pendingEvent'])->name('event.list.pending'); 
