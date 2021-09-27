@@ -29,6 +29,16 @@ class User extends Authenticatable
     use LockableTrait;
     protected $connection = 'mongodb';
 
+    /**
+         * Status   isActive    registerComplete    hasApproved
+         * init         1                0                   0           -- pending at user side, not show at admin
+         * pending      1               1               0           -- pending at admin
+         * approve      1               1               1           -- approved by admin
+         * reject       1               0               1           -- pending at user to complete the user profile
+         * cancel       -- delete user from db
+         * 
+         */
+
    
     /**
      * The attributes that are mass assignable.
@@ -159,7 +169,7 @@ class User extends Authenticatable
         if($profile_img) DocumentController::upload_profileImg($request->file('profileImg'),$id);
 
         if(User::where(['_id' => $id, 'isApproved'=>1,'registerComplete'=>0])->first()){
-            User::where(['_id' => $id, 'isApproved'=>1,'registerComplete'=>0])->update(['isApproved' => 0]);
+            User::where(['_id' => $id, 'isApproved'=>1,'registerComplete'=>0])->update(['isApproved' => 0,'registerComplete'=>1]);
         }else   User::where('_id',$id)->update(['registerComplete'=>1]);
       
         return true;

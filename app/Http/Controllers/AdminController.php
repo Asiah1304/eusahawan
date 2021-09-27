@@ -55,7 +55,7 @@ class AdminController extends Controller
             Notify::success("Successfully cancel user.", "Success",["closeButton" => true]);
         }
 
-        return view('eusahawan.user.pending');
+        return redirect('/mye-usahawan/pending-user');
     }
 
     public function listPendingUser(){
@@ -103,7 +103,7 @@ class AdminController extends Controller
         if(in_array($role, array('student','entrepreneur')))
             return view('eusahawan.user.'.$role.'-active')->with('mentors',User::whereHas('role', function ($q){
                 $q->whereIn('name',['teacher','instructor','secretariat']);
-            })->get());
+            })->where('registerComplete',1)->where('isApproved',1)->where('isActive',1)->get());
 
         return view('eusahawan.user.'.$role.'-active');
     }
@@ -150,7 +150,7 @@ class AdminController extends Controller
         <a  class="btn btn-labeled btn-primary" type="button" data-toggle="tooltip" data-placement="top" title="View" href="/mye-usahawan/user/{{$id}}">
             <i class="fa fa-eye"></i>
         </a>
-        @can("isUser")
+        @can("isAdmin")
         <a  class="btn btn-labeled btn-success text-white" type="button"  data-placement="top" data-title="Assign" data-toggle="modal" data-target="#assign-mentor" data-value="{{$fullName}}" data-href="/mye-usahawan/assign-supervision/{{$id}}">
             <i class="fa fa-user"></i>
         </a>  

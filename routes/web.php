@@ -10,7 +10,6 @@ use App\Http\Controllers\LockController;
 use App\Http\Controllers\UserController;
 use App\Http\Controllers\AdminController;
 use App\Http\Controllers\InstitutionController;
-use App\Http\Controllers\FilterController;
 use App\Http\Controllers\DocumentController;
 use App\Http\Controllers\CompanyController;
 use App\Http\Controllers\EventController;
@@ -55,7 +54,7 @@ Route::post('reset-password', [ForgotPasswordController::class, 'submitResetPass
 Route::middleware(['auth','auth.lock'])->group(function () {
 
     Route::get('/user-profile', [UserController::class, 'profile'])->name('profile'); 
-    Route::get('/account-pending', function () { return view('user.accountPending');})->name('account-pending');
+    Route::get('/account-pending', function () { return view('user.account-pending');})->name('account-pending');
     Route::get('/download/{folder}/{path}', [DocumentController::class, 'downloadFile'])->name('file.download.get');
     Route::get('/deleteFileUpload/{id}',[DocumentController::class, 'deleteDocumentById'])->name('file.download.delete');
 
@@ -199,9 +198,6 @@ Route::middleware(['auth','auth.lock'])->group(function () {
        
 
 });
-
-Route::get('/filter-user', [FilterController::class, 'filterUser'])->middleware('auth')->name('filter-user');
-
 
 
 

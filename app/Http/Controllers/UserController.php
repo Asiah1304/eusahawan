@@ -52,7 +52,7 @@ class UserController extends Controller
             //check if users did upload nric before
             $nric_pdf = Upload::retrieve_file('users',$user->_id)->first();
 
-            return view('user.userProfile')->with('user',$usercollection)
+            return view('user.user-profile')->with('user',$usercollection)
                                             ->with('states',State::get())
                                             ->with('nric_file',collect($nric_pdf))
                                             ->with('institutions', $instcollection)
@@ -75,8 +75,23 @@ class UserController extends Controller
         'postcode' => 'required',
     ]);
 
+    $user = User::where('_id',$id)->firstOrFail();
+    if(!$user->registerComplete){
+        $results = User::updateUser($request,$id);
+        Notify::success("Successfully submit your profile. Please wait for admin approval.", "Success",["closeButton" => true]);
+        return redirect('account-pending');
+    }
+
+    if(($user->registerComplete == 1) AND ($user->isApproved == 1)){
+        Notify::success("Successfully update user profile.", "Success",["closeButton" => true]);
+        $results = User::updateUser($request,$id);
+        return redirect()->back();    
+    }
+
     $results = User::updateUser($request,$id);
-    return redirect()->back(); 
+    Notify::success("Successfully submit your updated profile. Please wait for admin approval.", "Success",["closeButton" => true]);
+    return redirect('account-pending');
+    
     }
 
 
