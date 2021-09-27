@@ -22,7 +22,6 @@
                                  <img src="{{asset('storage/'. $user->get('profileImg'))}}" id='profileimg' class="img-fluid rounded-circle" width="500" height="500">
                                  @else
                                  <img src="{{ url('/assets/img/avatars/profile.png') }}" class="img-fluid rounded-circle" width="500" height="500">
-
                                  @endif
                               </div>
                               

@@ -140,7 +140,13 @@ Route::middleware(['auth','auth.lock'])->group(function () {
                 Route::get('/entrepreneurs', [AdminController::class, 'activeUsers'])->name('eusahawan.active.entrepreneur');
                 Route::get('/instructors', [AdminController::class, 'activeUsers'])->name('eusahawan.active.instructor'); 
                 Route::get('/secretariats', [AdminController::class, 'activeUsers'])->name('eusahawan.active.secretariat'); 
-                Route::get('/teachers', [AdminController::class, 'activeUsers'])->name('eusahawan.active.teacher'); 
+                Route::get('/teachers', [AdminController::class, 'activeUsers'])->name('eusahawan.active.teacher');
+                
+                Route::get('/student/{id}', [UserController::class, 'userDetail'])->name('eusahawan.active.student.detail');
+                Route::get('/entrepreneur/{id}', [UserController::class, 'userDetail'])->name('eusahawan.active.entrepreneur.detail');
+                Route::get('/instructor/{id}', [UserController::class, 'userDetail'])->name('eusahawan.active.instructor.detail'); 
+                Route::get('/secretariat/{id}', [UserController::class, 'userDetail'])->name('eusahawan.active.secretariat.detail'); 
+                Route::get('/teacher/{id}', [UserController::class, 'userDetail'])->name('eusahawan.active.teacher.detail'); 
 
                 Route::post('/assign-supervision/{id}', [AdminController::class, 'assignSupervision'])->name('eusahawan.assign.supervision'); 
 
@@ -159,7 +165,7 @@ Route::middleware(['auth','auth.lock'])->group(function () {
                 Route::get('/register-institution', [InstitutionController::class, 'registerInstitution'])->name('myeusahawan.institution.register-institution');
                 Route::post('/register-institution', [InstitutionController::class, 'createInstitution'])->name('myeusahawan.institution.post.register-institution');
                 Route::get('/my-institution', [InstitutionController::class, 'myInstitution'])->name('myeusahawan.institution.my-institution');
-                Route::get('/view-institution/{id}', [InstitutionController::class, 'viewInstitution'])->name('myeusahawan.institution.view-institution');
+                Route::get('/institution/{id}', [InstitutionController::class, 'viewInstitution'])->name('myeusahawan.institution.view-institution');
                 Route::get('/update-institution/{id}', [InstitutionController::class, 'updateInstitution'])->name('myeusahawan.institution.update-institution');
                 Route::post('/update-institution/{id}', [InstitutionController::class, 'updateInstitution'])->name('myeusahawan.institution.update-post-institution');
                 Route::get('/list-student-teacher/{id}', [InstitutionController::class, 'listStudentTeacher'])->name('myeusahawan.institution.students.list'); 
@@ -168,7 +174,7 @@ Route::middleware(['auth','auth.lock'])->group(function () {
             }); 
 
             Route::middleware('can:isNotUser')->group(function () {
-                Route::get('/view-institution/{id}', [InstitutionController::class, 'viewInstitution'])->name('myeusahawan.institution.view-institution');
+                Route::get('/institution/{id}', [InstitutionController::class, 'viewInstitution'])->name('myeusahawan.institution.view-institution');
     
             }); 
 

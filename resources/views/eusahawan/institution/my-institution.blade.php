@@ -33,7 +33,7 @@
                                 <p class="text-center">
                                     Your registered institution has been <span class="badge bg-success text-white">approved</span> by administrator. 
                                     You can view your institution 
-                                    <a  class="btn btn-labeled btn-primary " type="button" href="/mye-usahawan/view-institution/{{$institution->_id}}">here</a> 
+                                    <a  class="btn btn-labeled btn-primary " type="button" href="/mye-usahawan/institution/{{$institution->_id}}">here</a> 
                                     .
                                 </p>
                                 <p class="text-center">
@@ -77,7 +77,7 @@
                                 your institution for further action.
                                 @else
                                 is currently in                             
-                                <a  class="btn btn-labeled btn-warning " type="button" data-toggle="tooltip" data-placement="top" title="Review" href="/mye-usahawan/view-institution/{{$institution->_id}}">Review</a> 
+                                <a  class="btn btn-labeled btn-warning " type="button" data-toggle="tooltip" data-placement="top" title="Review" href="/mye-usahawan/institution/{{$institution->_id}}">Review</a> 
                                 by administrator.
                                 @endif
                             </p> 
@@ -97,11 +97,13 @@
                     </div>
                     <div class="box-body p-3">
                         <p class="text-center">
-                            You dont have any institution registered yet. Please update your institution in your account setting.
+                            You dont have any institution registered yet. Please update your institution in your 
+                            <a  class="btn btn-labeled btn-primary " type="button" data-toggle="tooltip" data-placement="top" title="Account Setting" href="/account-setting"> Account Setting</a> 
+                             .
                         </p>
                         <p class="text-center">
                             If your institution is not listed,  
-                            <a  class="btn btn-labeled btn-primary " type="button" data-toggle="tooltip" data-placement="top" title="Approve" href="/mye-usahawan/register-institution">Register</a> 
+                            <a  class="btn btn-labeled btn-primary " type="button" data-toggle="tooltip" data-placement="top" title="Register" href="/mye-usahawan/register-institution">Register</a> 
                             here.
                         </p> 
                     </div>
@@ -144,11 +146,12 @@
                   }
                });
       }
+      
 
       var table = $('#table2').DataTable({
                 processing: true,
                 serverSide: true,
-                ajax: "{{ route('myeusahawan.institution.students.list',[$institution->_id]) }}",
+                ajax: "{{ route('myeusahawan.institution.students.list',[($institution) ? $institution->_id : 0]) }}",
                 columns: [
                     {data: 'DT_RowIndex', name: 'DT_RowIndex', title: "#", searchable: false, orderable: false},
                     {data: 'name', name: 'fullName', title: "FullName"},

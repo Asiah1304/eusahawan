@@ -53,10 +53,13 @@
                 @else
                     @if( $i > 1 && (Request::segment($i-1) == 'user'))
                     <li class="breadcrumb-item active">User Details</li>
-                    @elseif($i > 1 && in_array(Request::segment($i-1),array('view-institution','update-institution')))
+                    @elseif($i > 1 && in_array(Request::segment($i-1),array('institution','update-institution')))
                     <li class="breadcrumb-item active">Insitution Details</li>
                     @elseif($i > 1 && in_array(Request::segment($i-1),array('admin')))
                     <li class="breadcrumb-item active">Admin Details</li>
+                    @elseif($i > 1 && in_array(Request::segment($i-1),array('student','entrepreneur','teacher','instructor','secretariat')))
+                    <li class="breadcrumb-item active">{{ ucwords(Request::segment($i-1)) }} Details</li>
+
                     @else
                     <li class="breadcrumb-item active">{{ ucwords(str_replace('-', ' ', Request::segment($i))) }}</li>
                     @endif

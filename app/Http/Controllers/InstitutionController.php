@@ -27,9 +27,24 @@ class InstitutionController extends Controller
 
     public function myInstitution(){
         $user = Auth::user()->_id;
-        return view('eusahawan.institution.my-institution')->with('institution',Institution::whereHas('status', function ($q) use ($user){
+
+        $institution = Institution::whereHas('status', function ($q) use ($user){
             $q->where('created_by',$user);
-        })->first());
+        })->first();
+
+        if($institution){
+            return view('eusahawan.institution.my-institution')->with('institution',$institution);
+        }
+
+        $institution = Institution::where('_id',Auth::user()->institution_id)->first();
+
+        if($institution){
+            return view('eusahawan.institution.my-institution')->with('institution',$institution);
+        }
+
+        return view('eusahawan.institution.my-institution')->with('institution',[]);
+
+        
     }
 
     public function registerInstitution(){
@@ -88,7 +103,9 @@ class InstitutionController extends Controller
                 'isApproved' => 0,
 
             ]);
-            return back()->with('states',State::get())->with('message','Institution Successfully Registered!');
+
+            Notify::success("Successfully register your institution.", "Success",["closeButton" => true]);
+            return redirect('/mye-usahawan/my-institution')->with('institution',$insert);
         }
 
     }
