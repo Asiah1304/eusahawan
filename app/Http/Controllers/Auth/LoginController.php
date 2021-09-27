@@ -82,7 +82,7 @@ class LoginController extends Controller
             else return redirect('home');
         }
         Notify::error("Credential is invalid.", "Error",["closeButton" => true]);
-        return redirect("adminLogin");
+        return redirect("login");
     }
 
     

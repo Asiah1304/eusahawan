@@ -10,7 +10,7 @@ use  App\Models\State;
 use  App\Models\Region;
 use App\Models\Institution_status;
 use  App\Models\Document_upload as Upload;
-
+use Helmesvs\Notify\Facades\Notify;
 
 use Illuminate\Support\Facades\Auth;
 use Yajra\DataTables\Facades\DataTables;
@@ -32,7 +32,11 @@ class UserController extends Controller
         if (Auth::check()){
             $status = Auth::user()->registerComplete;
             $isApproved = Auth::user()->isApproved;
-            if (!($status || $isApproved)) return redirect('account-pending')->withSuccess('Pending Approval from Admin');
+            if (!$status || !$isApproved){
+                Notify::error("Account currently pending at admin approval", "Alert",["closeButton" => true]);
+                return redirect('account-pending');
+            } 
+
             return view('dashboard')
                         ->withSuccess('Signed in');
         }        
@@ -54,6 +58,7 @@ class UserController extends Controller
                                             ->with('institutions', $instcollection)
                                             ->withSuccess('You have signed-in');
         }
+        Notify::error("You are not allowed to access.", "Alert",["closeButton" => true]);
         return redirect("login")->withSuccess('You are not allowed to access');
     } 
 

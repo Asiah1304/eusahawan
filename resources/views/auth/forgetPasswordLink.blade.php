@@ -48,7 +48,7 @@ z-index: 999999">
                             </h3>
                         </div>
                         <div class="bg-white login_content login_border_radius">
-                            <form action="{{ route('reset.password.post') }}" id="register_valid" method="post" class="register_valid">
+                            <form action="{{ route('reset.password.post') }}" id="register_valid_nric" method="post" class="register_valid">
                                 @csrf
                                 <input type="hidden" name="token" value="{{ $token }}">
 

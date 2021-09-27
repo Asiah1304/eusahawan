@@ -424,36 +424,7 @@ class EventController extends Controller
        ->make(true);
     }
 
-    public function attendance($event_id,$token){
-        $qrcode= Event_QrLink::where(['event_id' => $event_id,
-                                      'token' => $token,
-        ])
-        ->where('expires_in','>',Carbon::now())
-        ->first();
-        if(empty($qrcode)){
-            Notify::error("Event QR Code is Expired !", "Attendance",["closeButton" => true]);
-            return redirect('home');
-        }
-        // $participated=Event_attendees::where(['user_id'=>Auth::id() ,'event_id'=>$event_id])->first();
-        // if(empty($participated)){
-        //     Notify::error("User Not Participate In Event !", "Attendance",["closeButton" => true]);
-        //     return redirect('home');
-        // }
-
-        $attended =Attendance::where(['event_id' => $event_id,
-                'user_id' => Auth::id(),
-                'attend_on' => Carbon::now()->timezone('Asia/Singapore')->toDateString()
-                ])->first();
-        if(empty($attended)){
-            $attendance = Attendance::create(['event_id' => $event_id,
-                                            'user_id' => Auth::id(),
-                                            'attend_on' =>  Carbon::now()->timezone('Asia/Singapore')->toDateString()
-                                            ]);
-            return back();
-        }
-        else return redirect('home');
-
-    }
+   
 
     public function attendanceLink($event_id){
 
@@ -475,7 +446,8 @@ class EventController extends Controller
                 'id' => $link->_id,
                 'link' => url('events/attendance/').'/'.$link->event_id.'/'.$link->token,
                 'status' => ($link->expires_in > Carbon::now()->timezone('Asia/Singapore')) ? 'Active' : 'Expired', 
-                'created_at' =>$link->created_at->format('d/m/Y H:i:s A'),     
+                'created_at' =>$link->created_at->format('d/m/Y H:i:s A'), 
+                'date' =>$link->created_at->format('d-m-Y'), 
             ];
             
         }); 
@@ -484,12 +456,12 @@ class EventController extends Controller
         ->escapeColumns([])
         ->addIndexColumn()
         ->addColumn('action', '
-        <a  class="btn btn-labeled btn-info" type="button" data-toggle="tooltip" data-placement="top" title="View QrCode"  href="/events/view-attandence/">
+        <a  class="btn btn-labeled btn-info" type="button" data-toggle="tooltip" data-placement="top" title="View attendance"  href="/events/view-attendance-participants/'.$event_id.'/{{$date}}">
             <i class="fa fa-list-ol"></i>
         </a>    
         ')
         ->addColumn('qrcode', '
-        <a  class="btn btn-labeled btn-info" type="button" data-toggle="tooltip" data-placement="top" title="View Attendance"  href="/events/view-attendance-link/{{$id}}">
+        <a  class="btn btn-labeled btn-info" type="button" data-toggle="tooltip" data-placement="top" title="View QRCode"  href="/events/view-attendance-link/{{$id}}">
             <i class="fa fa-qrcode"></i>
         </a>    
         ')
@@ -505,9 +477,10 @@ class EventController extends Controller
             return back();
         }else{
             
-            $end_date =  Carbon::createFromFormat('d/m/Y', $event['date_end'])->format('d/m/Y');
+            $end_date =  Carbon::createFromFormat('d/m/Y', $event['date_end'])->timezone('Asia/Singapore')->format('d/m/Y');
+       
             $today_date= Carbon::now()->timezone('Asia/Singapore')->format('d/m/Y');
-            if(!($today_date >= $end_date)){
+            if($today_date >= $end_date){
                 Notify::error("Event is Already Expired !", "Attendance",["closeButton" => true]);
                 return back();
             }
@@ -530,6 +503,33 @@ class EventController extends Controller
        
     }
 
+    public function viewAttendanceParticipants($event_id,$date){
+        return view('event.attendance.participants-list')->with('date',$date)->with('event_id',$event_id);
+
+    }
+
+    public function listAttendanceParticipants($event_id,$date){
+        $date = Carbon::createFromFormat('d-m-Y', $date)->timezone('Asia/Singapore')->format('Y-m-d');
+        $participants_attend= collect(Attendance::where(['event_id' => $event_id, 'attend_on' => $date ])->get());
+        $attendees = $participants_attend->map(function($attendee) use ($participants_attend){
+            return [
+                'id' => $attendee->_id,
+                'role' => ucwords($attendee->participant->role->name),
+                'name' => ucwords($attendee->participant->details->fullName),
+                'nric' => $attendee->participant->nric,
+                'phone' => $attendee->participant->details->phoneNumber,
+                'email' => $attendee->participant->email,
+                'attend_on' => $attendee->created_at->format('d/m/y H:i:s A'),
+            ];
+            
+        }); 
+
+        return DataTables::of($attendees)
+        ->escapeColumns([])
+        ->addIndexColumn()
+       ->make(true);
+
+    }
     public function viewAttendanceLink($qrink_id){
         $qrlink = Event_QrLink::find($qrink_id);
         $qrlink['event_name'] = $qrlink->event->name;

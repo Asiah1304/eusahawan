@@ -99,11 +99,11 @@ class User extends Authenticatable
 
 
     public static function deleteRecord($id){
-       if(!empty(User::find($id))){
-        User::find($id)->delete();
-        Details::where('user_id',$id)->delete();
-       }
        
+        if(!empty(User::find($id))){
+            User::find($id)->delete();
+            Details::where('user_id',$id)->delete();
+        }
         return true;
 
     }
@@ -120,10 +120,10 @@ class User extends Authenticatable
        
         $collection= $collection->merge(collect(
             ['role' => $user->role->name,
-             "institution" => ($user->institution) ? collect($user->institution)->get('name') : '', 
-             'state_name'=>  ($user->details) ? collect($user->details->state)->get('name') : "", 
-             'region_name' => ($user->details) ?collect($user->details->region)->get('name') : ''
-        ]))
+            "institution" => ($user->institution) ? collect($user->institution)->get('name') : '', 
+            'state_name'=>  ($user->details) ? collect($user->details->state)->get('name') : "", 
+            'region_name' => ($user->details) ?collect($user->details->region)->get('name') : ''
+       ]))
         ->merge(collect($user->details)->map(function($details){
             return $details;
         }))
