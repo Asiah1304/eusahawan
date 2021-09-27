@@ -7,6 +7,7 @@ use Hash;
 use Session;
 use App\Http\Controllers\Controller;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Route;
 use Illuminate\Http\Request;
 // use Illuminate\Foundation\Auth\AuthenticatesUsers;
 use App\Models\User_roles as Roles;
@@ -32,6 +33,7 @@ class LoginController extends Controller
     }
 
     public function index(){
+
         $roles = Roles::select('_id as id', 'name')->where('name', '<>', 'admin')->get();
         return view('auth.login')->with('roles',$roles);;
     }

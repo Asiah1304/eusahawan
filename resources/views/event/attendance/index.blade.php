@@ -10,8 +10,8 @@
 <div class="container-fluid ">
     <div class="fade-in">
         <a  class="btn btn-labeled  btn-info  text-white mb-4" type="button" href="/events/create-attendance/{{$event->_id}}">
-            <i class="fa fa-plus"></i>    
-            New Attendance
+            <i class="fa fa-qrcode"></i>    
+            Generate QR Code
         </a>  
         <div class="card">
             <div class="card-header">
@@ -50,10 +50,11 @@
                 ajax: "{{ route('events.list.attendance.link',[$event->_id]) }}",
                 columns: [
                     {data: 'DT_RowIndex', name: 'DT_RowIndex', title: "#", searchable: false, orderable: false},
-                    {data: 'name', name: 'fullName', title: "Link"},
-                    {data: 'category', name: 'sector', title: "Status"},
-                    {data: 'type', name: 'company', title: "Expired"},
-                    {data: 'action', name: 'action', title: "Action"}
+                    {data: 'link', name: 'link', title: "Link"},
+                    {data: 'status', name: 'status', title: "Status"},
+                    {data: 'created_at', name: 'created_at', title: "Create On"},
+                    {data: 'qrcode', name: 'qrcode', title: "QR Code"},
+                    {data: 'action', name: 'action', title: "Attendance List"}
                 ]
                     });
         });        

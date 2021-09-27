@@ -31,7 +31,8 @@ class UserController extends Controller
     public function index(){
         if (Auth::check()){
             $status = Auth::user()->registerComplete;
-            if (!$status) return redirect('account-pending')->withSuccess('Pending Approval from Admin');
+            $isApproved = Auth::user()->isApproved;
+            if (!($status || $isApproved)) return redirect('account-pending')->withSuccess('Pending Approval from Admin');
             return view('dashboard')
                         ->withSuccess('Signed in');
         }        

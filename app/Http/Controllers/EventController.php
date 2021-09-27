@@ -15,8 +15,12 @@ use  App\Models\User;
 use  App\Models\Event\Event;
 use  App\Models\Event\Event_status;
 use  App\Models\Event\Event_attendees;
+use App\Models\Event\Event_QrLink;
+use App\Models\Event\Event_attendance as Attendance;
+
 use  App\Models\User_roles as Roles;
 use Carbon\Carbon;
+use Illuminate\Support\Str;
 use PDF;
 // use QRCode;
 
@@ -28,7 +32,6 @@ class EventController extends Controller
     }
 
     public function index(){
-        // return Auth::user()->role->name;
         if(Auth::user()->role->name == 'admin')
             return view('event.index');
 
@@ -324,6 +327,7 @@ class EventController extends Controller
        }
        
         return back();
+
     }
 
    
@@ -379,6 +383,7 @@ class EventController extends Controller
         return back();
     }
 
+    /************************Event Attendance ************************* */
 
     public function ongoingEvent(){
         return view('event.ongoing-events');
@@ -419,42 +424,73 @@ class EventController extends Controller
        ->make(true);
     }
 
+    public function attendance($event_id,$token){
+        $qrcode= Event_QrLink::where(['event_id' => $event_id,
+                                      'token' => $token,
+        ])
+        ->where('expires_in','>',Carbon::now())
+        ->first();
+        if(empty($qrcode)){
+            Notify::error("Event QR Code is Expired !", "Attendance",["closeButton" => true]);
+            return redirect('home');
+        }
+        // $participated=Event_attendees::where(['user_id'=>Auth::id() ,'event_id'=>$event_id])->first();
+        // if(empty($participated)){
+        //     Notify::error("User Not Participate In Event !", "Attendance",["closeButton" => true]);
+        //     return redirect('home');
+        // }
+
+        $attended =Attendance::where(['event_id' => $event_id,
+                'user_id' => Auth::id(),
+                'attend_on' => Carbon::now()->timezone('Asia/Singapore')->toDateString()
+                ])->first();
+        if(empty($attended)){
+            $attendance = Attendance::create(['event_id' => $event_id,
+                                            'user_id' => Auth::id(),
+                                            'attend_on' =>  Carbon::now()->timezone('Asia/Singapore')->toDateString()
+                                            ]);
+            return back();
+        }
+        else return redirect('home');
+
+    }
+
     public function attendanceLink($event_id){
 
         $event = Event::where('_id',$event_id)->firstOrFail();
+      
         return view('event.attendance.index')->with('event',$event);
     }
 
     public function listAttendanceLink($event_id){
         $todayDate = Carbon::now();
-        $statuscollection = collect(Event_status::where('status','approve')
-        ->whereHas('event', function($q) use ($todayDate){
-            return $q->where('date_start', '<=', $todayDate->format("d/m/Y"))
-            ->where('date_end', '>=', $todayDate->format("d/m/Y"))->get();
-        })->get());
+        $linkcollection= Event_QrLink::where('event_id',$event_id)->get();
+    
 
-        $events = $statuscollection->map(function($status) use ($statuscollection){
+     
+
+        $links = $linkcollection->map(function($link) use ($linkcollection){
 
             return [
-                'id' => $status->event_id,
-                'name' => ucwords($status->event->name),
-                'create_by' => ucwords($status->pendingBy->details->fullName),
-                'approve_by' => ucwords($status->approveBy->details->fullName),
-                'start_date' => $status->event->date_start,
-                'end_date' => $status->event->date_end,                
-                'category' => ($status->event->category) ? $status->event->category->name : 'No Category',
-                'type' => ($status->event->event_mode) ? ucwords($status->event->event_mode) : 'No Type',
-                'location'  => $status->event->location,              
+                'id' => $link->_id,
+                'link' => url('events/attendance/').'/'.$link->event_id.'/'.$link->token,
+                'status' => ($link->expires_in > Carbon::now()->timezone('Asia/Singapore')) ? 'Active' : 'Expired', 
+                'created_at' =>$link->created_at->format('d/m/Y H:i:s A'),     
             ];
             
         }); 
 
-        return DataTables::of($events)
+        return DataTables::of($links)
         ->escapeColumns([])
         ->addIndexColumn()
         ->addColumn('action', '
-        <a  class="btn btn-labeled btn-info" type="button" data-toggle="tooltip" data-placement="top" title="View Attendance"  href="/events/view-attandence/">
+        <a  class="btn btn-labeled btn-info" type="button" data-toggle="tooltip" data-placement="top" title="View QrCode"  href="/events/view-attandence/">
             <i class="fa fa-list-ol"></i>
+        </a>    
+        ')
+        ->addColumn('qrcode', '
+        <a  class="btn btn-labeled btn-info" type="button" data-toggle="tooltip" data-placement="top" title="View Attendance"  href="/events/view-attendance-link/{{$id}}">
+            <i class="fa fa-qrcode"></i>
         </a>    
         ')
        ->make(true);
@@ -463,14 +499,51 @@ class EventController extends Controller
     public function createAttendance($event_id){
 
         $event = Event::where('_id',$event_id)->firstOrFail();
+        
+        if(empty($event)){
+            Notify::error("Event Not Found ! Please Contact Admin.", "Attendance",["closeButton" => true]);
+            return back();
+        }else{
+            
+            $end_date =  Carbon::createFromFormat('d/m/Y', $event['date_end'])->format('d/m/Y');
+            $today_date= Carbon::now()->timezone('Asia/Singapore')->format('d/m/Y');
+            if(!($today_date >= $end_date)){
+                Notify::error("Event is Already Expired !", "Attendance",["closeButton" => true]);
+                return back();
+            }
+            
+            $qr_link = Event_QrLink::where('event_id',$event_id)->where('expires_in','>',Carbon::now())->first();
+            if(empty($qr_link)){
+                $token = Str::random(64);
+                $expires_in = Carbon::now()->addHours(12);
+                $qr_link =Event_QrLink::create([
+                    'event_id' => $event_id,
+                    'token' => $token,
+                    'expires_in' => $expires_in->toDateTimeString()                   
+                ]);
+            }
+            $qr_link['event_name'] = $event->name;
+
+            return view('event.attendance.create')
+            ->with('link', $qr_link);
+        }
+       
+    }
+
+    public function viewAttendanceLink($qrink_id){
+        $qrlink = Event_QrLink::find($qrink_id);
+        $qrlink['event_name'] = $qrlink->event->name;
         return view('event.attendance.create')
-        ->with('event',$event);
+        ->with('link', $qrlink);
+
     }
 
     public function printQRCodeAttendance($event_id){
         $event = Event::where('_id',$event_id)->firstOrFail();
-        // $qrcode = base64_encode(QrCode::format('svg')->size(200)->errorCorrection('H')->generate('string'));
-        $invoice = PDF::loadView('event.attendance.print-qrcode-attendance',compact('event'));
+
+        $qrlink = Event_QrLink::where('event_id',$event_id)->where('expires_in','>',Carbon::now())->first();
+
+        $invoice = PDF::loadView('event.attendance.print-qrcode-attendance',compact('event','qrlink'));
         return $invoice->stream();
     }
 

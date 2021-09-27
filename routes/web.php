@@ -70,6 +70,7 @@ Route::middleware(['auth','auth.lock'])->group(function () {
         Route::get('/list-document/{type}/{refer}/{id}', [DocumentController::class, 'listDocument'])->name('list.document');
 
         Route::get('/events', [EventController::class, 'index'])->name('get.list.events'); 
+        Route::get('/events/attendance/{event_id}/{token}', [EventController::class, 'attendance'])->name('events.attendance');
 
 
         Route::middleware('can:isAdmin')->group(function(){
@@ -80,11 +81,14 @@ Route::middleware(['auth','auth.lock'])->group(function () {
 
             Route::prefix('/events')->group(function () {   
                 Route::get('/ongoing-events', [EventController::class, 'ongoingEvent'])->name('events.ongoing'); 
+                /***************QR LINK */
                 Route::get('/attendance-links/{event_id}', [EventController::class, 'attendanceLink'])->name('events.attendance.link'); 
                 Route::get('/create-attendance/{event_id}',[EventController::class, 'createAttendance'])->name('events.ongoing.attendance.create');
                 Route::get('/print-qrcode-attendance/{event_id}',[EventController::class, 'printQRCodeAttendance'])->name('events.print.qrcode.attendance');
-                Route::get('/update-events/{id}', [EventController::class, 'updateEvent'])->name('update.events'); 
                 Route::get('/list-attendance-links/{event_id}', [EventController::class, 'listAttendanceLink'])->name('events.list.attendance.link'); 
+                Route::get('/view-attendance-link/{qr_id}',[EventController::class, 'viewAttendanceLink'])->name('events.attendance.link.view');
+                /******************** */
+                Route::get('/update-events/{id}', [EventController::class, 'updateEvent'])->name('update.events'); 
                 Route::get('/list-ongoing-events', [EventController::class, 'listOngoingEvent'])->name('events.list.ongoing'); 
                 Route::get('/list-draft-events', [EventController::class, 'draftEvent'])->name('event.list.draft'); 
                 Route::get('/list-pending-events', [EventController::class, 'pendingEvent'])->name('event.list.pending'); 
