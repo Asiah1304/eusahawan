@@ -292,11 +292,11 @@ class AdminController extends Controller
 
     public function listSystemSettings($tableName){
 
-       if($tableName == 'state') $data = State::get();
+       if($tableName == 'state') $data = State::orderBy('created_at','DESC')->get();
        else if ($tableName =='region') {
            $data = Region::get();
        }
-       else $data = System_settings::where('tableName',$tableName)->get();
+       else $data = System_settings::where('tableName',$tableName)->orderBy('created_at','DESC')->get();
        $datacollection = collect($data);
        $data = $datacollection->map(function($datum) use ($datacollection,$tableName){
            
