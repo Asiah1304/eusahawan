@@ -94,7 +94,7 @@ class InstitutionController extends Controller
     }
 
     public function listStudentTeacher($institution_id){
-        $institudeUser = collect(User::where(['institution_id' => $institution_id])->get());
+        $institudeUser = collect(User::where(['isApproved'=>1, 'registerComplete'=>1,'institution_id' => $institution_id])->get());
        
         $usercollection = $institudeUser->map(function($user) use ($institudeUser){
 

@@ -60,13 +60,16 @@ class EventController extends Controller
     }
 
     public function create(){
+      
         return view('event.create')
         ->with('event',collect())
         ->with('programs',System_settings::where('tableName','Program Category')->get())
         ->with('participants',Roles::whereNotIn('name',['admin'])->get())
-        ->with('penazirs',User::whereHas('role', function ($q){
+        ->with('penazirs',User::where(['isActive' => 1, 'isApproved' => 1, 'registerComplete' => 1])
+        ->whereHas('role', function ($q){
             $q->whereIn('name',['teacher','instructor','secretariat','admin']);
-        })->get())
+        })
+        ->get())
         ->with('expenses',System_settings::where('tableName','Budget Expenses Type')->get())
         ->with('reasons',System_settings::where('tableName','Payment Reason')->get());
 
@@ -79,7 +82,8 @@ class EventController extends Controller
         ->with('event',collect($event))
         ->with('programs',System_settings::where('tableName','Program Category')->get())
         ->with('participants',Roles::whereNotIn('name',['admin'])->get())
-        ->with('penazirs',User::whereHas('role', function ($q){
+        ->with('penazirs',User::where(['isActive' => 1, 'isApproved' => 1, 'registerComplete' => 1])
+        ->whereHas('role', function ($q){
             $q->whereIn('name',['teacher','instructor','secretariat']);
         })->get())
         ->with('expenses',System_settings::where('tableName','Budget Expenses Type')->get())
@@ -89,7 +93,8 @@ class EventController extends Controller
     public function createEvent(Request $request){
        
         if($request->status) $results = Event::createEvent($request);
-        return back()->with('message', 'Event Added!');
+        Notify::success("Event Successfully Created!", "Create Event",["closeButton" => true]);
+        return redirect('/events');
     }
 
     public function draftEvent(){
@@ -226,7 +231,7 @@ class EventController extends Controller
       
         Event_status::where('event_id',$event_id)->update([$action.'_by' => Auth::id(), 'status'=> $action]);
         Notify::success("Event Successfully Updated!", ucwords($action),["closeButton" => true]);
-        return back();
+        return redirect('/events');
 
     }
 
@@ -250,7 +255,7 @@ class EventController extends Controller
     }
 
     public function listReportEvent(){
-        $users = User::where('isActive',1)
+        $users = User::where('isApproved',1)
                         ->where('registerComplete',1)->get();
 
         $usercollection = collect($users);
@@ -285,7 +290,8 @@ class EventController extends Controller
         return view('event.create-report')
         ->with('programs',System_settings::where('tableName','Program Category')->get())
         ->with('participants',Roles::whereIn('name',['student','entrepreneur'])->get())
-        ->with('penazirs',User::whereHas('role', function ($q){
+        ->with('penazirs',User::where(['registerComplete'=>1,'isApproved' => 1])
+        ->whereHas('role', function ($q){
             $q->whereIn('name',['teacher','instructor','secretariat']);
         })->get())
         ->with('expenses',System_settings::where('tableName','Budget Expenses Type')->get());
