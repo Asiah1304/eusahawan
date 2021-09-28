@@ -2,9 +2,8 @@
 @extends('layouts.template.base')
 @section('css')
 <link rel="stylesheet" type="text/css" href="{{asset('/app-assets/vendors/css/tables/datatable/datatables.min.css')}}">
-<link type="text/css" rel="stylesheet" href="{{asset('/vendor/admire/bootstrapvalidator/css/bootstrapValidator.min.css')}}"/>
-<link type="text/css" rel="stylesheet" href="{{asset('/css/admire/login.css')}}"/>
-<link type="text/css" rel="stylesheet" href="{{asset('/vendor/admire/wow/css/animate.css')}}"/>
+<link rel="stylesheet" type="text/css" href="{{asset('/css/filter-style.css')}}">
+
 @endsection
 
 @section('content')
@@ -118,8 +117,6 @@
 
 @section('javascript')
 <script type="text/javascript" src="{{asset('/js/admire/jquery.min.js')}}"></script>
-<script type="text/javascript" src="{{asset('/vendor/admire/bootstrapvalidator/js/bootstrapValidator.min.js')}}"></script>
-<script type="text/javascript" src="{{asset('/vendor/admire/wow/js/wow.min.js')}}"></script>
 <script type="text/javascript" src="{{asset('/js/admire/institution.js')}}"></script>
 <script src="{{asset('/app-assets/vendors/js/tables/datatable/datatables.min.js')}}"></script>
 

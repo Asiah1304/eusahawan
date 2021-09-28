@@ -8,29 +8,29 @@
 
 @section('content')
 <div class="modal fade" id="confirm-delete" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true">
-        <div class="modal-dialog">
-            <div class="modal-content">
-            
-                <div class="modal-header">
-                    <h4 class="modal-title" id="myModalLabel">Confirm Delete</h4>
+    <div class="modal-dialog">
+        <div class="modal-content">
+        
+            <div class="modal-header">
+                <h4 class="modal-title" id="myModalLabel">Confirm Delete</h4>
 
-                    <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
-                </div>
-            
-                <div class="modal-body">
-                    <p class="debug-url"></p>
-                    <p>You are about to you are about to <a id='message'><a> user permanently, this procedure is irreversible.</p>
-                    <p>Do you want to proceed?</p>
-                   
-                </div>
+                <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+            </div>
+        
+            <div class="modal-body">
+                <p class="debug-url"></p>
+                <p>You are about to you are about to <a id='message'><a> user permanently, this procedure is irreversible.</p>
+                <p>Do you want to proceed?</p>
                 
-                <div class="modal-footer">
-                    <button type="button" class="btn btn-default" data-dismiss="modal">Cancel</button>
-                    <a class="btn btn-danger btn-ok" >Proceed</a>
-                </div>
+            </div>
+            
+            <div class="modal-footer">
+                <button type="button" class="btn btn-default" data-dismiss="modal">Cancel</button>
+                <a class="btn btn-danger btn-ok" >Proceed</a>
             </div>
         </div>
     </div>
+</div>
 
 <div class="container-fluid ">
     <div class="fade-in">

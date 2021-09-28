@@ -7,6 +7,30 @@
 @endsection
 
 @section('content')
+<div class="modal fade" id="confirm-delete" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+        
+            <div class="modal-header">
+                <h4 class="modal-title" id="myModalLabel">Confirm Delete</h4>
+
+                <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+            </div>
+        
+            <div class="modal-body">
+                <p class="debug-url"></p>
+                <p>You are about to you are about to <a id='message'><a> institution permanently, this procedure is irreversible.</p>
+                <p>Do you want to proceed?</p>
+                
+            </div>
+            
+            <div class="modal-footer">
+                <button type="button" class="btn btn-default" data-dismiss="modal">Cancel</button>
+                <a class="btn btn-danger btn-ok" >Proceed</a>
+            </div>
+        </div>
+    </div>
+</div>
 <div class="container-fluid ">
     <div class="fade-in">
         <div class="card">
@@ -32,6 +56,8 @@
     <script src="{{asset('/app-assets/vendors/js/extensions/dropzone.min.js')}}"></script>
     <script src="{{asset('/app-assets/vendors/js/jquery-toast/jquery.toast.min.js')}}"></script>
     <script src="{{asset('/app-assets/vendors/js/forms/select/select2.full.min.js')}}"></script>
+    <script type="text/javascript" src="{{asset('/js/admire/institution/list-pending.js')}}"></script>
+
 
     
     <script>

@@ -150,11 +150,11 @@ class AdminController extends Controller
         <a  class="btn btn-labeled btn-primary" type="button" data-toggle="tooltip" data-placement="top" title="View" href="/mye-usahawan/{{$role}}/{{$id}}">
             <i class="fa fa-eye"></i>
         </a>
-        @can("isAdmin")
+        @if(in_array($role,["student","entreprenuer"]))
         <a  class="btn btn-labeled btn-success text-white" type="button"  data-placement="top" data-title="Assign" data-toggle="modal" data-target="#assign-mentor" data-value="{{$fullName}}" data-href="/mye-usahawan/assign-supervision/{{$id}}">
             <i class="fa fa-user"></i>
         </a>  
-        @endcan
+        @endif
         ')
         ->make(true);
 
@@ -192,10 +192,10 @@ class AdminController extends Controller
         <a  class="btn btn-labeled btn-success" type="button" data-toggle="tooltip" data-placement="top" title="Approve" href="/mye-usahawan/admin-action/institute/approve/{{$id}}">
             <i class="fa fa-check"></i>
         </a>  
-        <a  class="btn btn-labeled btn-warning" type="button"  data-placement="top" data-title="Reject"   href="/mye-usahawan/admin-action/institute/reject/{{$id}}">
+        <a  class="btn btn-labeled btn-warning" type="button"  data-placement="top" data-title="Reject"  data-toggle="modal" data-target="#confirm-delete" data-value="{{$name}}" data-href="/mye-usahawan/admin-action/institute/reject/{{$id}}">
             <i class="fa fa-remove"></i>
         </a>  
-        <a  class="btn btn-labeled btn-danger" type="button"  data-placement="top" data-title="Cancel"   href="/mye-usahawan/admin-action/institute/cancel/{{$id}}">
+        <a  class="btn btn-labeled btn-danger" type="button"  data-placement="top" data-title="Cancel" data-toggle="modal" data-target="#confirm-delete" data-value="{{$name}}" data-href="/mye-usahawan/admin-action/institute/cancel/{{$id}}">
             <i class="fa fa-trash"></i>
         </a>
         ')->make(true);
@@ -328,7 +328,6 @@ class AdminController extends Controller
         else System_settings::find($id)->delete(); 
 
         Notify::error("Delete item in " . strtolower($category) . ".", "Delete",["closeButton" => true]);
-
         return back()->with('message', "Delete Successfull");
     }
 

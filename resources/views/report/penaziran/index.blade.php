@@ -18,14 +18,14 @@
                     </h4>
                 </div>
                 <div class="collapse multi-collapse show" id="multiCollapseExample2">
-                <div class="card-body accordion-body">
-                        <div class="row">
-                            <div class="col s12" style="overflow: auto">
-                                <table id="table" class="table table-striped table-bordered dataTable no-footer" style="width: 100%;"></table>
-                            </div>
-                        </div>  
-                     </div>
-                </div>
+                    <div class="card-body accordion-body">
+                            <div class="row">
+                                <div class="col s12" style="overflow: auto">
+                                    <table id="table" class="table table-striped table-bordered dataTable no-footer" style="width: 100%;"></table>
+                                </div>
+                            </div>  
+                        </div>
+                    </div>
             </div>
         </div>
     </div>
