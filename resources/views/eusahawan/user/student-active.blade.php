@@ -17,13 +17,13 @@
                             <label class="col-sm-3 label-control" for="roles">School / Institution</label>
                             <div class="col-sm-9">
                                 <div class="position-relative">
-                                    <input type="text" class = "form-control">
+                                    <input type="text" id="school_filter" class = "form-control">
                                 </div>
                             </div>
                         </div>
                         <div class="row">
                             <div class="col-sm-12 mb-1">
-                                <button class="btn mt-1 btn-info float-right" onclick="saveFilter()"
+                                <button class="btn mt-1 btn-info float-right" id="filterbtn"
                                         type="button"><i class="la la-filter"></i> Apply
                                 </button>
                             </div>
@@ -96,6 +96,7 @@
         $(".select2").select2({
             closeOnSelect: false
         });
+        const uppercaseWords = str => str.replace(/^(.)|\s+(.)/g, c => c.toUpperCase());
 
         $(document).ready(function() {
             $('#assign-mentor').on('show.bs.modal', function(e) {
@@ -103,8 +104,17 @@
                 $('.name').val(name);
                 $(this).find('#modal_form').attr('action', $(e.relatedTarget).data('href'));
             });
+
+            $('#filterbtn').click(function(){
+                var roles = $('#school_filter').val();
+                var table = $('.table').DataTable();
+                table.column(2).search(roles);
+                table.draw();
+ 
+        });
         });
          
+      
         $(function () {
             var table = $('.table').DataTable({
                 processing: true,
@@ -113,7 +123,7 @@
                 columns: [
                     {data: 'DT_RowIndex', name: 'DT_RowIndex', title: "#", searchable: false, orderable: false},
                     {data: 'fullName', name: 'fullName', title: "Name"},
-                    {data: 'institution', name: 'nric', title: "Institution"},
+                    {data: 'institution', name: 'institution', title: "Institution"},
                     {data: 'nric', name: 'nric', title: "NRIC"},
                     {data: 'email', name: 'email', title: "Email"},
                     {data: 'region', name: 'region', title: "Region"},
