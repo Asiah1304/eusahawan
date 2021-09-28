@@ -486,7 +486,8 @@ class EventController extends Controller
             $end_date =  Carbon::createFromFormat('d/m/Y', $event['date_end'])->timezone('Asia/Singapore')->format('d/m/Y');
        
             $today_date= Carbon::now()->timezone('Asia/Singapore')->format('d/m/Y');
-            if($today_date >= $end_date){
+
+            if($today_date > $end_date){
                 Notify::error("Event is Already Expired !", "Attendance",["closeButton" => true]);
                 return back();
             }
