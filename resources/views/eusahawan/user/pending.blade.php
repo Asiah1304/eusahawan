@@ -44,6 +44,9 @@
                                 <div class="position-relative">
                                     <select name="roles" class="select2 form-control" multiple="multiple"
                                             id="roles">
+                                            @foreach ($roles as $role)
+                                                <option value="{{ $role->name }}">{{ ucfirst($role->name)}}</option>
+                                            @endforeach
                                     </select>
                                 </div>
                             </div>
@@ -107,15 +110,6 @@
                     {data: 'action', name: 'action', title: "Action"}
                 ]
                     });
-
-                $.get('/filter-user', function (data) {
-                    $.each(data.roles, function (i, item) {
-                    $('#roles').append($('<option>', {
-                        value: item.name,
-                        text: item.name
-                        }));                              
-                    });
-                });
         });        
     </script>
 

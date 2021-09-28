@@ -47,7 +47,7 @@
                         </div>
                         <div class="row">
                             <div class="col-sm-12 mb-1">
-                                <button class="btn mt-1 btn-info float-right" onclick="saveFilter()"
+                                <button class="btn mt-1 btn-info float-right" id="filterbtn"
                                         type="button"><i class="la la-filter"></i> Apply
                                 </button>
                             </div>
@@ -127,21 +127,38 @@
                 $('.name').val(name);
                 $(this).find('#modal_form').attr('action', $(e.relatedTarget).data('href'));
             });
+
+            $('#filterbtn').click(function(){
+                const filter = [
+                    $('#company_registered').val(),
+                    $('#sector').val(),
+                    $('#region').val(),
+                    $("#state").val()
+                ];
+                console.log(filter);
+                var table = $('.table').DataTable();
+                for (let i = 0; i < filter.length; i++){
+                    // if(filter[i] != "") 
+                        table.column(i+2).search(filter[i]).draw();
+                }
+ 
+        });
+
         });
          
         $(function () {
             var table = $('.table').DataTable({
                 processing: true,
                 serverSide: true,
-                ajax: "{{ route('myeusahawan.user.list-users',['entreprenuer']) }}",
+                ajax: "{{ route('myeusahawan.user.list-users',['entrepreneur']) }}",
                 columns: [
                     {data: 'DT_RowIndex', name: 'DT_RowIndex', title: "#", searchable: false, orderable: false},
                     {data: 'fullName', name: 'fullName', title: "Name"},
                     {data: 'company', name: 'company', title: "Company"},
-                    {data: 'sector', name: 'sector', title: "Sector"},
-                    {data: 'created_at', name: 'year', title: "Year"},
-                    {data: 'region', name: 'region', title: "Region"},
-                    {data: 'state', name: 'state', title: "State"},
+                    {data: 'sector', name: 'sector', title: "Sector"},            
+                    {data: 'region_company', name: 'region_company', title: "Region"},
+                    {data: 'state_company', name: 'state_company', title: "State"},
+                    {data: 'created_at', name: 'year', title: "Year Establish"},
                     {data: 'action', name: 'action', title: "Action"}
                 ]
                     });

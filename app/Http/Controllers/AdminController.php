@@ -35,7 +35,9 @@ class AdminController extends Controller
 
      //*************Pending User Action************************* */
     public function pendingUser(){
-        return view('eusahawan.user.pending');
+        
+        return view('eusahawan.user.pending')
+        ->with('roles', Roles::where('name','<>','admin')->get());
     }
 
     public function AdminActionUser($action,$user_id){
@@ -125,7 +127,9 @@ class AdminController extends Controller
                     else if ($user->role->name == 'entrepreneur'){
                         $data['company'] = ($user->company) ? $user->company->name :'No Company Name' ;
                         $data['sector'] = ($user->company) ? $user->company->sector->name :'No Sector' ;
-                        $data['created_at'] = ($user->company) ? $user->company->created_at : 0000;
+                        $data['state_company'] = ($user->company) ? $user->company->state->name :'No State' ;
+                        $data['region_company'] = ($user->company) ? $user->company->region->name :'No Region' ;
+                        $data['created_at'] = ($user->company) ? $user->company->dateEstablished : 0000;
 
                     }
                     $data=array_merge($data,
@@ -203,6 +207,10 @@ class AdminController extends Controller
     }
 
     public function assignSupervision(Request $request, $id){
+        if(Supervision::where("mentee_id",$id)->first()){
+            Notify::error("User already been assigned mentor.", "Fail",["closeButton" => true]);
+            return back();
+        }
 
         Supervision::create([
             "mentor_id" => $request->mentor_id,
