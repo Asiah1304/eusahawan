@@ -245,8 +245,10 @@
                                        </div>
                                     </div>
                                  </div>
+                              </div>
+
                                  
-                                 <div class="border rounded bg-white mb-3">
+                                 <div class="border rounded bg-white">
                                     <div class="box-title border-bottom p-3">
                                        <h6 class="m-0">Experience</h6>
                                     </div>
@@ -257,7 +259,7 @@
                                              Highest Education Level
                                              </label>
                                              <div class="form-group">
-                                                <input type="text" class="form-control" name="eduLevel" id="eduLevel" value="{{$user->get('eduLevel')}}" placeholder="Ex. Software Developer" >
+                                                <input type="text" class="form-control" name="eduLevel" id="eduLevel" value="{{$user->get('eduLevel')}}" placeholder="Ex. Diploma" >
                                              </div>
                                           </div>
                                        </div>
@@ -277,7 +279,7 @@
                                              Postion
                                              </label>
                                              <div class="form-group">
-                                                <input type="text" class="form-control" name="position" id="position" value="{{$user->get('position')}}" placeholder="Ex. Software Developer" >
+                                                <input type="text" class="form-control" name="position" id="position" value="{{$user->get('position')}}" placeholder="Ex. Junior" >
                                              </div>
                                           </div>
                                        </div>
@@ -287,7 +289,7 @@
                                              Expertise
                                              </label>
                                              <div class="form-group">
-                                                <input type="text" class="form-control" name="expertise" id="expertise" value="{{$user->get('expertise')}}" placeholder="Ex. Manager" >
+                                                <input type="text" class="form-control" name="expertise" id="expertise" value="{{$user->get('expertise')}}" placeholder="Ex. Developer" >
                                              </div>
                                           </div>
                                        </div>
