@@ -8,34 +8,6 @@
 
 @section('content')
 <a id="button"></a>
-<div class="c-subheader px-3">
-    <ol class="breadcrumb border-0 m-0">
-    <?php $segments = ''; ?>
-    @for($i = 1; $i <= count(Request::segments()); $i++)
-        <?php $segments .= '/'. Request::segment($i); ?>
-        @if($i < count(Request::segments()))
-            @if(Request::segment($i) == 'mye-usahawan')
-                <li class="breadcrumb-item">My E-Usahawan</li>
-            @else
-                <li class="breadcrumb-item">{{ ucwords(str_replace('-', ' ', Request::segment($i))) }}</li>
-            @endif
-
-        @else
-            @if( $i > 1 && (Request::segment($i-1) == 'user'))
-            <li class="breadcrumb-item active">User Details</li>
-            @elseif($i > 1 && in_array(Request::segment($i-1),array('institution','update-institution')))
-            <li class="breadcrumb-item active">Insitution Details</li>
-            @elseif($i > 1 && in_array(Request::segment($i-1),array('admin')))
-            <li class="breadcrumb-item active">Admin Details</li>
-            @else
-            <li class="breadcrumb-item active">{{ ucwords(str_replace('-', ' ', Request::segment($i))) }}</li>
-            @endif
-        @endif
-    @endfor
-    </ol>
-</div>
-
-
 <div class="modal fade creat-event" id="create-event" tabindex="-1" role="dialog">
     <div class="modal-dialog modal-dialog-centered" >
         <div class="modal-content">

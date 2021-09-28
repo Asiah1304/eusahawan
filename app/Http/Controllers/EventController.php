@@ -35,7 +35,10 @@ class EventController extends Controller
         if(Auth::user()->role->name == 'admin')
             return view('event.index');
 
-        $statuscollection = collect(Event_status::where('status','approve')->get());
+        $todayDate = Carbon::now();
+        $statuscollection = collect(Event_status::where('status','approve')->whereHas('event', function ($q) use ($todayDate){
+            return $q->where('register_before','>=', $todayDate->format("d/m/Y"));
+        })->orderBy('created_at','DESC')->get());
         $events = $statuscollection->map(function($status) use ($statuscollection){
 
             return [
@@ -77,8 +80,23 @@ class EventController extends Controller
 
     public function updateEvent($event_id){
         $event = Event::getEvent($event_id);
-      //  return $event;
+
         return view('event.create')
+        ->with('event',collect($event))
+        ->with('programs',System_settings::where('tableName','Program Category')->get())
+        ->with('participants',Roles::whereNotIn('name',['admin'])->get())
+        ->with('penazirs',User::where(['isActive' => 1, 'isApproved' => 1, 'registerComplete' => 1])
+        ->whereHas('role', function ($q){
+            $q->whereIn('name',['teacher','instructor','secretariat']);
+        })->get())
+        ->with('expenses',System_settings::where('tableName','Budget Expenses Type')->get())
+        ->with('reasons',System_settings::where('tableName','Payment Reason')->get());
+    }
+
+    public function viewEvent($event_id){
+        $event = Event::getEvent($event_id);
+
+        return view('event.detail')
         ->with('event',collect($event))
         ->with('programs',System_settings::where('tableName','Program Category')->get())
         ->with('participants',Roles::whereNotIn('name',['admin'])->get())
@@ -98,7 +116,7 @@ class EventController extends Controller
     }
 
     public function draftEvent(){
-        $statuscollection = collect(Event_status::where('status','draft')->get());
+        $statuscollection = collect(Event_status::where('status','draft')->orderBy('created_at','DESC')->get());
         $events = $statuscollection->map(function($status) use ($statuscollection){
 
             return [
@@ -131,7 +149,7 @@ class EventController extends Controller
     
 
     public function pendingEvent(){
-        $statuscollection = collect(Event_status::where('status','pending')->get());
+        $statuscollection = collect(Event_status::where('status','pending')->orderBy('created_at','DESC')->get());
         $events = $statuscollection->map(function($status) use ($statuscollection){
 
             return [
@@ -151,6 +169,9 @@ class EventController extends Controller
         return DataTables::of($events)
         ->escapeColumns([])
         ->addIndexColumn()
+        ->editColumn('name',
+        '<a href="/events/view-events/{{$id}}">{{$name}}</a>  '
+        )
         ->addColumn('action', '
         <a  class="btn btn-labeled btn-success" type="button" data-toggle="tooltip" data-placement="top" title="Approve" href="/events/event-action/approve/{{$id}}">
             <i class="fa fa-check"></i>
@@ -162,7 +183,7 @@ class EventController extends Controller
     }
 
     public function approveEvent(){
-        $statuscollection = collect(Event_status::where('status','approve')->get());
+        $statuscollection = collect(Event_status::where('status','approve')->orderBy('created_at','DESC')->get());
         $events = $statuscollection->map(function($status) use ($statuscollection){
 
             return [
@@ -181,6 +202,9 @@ class EventController extends Controller
         return DataTables::of($events)
         ->escapeColumns([])
         ->addIndexColumn()
+        ->editColumn('name',
+        '<a href="/events/view-events/{{$id}}">{{$name}}</a>  '
+        )
         ->addColumn('action', '
         <a  class="btn btn-labeled btn-warning" type="button" data-toggle="tooltip" data-placement="top" title="Cancel"  href="/events/event-action/cancel/{{$id}}">
             <i class="fa fa-ban"></i>
@@ -190,7 +214,7 @@ class EventController extends Controller
     }
 
     public function rejectEvent(){
-        $statuscollection = collect(Event_status::whereIn('status',['reject','cancel'])->get());
+        $statuscollection = collect(Event_status::whereIn('status',['reject','cancel'])->orderBy('created_at','DESC')->get());
         $events = $statuscollection->map(function($status) use ($statuscollection){
             return [
                 'id' => $status->event_id,
@@ -298,7 +322,7 @@ class EventController extends Controller
     }
 
     public function myEvents(){
-        $eventcollection= collect(Event_attendees::where(['user_id'=> Auth::id(),'status'=>'approve'])->get());
+        $eventcollection= collect(Event_attendees::where(['user_id'=> Auth::id(),'status'=>'approve'])->orderBy('created_at','DESC')->get());
         $events = $eventcollection->map(function($attendees) use ($eventcollection){
             return [
                 'id' => $attendees->event_id,

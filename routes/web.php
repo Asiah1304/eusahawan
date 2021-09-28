@@ -97,6 +97,7 @@ Route::middleware(['auth','auth.lock'])->group(function () {
 
                 /******************** */
                 Route::get('/update-events/{id}', [EventController::class, 'updateEvent'])->name('update.events'); 
+                Route::get('/view-events/{id}', [EventController::class, 'viewEvent'])->name('view.events'); 
                 Route::get('/list-ongoing-events', [EventController::class, 'listOngoingEvent'])->name('events.list.ongoing'); 
                 Route::get('/list-draft-events', [EventController::class, 'draftEvent'])->name('event.list.draft'); 
                 Route::get('/list-pending-events', [EventController::class, 'pendingEvent'])->name('event.list.pending'); 
