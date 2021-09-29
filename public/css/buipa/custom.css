@@ -1,0 +1,12 @@
+.bg-pkink{
+    background-color: red;
+}
+
+.logo-img {
+position: relative;
+left: 10%;
+top: 50%;
+transform: translate(-50%, -50%);
+width: 90px;
+    height: 90px;
+}
