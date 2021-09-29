@@ -41,7 +41,7 @@ z-index: 999999">
         <div class="row">
             <div class="col-lg-12 col-md-12 col-sm-12" style="margin-top:10%;">
                 <div class="row">
-                    <div class="col-lg-5 col-md-8 col-sm-12 mx-auto"  styles="margin-top: 3rem">
+                    <div class="col-lg-5 col-md-8 col-sm-12 mx-auto" >
                         <div class="login_logo login_border_radius1 bg-pkink">
                             <h3 class="text-center" >
                                 <img src="{{asset('/img/logo-pkink.png')}}" alt="pkink logo" class="logo-img"> 

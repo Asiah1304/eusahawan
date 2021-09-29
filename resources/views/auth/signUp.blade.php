@@ -14,6 +14,8 @@
     <link type="text/css" rel="stylesheet" href="{{asset('/vendor/admire/wow/css/animate.css')}}"/>
     <!--End of Plugin styles-->
     <link type="text/css" rel="stylesheet" href="{{asset('/css/admire/login.css')}}"/>
+    <link href="{{ asset('css/buipa/custom.css') }}" rel="stylesheet">
+
 </head>
 <body>
 {!! Notify::render() !!}
@@ -37,14 +39,20 @@ z-index: 999999">
 </div>
     
     <div class="container wow fadeInDown" data-wow-duration="1s" data-wow-delay="0.5s">
-        <div class="row login_top_bottom">
-            <div class="col-12 mx-auto">
+        <div class="row">
+            <div class="col-12 mx-auto" style="margin-top:10%;">
                 <div class="row">
                     <div class="col-lg-5 col-sm-12  col-md-8 mx-auto">
-                        <div class="login_logo login_border_radius1">
-                            <h3 class="text-center">
-                                <img src="{{asset('img/thelogo250x250.png')}}" alt="buipa logo" class="admire_logo">BUIPA<br/>
-                                    Sign Up
+                        <div class="login_logo login_border_radius1 bg-pkink">
+                            <h3 class="text-center" >
+                                <img src="{{asset('/img/logo-pkink.png')}}" alt="pkink logo" class="logo-img"> 
+                                <br>
+                                <span class="text-white">
+                                Badan Usahawan, Industri & Perhubungan Antarabangsa
+                                <br>
+                                <br>
+                                Sign Up
+                                </span>
                             </h3>
                         </div>
                         
@@ -67,7 +75,7 @@ z-index: 999999">
                                                 <label for="nric" class="col-form-label">NRIC *</label>
                                                 <div class="input-group input-group-prepend">
                                                     <span class="input-group-text border-right-0 rounded-left">
-                                                        <i class="fa fa-credit-card text-primary"></i></span>
+                                                        <i class="fa fa-credit-card text-danger"></i></span>
                                                     <input type="text" class="form-control" id="nric" name="nric" placeholder="NRIC">
                                                 </div>
                                             </div>
@@ -76,7 +84,7 @@ z-index: 999999">
                                                 <label for="email" class="col-form-label">Email *</label>
                                                 <div class="input-group input-group-prepend">
                                                     <span class="input-group-text border-right-0 rounded-left">
-                                                        <i class="fa fa-envelope text-primary"></i>
+                                                        <i class="fa fa-envelope text-danger"></i>
                                                     </span>
                                                     <input type="text" placeholder="Email Address"  name="email" id="email" class="form-control"/>
                                                 </div>
@@ -85,7 +93,7 @@ z-index: 999999">
                                                 <label for="roles" class="col-form-label">Category *</label>
                                                 <div class="input-group input-group-prepend">
                                                     <span class="input-group-text border-right-0 rounded-left">
-                                                        <i class="fa fa-universal-access text-primary"></i>
+                                                        <i class="fa fa-universal-access text-danger"></i>
                                                     </span>
                                                     <select class="form-control" id="roles" name="roles">
                                                         <option ></option>
@@ -99,7 +107,7 @@ z-index: 999999">
                                                 <label for="password" class="col-form-label text-sm-right">Password *</label>
                                                 <div class="input-group input-group-prepend">
                                                     <span class="input-group-text border-right-0 rounded-left">
-                                                        <i class="fa fa-key text-primary"></i>
+                                                        <i class="fa fa-key text-danger"></i>
                                                     </span>
                                                     <input type="password" placeholder="Password"  id="password" name="password" class="form-control"/>
                                                 </div>
@@ -110,7 +118,7 @@ z-index: 999999">
                                                 <label for="confirmpassword" class="col-form-label">Confirm Password *</label>
                                                 <div class="input-group input-group-prepend">
                                                 <span class="input-group-text border-right-0 rounded-left">
-                                                    <i class="fa fa-key text-primary"></i>
+                                                    <i class="fa fa-key text-danger"></i>
                                                 </span>
                                                     <input type="password" placeholder="Confirm Password" name="confirmpassword" id="confirmpassword" class="form-control" />
                                                 </div>
@@ -121,9 +129,8 @@ z-index: 999999">
                                         <div class="form-group">
                                             <div class="row">
                                                 <div class="col-lg-12">
-                                                    <input type="submit" value="Submit" class="btn btn-primary"/>
-                                                    <button type="reset" class="btn btn-danger">Reset</button>
-
+                                                    <input type="submit" value="Submit" class="btn bg-pkink text-white"/>
+                                                    <button type="reset" class="btn btn-warning">Reset</button>
                                                 </div>
                                             </div>
                                         </div>
@@ -139,7 +146,7 @@ z-index: 999999">
                                                 <label for="passport" class="col-form-label">Passport Number *</label>
                                                 <div class="input-group input-group-prepend">
                                                     <span class="input-group-text border-right-0 rounded-left">
-                                                        <i class="fa fa-credit-card text-primary"></i></span>
+                                                        <i class="fa fa-credit-card text-danger"></i></span>
                                                     <input type="text" class="form-control" id="passport" name="passport" placeholder="Passport Number">
                                                 </div>
                                             </div>
@@ -148,7 +155,7 @@ z-index: 999999">
                                                 <label for="email" class="col-form-label">Email *</label>
                                                 <div class="input-group input-group-prepend">
                                                     <span class="input-group-text border-right-0 rounded-left">
-                                                        <i class="fa fa-envelope text-primary"></i>
+                                                        <i class="fa fa-envelope text-danger"></i>
                                                     </span>
                                                     <input type="text" placeholder="Email Address"  name="email" id="email" class="form-control"/>
                                                 </div>
@@ -157,7 +164,7 @@ z-index: 999999">
                                                 <label for="roles" class="col-form-label">Category *</label>
                                                 <div class="input-group input-group-prepend">
                                                     <span class="input-group-text border-right-0 rounded-left">
-                                                        <i class="fa fa-universal-access text-primary"></i>
+                                                        <i class="fa fa-universal-access text-danger"></i>
                                                     </span>
                                                     <select class="form-control" id="roles" name="roles">
                                                         <option ></option>
@@ -171,7 +178,7 @@ z-index: 999999">
                                                 <label for="password" class="col-form-label text-sm-right">Password *</label>
                                                 <div class="input-group input-group-prepend">
                                                     <span class="input-group-text border-right-0 rounded-left">
-                                                        <i class="fa fa-key text-primary"></i>
+                                                        <i class="fa fa-key text-danger"></i>
                                                     </span>
                                                     <input type="password" placeholder="Password"  id="password" name="password" class="form-control"/>
                                                 </div>
@@ -182,7 +189,7 @@ z-index: 999999">
                                                 <label for="confirmpassword" class="col-form-label">Confirm Password *</label>
                                                 <div class="input-group input-group-prepend">
                                                 <span class="input-group-text border-right-0 rounded-left">
-                                                    <i class="fa fa-key text-primary"></i>
+                                                    <i class="fa fa-key text-danger"></i>
                                                 </span>
                                                     <input type="password" placeholder="Confirm Password" name="confirmpassword" id="confirmpassword" class="form-control" />
                                                 </div>
@@ -191,9 +198,8 @@ z-index: 999999">
                                         <div class="form-group">
                                             <div class="row">
                                                 <div class="col-lg-12">
-                                                    <input type="submit" value="Submit" class="btn btn-primary"/>
-                                                    <button type="reset" class="btn btn-danger">Reset</button>
-
+                                                    <input type="submit" value="Submit" class="btn bg-pkink text-white"/>
+                                                    <button type="reset" class="btn btn-warning">Reset</button>
                                                 </div>
                                             </div>
                                         </div>
