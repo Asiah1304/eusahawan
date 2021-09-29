@@ -27,8 +27,8 @@ if(!function_exists('renderDropdown')){
 }
 ?>
 
-<div class="c-sidebar-brand"><img class="c-sidebar-brand-full" src="{{asset('img/BUIPA-nav.png')}}" width="118" height="46" alt="BUIPA Logo">
-    <img class="c-sidebar-brand-minimized" src="{{asset('img/BUIPA-nav-minimized.png')}}" width="118" height="46" alt="BUIPA Logo"></div>
+<div class="c-sidebar-brand"><img class="c-sidebar-brand-full" src="{{asset('/img/logo-BUIPA-pkink.png')}}" width="250" height="46" alt="BUIPA Logo">
+    <img class="c-sidebar-brand-minimized" src="{{asset('/img/logo-pkink.png')}}" width="118" height="46" alt="BUIPA Logo"></div>
     <ul class="c-sidebar-nav ps">
         <li class="c-sidebar-nav-item">
             <a class="c-sidebar-nav-link" href="/home">

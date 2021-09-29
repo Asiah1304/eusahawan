@@ -15,6 +15,8 @@
     <!--End of Plugin styles-->
     <link type="text/css" rel="stylesheet" href="{{asset('/css/admire/login.css')}}"/>
     <link href="{{ asset('css/font-awesome.min.css') }}" rel="stylesheet">
+    <link href="{{ asset('css/buipa/custom.css') }}" rel="stylesheet">
+
 </head>
 <body>
 {!! Notify::render() !!}
@@ -41,10 +43,16 @@ z-index: 999999">
             <div class="col-lg-12 col-md-12 col-sm-12 login_top_bottom">
                 <div class="row">
                     <div class="col-lg-5  col-md-8  col-sm-12 mx-auto">
-                        <div class="login_logo login_border_radius1">
-                            <h3 class="text-center">
-                                <img src="{{asset('/img/thelogo250x250.png')}}" alt="buipa logo" class="admire_logo"> BUIPA &nbsp;<br/>
-                                    Log In
+                        <div class="login_logo login_border_radius1 bg-pkink">
+                        <h3 class="text-center" >
+                                <img src="{{asset('/img/logo-pkink.png')}}" alt="pkink logo" class="logo-img"> 
+                                <br>
+                                <span class="text-white">
+                                Badan Usahawan, Industri & Perhubungan Antarabangsa
+                                <br>
+                                <br>
+                                Log In
+                                </span>
                             </h3>
                         </div>
                         <div class="bg-white login_content login_border_radius">
@@ -54,7 +62,7 @@ z-index: 999999">
                                     <label for="email" class="col-form-label"> E-mail</label>
                                     <div class="input-group input-group-prepend">
                                         <span class="input-group-text border-right-0 rounded-left input_email"><i
-                                                class="fa fa-envelope text-primary"></i></span>
+                                                class="fa fa-envelope text-danger"></i></span>
                                         <input type="text" class="form-control  form-control-md" id="email" name="email" placeholder="E-mail">
                                     </div>
                                 </div>
@@ -63,14 +71,14 @@ z-index: 999999">
                                     <label for="password" class="col-form-label">Password</label>
                                     <div class="input-group input-group-prepend">
                                         <span class="input-group-text border-right-0 rounded-left addon_password"><i
-                                                class="fa fa-lock text-primary"></i></span>
+                                                class="fa fa-lock text-danger"></i></span>
                                         <input type="password" class="form-control form-control-md" id="password"   name="password" placeholder="Password">
                                     </div>
                                 </div>
                                 <div class="form-group">
                                     <div class="row">
                                         <div class="col-lg-12">
-                                            <input type="submit" value="Log In" class="btn btn-primary btn-block login_button">
+                                            <input type="submit" value="Log In" class="btn bg-pkink text-white btn-block login_button">
                                         </div>
                                     </div>
                                 </div>
