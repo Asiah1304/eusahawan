@@ -42,8 +42,8 @@ class EventController extends Controller
                 'id' => $status->event_id,
                 'name' => ucwords($status->event->name),
                 'create_by' => ucwords($status->pendingBy->details->fullName),
-                'start_date' => $status->event->date_start,
-                'end_date' => $status->event->date_end,                
+                'start_date' => $status->event->date_start->format('d/m/Y'),
+                'end_date' => $status->event->date_end->format('d/m/Y'),                
                 'category' => ($status->event->category) ? $status->event->category->name : 'No Category',
                 'type' => ($status->event->event_mode) ? ucwords($status->event->event_mode) : 'No Type',
                 'location'  => $status->event->location,              
@@ -77,7 +77,7 @@ class EventController extends Controller
 
     public function updateEvent($event_id){
         $event = Event::getEvent($event_id);
-      //  return $event;
+  
         return view('event.create')
         ->with('event',collect($event))
         ->with('programs',System_settings::where('tableName','Program Category')->get())
@@ -93,6 +93,7 @@ class EventController extends Controller
     public function createEvent(Request $request){
        
         if($request->status) $results = Event::createEvent($request);
+
         Notify::success("Event Successfully Created!", "Create Event",["closeButton" => true]);
         return redirect('/events');
     }
@@ -140,8 +141,8 @@ class EventController extends Controller
                 'create_by' => ucwords($status->pendingBy->details->fullName),
                 'category' => ($status->event->category) ? $status->event->category->name : 'No Category',
                 'type' => ($status->event->event_mode) ? ucwords($status->event->event_mode) : 'No Type',
-                'start_date' => $status->event->date_start,
-                'end_date' => $status->event->date_end,
+                'start_date' => $status->event->date_start->format('d/m/Y'),
+                'end_date' => $status->event->date_end->format('d/m/Y'),
                 'fee' => ($status->event->fee) > 0 ? 'RM '.number_format($status->event->fee ,2): 'Free',    
                 'anugerah' => ($status->event->isAward) > 0 ? 'Yes' : 'No',         
                 'location'  => $status->event->location,              
@@ -170,8 +171,8 @@ class EventController extends Controller
                 'name' => ucwords($status->event->name),
                 'create_by' => ucwords($status->pendingBy->details->fullName),
                 'approve_by' => ucwords($status->approveBy->details->fullName),
-                'start_date' => $status->event->date_start,
-                'end_date' => $status->event->date_end,                
+                'start_date' => $status->event->date_start->format('d/m/Y'),
+                'end_date' => $status->event->date_end->format('d/m/Y'),                
                 'category' => ($status->event->category) ? $status->event->category->name : 'No Category',
                 'type' => ($status->event->event_mode) ? ucwords($status->event->event_mode) : 'No Type',
                 'location'  => $status->event->location,              
@@ -396,13 +397,15 @@ class EventController extends Controller
     }
 
     public function listOngoingEvent(){
-        $todayDate = Carbon::now();
+        $string_todayDate = Carbon::now()->toDateString();
+        $todayDate = Carbon::parse($string_todayDate);
+   
         $statuscollection = collect(Event_status::where('status','approve')
         ->whereHas('event', function($q) use ($todayDate){
-            return $q->where('date_start', '<=', $todayDate->format("d/m/Y"))
-            ->where('date_end', '>=', $todayDate->format("d/m/Y"))->get();
+            return $q->where('date_start', '>=',$todayDate)
+            ->where('date_end', '>=', $todayDate);
         })->get());
-
+        
         $events = $statuscollection->map(function($status) use ($statuscollection){
 
             return [
@@ -410,15 +413,14 @@ class EventController extends Controller
                 'name' => ucwords($status->event->name),
                 'create_by' => ucwords($status->pendingBy->details->fullName),
                 'approve_by' => ucwords($status->approveBy->details->fullName),
-                'start_date' => $status->event->date_start,
-                'end_date' => $status->event->date_end,                
+                'start_date' => $status->event->date_start->format('d/m/Y'),
+                'end_date' => $status->event->date_end->format('d/m/Y'),                
                 'category' => ($status->event->category) ? $status->event->category->name : 'No Category',
                 'type' => ($status->event->event_mode) ? ucwords($status->event->event_mode) : 'No Type',
                 'location'  => $status->event->location,              
             ];
             
         }); 
-
         return DataTables::of($events)
         ->escapeColumns([])
         ->addIndexColumn()
@@ -442,12 +444,10 @@ class EventController extends Controller
     public function listAttendanceLink($event_id){
         $todayDate = Carbon::now();
         $linkcollection= Event_QrLink::where('event_id',$event_id)->get();
-    
 
-     
 
         $links = $linkcollection->map(function($link) use ($linkcollection){
-
+         
             return [
                 'id' => $link->_id,
                 'link' => url('events/attendance/').'/'.$link->event_id.'/'.$link->token,
@@ -483,10 +483,9 @@ class EventController extends Controller
             return back();
         }else{
             
-            $end_date =  Carbon::createFromFormat('d/m/Y', $event['date_end'])->timezone('Asia/Singapore')->format('d/m/Y');
-       
-            $today_date= Carbon::now()->timezone('Asia/Singapore')->format('d/m/Y');
-
+            $end_date =  Carbon::parse($event['date_end']);
+            $today_date= Carbon::now()->timezone('Asia/Singapore');
+            
             if($today_date > $end_date){
                 Notify::error("Event is Already Expired !", "Attendance",["closeButton" => true]);
                 return back();
