@@ -15,6 +15,8 @@
     <!--End of Plugin styles-->
     <link type="text/css" rel="stylesheet" href="{{asset('/css/admire/login.css')}}"/>
     <link href="{{ asset('css/font-awesome.min.css') }}" rel="stylesheet">
+    <link href="{{ asset('css/buipa/custom.css') }}" rel="stylesheet">
+
 </head>
 <body>
 {!! Notify::render() !!}
@@ -38,56 +40,62 @@ z-index: 999999">
 </div>
     <div class="container wow fadeIn" data-wow-delay="0.5s" data-wow-duration="2s">
         <div class="row">
-            <div class="col-lg-12 col-md-12 col-sm-12 login_top_bottom">
+            <div class="col-lg-12 col-md-12 col-sm-12"  style="margin-top:20%;">
                 <div class="row">
                     <div class="col-lg-5  col-md-8  col-sm-12 mx-auto">
-                        <div class="login_logo login_border_radius1">
-                            <h3 class="text-center">
-                                <img src="{{asset('/img/thelogo250x250.png')}}" alt="buipa logo" class="admire_logo">BUIPA &nbsp;<br/>
-                                    Reset Password
+                        <div class="login_logo login_border_radius1 bg-pkink">
+                            <h3 class="text-center" >
+                                <img src="{{asset('/img/logo-pkink.png')}}" alt="pkink logo" class="logo-img"> 
+                                <br>
+                                <span class="text-white">
+                                Badan Usahawan, Industri & Perhubungan Antarabangsa
+                                <br>
+                                <br>
+                                Reset Password
+                                </span>
                             </h3>
                         </div>
                         <div class="bg-white login_content login_border_radius">
-                            <form action="{{ route('reset.password.post') }}" id="register_valid_nric" method="post" class="register_valid">
+                            <form action="{{ route('reset.password.post') }}" id="register_valid_nric" method="post" class="form-horizontal login_validator m-b-20">
                                 @csrf
                                 <input type="hidden" name="token" value="{{ $token }}">
 
                                 <div class="form-group">
-                                    <label for="email" class="col-form-label"> NRIC *</label>
-                                    <div class="input-group input-group-prepend">
-                                        <span class="input-group-text border-right-0 rounded-left input_email"><i
-                                                class="fa fa-credit-card text-primary"></i></span>
-                                        <input type="text" class="form-control  form-control-md" id="nric" name="nric" placeholder="NRIC">
-                                        @if ($errors->has('email'))
-                                            <span class="text-danger">{{ $errors->first('nric') }}</span>
-                                        @endif
+                                    <div class="col-sm-12">
+                                        <label for="email" class="col-form-label"> NRIC *</label>
+                                        <div class="input-group input-group-prepend">
+                                            <span class="input-group-text border-right-0 rounded-left input_email"><i
+                                                    class="fa fa-credit-card text-danger"></i></span>
+                                            <input type="text" class="form-control  form-control-md" id="nric" name="nric" placeholder="NRIC">
+                                        
+                                        </div>
                                     </div>
-                                    <label for="password" class="col-form-label text-sm-right">Password *</label>
-                                    <div class="input-group input-group-prepend">
+                                    <div class="col-sm-12">
+                                        <label for="password" class="col-form-label text-sm-right">Password *</label>
+                                        <div class="input-group input-group-prepend">
+                                            <span class="input-group-text border-right-0 rounded-left">
+                                                <i class="fa fa-key text-danger"></i>
+                                            </span>
+                                            <input type="password" placeholder="Password"  id="password" name="password" class="form-control"/>
+                                                    
+                                        </div>
+                                    </div>
+                                    <div class="col-sm-12">
+                                        <label for="confirmpassword" class="col-form-label">Confirm Password *</label>
+                                        <div class="input-group input-group-prepend">
                                         <span class="input-group-text border-right-0 rounded-left">
-                                            <i class="fa fa-key text-primary"></i>
+                                            <i class="fa fa-key text-danger"></i>
                                         </span>
-                                        <input type="password" placeholder="Password"  id="password" name="password" class="form-control"/>
-                                        @if ($errors->has('password'))
-                                            <span class="text-danger">{{ $errors->first('password') }}</span>
-                                        @endif            
-                                    </div>
-                                    <label for="confirmpassword" class="col-form-label">Confirm Password *</label>
-                                    <div class="input-group input-group-prepend">
-                                    <span class="input-group-text border-right-0 rounded-left">
-                                        <i class="fa fa-key text-primary"></i>
-                                    </span>
-                                        <input type="password" placeholder="Confirm Password" name="confirmpassword" id="confirmpassword" class="form-control" />
-                                        @if ($errors->has('password_confirmation'))
-                                            <span class="text-danger">{{ $errors->first('password_confirmation') }}</span>
-                                        @endif
+                                            <input type="password" placeholder="Confirm Password" name="confirmpassword" id="confirmpassword" class="form-control" />
+                                            
+                                        </div>
                                     </div>
                                 </div>
                                 
                                 <div class="form-group">
                                     <div class="row">
                                         <div class="col-lg-12">
-                                            <input type="submit" value="Reset Password" class="btn btn-primary"/>
+                                            <input type="submit" value="Reset Password" class="btn bg-pkink text-white"/>
                                         </div>
                                     </div>
                                 </div>
@@ -107,9 +115,7 @@ z-index: 999999">
     <script type="text/javascript" src="{{asset('/vendor/admire/bootstrapvalidator/js/bootstrapValidator.min.js')}}"></script>
     <script type="text/javascript" src="{{asset('/vendor/admire/wow/js/wow.min.js')}}"></script>
     <!--End of plugin js-->
-    <script type="text/javascript" src="{{asset('/js/admire/login.js')}}"></script>
-    @include('dashboard.shared.footer')
-  
+    <script type="text/javascript" src="{{asset('/js/admire/register.js')}}"></script>  
 </body>
 
 
