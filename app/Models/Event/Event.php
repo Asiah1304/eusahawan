@@ -18,6 +18,7 @@ use App\Models\Event\Audit\Audit_mark;
 use Illuminate\Http\Request;
 use  App\Http\Controllers\DocumentController;
 use Illuminate\Support\Facades\Auth;
+use Carbon\Carbon;
 
 
 class Event extends Model
@@ -40,6 +41,8 @@ class Event extends Model
         'date_end',
         
     ];
+
+    protected $dates = ["date_start",'date_end','register_before'];
 
     protected $hidden = [
         'updated_at',
@@ -87,12 +90,20 @@ class Event extends Model
     public static function getEvent($event_id){
         $event = Event::find($event_id);
         $eventcollection = collect($event);
+
+        if($eventcollection->get('date_start')) $eventcollection['date_start'] = Carbon::parse($eventcollection->get('date_start'))->format('d/m/Y');
+        if($eventcollection->get('date_end')) $eventcollection['date_end'] = Carbon::parse($eventcollection->get('date_end'))->format('d/m/Y');
+        if($eventcollection->get('register_before')) $eventcollection['register_before'] = Carbon::parse($eventcollection->get('register_before'))->format('d/m/Y');
+
+
+
+
         $eventcollection->put('participants',
             collect($event->participants)->map(function($participant){
                 return $participant->roles_id;
             })
         )
-        ->put('program',$event->category->name)
+        ->put('program', ($event->category) ? $event->category->name : "No Category")
         ->put('penazirs',
                 collect($event->audit)->map(function($collect){
                     return $collect->user_id;
@@ -121,7 +132,7 @@ class Event extends Model
     public static function createEvent(Request $request){
        
         $event = $request->only('name' ,'event_mode' ,'location' ,'seats' ,
-            'fee' ,'register_before','date_start','date_end','system_settings_id',
+            'fee' ,'system_settings_id',
         );
         $event_id = $request->event_id;
         $participants = $request->participants;
@@ -131,9 +142,14 @@ class Event extends Model
         $bannerImg =  $request->file('bannerimg');
         $logoImg = $request->file('logoimg');
         $isAward = ($request->exists('isAward')) ? 1 : 0;
-       
+
+        if($request->exists('date_start')) $event['date_start'] = Carbon::createFromFormat('d/m/Y', $request->date_start); 
+        if($request->exists('date_end')) $event['date_end'] = Carbon::createFromFormat('d/m/Y', $request->date_end); 
+        if($request->exists('register_before')) $event['register_before'] = Carbon::createFromFormat('d/m/Y', $request->register_before); 
+
         if(empty($event_id)){
-            $event_id =Event::create(array_merge(['isAward'=> $isAward],$event))['_id'];
+            $event_id =Event::create(array_merge(
+            ['isAward'=> $isAward],$event))['_id'];
             Event_status::create(['event_id'=>$event_id , 'pending_by' => Auth::id(), 'status' => $request->status]);
         }else{
             Event::find($event_id)->update(array_merge(['isAward'=> $isAward],$event));
@@ -150,7 +166,8 @@ class Event extends Model
             if(!empty($participants)) foreach ($participants as $participant) { Event_participant::create(['event_id' => $event_id,'roles_id' => $participant ]); }
             if($expensestype){
                 for ($x = 0; $x < count($expensestype['expenses-type']) ; $x++) {
-                    Expenses::create(['event_id' => $event_id,
+                    if($expensestype['expenses-type'][$x] != null && $reasontype['reasons-type'][$x])
+                            Expenses::create(['event_id' => $event_id,
                                     'expenses_type_id' => $expensestype['expenses-type'][$x],
                                     'payment_details_id' => $reasontype['reasons-type'][$x],
                                     'expenses' => $expensesfee['expenses-fee'][$x],

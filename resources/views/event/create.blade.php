@@ -85,7 +85,7 @@
                                             <div class="form-group">
                                                 <select name="participants[]" class="select2 form-control" multiple="multiple" id="participants">
                                                     <option value=""></option>
-                                                @if(!empty($event->get('participants')))
+                                                @if(!($event->get('participants')->isEmpty()))
                                                     @foreach ($participants as $index => $participant)
                                                     @if(in_array($participant->_id, $event->get('participants')->toArray()))
                                                                   
@@ -303,7 +303,7 @@
                                                     <div class="form-group">
                                                         <select name="penazir[]" class="select2 form-control" multiple="multiple" id="penazir" required>
                                                             <option value=""></option>
-                                                            @if(!empty($event->get('penazirs')))
+                                                            @if(!($event->get('penazirs')->isEmpty()))
                                                                 @foreach ($penazirs as $penazir)
                                                                     @if(in_array($penazir->_id, $event->get('penazirs')->toArray()))
                                                                   
@@ -362,14 +362,14 @@
                                             @endforeach
                                         @endif
                                             <div class="input-group col-sm-12 expenses-entry">
-                                                <select name="expenses-type[]" class="form-control input-group-prepend col-sm-4 expenses"  {{empty($event->get('expenses')) ? 'required' : ''}}>
-                                                    <option disabled selected hidden>Expenses Type</option>
+                                                <select name="expenses-type[]" class="form-control  col-sm-4 expenses"  {{($event->get('expenses')->isEmpty()) ? 'required' : ''}}>
+                                                    <option  value="">Expenses Type</option>
                                                 @foreach ($expenses as $expense)
                                                     <option value="{{ $expense->_id }}" >{{ ucfirst($expense->name)}}</option>
                                                 @endforeach
                                                 </select>
-                                                <select name="reasons-type[]" class="form-control input-group-prepend col-sm-4 expenses" {{empty($event->get('expenses')) ? 'required' : ''}}> 
-                                                    <option disabled selected hidden>Payment Reason</option>
+                                                <select name="reasons-type[]" class="form-control col-sm-4 expenses" {{($event->get('expenses')->isEmpty()) ? 'required' : ''}}> 
+                                                    <option value="">Payment Reason</option>
                                                     @foreach ($reasons as $reason)
                                                         <option value="{{ $reason->_id }}" >{{ ucfirst($reason->name)}}</option>
                                                     @endforeach
@@ -377,7 +377,7 @@
                                                 <div class="input-group-prepend expenses">
                                                     <span class="input-group-text">RM </span>
                                                 </div>
-                                                <input class="form-control expenses" name="expenses-fee[]" type="number" step="0.01" placeholder="100.00" {{empty($event->get('expenses'))? 'required' : ''}}>
+                                                <input class="form-control expenses" name="expenses-fee[]" type="number" step="0.01" placeholder="100.00" {{($event->get('expenses')->isEmpty()) ? 'required' : ''}}>
                                                 <button class="btn btn-upload btn-success expenses-add" type="button">
                                                     <i class="fa fa-plus"></i>
                                                 </button>                                             
