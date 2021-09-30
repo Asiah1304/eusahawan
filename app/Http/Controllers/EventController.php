@@ -274,40 +274,45 @@ class EventController extends Controller
 
 
 
-    /*********************REPORT EVENT****************************** */
-    public function reportEvent(){
-        return view('event.report');
+    /*********************CLOSED EVENT****************************** */
+    public function closedEvent(){
+        return view('event.closed-events');
     }
 
-    public function listReportEvent(){
-        $users = User::where('isApproved',1)
-                        ->where('registerComplete',1)->get();
+    public function listClosedEvent(){
+        $string_todayDate = Carbon::now()->toDateString();
+        $todayDate = Carbon::parse($string_todayDate);
 
-        $usercollection = collect($users);
+        $statuscollection = collect(Event_status::where('status','approve')
+        ->whereHas('event', function($q) use ($todayDate){
+            return $q->where('date_end', '<', $todayDate);
+        })->get());
 
-        $users= $usercollection->map(function($user) use ($usercollection){
+
+        $events = $statuscollection->map(function($status) use ($statuscollection){
 
             return [
-                'id' => $user->_id,
-                'fullName' => ucwords($user->details->fullName),
-                'nric'=> $user->nric,
-                'roles' => ucwords($user->role->name),
-                'email' => $user->email,
-                'state' => collect($user->details->state)->get('name'),
-                'region'=> collect($user->details->region)->get('name'),
+                'id' => $status->event_id,
+                'name' => ucwords($status->event->name),
+                'anugerah' => ($status->event->isAward) ? 'Yes' : 'No',
+                'create_by' => ucwords($status->pendingBy->details->fullName),
+                'approve_by' => ucwords($status->approveBy->details->fullName),
+                'start_date' => $status->event->date_start->format('d/m/Y'),
+                'end_date' => $status->event->date_end->format('d/m/Y'),                
+                'category' => ($status->event->category) ? $status->event->category->name : 'No Category',
+                'type' => ($status->event->event_mode) ? ucwords($status->event->event_mode) : 'No Type',
+                'location'  => $status->event->location,              
             ];
             
         }); 
-        return DataTables::of($users)
+;
+        return DataTables::of($events)
         ->escapeColumns([])
         ->addIndexColumn()
         ->addColumn('action', 
-        '<a  class="btn btn-labeled btn-info" type="button" data-toggle="tooltip" data-placement="top" title="Process" href="/events/create-report">
-            <i class="fa fa-edit"></i>
+        '<a  class="btn btn-labeled btn-info" type="button" data-toggle="tooltip" data-placement="top" title="Create Report" href="/events/create-report">
+            <i class="fa fa-file"></i>
         </a>  
-        <a  class="btn btn-labeled btn-success text-white" type="button"  data-placement="top" title="Finished"  data-title="Closed" data-toggle="modal" data-target="#confirm-delete" data-value="{{$fullName}},{{$nric}}" data-href="">
-            <i class="fa fa-flag"></i>
-        </a>
         ')->make(true);
     }
 
@@ -419,6 +424,8 @@ class EventController extends Controller
     public function ongoingEvent(){
         return view('event.ongoing-events');
     }
+
+  
 
     public function listOngoingEvent(){
         $string_todayDate = Carbon::now()->toDateString();

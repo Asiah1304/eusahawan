@@ -100,8 +100,8 @@ class PenaziranController extends Controller
                     'category' => ($event->category) ? $event->category->name : 'No Category',
                     'type' => ($event->event_mode) ? ucwords($event->event_mode) : 'No Type',
                     'location'  => $event->location, 
-                    'start_date' => $event->date_start,
-                    'end_date' => $event->date_end,             
+                    'start_date' => $event->date_start->format('d/m/Y'),
+                    'end_date' => $event->date_end->format('d/m/Y'),             
                 ];
             }); 
     

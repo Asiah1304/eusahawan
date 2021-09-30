@@ -58,6 +58,9 @@ if(!function_exists('renderDropdown')){
                     <li class="c-sidebar-nav-item"><a class="c-sidebar-nav-link" href="/events/ongoing-events">
                         <span class="c-sidebar-nav-icon"></span> Ongoing Events</a>
                     </li>
+                    <li class="c-sidebar-nav-item"><a class="c-sidebar-nav-link" href="/events/closed-events">
+                        <span class="c-sidebar-nav-icon"></span> Closed Events</a>
+                    </li>
                 </ul>
             </li>
             <li class="c-sidebar-nav-item"><a class="c-sidebar-nav-link" href="/events/registrations">
