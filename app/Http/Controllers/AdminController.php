@@ -377,6 +377,7 @@ class AdminController extends Controller
          return view('admin.create-admin');
     }
     public function createAdmin(Request $request){
+        // return $request->only('email');
         $request->validate([ 'password' => 'min:6|required_with:confirmpassword|same:confirmpassword' ]);
         $admin=$request->validate([
             'nric' => 'required|numeric',
@@ -389,7 +390,8 @@ class AdminController extends Controller
             'phoneNumber' => 'required',       
         ]);
         
-       if(!User::where($admin)->where('role_id',$this->id)->first()){
+        
+       if(!User::where([$request->only('email')])->where('roles_id',$this->id)->first()){
         $user = User::create([
             'nric' => $request->nric,
             'email' => $request->email,
@@ -403,10 +405,17 @@ class AdminController extends Controller
         Details::create(array_merge(['user_id'=>$user['_id']],$admin_details));
         if($request->file('profileImg')) $this->filetransfer->upload_profileImg($request->file('profileImg'),$user['_id']);
 
-        return back()->with('message', "Admin Added successfully!");
+        Notify::success("Successfully create new admin.", "Success",["closeButton" => true]);
+
+        return redirect('/admin-tools/list-admin');
+
 
         }
-        else  return back()->with('error', "Admin Added Failed!");
+        else{
+            Notify::error("Error create new admin", "Error",["closeButton" => true]);
+            return redirect('/admin-tools/list-admin');
+
+        }
     
     }
 
