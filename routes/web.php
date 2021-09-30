@@ -86,6 +86,7 @@ Route::middleware(['auth','auth.lock'])->group(function () {
 
             Route::prefix('/events')->group(function () {   
                 Route::get('/ongoing-events', [EventController::class, 'ongoingEvent'])->name('events.ongoing'); 
+                Route::get('/closed-events', [EventController::class, 'closedEvent'])->name('events.closed'); 
                 /***************QR LINK */
                 Route::get('/attendance-links/{event_id}', [EventController::class, 'attendanceLink'])->name('events.attendance.link'); 
                 Route::get('/create-attendance/{event_id}',[EventController::class, 'createAttendance'])->name('events.ongoing.attendance.create');
@@ -98,11 +99,11 @@ Route::middleware(['auth','auth.lock'])->group(function () {
                 /******************** */
                 Route::get('/update-events/{id}', [EventController::class, 'updateEvent'])->name('update.events'); 
                 Route::get('/list-ongoing-events', [EventController::class, 'listOngoingEvent'])->name('events.list.ongoing'); 
+                Route::get('/list-closed-events', [EventController::class, 'listClosedEvent'])->name('event.list.closed');
                 Route::get('/list-draft-events', [EventController::class, 'draftEvent'])->name('event.list.draft'); 
                 Route::get('/list-pending-events', [EventController::class, 'pendingEvent'])->name('event.list.pending'); 
                 Route::get('/list-approve-events', [EventController::class, 'approveEvent'])->name('event.list.approve'); 
                 Route::get('/list-reject-events', [EventController::class, 'rejectEvent'])->name('event.list.reject'); 
-                Route::get('/list-report-events', [EventController::class, 'listReportEvent'])->name('event.list.report'); 
                 Route::get('/create-report', [EventController::class, 'createReport'])->name('event.create.report'); 
                 Route::get('/reports', [EventController::class, 'reportEvent'])->name('event.report'); 
                 Route::get('/pending-events', [EventController::class, 'pendingEvent'])->name('pending.events');
