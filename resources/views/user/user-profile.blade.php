@@ -259,7 +259,15 @@
                                              Highest Education Level
                                              </label>
                                              <div class="form-group">
-                                                <input type="text" class="form-control" name="eduLevel" id="eduLevel" value="{{$user->get('eduLevel')}}" placeholder="Ex. Diploma" >
+                                                <!-- <input type="text" class="form-control" name="eduLevel" id="eduLevel" value="{{$user->get('eduLevel')}}" placeholder="Ex. Diploma" > -->
+                                                <select class="form-control custom-select" id="eduLevel" name="eduLevel" >
+                                                   <option value=""></option>
+                                                   <option value="SPM" {{($user->get('eduLevel') == "SPM" ? 'selected' :'' )}}>SPM</option>
+                                                   <option value="Diploma" {{($user->get('eduLevel') == "Diploma" ? 'selected' :'' )}}>Diploma</option>
+                                                   <option value="Degree" {{($user->get('eduLevel') == "Degree" ? 'selected' :'' )}}>Degree</option>
+                                                   <option value="Master" {{($user->get('eduLevel') == "Master" ? 'selected' :'' )}}>Master</option>
+                                                   <option value="Phd" {{($user->get('eduLevel') == "Phd" ? 'selected' :'' )}}>Phd</option>
+                                                </select>
                                              </div>
                                           </div>
                                        </div>
