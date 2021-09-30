@@ -423,13 +423,12 @@ class EventController extends Controller
     public function listOngoingEvent(){
         $string_todayDate = Carbon::now()->toDateString();
         $todayDate = Carbon::parse($string_todayDate);
-   
+      
         $statuscollection = collect(Event_status::where('status','approve')
         ->whereHas('event', function($q) use ($todayDate){
-            return $q->where('date_start', '>=',$todayDate)
-            ->where('date_end', '>=', $todayDate);
+            return $q->where('date_end', '>=', $todayDate)
+            ->orWhere('date_start', '>=',$todayDate)->get();
         })->get());
-        
         $events = $statuscollection->map(function($status) use ($statuscollection){
 
             return [
