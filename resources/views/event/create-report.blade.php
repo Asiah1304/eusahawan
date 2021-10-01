@@ -334,13 +334,16 @@
                                 <h6 class="m-0">Penaziran Report</h6>
                             </div>
                            
-                            <div class="card-body">
-                                1. If penaziran not complete yet, admin can change penazir to other penazir
-                                <br>
-                                2. Penazir need to be complete first before proceed to finish the event
-                                <div class="row">
+                            <div class="card-body ">                      
+                                        <p class="mb-1"><b>Instructions </b></p>
+                                <div class="border-bottom p-3">
+                                        1. If penaziran not complete yet, admin can change penazir to other penazir
+                                        <br>
+                                        2. Penazir need to be complete first before proceed to finish the event
+                                </div>
+                                <div class="row mt-2">
                                     <div class="col s12" style="overflow: auto">
-                                        <table id="table" class="table table-striped table-bordered dataTable no-footer" style="width: 100% !important;"></table>
+                                        <table id="table1" class="table table-striped table-bordered dataTable no-footer" style="width: 100% !important;"></table>
                                     </div>
                                 </div>  
                             </div>
@@ -398,9 +401,9 @@
                                 If usage is more than the budget details, admin can change the budget, but the budget in the event details must remain
                                 <br>
                                 2. Budget Report must be complete first before proceed to closed the event
-                                <div class="row">
+                                <div class="">
                                     <div class="col s12" style="overflow: auto">
-                                        <table id="table" class="table table-striped table-bordered dataTable no-footer" style="width: 100% !important;"></table>
+                                        <table id="table2" class="table table-striped table-bordered dataTable no-footer" style="width: 100% !important;"></table>
                                     </div>
                                 </div>  
                             </div>
@@ -433,7 +436,6 @@
    $(".select2").select2({
         closeOnSelect: false
     });
-
 
     showData(1);
 
@@ -469,5 +471,26 @@
            
         }
      }
+
+     $( document ).ready(function() {
+        var table = $('#table1').DataTable({
+                searching: false, 
+                paging: false, 
+                info: false,
+                processing: true,
+                serverSide: true,
+                ajax: "{{ route('event.penaziran.attendees.list',$event->get('_id')) }}",
+                columns: [
+                    {data: 'DT_RowIndex', name: 'DT_RowIndex', title: "#", searchable: false, orderable: false},
+                    {data: 'name', name: 'name', title: "Name"},
+                    {data: 'nric', name: 'nric', title: "Identity Number"},
+                    {data: 'role', name: 'role', title: "Category"},
+                    {data: 'email', name: 'email', title: "Email"},
+                    {data: 'phone', name: 'phone', title: "Phone Number"},
+                    {data: 'action', name: 'action', title: "Action"}
+
+                ]
+                    });
+    });
 </script>
 @endsection

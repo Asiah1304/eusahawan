@@ -314,7 +314,7 @@ class EventController extends Controller
         ->addIndexColumn()
         ->addColumn('action', 
         '<a  class="btn btn-labeled btn-info" type="button" data-toggle="tooltip" data-placement="top" title="Create Report" href="/events/create-report/{{$id}}">
-            <i class="fa fa-file"></i>
+            <i class="fa fa-clipboard"></i>
         </a>  
         ')->make(true);
     }

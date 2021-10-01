@@ -66,6 +66,7 @@
                     {data: 'role', name: 'role', title: "Category"},
                     {data: 'email', name: 'email', title: "Email"},
                     {data: 'phone', name: 'phone', title: "Phone Number"},
+                    {data: 'last_updated', name: 'last_updated', title: "Last Updated On"},
                     {data: 'action', name: 'action', title: "Action"}
 
                 ]
