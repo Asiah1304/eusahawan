@@ -18,7 +18,6 @@ class Event_attendees extends Model
     protected $fillable = [
         'event_id',
         'user_id',  
-        'isPresent', 
         'status',
     ];
 
@@ -36,7 +35,7 @@ class Event_attendees extends Model
         return $this->hasOne(User::class, '_id', 'user_id');
     }
 
-    public function markStatus(){
+    public function auditStatus(){
         return $this->hasOne(Audit_mark::class, 'user_id', 'user_id');
     }
 }

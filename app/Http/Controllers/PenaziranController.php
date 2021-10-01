@@ -39,10 +39,11 @@ class PenaziranController extends Controller
     public function listPenaziranProcess($id){
 
         $attandeescollection = collect(Event_attendees::where('event_id',$id)
-         ->where('status','approve')->
-         doesntHave('markStatus',function($q){
-            return $q->where('status','complete');
-        })
+         ->where('status','approve')
+         ->doesntHave('auditStatus','or',function($q) use ($id){
+                return $q->where(['status'=>'complete',
+                                  'event_id' => $id]);
+            })
         ->get());
         $attandees = $attandeescollection->map(function($attandee) use ($attandeescollection){
             return [
@@ -56,7 +57,6 @@ class PenaziranController extends Controller
 
             ];
         }); 
-
         return DataTables::of($attandees)
         ->escapeColumns([])
         ->addIndexColumn()
@@ -73,12 +73,15 @@ class PenaziranController extends Controller
         $attandee = Event_attendees::where('_id',$id)->first();
         $event_id = $attandee->event_id;
         $user_id = $attandee->user_id;
+
         $audit = collect(Audit_mark::where(['event_id'=>$event_id,
                                     'auditor_id' => Auth::id(),
                                     'user_id'=> $user_id])->first());
-        
+        //getting all document uploaded for this user  based on Audit_mark
+        $documents = collect(Upload::where('refer_id',$audit->get('_id'))->get());
         return view('report.penaziran.create-penaziran')->with('attandee',$attandee)
-                                                        ->with('audit', ($audit) ? $audit: collect());
+                                                        ->with('audit', ($audit) ? $audit: collect())
+                                                        ->with('document', ($documents) ? $documents: collect() );
 
     }
 
@@ -143,9 +146,16 @@ class PenaziranController extends Controller
         }
         //document upload refer Model
         if($request->has('penaziran_doc')){
-            Upload::upload_file('audit_mark',$audit_mark_id,'private','penaziran',$request->penaziran_doc);
+            $files = $request->file('penaziran_doc');
+            $description = $request->penaziran_desc;
+           
+            foreach ($files as $index => $file) {
+                $desc = ($description[$index]) ? $description[$index] : '-' ;
+                Upload::upload_file('audit_mark',$audit_mark_id,'private','penaziran',$file,$desc);
+            }      
         }
         if($request->status =='draft') return back();
         else return redirect('/penazirans/list-partipant/'.$request->event_id);
     }
+
 }

@@ -35,10 +35,13 @@ class EventController extends Controller
         if(Auth::user()->role->name == 'admin')
             return view('event.index');
 
-        $todayDate = Carbon::now();
+        $string_todayDate = Carbon::now()->toDateString();
+        $todayDate = Carbon::parse($string_todayDate);
+
         $statuscollection = collect(Event_status::where('status','approve')->whereHas('event', function ($q) use ($todayDate){
-            return $q->where('register_before','>=', $todayDate->format("d/m/Y"));
+            return $q->where('register_before','>=', $todayDate);
         })->orderBy('created_at','DESC')->get());
+
         $events = $statuscollection->map(function($status) use ($statuscollection){
 
             return [
@@ -311,7 +314,7 @@ class EventController extends Controller
         ->addIndexColumn()
         ->addColumn('action', 
         '<a  class="btn btn-labeled btn-info" type="button" data-toggle="tooltip" data-placement="top" title="Create Report" href="/events/create-report">
-            <i class="fa fa-file"></i>
+            <i class="fa fa-clipboard"></i>
         </a>  
         ')->make(true);
     }
@@ -406,7 +409,6 @@ class EventController extends Controller
         ')->make(true);
 
     }
-
 
     public function registerAction($action,$attendees_id){
         if(!in_array($action,['approve','reject'])){
