@@ -317,7 +317,8 @@
                             </div>
                             <div class="border rounded bg-white col-md-auto mb-3 mt-3">
                                 <div class="box-title border-bottom p-3">
-                                <h6 class="m-0">Budget Details   <span class="text-danger">*</span>
+                                <h6 class="m-0">Budget Details   
+                                    <span class="text-danger">*</span>
                                 </h6>
                                 </div>
                                 <div class="box-body p-3">                                        
@@ -361,7 +362,6 @@
 <script type="text/javascript" src="{{asset('/js/admire/jquery.min.js')}}"></script>
 <script type="text/javascript" src="{{asset('/vendor/admire/bootstrapvalidator/js/bootstrapValidator.min.js')}}"></script>
 <script type="text/javascript" src="{{asset('/vendor/admire/wow/js/wow.min.js')}}"></script>
-<!-- <script type="text/javascript" src="{{asset('/js/admire/event.js')}}"></script> -->
 <script type="text/javascript" src="{{asset('/app-assets/vendors/js/forms/select/select2.full.min.js')}}"></script>
 <script type="text/javascript" src="{{asset('/app-assets/vendors/js/tables/datatable/datatables.min.js')}}"></script>
 <script type="text/javascript" src="{{asset('/app-assets/vendors/js/pickers/dateTime/moment-with-locales.min.js')}}"></script>

@@ -313,21 +313,25 @@ class EventController extends Controller
         ->escapeColumns([])
         ->addIndexColumn()
         ->addColumn('action', 
-        '<a  class="btn btn-labeled btn-info" type="button" data-toggle="tooltip" data-placement="top" title="Create Report" href="/events/create-report">
-            <i class="fa fa-clipboard"></i>
+        '<a  class="btn btn-labeled btn-info" type="button" data-toggle="tooltip" data-placement="top" title="Create Report" href="/events/create-report/{{$id}}">
+            <i class="fa fa-file"></i>
         </a>  
         ')->make(true);
     }
 
-    public function createReport(){
+    public function createReport($id){
+        $event = Event::getEvent($id);
+
         return view('event.create-report')
+        ->with('event',$event)
         ->with('programs',System_settings::where('tableName','Program Category')->get())
-        ->with('participants',Roles::whereIn('name',['student','entrepreneur'])->get())
-        ->with('penazirs',User::where(['registerComplete'=>1,'isApproved' => 1])
+        ->with('participants',Roles::whereNotIn('name',['admin'])->get())
+        ->with('penazirs',User::where(['isActive' => 1, 'isApproved' => 1, 'registerComplete' => 1])
         ->whereHas('role', function ($q){
             $q->whereIn('name',['teacher','instructor','secretariat']);
         })->get())
-        ->with('expenses',System_settings::where('tableName','Budget Expenses Type')->get());
+        ->with('expenses',System_settings::where('tableName','Budget Expenses Type')->get())
+        ->with('reasons',System_settings::where('tableName','Payment Reason')->get());
     }
 
     public function myEvents(){
