@@ -154,7 +154,7 @@ class AdminController extends Controller
         <a  class="btn btn-labeled btn-primary" type="button" data-toggle="tooltip" data-placement="top" title="View" href="/mye-usahawan/{{$role}}/{{$id}}">
             <i class="fa fa-eye"></i>
         </a>
-        @if(in_array($role,["student","entreprenuer"]))
+        @if(in_array($role,["student","entrepreneur"]))
         <a  class="btn btn-labeled btn-success text-white" type="button"  data-placement="top" data-title="Assign" data-toggle="modal" data-target="#assign-mentor" data-value="{{$fullName}}" data-href="/mye-usahawan/assign-supervision/{{$id}}">
             <i class="fa fa-user"></i>
         </a>  
