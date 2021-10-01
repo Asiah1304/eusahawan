@@ -461,9 +461,12 @@ class EventController extends Controller
         ->escapeColumns([])
         ->addIndexColumn()
         ->addColumn('action', '
-        <a  class="btn btn-labeled btn-info" type="button" data-toggle="tooltip" data-placement="top" title="List Attendance"  href="/events/attendance-links/{{$id}}">
+        <a  class="btn btn-labeled btn-info" type="button" data-toggle="tooltip" data-placement="top" title="Create Attendance"  href="/events/attendance-links/{{$id}}">
             <i class="fa fa-qrcode"></i>
-        </a>    
+        </a>  
+        <a  class="btn btn-labeled btn-info" type="button" data-toggle="tooltip" data-placement="top" title="List All Attendance"  href="/events/attendance-all-participants/{{$id}}">
+            <i class="fa fa-list-ol"></i>
+        </a>   
         ')
        ->make(true);
     }
@@ -498,12 +501,12 @@ class EventController extends Controller
         ->escapeColumns([])
         ->addIndexColumn()
         ->addColumn('action', '
-        <a  class="btn btn-labeled btn-info" type="button" data-toggle="tooltip" data-placement="top" title="View attendance"  href="/events/view-attendance-participants/'.$event_id.'/{{$date}}">
+        <a  class="btn btn-labeled btn-info" type="button" data-toggle="tooltip" data-placement="top" title="View attendance"  href="/events/attendance-participants/'.$event_id.'/{{$date}}">
             <i class="fa fa-list-ol"></i>
         </a>    
         ')
         ->addColumn('qrcode', '
-        <a  class="btn btn-labeled btn-info" type="button" data-toggle="tooltip" data-placement="top" title="View QRCode"  href="/events/view-attendance-link/{{$id}}">
+        <a  class="btn btn-labeled btn-info" type="button" data-toggle="tooltip" data-placement="top" title="View QRCode"  href="/events/attendance-link/{{$id}}">
             <i class="fa fa-qrcode"></i>
         </a>    
         ')
@@ -572,6 +575,35 @@ class EventController extends Controller
        ->make(true);
 
     }
+
+    
+    public function viewAttendanceAllParticipants($event_id){
+        return view('event.attendance.participants-list-all')->with('event_id',$event_id);
+
+    }
+
+    public function listAttendanceAllParticipants($event_id){
+        $participants_attend= collect(Attendance::where(['event_id' => $event_id])->get());
+        $attendees = $participants_attend->map(function($attendee) use ($participants_attend){
+            return [
+                'id' => $attendee->_id,
+                'role' => ucwords($attendee->participant->role->name),
+                'name' => ucwords($attendee->participant->details->fullName),
+                'nric' => $attendee->participant->nric,
+                'phone' => $attendee->participant->details->phoneNumber,
+                'email' => $attendee->participant->email,
+                'attend_on' => $attendee->created_at->format('d/m/y H:i:s A'),
+            ];
+            
+        }); 
+
+        return DataTables::of($attendees)
+        ->escapeColumns([])
+        ->addIndexColumn()
+       ->make(true);
+
+    }
+
     public function viewAttendanceLink($qrink_id){
         $qrlink = Event_QrLink::find($qrink_id);
         $qrlink['event_name'] = $qrlink->event->name;
