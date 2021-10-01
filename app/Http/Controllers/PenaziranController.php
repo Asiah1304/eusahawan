@@ -53,6 +53,7 @@ class PenaziranController extends Controller
                 'role' => ucwords($attandee->participant->role->name),
                 'phone' => $attandee->participant->details->phoneNumber,
                 'email' => $attandee->participant->email, 
+                'last_updated' => ($attandee->auditStatus) ? $attandee->auditStatus->updated_at->format('d/m/Y H:i:s A') : 'None'
                 // 'mark' => ($attandee->event->audit_mark) ? 'Ada' : 'Takde',           
 
             ];

@@ -67,12 +67,6 @@ if(!function_exists('renderDropdown')){
                 <i class=" c-sidebar-nav-icon fa fa-registered"></i>
                 </svg> Registrations</a>
             </li>
-            <li class="c-sidebar-nav-item">
-                <a class="c-sidebar-nav-link" href="/events/reports">
-                    <i class=" c-sidebar-nav-icon fa fa-list-alt"></i>
-                    Reports
-                </a>
-            </li>
         @endcan
         @can('isNotAdmin')
             <li class="c-sidebar-nav-item">
