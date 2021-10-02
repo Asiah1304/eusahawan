@@ -69,8 +69,10 @@ class DocumentController extends Controller
         if(Auth::user()->role->name =='admin' && $request->type == 'general')
         {
             $files = $request->file('fields');
-            foreach ($files as $file) {
-                Upload::upload_file('users',Auth::id(),'general','general',$file);
+            $description = $request->fields_desc;
+            foreach ($files as $index => $file) {
+                $desc = ($description[$index]) ? $description[$index] : '-' ;
+                Upload::upload_file('users',Auth::id(),'general','general',$file,$desc);
             }
         }
         //for private type please refer Document_upload Model
@@ -86,7 +88,7 @@ class DocumentController extends Controller
                                                             'refer_id' => $refer_id
                                                         ])->orderBy('created_at','DESC')->get();
 
-
+        
         return DataTables::of($documents)
         ->editColumn('created_at', function ($user) {
             return [

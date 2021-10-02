@@ -72,12 +72,13 @@ class CompanyController extends Controller
             return back()->withErrors($validator);
         }
 
-        $files = $request->file('fields');
-
-        foreach ($files as $file) {
-            Upload::upload_file('company',$request->id,'private','company',$file);
-        }
-        Notify::success("Successfully upload files.", "Success",["closeButton" => true]);
+            $files = $request->file('fields');
+            $description = $request->fields_desc;
+            foreach ($files as $index => $file) {
+                $desc = ($description[$index]) ? $description[$index] : '-' ;
+                Upload::upload_file('company',$request->id,'private','company',$file,$desc);
+            }
+            Notify::success("Successfully upload files.", "Success",["closeButton" => true]);
 
         return back();
     }

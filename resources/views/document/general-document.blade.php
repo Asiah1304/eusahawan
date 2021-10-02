@@ -31,7 +31,7 @@
                                 <div class="controls">
                                     <div class="entry input-group upload-input-group">
                                         <input type='hidden' name="type" value='general'>
-                                        <input class="form-control" name="fields[]" type="file" accept="application/pdf">
+                                        <input class="form-control" name="fields[]" type="file" accept="application/pdf" required>
                                         <input class="form-control ml-4 mr-2"   name="fields_desc[]" type="text" placeholder="Description" >
                                         <button class="btn btn-upload btn-success btn-add" type="button">
                                             <i class="fa fa-plus"></i>
@@ -87,7 +87,10 @@
                 columns: [
                     {data: 'DT_RowIndex', name: 'DT_RowIndex', title: "#", searchable: false, orderable: false},
                     {data: 'name', name: 'DocumentName', title: "File Name"},
+                    {data: 'desc', name: 'desc', title: "Description"},
+
                     {data: 'created_at.display', name: 'created_at', title: "Created On"},
+
                     {data: 'action', name: 'action', title: "Action"}
                 ]
             });
