@@ -85,17 +85,19 @@
                                             <div class="form-group">
                                                 <select name="participants[]" class="select2 form-control" multiple="multiple" id="participants">
                                                     <option value=""></option>
-                                                @if(!($event->get('participants')->isEmpty()))
-                                                    @foreach ($participants as $index => $participant)
-                                                    @if(in_array($participant->_id, $event->get('participants')->toArray()))
-                                                                  
-                                                                  <option value="{{ $participant->_id }}"  selected>
-                                                                  {{ ucfirst($participant->name)}}</option>
-                                                                  @else
-                                                                  <option value="{{ $participant->_id }}" >
-                                                                  {{ ucfirst($participant->name)}}</option>
+                                                @if($event->count())
+                                                    @if(!($event->get('participants')->isEmpty()))
+                                                        @foreach ($participants as $index => $participant)
+                                                        @if(in_array($participant->_id, $event->get('participants')->toArray()))
+                                                                    
+                                                                    <option value="{{ $participant->_id }}"  selected>
+                                                                    {{ ucfirst($participant->name)}}</option>
+                                                                    @else
+                                                                    <option value="{{ $participant->_id }}" >
+                                                                    {{ ucfirst($participant->name)}}</option>
+                                                        @endif
+                                                        @endforeach
                                                     @endif
-                                                    @endforeach
                                                 @else
                                                     @foreach ($participants as $index => $participant)
                                                         <option value="{{ $participant->_id }}" >
@@ -303,17 +305,19 @@
                                                     <div class="form-group">
                                                         <select name="penazir[]" class="select2 form-control" multiple="multiple" id="penazir" required>
                                                             <option value=""></option>
-                                                            @if(!($event->get('penazirs')->isEmpty()))
-                                                                @foreach ($penazirs as $penazir)
-                                                                    @if(in_array($penazir->_id, $event->get('penazirs')->toArray()))
-                                                                  
-                                                                    <option value="{{ $penazir->_id }}"  selected>
-                                                                        {{ ucfirst($penazir->details->fullName)}}</option>
-                                                                    @else
-                                                                    <option value="{{ $penazir->_id }}" >
-                                                                        {{ ucfirst($penazir->details->fullName)}}</option>
-                                                                    @endif
-                                                                @endforeach
+                                                            @if($event->count())
+                                                                @if(!($event->get('penazirs')->isEmpty()))
+                                                                    @foreach ($penazirs as $penazir)
+                                                                        @if(in_array($penazir->_id, $event->get('penazirs')->toArray()))
+                                                                    
+                                                                        <option value="{{ $penazir->_id }}"  selected>
+                                                                            {{ ucfirst($penazir->details->fullName)}}</option>
+                                                                        @else
+                                                                        <option value="{{ $penazir->_id }}" >
+                                                                            {{ ucfirst($penazir->details->fullName)}}</option>
+                                                                        @endif
+                                                                    @endforeach
+                                                                @endif
                                                             @else
                                                                 @foreach ($penazirs as $penazir)
                                                                     <option value="{{ $penazir->_id }}" >{{ ucfirst($penazir->details->fullName)}}</option>
@@ -361,14 +365,15 @@
                                                 </div>
                                             @endforeach
                                         @endif
+                                        
                                             <div class="input-group col-sm-12 expenses-entry">
-                                                <select name="expenses-type[]" class="form-control  col-sm-4 expenses"  {{($event->get('expenses')->isEmpty()) ? 'required' : ''}}>
+                                                <select name="expenses-type[]" class="form-control  col-sm-4 expenses" {{ $event->count() ? ($event->get('expenses')->isEmpty()) ? 'required' : ''  : 'required'}}>
                                                     <option  value="">Expenses Type</option>
                                                 @foreach ($expenses as $expense)
                                                     <option value="{{ $expense->_id }}" >{{ ucfirst($expense->name)}}</option>
                                                 @endforeach
                                                 </select>
-                                                <select name="reasons-type[]" class="form-control col-sm-4 expenses" {{($event->get('expenses')->isEmpty()) ? 'required' : ''}}> 
+                                                <select name="reasons-type[]" class="form-control col-sm-4 expenses" {{ $event->count() ? ($event->get('expenses')->isEmpty()) ? 'required' : ''  : 'required'}}> 
                                                     <option value="">Payment Reason</option>
                                                     @foreach ($reasons as $reason)
                                                         <option value="{{ $reason->_id }}" >{{ ucfirst($reason->name)}}</option>
@@ -377,7 +382,7 @@
                                                 <div class="input-group-prepend expenses">
                                                     <span class="input-group-text">RM </span>
                                                 </div>
-                                                <input class="form-control expenses" name="expenses-fee[]" type="number" step="0.01" placeholder="100.00" {{($event->get('expenses')->isEmpty()) ? 'required' : ''}}>
+                                                <input class="form-control expenses" name="expenses-fee[]" type="number" step="0.01" placeholder="100.00" {{ $event->count() ? ($event->get('expenses')->isEmpty()) ? 'required' : ''  : 'required'}}>
                                                 <button class="btn btn-upload btn-success expenses-add" type="button">
                                                     <i class="fa fa-plus"></i>
                                                 </button>                                             

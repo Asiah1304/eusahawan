@@ -91,7 +91,8 @@ Route::middleware(['auth','auth.lock'])->group(function () {
             Route::get('/create-events', [EventController::class, 'create'])->name('create.events');
             Route::post('/create-events', [EventController::class, 'createEvent'])->name('create.events.post'); 
 
-            Route::prefix('/events')->group(function () {   
+            Route::prefix('/events')->group(function () { 
+                Route::post('/change-penazir/{id}', [EventController::class, 'changePenazir'])->name('events.penazir.change');  
                 Route::get('/ongoing-events', [EventController::class, 'ongoingEvent'])->name('events.ongoing'); 
                 Route::get('/closed-events', [EventController::class, 'closedEvent'])->name('events.closed'); 
                 /***************QR LINK */
@@ -104,8 +105,6 @@ Route::middleware(['auth','auth.lock'])->group(function () {
                 Route::get('/list-attendance-participants/{event_id}/{date}',[EventController::class, 'listAttendanceParticipants'])->name('events.attendance.participants.list');
                 Route::get('/attendance-all-participants/{event_id}',[EventController::class, 'viewAttendanceAllParticipants'])->name('events.attendance.all.participants.view');
                 Route::get('/list-attendance-all-participants/{event_id}',[EventController::class, 'listAttendanceAllParticipants'])->name('events.attendance.all.participants.list');
-
-
                 /******************** */
                 Route::get('/update-events/{id}', [EventController::class, 'updateEvent'])->name('update.events'); 
                 Route::get('/view-events/{id}', [EventController::class, 'viewEvent'])->name('view.events'); 
@@ -115,6 +114,7 @@ Route::middleware(['auth','auth.lock'])->group(function () {
                 Route::get('/list-pending-events', [EventController::class, 'pendingEvent'])->name('event.list.pending'); 
                 Route::get('/list-approve-events', [EventController::class, 'approveEvent'])->name('event.list.approve'); 
                 Route::get('/list-reject-events', [EventController::class, 'rejectEvent'])->name('event.list.reject'); 
+                Route::get('/list-penazir-progress/{event_id}', [EventController::class, 'listPenazirProgress'])->name('event.list.penazir.progress'); 
                 Route::get('/create-report/{id}', [EventController::class, 'createReport'])->name('event.create.report'); 
                 Route::get('/reports', [EventController::class, 'reportEvent'])->name('event.report'); 
                 Route::get('/pending-events', [EventController::class, 'pendingEvent'])->name('pending.events');

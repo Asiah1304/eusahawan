@@ -17,6 +17,9 @@ use  App\Models\Event\Event_status;
 use  App\Models\Event\Event_attendees;
 use App\Models\Event\Event_QrLink;
 use App\Models\Event\Event_attendance as Attendance;
+use App\Models\Event\Audit\Auditor_event as Penazir;
+use App\Models\Event\Audit\Audit_mark;
+
 
 use  App\Models\User_roles as Roles;
 use Carbon\Carbon;
@@ -68,7 +71,7 @@ class EventController extends Controller
     public function create(){
       
         return view('event.create')
-        ->with('event',collect())
+        ->with('event',collect([]))
         ->with('programs',System_settings::where('tableName','Program Category')->get())
         ->with('participants',Roles::whereNotIn('name',['admin'])->get())
         ->with('penazirs',User::where(['isActive' => 1, 'isApproved' => 1, 'registerComplete' => 1])
@@ -279,6 +282,7 @@ class EventController extends Controller
 
     /*********************CLOSED EVENT****************************** */
     public function closedEvent(){
+
         return view('event.closed-events');
     }
 
@@ -308,7 +312,7 @@ class EventController extends Controller
             ];
             
         }); 
-;
+
         return DataTables::of($events)
         ->escapeColumns([])
         ->addIndexColumn()
@@ -332,6 +336,70 @@ class EventController extends Controller
         })->get())
         ->with('expenses',System_settings::where('tableName','Budget Expenses Type')->get())
         ->with('reasons',System_settings::where('tableName','Payment Reason')->get());
+    }
+
+    public function listPenazirProgress($id){
+
+        $penazircollection = collect(Penazir::where('event_id',$id)->get());
+
+        $attendees_count = Event_attendees::where('event_id',$id)->count();
+     
+        $penazirs = $penazircollection->map(function($penazir) use ($penazircollection, $attendees_count){
+            $completed_task = Audit_mark::where(['event_id' => $penazir->event_id,
+                                                'auditor_id' => $penazir->user->_id,
+                                                'status' => 'complete'
+                                            ])->count();
+            return [
+                'id' => $penazir->user->_id,
+                'name' => ucwords($penazir->user->details->fullName),
+                'nric' => ucwords($penazir->user->nric),
+                'role' => ucwords($penazir->user->role->name),
+                'phone' => $penazir->user->details->phoneNumber,
+                'email' => $penazir->user->email, 
+                'status' => ($attendees_count == $completed_task ) ? 'completed' : 'incomplete',
+                'incomplete_count' => $attendees_count - $completed_task,
+
+            ];
+        });       
+        return DataTables::of($penazirs)
+        ->escapeColumns([])
+        ->addIndexColumn()
+        ->addColumn('badge','
+        <h5>
+            @if($status == "completed")
+                <span class = "badge  badge-success">Completed</h3>
+            @else
+                <span class = "badge  badge-danger">Incomplete</h3>
+                <label class="text-danger">{{$incomplete_count}} remaining</label>
+            @endif
+        </h5>
+        ')
+        ->addColumn('action', '
+        @if($status == "incomplete")
+            <a  class="btn btn-labeled btn-success text-white" type="button"  data-placement="top" data-title="Assign" data-toggle="modal" data-target="#assign-penazir" data-value="{{$name}}" data-href="/events/change-penazir/{{$id}}">
+                <i class="fa fa-user"></i>
+            </a> 
+        @else
+            <span class = "badge  badge-danger">Not Available</h3>
+        @endif 
+        ')
+       ->make(true);
+
+    }
+    public function changePenazir(Request $request, $auditor_id){
+        Penazir::where(['event_id'=> $request->event_id,
+                                    'user_id' => $auditor_id])
+                            ->update(['user_id' => $request->change_penazir_id]);
+        
+        $results = Audit_mark::where(['event_id'=> $request->event_id,
+                                        'auditor_id' => $auditor_id])
+                                        ->update(['user_id' => $request->change_penazir_id]);
+
+        
+   
+            Notify::success("Penazir Event Successfully Change!", "Event",["closeButton" => true]);      
+ 
+        return back();
     }
 
     public function myEvents(){
