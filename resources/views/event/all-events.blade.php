@@ -109,6 +109,7 @@
 <div class="container-fluid ">
 
     <div class="fade-in">
+        @if(count($events) >0)
         
         <div class="row py-4">
 
@@ -176,6 +177,18 @@
                 </div>
             </main>
         </div>
+        @else
+                <div class="row">
+                <div class="card-body">
+                            <br><br><br>
+                            <h2 class="text-center"> :(</h2>
+                            <br>
+                            <h2 class="text-center">There is no event for you to participate at the moment</h2>
+                            <br>
+                            <br><br><br>
+                 </div>
+                                    
+            @endif
     </div>
 </div>
 

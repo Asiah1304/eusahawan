@@ -75,7 +75,7 @@
                             <h2 class="text-center">There is no event you participate at the moment</h2>
                             <br>
                             <p class="text-center">
-                                You can update Join events on Event Pages.
+                                You can update join events on event page.
                                
                             </p>
                             <br><br><br>
