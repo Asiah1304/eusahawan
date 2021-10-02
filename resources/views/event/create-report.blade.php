@@ -420,77 +420,127 @@
                 </div>
             </div>
         </div>
+
+        <div class="modal fade" id="assign-penazir" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true">
+            <div class="modal-dialog" role="document">   
+            <form  method="POST" class="modal_form"  id="modal_form">
+                @csrf
+                <div class="modal-content">
+                
+                    <div class="modal-header">
+                    <h4 class="modal-title" id="myModalLabel">Replace Penazir</h4>
+                        <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+                    </div>
+                
+                    <div class="modal-body">
+                        <div class="form-group">
+                            <label class="debug-url" data-error="wrong" data-success="right" for="defaultForm-email">Penazir Name</label>
+                            <input type="text" name="name" class="form-control name" disabled >
+                        </div> 
+                        <div class="form-group">
+                        <label  data-success="right" for="defaultForm-email">New Penazir</label>
+                            <select class="form-control custom-select" name="change_penazir_id" required>
+                                <option value=""></option>
+                                @foreach ($penazirs as $penazir)
+                                @if(!in_array($penazir->_id, $event->get('penazirs')->toArray()))
+                                    <option value="{{ $penazir->_id }}" >{{ ucfirst($penazir->details->fullName)}}</option>
+                                @endif
+                                @endforeach
+                            </select>
+                    </div>                  
+                    </div>
+                    
+                    <div class="modal-footer">
+                         <input type="hidden" class="form-control penaziran" name="event_id" value= "{{$event->get('_id')}}" readonly>                     
+                        <button type="button" class="btn btn-default" data-dismiss="modal">Cancel</button>
+                        <button type="submit" form="modal_form" class="btn btn-success btn-ok text-white">Confirm</button>
+                    </div>
+                </div>
+            </form>
+            </div>
+        </div>
     </div>
 </div>
 @endsection
 
 @section('javascript')
-<script type="text/javascript" src="{{asset('/js/admire/jquery.min.js')}}"></script>
-<script type="text/javascript" src="{{asset('/vendor/admire/bootstrapvalidator/js/bootstrapValidator.min.js')}}"></script>
-<script type="text/javascript" src="{{asset('/vendor/admire/wow/js/wow.min.js')}}"></script>
+<script src="{{asset('/app-assets/vendors/js/jquery-toast/jquery.toast.min.js')}}"></script>
+<script src="{{asset('/app-assets/vendors/js/extensions/dropzone.min.js')}}"></script>
+<script type="text/javascript" src="{{asset('js/admire/components.js')}}"></script>
+
 <script type="text/javascript" src="{{asset('/app-assets/vendors/js/forms/select/select2.full.min.js')}}"></script>
 <script type="text/javascript" src="{{asset('/app-assets/vendors/js/tables/datatable/datatables.min.js')}}"></script>
-<script type="text/javascript" src="{{asset('/app-assets/vendors/js/pickers/dateTime/moment-with-locales.min.js')}}"></script>
-<script type="text/javascript" src="{{asset('/app-assets/vendors/js/pickers/daterange/daterangepicker.js')}}"></script>
 <script>
+
+$(document).ready(function() {
+
+$('#assign-penazir').on('show.bs.modal', function(e) {
+        var name = $(e.relatedTarget).data('value');
+        $('.name').val(name);
+        
+        $(this).find('#modal_form').attr('action', $(e.relatedTarget).data('href'));
+});
+var table = $('#table1').DataTable({
+        searching: false, 
+        paging: false, 
+        info: false,
+        processing: true,
+        serverSide: true,
+        ajax: "{{ route('event.list.penazir.progress',$event->get('_id')) }}",
+        columns: [
+            {data: 'DT_RowIndex', name: 'DT_RowIndex', title: "#", searchable: false, orderable: false},
+            {data: 'name', name: 'name', title: "Name"},
+            {data: 'nric', name: 'nric', title: "Identity Number"},
+            {data: 'role', name: 'role', title: "Category"},
+            {data: 'email', name: 'email', title: "Email"},
+            {data: 'phone', name: 'phone', title: "Phone Number"},
+            {data: 'badge', name: 'badge', title: "Status"},
+            {data: 'action', name: 'action', title: "Action"}
+
+        ]
+});
+});
+
    $(".select2").select2({
         closeOnSelect: false
     });
 
     showData(1);
 
-    function showData($selected) {
-        if($selected == 1){
-           $("#event").show();
-           $("#penaziran").hide();
-           $("#budget").hide();
-           $("#buttonEvent").addClass("active");
-           $("#buttonPenaziran").removeClass("active");
-           $("#buttonBudget").removeClass("active");
-           $("#buttonFinish").hide();
-  
+        function showData($selected) {
+            if($selected == 1){
+            $("#event").show();
+            $("#penaziran").hide();
+            $("#budget").hide();
+            $("#buttonEvent").addClass("active");
+            $("#buttonPenaziran").removeClass("active");
+            $("#buttonBudget").removeClass("active");
+            $("#buttonFinish").hide();
+    
+            }
+            else if($selected == 2){
+            $("#event").hide();
+            $("#penaziran").show();
+            $("#budget").hide();
+            $("#buttonEvent").removeClass("active");
+            $("#buttonPenaziran").addClass("active");
+            $("#buttonBudget").removeClass("active");
+            $("#buttonFinish").hide();
+
+            }else{
+            $("#event").hide();
+            $("#penaziran").hide();
+            $("#budget").show();
+            $("#buttonEvent").removeClass("active");
+            $("#buttonPenaziran").removeClass("active");
+            $("#buttonBudget").addClass("active");
+            $("#buttonFinish").show();
+
+            
+            }
         }
-        else if($selected == 2){
-           $("#event").hide();
-           $("#penaziran").show();
-           $("#budget").hide();
-           $("#buttonEvent").removeClass("active");
-           $("#buttonPenaziran").addClass("active");
-           $("#buttonBudget").removeClass("active");
-           $("#buttonFinish").hide();
 
-        }else{
-           $("#event").hide();
-           $("#penaziran").hide();
-           $("#budget").show();
-           $("#buttonEvent").removeClass("active");
-           $("#buttonPenaziran").removeClass("active");
-           $("#buttonBudget").addClass("active");
-           $("#buttonFinish").show();
 
-           
-        }
-     }
-
-     $( document ).ready(function() {
-        var table = $('#table1').DataTable({
-                searching: false, 
-                paging: false, 
-                info: false,
-                processing: true,
-                serverSide: true,
-                ajax: "{{ route('event.penaziran.attendees.list',$event->get('_id')) }}",
-                columns: [
-                    {data: 'DT_RowIndex', name: 'DT_RowIndex', title: "#", searchable: false, orderable: false},
-                    {data: 'name', name: 'name', title: "Name"},
-                    {data: 'nric', name: 'nric', title: "Identity Number"},
-                    {data: 'role', name: 'role', title: "Category"},
-                    {data: 'email', name: 'email', title: "Email"},
-                    {data: 'phone', name: 'phone', title: "Phone Number"},
-                    {data: 'action', name: 'action', title: "Action"}
-
-                ]
-                    });
-    });
+    
 </script>
 @endsection

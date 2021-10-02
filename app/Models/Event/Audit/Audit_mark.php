@@ -16,8 +16,8 @@ class Audit_mark extends Model
 
     protected $fillable = [
         'event_id',
-        'auditor_id',   
-        'user_id',  
+        'auditor_id',   //user_id for auditor   
+        'user_id',      //user_id for attendees
         'audit_item_id',
         'mark',
         'status'
