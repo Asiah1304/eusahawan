@@ -132,12 +132,14 @@ if(!function_exists('renderDropdown')){
         @endcanany
             <li class="c-sidebar-nav-title">My Reports</li>
             <!-- Student/Entrepreneur -->
+            @if( Gate::check('isAdmin') || Gate::check('isUser') ) 
             <li class="c-sidebar-nav-item">
-                <a class="c-sidebar-nav-link" href="/">
+                <a class="c-sidebar-nav-link" href="/reports">
                     <i class=" c-sidebar-nav-icon fa fa-list-alt"></i>
                     Reports
                 </a>
             </li>
+            @endif
 
             @can('isNotUser')
             <!-- Teacher/Instructor/Secratariat -->

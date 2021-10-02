@@ -9,58 +9,53 @@
 
 
 <div class="container-fluid ">
-    <div class="fade-in">        
-        <div id="accordion-2" role="tablist" aria-multiselectable="true" class="o-accordion">
-            <div class="card multi">
-                <div class="card-header pull-left" data-bs-toggle="collapse" data-bs-target="#multiCollapseExample2" aria-expanded="false" aria-controls="multiCollapseExample2">
-                    <h4 class="card-title" > <i class="fa fa-angle-down"></i> 
-                            List Pending Registrations
-                    </h4>
+    <div class="fade-in">
+        <div class="py-4">
+            <div class="border rounded bg-white col-md-auto mb-3 mt-3">
+                <div class="box-title border-bottom p-3">
+                <h6 class="m-0">Report Attachment</h6>
                 </div>
-                <div class="collapse multi-collapse" id="multiCollapseExample2">
-                <div class="card-body accordion-body">
-                        <div class="row">
-                            <div class="col s12" style="overflow: auto">
-                                <table id="table" class="table table-striped table-bordered dataTable no-footer" style="width: 100%;"></table>
-                            </div>
-                        </div>  
-                     </div>
-                </div>
-            </div>
-
-            <div class="card multi">
-                <div class="card-header" data-bs-toggle="collapse" data-bs-target="#collapseApprove" aria-expanded="false" aria-controls="collapseApprove">
-                    <h4 class="card-title" > <i class="fa fa-angle-down"></i> 
-                        List Approve Registrations
-                    </h4>
-                </div>
-                <div id="collapseApprove" class="collapse multi-collapse" >
-                <div class="card-body accordion-body">
-                        <div class="row">
-                            <div class="col s12" style="overflow: auto">
-                                <table id="table2" class="table table-striped table-bordered dataTable no-footer" style="width: 100%;"></table>
-                            </div>
-                        </div>  
-                     </div>
-                </div>
-            </div>
-
-            <div class="card multi">
-                <div class="card-header mb-0" data-bs-toggle="collapse" data-bs-target="#collapseReject" aria-expanded="false" aria-controls="collapseReject">
-                    <h4 class="card-title" > <i class="fa fa-angle-down"></i> 
-                        List Reject/Cancel Registrations
-                    </h4>
-                </div>
-                <div id="collapseReject" class="collapse multi-collapse" role="tabpanel" aria-labelledby="headingReject">
-                    <div class="card-body accordion-body">
-                            <div class="row">
-                                <div class="col s12" style="overflow: auto">
-                                    <table id="table3" class="table table-striped table-bordered dataTable no-footer" style="width: 100%;"></table>
+                <div class="box-body p-3">
+                    <form action="reports" method="post" enctype="multipart/form-data" class="form-horizontal">   
+                    @csrf
+                        <div class="row form-group">
+                            <div class="col-12 col-md-12">
+                                <div class="control-group" id="fields">
+                                    <div class="row">
+                                        <label class="control-label font-weight-bold col" for="field1"> File  
+                                            <span class="text-danger">*</span>
+                                        </label>
+                                        <label class="control-label font-weight-bold col mr-5" for="field1"> Description  
+                                            <span class="text-danger">*</span>
+                                        </label>
+                                    </div>
+                                    <div class="controls">
+                                        <div class="entry input-group upload-input-group mt-1">
+                                            <input class="form-control"   name="report_doc[]" type="file" accept="application/pdf" required>
+                                            <input class="form-control ml-4 mr-2"   name="report_desc[]" type="text" placeholder="Description" >
+                                                <button class="btn btn-upload btn-success btn-add" type="button">
+                                            <i class="fa fa-plus"></i>
+                                        </button>
+                                        </div>
+                                    </div>
+                                    <button class="btn btn-info pull-right mt-4">Upload</button>
                                 </div>
-                            </div>  
+                            </div>
                         </div>
+                    </form>
+                </div>
+            </div>
+            <div class="border rounded bg-white col-md-auto mb-3 mt-3">
+                <div class="box-title border-bottom p-3">
+                <h6 class="m-0">Upload Report</h6>
+                </div>
+                <div class="box-body p-3">
+                    <div class="row">
+                        <div class="col s12" style="overflow: auto">
+                            <table id="table" class="table table-striped table-bordered dataTable no-footer" style="width:100%;"></table>
+                        </div>  
                     </div>
-                  
+                </div>
             </div>
         </div>
     </div>
@@ -73,25 +68,9 @@
     <script type="text/javascript" src="{{asset('/js/admire/bootstrap.min.js')}}"></script>
     <script type="text/javascript" src="{{asset('/js/admire/popper.min.js')}}"></script>
     <script src="{{asset('/app-assets/vendors/js/tables/datatable/datatables.min.js')}}"></script>
-    <script src="{{asset('/app-assets/vendors/js/jquery-toast/jquery.toast.min.js')}}"></script>
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.1/dist/js/bootstrap.bundle.min.js" 
-    integrity="sha384-/bQdsTh/da6pkI1MST/rWKFNjaCP5gBSY4sEBT38Q/9RBh9AH40zEOg7Hlq2THRZ" crossorigin="anonymous"></script>    
+    <script src="{{asset('/app-assets/vendors/js/jquery-toast/jquery.toast.min.js')}}"></script>  
     <script>
 
-        $(document).ready(function(){
-            // Add minus icon for collapse element which is open by default
-            $(".collapse.show").each(function(){
-                console.log("Here")
-                $(this).prev(".card-header").find(".fa").addClass("fa-angle-up").removeClass("fa-angle-down");
-            });
-            
-            // Toggle plus minus icon on show hide of collapse element
-            $(".collapse").on('show.bs.collapse', function(){
-                $(this).prev(".card-header").find(".fa").removeClass("fa-angle-down").addClass("fa-angle-up");
-            }).on('hide.bs.collapse', function(){
-                $(this).prev(".card-header").find(".fa").removeClass("fa-angle-up").addClass("fa-angle-down");
-            });
-        });
 
   
         $(function () {
@@ -100,57 +79,34 @@
                 var table = $('#table').DataTable({
                 processing: true,
                 serverSide: true,
-                ajax: "{{ route('event.list.pending') }}",
+                ajax: "{{ route('list.document',['general','none','none']) }}",
                 columns: [
                     {data: 'DT_RowIndex', name: 'DT_RowIndex', title: "#", searchable: false, orderable: false},
-                    {data: 'name', name: 'fullName', title: "Name"},
-                    {data: 'type', name: 'company', title: "Type"},
-                    {data: 'category', name: 'sector', title: "Program Category"},
-                    {data: 'location', name: 'location', title: "Location"},
-                    {data: 'create_by', name: 'year', title: "Created By"},
+                    {data: 'name', name: 'DocumentName', title: "Name"},
+                    {data: 'name', name: 'DocumentName', title: "Descriptions"},
+                    {data: 'created_at.display', name: 'created_at', title: "Created On"},
                     {data: 'action', name: 'action', title: "Action"}
                 ]
                     });
-                
-                var table = $('#table2').DataTable({
-                processing: true,
-                serverSide: true,
-                ajax: "{{ route('event.list.approve') }}",
-                columns: [
-                    {data: 'DT_RowIndex', name: 'DT_RowIndex', title: "#", searchable: false, orderable: false},
-                    {data: 'name', name: 'fullName', title: "Name"},
-                    {data: 'category', name: 'sector', title: "Program Category"},
-                    {data: 'type', name: 'company', title: "Type"},
-                    {data: 'location', name: 'location', title: "Location"},
-                    {data: 'create_by', name: 'year', title: "Created By"},
-                    {data: 'approve_by', name: 'year', title: "Approved By"},
-                    {data: 'start_date', name: 'action', title: "Event Start"},
-                    {data: 'end_date', name: 'action', title: "Event End"},
-                    {data: 'action', name: 'action', title: "Action"}
-                ]
-                    });
+        });   
+        
+        $(document).on('click', '.btn-add', function (e) {
+            e.preventDefault();
+            var controlForm = $('.controls:first'),
+                currentEntry = $(this).parents('.entry:first'),
+                newEntry = $(currentEntry.clone()).appendTo(controlForm);
+                newEntry.find('input[type=file]').val('');
+                newEntry.find('input[type=text]').val('');
+            controlForm.find('.entry:not(:last) .btn-add')
+                .removeClass('btn-add').addClass('btn-remove')
+                .removeClass('btn-success').addClass('btn-danger')
+                .html('<span class="fa fa-trash"></span>');
+        }).on('click', '.btn-remove', function (e) {
+            $(this).parents('.entry:first').remove();
 
-                var table = $('#table3').DataTable({
-                processing: true,
-                serverSide: true,
-                ajax: "{{ route('event.list.reject') }}",
-                columns: [
-                    {data: 'DT_RowIndex', name: 'DT_RowIndex', title: "#", searchable: false, orderable: false},
-                    {data: 'name', name: 'fullName', title: "Name"},
-                    {data: 'type', name: 'type', title: "Type"},
-                    {data: 'fee', name: 'fee', title: "Fee"},
-                    {data: 'category', name: 'sector', title: "Program Category"},
-                    {data: 'location', name: 'location', title: "Location"},
-                    {data: 'status', name: 'fee', title: "Status"},
-                    {data: 'create_by', name: 'year', title: "Created By"},
-                    {data: 'reject_by', name: 'reject_by', title: "Rejected/Cancel By"},
-                ]
-                    });
-        });    
-
-       
-
-
+            e.preventDefault();
+            return false;
+        });
     </script>
 
 @endsection

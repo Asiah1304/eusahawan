@@ -14,6 +14,7 @@ use App\Http\Controllers\DocumentController;
 use App\Http\Controllers\CompanyController;
 use App\Http\Controllers\EventController;
 use App\Http\Controllers\EventAttendanceController;
+use App\Http\Controllers\ReportController;
 
 use App\Http\Controllers\PenaziranController;
 
@@ -72,17 +73,23 @@ Route::middleware(['auth','auth.lock'])->group(function () {
         Route::post('login/locked', [LockController::class, 'unlock'])->withoutMiddleware('auth.lock')->name('login.unlock');
         Route::post('/update-profile/{id}', [UserController::class, 'updateProfile'])->name('update.profile'); 
         Route::get('/get-region', [UserController::class, 'getRegion']);
+        
         Route::get('/general-document', [DocumentController::class, 'index'])->name('general.document');
         Route::get('/list-document/{type}/{refer}/{id}', [DocumentController::class, 'listDocument'])->name('list.document');
+       
+        Route::get('/events', [EventController::class, 'index'])->name('get.list.events');
 
-        Route::get('/events', [EventController::class, 'index'])->name('get.list.events'); 
+        Route::prefix('/reports')->middleware('can:isUserAndAdmin')->group(function () {
+            Route::get('/', [ReportController::class, 'index'])->name('get.list.reports'); 
+        });
+        
+        
 
 
         Route::middleware('can:isAdmin')->group(function(){
             Route::post('general-uploads', [DocumentController::class, 'uploadFile'])->name('upload.post.file.general'); 
             Route::get('/create-events', [EventController::class, 'create'])->name('create.events');
             Route::post('/create-events', [EventController::class, 'createEvent'])->name('create.events.post'); 
-       
 
             Route::prefix('/events')->group(function () {   
                 Route::get('/ongoing-events', [EventController::class, 'ongoingEvent'])->name('events.ongoing'); 
@@ -126,7 +133,6 @@ Route::middleware(['auth','auth.lock'])->group(function () {
             Route::get('/event/register/{event_id}/{id}', [EventController::class, 'registerEvent'])->name('register.events');
         });
 
-
         Route::middleware('can:isUser')->group(function () {
             Route::get('/company', [CompanyController::class, 'index'])->name('company.details.get');
             Route::post('/company', [CompanyController::class, 'create'])->name('company.details.post');
@@ -137,6 +143,7 @@ Route::middleware(['auth','auth.lock'])->group(function () {
 
 
         });
+
         Route::prefix('/penazirans')->middleware('can:isNotUser')->group(function () {
             Route::get('/', [PenaziranController::class, 'index'])->name('penaziran.index');
             Route::get('list-partipant/{event_id}', [PenaziranController::class, 'penaziranProcess'])->name('penaziran.event.index');
@@ -145,7 +152,6 @@ Route::middleware(['auth','auth.lock'])->group(function () {
             Route::get('/list-event', [PenaziranController::class, 'listEventAnugerah'])->name('event.list.anugerah');
             Route::get('/list-attendees-event/{event_id}', [PenaziranController::class, 'listPenaziranProcess'])->name('event.penaziran.attendees.list');
         }); 
-
 
         Route::prefix('/mye-usahawan')->group(function () {     
             Route::middleware('can:isAdmin')->group(function () {
