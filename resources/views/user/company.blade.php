@@ -225,13 +225,19 @@
                                     <!-- Input -->
                                     <div class="col-sm-12 mb-2">
                                         <div class="form-group">
-                                            <label class="form-label font-weight-bold">
-                                            File
-                                            </label>
+                                            <div class="row">
+                                                <label class="control-label font-weight-bold col" for="field1"> File  
+                                                    <span class="text-danger">*</span>
+                                                </label>
+                                                <label class="control-label font-weight-bold col mr-5" for="field1"> Description  
+                                                    <span class="text-danger">*</span>
+                                                </label>
+                                            </div>
                                             <div class="controls">
                                                 <div class="entry input-group upload-input-group">
                                                     <input type="hidden"  name="id" value="{{$company->get('_id')}}">            
                                                     <input class="form-control" name="fields[]" type="file" accept="application/pdf" required>
+                                                    <input class="form-control ml-4 mr-2"   name="fields_desc[]" type="text" placeholder="Description" >
                                                     <button class="btn btn-upload btn-success btn-add" type="button">
                                                         <i class="fa fa-plus"></i>
                                                     </button>
