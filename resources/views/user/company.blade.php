@@ -243,7 +243,7 @@
                                                     </button>
                                                 </div>
                                             </div>
-                                            <button class="btn btn-primary pull-right mt-4" form="company_uploads" type="submit">Upload</button>
+                                            <button class="btn btn-info pull-right mt-4" form="company_uploads" type="submit">Upload</button>
                                         </div>
                                     </div>
                                     <!-- End Input -->
@@ -306,7 +306,7 @@
                                                     </button>
                                                 </div>
                                                 </div>
-                                            <button class="btn btn-primary pull-right mt-4">Submit</button>
+                                            <button class="btn btn-info pull-right mt-4">Submit</button>
                                         </div>
                                     </div>
                                     <!-- End Input -->
