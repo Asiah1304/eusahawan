@@ -111,7 +111,7 @@ class PenaziranController extends Controller
             ->escapeColumns([])
             ->addIndexColumn()
             ->addColumn('action', '
-            <a  class="btn btn-labeled btn-info" type="button" data-toggle="tooltip" data-placement="top" title="Penazirans" href="/penazirans/list-partipant/{{$id}}">
+            <a  class="btn btn-labeled btn-info" type="button" data-toggle="tooltip" data-placement="top" title="Penazirans" href="/penazirans/list-participants/{{$id}}">
             <i class="fa fa-clipboard "></i>
             </a>  
             ')
@@ -154,7 +154,7 @@ class PenaziranController extends Controller
             }      
         }
         if($request->status =='draft') return back();
-        else return redirect('/penazirans/list-partipant/'.$request->event_id);
+        else return redirect('/penazirans/list-participants/'.$request->event_id);
     }
 
 }

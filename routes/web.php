@@ -146,7 +146,7 @@ Route::middleware(['auth','auth.lock'])->group(function () {
 
         Route::prefix('/penazirans')->middleware('can:isNotUser')->group(function () {
             Route::get('/', [PenaziranController::class, 'index'])->name('penaziran.index');
-            Route::get('list-partipant/{event_id}', [PenaziranController::class, 'penaziranProcess'])->name('penaziran.event.index');
+            Route::get('list-participants/{event_id}', [PenaziranController::class, 'penaziranProcess'])->name('penaziran.event.index');
             Route::get('/create-penaziran/{id}', [PenaziranController::class, 'create'])->name('penaziran.event.create');
             Route::post('/penaziran-mark', [PenaziranController::class, 'createAttendessMark'])->name('event.penaziran.mark.post');
             Route::get('/list-event', [PenaziranController::class, 'listEventAnugerah'])->name('event.list.anugerah');
