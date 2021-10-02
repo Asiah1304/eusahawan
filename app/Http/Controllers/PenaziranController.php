@@ -5,7 +5,6 @@ namespace App\Http\Controllers;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Yajra\DataTables\Facades\DataTables;
-
 use Helmesvs\Notify\Facades\Notify;
 
 use  App\Models\System_settings;
@@ -14,7 +13,6 @@ use  App\Models\Event\Event;
 use  App\Models\Event\Event_status;
 use  App\Models\Event\Event_attendees;
 use  App\Models\Document_upload as Upload;
-
 use App\Models\Event\Audit\Audit_mark;
 use  App\Models\User_roles as Roles;
 
