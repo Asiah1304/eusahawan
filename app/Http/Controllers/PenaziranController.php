@@ -48,8 +48,10 @@ class PenaziranController extends Controller
                                                 'attendees_id' => $attandee->_id,
                                                ])->first();
             $last_updated= 'None';
+            $status = 'None';
             if($mark){
                 $last_updated = $mark['updated_at']->format('d/m/Y H:i:s A');
+                $status = $mark['status'];
             }
             return [
                 'id' => $attandee->_id,
@@ -59,7 +61,7 @@ class PenaziranController extends Controller
                 'phone' => $attandee->participant->details->phoneNumber,
                 'email' => $attandee->participant->email, 
                 'last_updated' => $last_updated,   
-                // 'mark' => ($attandee->event->audit_mark) ? 'Ada' : 'Takde',           
+                 'status' => $status,
 
             ];
         }); 
@@ -67,9 +69,13 @@ class PenaziranController extends Controller
         ->escapeColumns([])
         ->addIndexColumn()
         ->addColumn('action', '
-        <a  class="btn btn-labeled btn-info" type="button" data-toggle="tooltip" data-placement="top" title="Menazir" href="/penazirans/create-penaziran/{{$id}}">
-        <i class="fa fa-clipboard "></i>
-        </a> 
+        @if($status != "complete")
+            <a  class="btn btn-labeled btn-info" type="button" data-toggle="tooltip" data-placement="top" title="Menazir" href="/penazirans/create-penaziran/{{$id}}">
+            <i class="fa fa-clipboard "></i>
+            </a>
+        @else
+            <label> view here </label>
+        @endif
         ')
        ->make(true);
     }
