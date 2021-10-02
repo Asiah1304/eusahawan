@@ -7,6 +7,7 @@ use Jenssegers\Mongodb\Eloquent\Model;
 use App\Models\Event\Event;
 use App\Models\User;
 use App\Models\Event\Audit\Audit_item;
+use App\Models\Event\Event_attendees;
 
 class Audit_mark extends Model
 {
@@ -17,7 +18,7 @@ class Audit_mark extends Model
     protected $fillable = [
         'event_id',
         'auditor_id',   //user_id for auditor   
-        'user_id',      //user_id for attendees
+        'attendees_id',      //user_id for attendees
         'audit_item_id',
         'mark',
         'status'
@@ -42,8 +43,9 @@ class Audit_mark extends Model
     }
 
     public function auditee(){
-        return $this->hasOne(User::class,'user_id','_id');
+        return $this->hasOne(Event_attendees::class,'attendees_id','_id');
     }
+    
 
   
 

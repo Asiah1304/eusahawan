@@ -127,7 +127,7 @@
                                     <input type='hidden' id='status' name="status" value='complete'>
                                     <input type='hidden' name="type" value='private'>
                                     <input type='hidden' name="event_id" value='{{$attandee->event_id}}'>
-                                     <input type="hidden" name="user_id" value="{{$attandee->user_id}}">
+                                     <input type="hidden" name="attendees_id" value="{{$attandee->_id}}">
                                       @if(count($audit)>0 )
                                             <input type="hidden" name="audit_id" value="{{$audit->get('_id')}}">
                                        @endif

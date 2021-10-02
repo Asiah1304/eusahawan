@@ -38,12 +38,19 @@ class PenaziranController extends Controller
 
         $attandeescollection = collect(Event_attendees::where('event_id',$id)
          ->where('status','approve')
-         ->doesntHave('auditStatus','or',function($q) use ($id){
-                return $q->where(['status'=>'complete',
-                                  'event_id' => $id]);
-            })
+        
         ->get());
+       
         $attandees = $attandeescollection->map(function($attandee) use ($attandeescollection){
+
+            $mark = Audit_mark::where(['auditor_id' =>Auth::id(),
+                                                'event_id' => $attandee->event_id,
+                                                'attendees_id' => $attandee->_id,
+                                               ])->first();
+            $last_updated= 'None';
+            if($mark){
+                $last_updated = $mark['updated_at']->format('d/m/Y H:i:s A');
+            }
             return [
                 'id' => $attandee->_id,
                 'name' => ucwords($attandee->participant->details->fullName),
@@ -51,7 +58,7 @@ class PenaziranController extends Controller
                 'role' => ucwords($attandee->participant->role->name),
                 'phone' => $attandee->participant->details->phoneNumber,
                 'email' => $attandee->participant->email, 
-                'last_updated' => ($attandee->auditStatus) ? $attandee->auditStatus->updated_at->format('d/m/Y H:i:s A') : 'None'
+                'last_updated' => $last_updated,   
                 // 'mark' => ($attandee->event->audit_mark) ? 'Ada' : 'Takde',           
 
             ];
@@ -69,15 +76,14 @@ class PenaziranController extends Controller
 
     public function create(Request $request,$id){
 
-        $attandee = Event_attendees::where('_id',$id)->first();
+        $attandee = Event_attendees::find($id);
         $event_id = $attandee->event_id;
-        $user_id = $attandee->user_id;
-
         $audit = collect(Audit_mark::where(['event_id'=>$event_id,
                                     'auditor_id' => Auth::id(),
-                                    'user_id'=> $user_id])->first());
+                                    'attendees_id'=> $id])->first());
         //getting all document uploaded for this user  based on Audit_mark
         $documents = collect(Upload::where('refer_id',$audit->get('_id'))->get());
+
         return view('report.penaziran.create-penaziran')->with('attandee',$attandee)
                                                         ->with('audit', ($audit) ? $audit: collect())
                                                         ->with('document', ($documents) ? $documents: collect() );
@@ -125,11 +131,12 @@ class PenaziranController extends Controller
             Notify::error("Unrecognize Action Method.", "Failed",["closeButton" => true]);
             return back()->withErrors('Unrecognize Action Method.');
         }
+
         $audit_mark = $request->validate([
             'event_id' => 'required',
             'auditor_id' => 'required',
             'audit_item_id' => 'required',
-            'user_id' => 'required',
+            'attendees_id' => 'required',
             'status' => 'required',
             'mark' => 'required',
         ]);

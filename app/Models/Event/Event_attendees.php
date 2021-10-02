@@ -36,6 +36,6 @@ class Event_attendees extends Model
     }
 
     public function auditStatus(){
-        return $this->hasOne(Audit_mark::class, 'user_id', 'user_id');
+        return $this->hasOne(Audit_mark::class, 'attendees_id', '_id');
     }
 }
