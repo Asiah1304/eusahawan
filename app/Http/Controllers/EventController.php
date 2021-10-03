@@ -152,9 +152,6 @@ class EventController extends Controller
        
     }
     
-
-    
-
     public function pendingEvent(){
         $statuscollection = collect(Event_status::where('status','pending')->orderBy('created_at','DESC')->get());
         $events = $statuscollection->map(function($status) use ($statuscollection){
@@ -253,7 +250,6 @@ class EventController extends Controller
        ->make(true);
     }
 
-
     public function eventAction($action,$event_id){
         if(!in_array($action,['approve','reject','finish','cancel'])){
             Notify::error("Unrecognize Action Method.", "Failed",["closeButton" => true]);
@@ -277,8 +273,6 @@ class EventController extends Controller
         }
         
     }
-
-
 
     /*********************CLOSED EVENT****************************** */
     public function closedEvent(){

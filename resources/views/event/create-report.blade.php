@@ -335,7 +335,7 @@
                             </div>
                            
                             <div class="card-body ">                      
-                                        <p class="mb-1"><b>Instructions </b></p>
+                                <p class="mb-1"><b>Instructions </b></p>
                                 <div class="border-bottom p-3">
                                         1. If penaziran not complete yet, admin can change penazir to other penazir
                                         <br>
@@ -358,14 +358,31 @@
                     <div class="col-12 ">
                         <div class="border rounded bg-white col-md-auto mb-3 mt-3">
                             <div class="box-title border-bottom p-3">
-                            <h6 class="m-0">Budget Details</h6>
+                            <h6 class="m-0">Budget Report</h6>
                             </div>
-                            <div class="box-body p-3">                                        
+                            <div class="box-body p-3">
+                            <p class="mb-1"><b>Instructions </b></p>
+                                <div class="border-bottom p-3">
+                                        1. Used amount must always below then budget amount.
+                                        <br>
+                                        2. If used amount over than budget amount, admin can update the budget amount, but the budget amount in event details must remain as it is.
+                                        <br>
+                                        3. Budget Report must be complete first before proceed to closed the event
+                                </div>
+                                <br>
+                                    <div class="row">
+                                        <label class="control-label col font-weight-bold" for="field1"> Expenses Type :
+                                        </label>
+                                        <label class="control-label col font-weight-bold" for="field1"> Payment Reason :
+                                        </label>
+                                        <label class="control-label col font-weight-bold" for="field1"> Budget Amount :
+                                        </label>
+                                    </div>                                        
                                     <div class="row expenses-controls">
                                         <!-- Input -->
                                         @if($event->get('expenses'))
                                             @foreach( $event->get('expenses') as $expensess)
-                                                <div class="input-group col-sm-12 expenses-entry">
+                                                <div class="input-group mt-5 col-sm-12 expenses-entry">
                                                     <select name="expenses-type[]" class="form-control input-group-prepend col-sm-4 expenses" disabled>
                                                         <option disabled selected hidden>Expenses Type</option>
                                                     @foreach ($expenses as $expense)
@@ -382,36 +399,59 @@
                                                     <div class="input-group-prepend expenses">
                                                         <span class="input-group-text">RM </span>
                                                     </div>
-                                                    <input class="form-control expenses" name="expenses-fee[]" type="number" step="0.01" placeholder="100.00" value="{{$expensess['value']}}" disabled> 
+                                                    <input class="form-control expenses" name="expenses-fee[]" type="number" step="0.01" placeholder="100.00" value="{{$expensess['value']}}" disabled>
                                                 </div>
+                                                <div class="input-group col-sm-12">
+                                                        <div class="col"></div>
+                                                        <div class="col">
+                                                            <label class="form-label font-weight-bold pull-right mt-2"> Used Amount
+                                                            <span class="text-danger">*</span> :
+                                                            </label> 
+                                                        </div>                                                   
+                                                        <div class="input-group-prepend mt-2">
+                                                            <span class="input-group-text">RM </span>
+                                                        </div>
+                                                        <input class="form-control mt-2" name="expenses-used[]" type="number" step="0.01" placeholder="100.00" value="" required> 
+                                                </div>
+                                                <div class="input-group col-sm-12">
+                                                        <div class="col"></div>
+                                                        <div class="col">
+                                                            <label class="form-label font-weight-bold pull-right mt-2"> Over Budget Amount :
+                                                            </label> 
+                                                        </div>                                                   
+                                                        <div class="input-group-prepend mt-2">
+                                                            <span class="input-group-text">RM </span>
+                                                        </div>
+                                                        <input class="form-control mt-2" name="expenses-used[]" type="number" step="0.01" placeholder="100.00" value="" > 
+                                                </div>
+                                                
                                             @endforeach
                                         @endif
+                                    </div> 
+                                    @if($event->get('expenses'))
+                                    <div class="row">
+                                        <div class="input-group col-sm-12">
+                                            <div class="col"></div>
+                                            <div class="col"></div>                                                   
+                                            <div class="col-6 p-3" style="border-bottom: 3px solid;color: grey;"></div>
+                                        </div>
+                                        <div class="input-group col-sm-12">
+                                            <div class="col"></div>
+                                            <div class="col">
+                                                <label class="form-label font-weight-bold pull-right mt-2"> Total Used Amount
+                                                <span class="text-danger">*</span> :
+                                                </label> 
+                                            </div>                                                   
+                                            <div class="input-group-prepend mt-2">
+                                                <span class="input-group-text">RM </span>
+                                            </div>
+                                            <input class="form-control mt-2" name="expenses-used[]" type="number" step="0.01" placeholder="100.00" value="" required> 
+                                        </div>
                                     </div>
                                 </div>
+                                @endif
                         </div>
-                    </div> 
-                    <div class="col-12 mt-3">
-                        <div class="border rounded bg-white col-md-auto">
-                            <div class="box-title border-bottom p-3">
-                                <h6 class="m-0">Budget Report</h6>
-                            </div>
-                           
-                            <div class="card-body">
-                                1. Alert, budget report must be always low than budget details.
-                                If usage is more than the budget details, admin can change the budget, but the budget in the event details must remain
-                                <br>
-                                2. Budget Report must be complete first before proceed to closed the event
-                                <div class="">
-                                    <div class="col s12" style="overflow: auto">
-                                        <table id="table2" class="table table-striped table-bordered dataTable no-footer" style="width: 100% !important;"></table>
-                                    </div>
-                                </div>  
-                            </div>
-                        </div>
-
-                        
-                    </div> 
-                                
+                    </div>                                 
                 </div>
                 <div class="mb-3 mt-3 ml-3" id="buttonFinish">
                     <button class="font-weight-bold btn btn-success rounded p-3 pull-right" form="event_validator" type="submit" value="Submit">
