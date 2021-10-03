@@ -25,7 +25,6 @@ class Audit_mark extends Model
     ];
 
     protected $hidden = [
-        'updated_at',
         'created_at'
     ];
     

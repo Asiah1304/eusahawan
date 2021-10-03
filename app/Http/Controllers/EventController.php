@@ -374,7 +374,7 @@ class EventController extends Controller
                 <i class="fa fa-user"></i>
             </a> 
         @else
-            <span class = "badge  badge-danger">Not Available</h3>
+            <span class = "badge  badge-info">Not Available</h3>
         @endif 
         ')
        ->make(true);
