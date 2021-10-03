@@ -36,20 +36,22 @@ class PenaziranController extends Controller
 
     public function listPenaziranProcess($id){
 
-        $attandeescollection = collect(Event_attendees::where('event_id',$id)
+        $attandeescollection =collect(Event_attendees::where('event_id',$id)
          ->where('status','approve')
-        
         ->get());
-       
+            
         $attandees = $attandeescollection->map(function($attandee) use ($attandeescollection){
-
-            $mark = Audit_mark::where(['auditor_id' =>Auth::id(),
-                                                'event_id' => $attandee->event_id,
-                                                'attendees_id' => $attandee->_id,
-                                               ])->first();
+            if($attandee->auditStatus != null) {
+                $mark = $attandee->auditStatus->where(['auditor_id' =>Auth::id(),
+                                                    'event_id' => $attandee->event_id,
+                                                    'attendees_id' => $attandee->_id,
+                                                   ])->first();
+            }
+            else $mark = null;
+  
             $last_updated= 'None';
             $status = 'None';
-            if($mark){
+            if($mark ){
                 $last_updated = $mark['updated_at']->format('d/m/Y H:i:s A');
                 $status = $mark['status'];
             }
@@ -65,6 +67,7 @@ class PenaziranController extends Controller
 
             ];
         }); 
+
         return DataTables::of($attandees)
         ->escapeColumns([])
         ->addIndexColumn()
