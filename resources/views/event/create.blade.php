@@ -97,6 +97,11 @@
                                                                     {{ ucfirst($participant->name)}}</option>
                                                         @endif
                                                         @endforeach
+                                                    @else
+                                                        @foreach ($participants as $index => $participant)
+                                                            <option value="{{ $participant->_id }}" >
+                                                                {{ ucfirst($participant->name)}}</option>
+                                                        @endforeach
                                                     @endif
                                                 @else
                                                     @foreach ($participants as $index => $participant)
@@ -219,7 +224,7 @@
                                                         @endif
                                                     </div>
                                                     <!-- <input type="file" class="form-file-input button" name="bannerimg" onchange="readBannerImg(this);"> -->
-                                                    <input type="file" class="form-control" name="bannerimg" onchange="readBannerImg(this);" />  
+                                                    <input type="file" class="form-control" name="bannerimg" onchange="readBannerImg(this);" accept="image/*" required/>  
 
                                                 </div>
                                             </div>
@@ -239,7 +244,7 @@
                                                         <img src="{{asset('img/logo.png')}}" id='logoimg' class="img-fluid" width="50" height="50">
                                                         @endif
                                                     </div>
-                                                    <input type="file" class="form-control" name="logoimg" onchange="readLogoImg(this);" />
+                                                    <input type="file" class="form-control" name="logoimg" onchange="readLogoImg(this);" accept="image/*" required />
 
 
                                                 </div>
@@ -306,7 +311,7 @@
                                                         <select name="penazir[]" class="select2 form-control" multiple="multiple" id="penazir" required>
                                                             <option value=""></option>
                                                             @if($event->count())
-                                                                @if(!($event->get('penazirs')->isEmpty()))
+                                                                @if($event->get('penazirs')->count())
                                                                     @foreach ($penazirs as $penazir)
                                                                         @if(in_array($penazir->_id, $event->get('penazirs')->toArray()))
                                                                     
@@ -316,6 +321,10 @@
                                                                         <option value="{{ $penazir->_id }}" >
                                                                             {{ ucfirst($penazir->details->fullName)}}</option>
                                                                         @endif
+                                                                    @endforeach
+                                                                @else
+                                                                    @foreach ($penazirs as $penazir)
+                                                                        <option value="{{ $penazir->_id }}" >{{ ucfirst($penazir->details->fullName)}}</option>
                                                                     @endforeach
                                                                 @endif
                                                             @else
