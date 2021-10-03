@@ -81,6 +81,8 @@ Route::middleware(['auth','auth.lock'])->group(function () {
 
         Route::prefix('/reports')->middleware('can:isUserAndAdmin')->group(function () {
             Route::get('/', [ReportController::class, 'index'])->name('get.list.reports'); 
+            Route::post('/', [ReportController::class, 'uploadFile'])->name('report.file.post'); 
+
         });
         
         

@@ -16,7 +16,7 @@
                 <h6 class="m-0">Report Attachment</h6>
                 </div>
                 <div class="box-body p-3">
-                    <form action="reports" method="post" enctype="multipart/form-data" class="form-horizontal">   
+                    <form action="/reports" method="post" enctype="multipart/form-data" class="form-horizontal">   
                     @csrf
                         <div class="row form-group">
                             <div class="col-12 col-md-12">
@@ -79,11 +79,11 @@
                 var table = $('#table').DataTable({
                 processing: true,
                 serverSide: true,
-                ajax: "{{ route('list.document',['general','none','none']) }}",
+                ajax: "{{ route('list.document',['private','report_user', Auth::id()]) }}",
                 columns: [
                     {data: 'DT_RowIndex', name: 'DT_RowIndex', title: "#", searchable: false, orderable: false},
                     {data: 'name', name: 'DocumentName', title: "Name"},
-                    {data: 'name', name: 'DocumentName', title: "Descriptions"},
+                    {data: 'desc', name: 'desc', title: "Description"},
                     {data: 'created_at.display', name: 'created_at', title: "Created On"},
                     {data: 'action', name: 'action', title: "Action"}
                 ]
