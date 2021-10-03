@@ -35,12 +35,17 @@ class PenaziranController extends Controller
     }
 
     public function listPenaziranProcess($id){
+        // 1. Audit tu xde lagi dia akan show as new
+        // 2. Kalau ada ada tunjuk event tu yg drpd draft if xsubmit lagi
+        // 3. Kalau dah siap, tunjuk value sahaja
 
         $attandeescollection = collect(Event_attendees::where('event_id',$id)
          ->where('status','approve')
          ->doesntHave('auditStatus','or',function($q) use ($id){
-                return $q->where(['status'=>'complete',
-                                  'event_id' => $id]);
+                return $q->where([
+                                'status'=>'complete',
+                                'event_id' => $id,
+                                'auditor_id' => Auth::id()]);
             })
         ->get());
         $attandees = $attandeescollection->map(function($attandee) use ($attandeescollection){
