@@ -165,17 +165,17 @@
                                     </div>
                                 </div>
                                 <div class="card">
-                                <div class="card-header">
-                                    <h4 class="card-title">Uploaded Document</h4>
-                                </div>
-                                <div class="card-body">
-                                    <div class="row">
-                                    <div class="col s12" style="overflow: auto">
-                                        <table id="table" class="table table-striped table-bordered dataTable no-footer" style="width:100%;"></table>
+                                    <div class="card-header">
+                                        <h4 class="card-title">Uploaded Document</h4>
                                     </div>
-                                    </div>  
+                                    <div class="card-body">
+                                        <div class="row">
+                                        <div class="col s12" style="overflow: auto">
+                                            <table id="table" class="table table-striped table-bordered dataTable no-footer" style="width:100%;"></table>
+                                        </div>
+                                        </div>  
+                                    </div>
                                 </div>
-                            </div>
                                 <div class="mb-3 mt-3 ml-3">
                                     <button class="font-weight-bold btn btn-success rounded p-3 pull-right" form="penaziran_event_validator" type="submit" value="Submit">
                                         &nbsp;&nbsp;&nbsp;&nbsp;  Submit &nbsp;&nbsp;&nbsp;&nbsp;
