@@ -12,13 +12,14 @@
 @endsection
 
 @section('content')
+
 <div class="container-fluid ">
     <div class="fade-in">
         <div class="py-4">
         
             <div class="container">
                 <div class="rounded btn-group btn-group-toggle bg-white" data-toggle="buttons">
-                    <button class="btn btn-ghost-primary" id="buttonEvent" onclick="showData(1)">
+                    <button class="btn btn-ghost-primary" id="buttonEvent" onclick="showData(1)" style>
                     Event
                     </button>
                     <button class="btn btn-ghost-primary" id="buttonPenaziran" onclick="showData(2)">
@@ -454,7 +455,7 @@
                     </div>                                 
                 </div>
                 <div class="mb-3 mt-3 ml-3" id="buttonFinish">
-                    <button class="font-weight-bold btn btn-success rounded p-3 pull-right" form="event_validator" type="submit" value="Submit">
+                    <button class="font-weight-bold btn btn-success rounded p-3 pull-right" form="event_validator" type="submit" value="Submit" {{(!$status_penaziran) ? 'disabled': ''}}>
                         &nbsp;&nbsp;&nbsp;&nbsp;  Finished Event &nbsp;&nbsp;&nbsp;&nbsp;
                     </button>
                 </div>
@@ -505,12 +506,9 @@
 
 @section('javascript')
 
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+<script type="text/javascript" src="{{asset('js/admire/components.js')}}"></script>
 
-<script type="text/javascript" src="{{asset('/js/admire/jquery.min.js')}}"></script>
-<script type="text/javascript" src="{{asset('/js/admire/popper.min.js')}}"></script>
-<script type="text/javascript" src="{{asset('/vendor/admire/bootstrapvalidator/js/bootstrapValidator.min.js')}}"></script>
-<script type="text/javascript" src="{{asset('/vendor/admire/wow/js/wow.min.js')}}"></script>
-<script type="text/javascript" src="{{asset('/js/admire/company.js')}}"></script>
 <script type="text/javascript" src="{{asset('/app-assets/vendors/js/forms/select/select2.full.min.js')}}"></script>
 
 <script src="{{asset('/app-assets/vendors/js/tables/datatable/datatables.min.js')}}"></script>
@@ -519,8 +517,10 @@
 
 <script>
 
+
 $(document).ready(function() {
 
+   
 $('#assign-penazir').on('show.bs.modal', function(e) {
         var name = $(e.relatedTarget).data('value');
         $('.name').val(name);
@@ -559,7 +559,7 @@ var table = $('#table1').DataTable({
             $("#event").show();
             $("#penaziran").hide();
             $("#budget").hide();
-            $("#buttonEvent").addClass("active");
+            $("#buttonEvent").button('toggle');
             $("#buttonPenaziran").removeClass("active");
             $("#buttonBudget").removeClass("active");
             $("#buttonFinish").hide();
@@ -569,8 +569,8 @@ var table = $('#table1').DataTable({
             $("#event").hide();
             $("#penaziran").show();
             $("#budget").hide();
+            $('#buttonPenaziran').button('toggle');
             $("#buttonEvent").removeClass("active");
-            $("#buttonPenaziran").addClass("active");
             $("#buttonBudget").removeClass("active");
             $("#buttonFinish").hide();
 
@@ -580,7 +580,7 @@ var table = $('#table1').DataTable({
             $("#budget").show();
             $("#buttonEvent").removeClass("active");
             $("#buttonPenaziran").removeClass("active");
-            $("#buttonBudget").addClass("active");
+            $("#buttonBudget").button('toggle');
             $("#buttonFinish").show();
 
             
