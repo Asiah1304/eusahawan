@@ -319,7 +319,8 @@ class EventController extends Controller
 
     public function createReport($id){
         $event = Event::getEvent($id);
-
+        $status = $this->PenaziranIsComplete($id);
+        
         return view('event.create-report')
         ->with('event',$event)
         ->with('programs',System_settings::where('tableName','Program Category')->get())
@@ -329,7 +330,23 @@ class EventController extends Controller
             $q->whereIn('name',['teacher','instructor','secretariat','admin']);
         })->get())
         ->with('expenses',System_settings::where('tableName','Budget Expenses Type')->get())
-        ->with('reasons',System_settings::where('tableName','Payment Reason')->get());
+        ->with('reasons',System_settings::where('tableName','Payment Reason')->get())
+        ->with('status_penaziran',$status);
+    }
+
+    private function PenaziranIsComplete($id){
+        $penazirs = Penazir::where('event_id',$id)->get();
+        $attendees_count = Event_attendees::where('event_id',$id)->count();
+        if ($attendees_count == 0) return true;
+        foreach( $penazirs as $penazir){
+                $completed_task = Audit_mark::where(['event_id' => $penazir->event_id,
+                'auditor_id' => $penazir->user->_id,
+                'status' => 'complete'
+            ])->count();
+            if(($attendees_count - $completed_task) > 0 ) return false;
+        }
+        return true;
+
     }
 
     public function listPenazirProgress($id){
@@ -370,7 +387,7 @@ class EventController extends Controller
         ')
         ->addColumn('action', '
         @if($status == "incomplete")
-            <a  class="btn btn-labeled btn-success text-white" type="button"  data-placement="top" data-title="Assign" data-toggle="modal" data-target="#assign-penazir" data-value="{{$name}}" data-href="/events/change-penazir/{{$id}}">
+            <a  class="btn btn-labeled btn-success text-white" type="button"  data-placement="top" data-title="Assign" data-toggle="modal" data-target="#assign-penazir"  data-value="{{$name}}" data-href="/events/change-penazir/{{$id}}">
                 <i class="fa fa-user"></i>
             </a> 
         @else

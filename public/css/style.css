@@ -1991,7 +1991,7 @@ input[type=button].btn-block {
   border-color: #dc3545;
 }
 .btn-ghost-primary:focus, .btn-ghost-primary.focus {
-  box-shadow: 0 0 0 0.2rem rgba(50, 31, 219, 0.5);
+  box-shadow: 0 0 0 0.2rem #B30E16;
 }
 .btn-ghost-primary.disabled, .btn-ghost-primary:disabled {
   color: #dc3545;
@@ -2004,7 +2004,7 @@ input[type=button].btn-block {
   border-color: #dc3545;
 }
 .btn-ghost-primary:not(:disabled):not(.disabled):active:focus, .btn-ghost-primary:not(:disabled):not(.disabled).active:focus {
-  box-shadow: 0 0 0 0.2rem rgba(50, 31, 219, 0.5);
+  box-shadow: 0 0 0 0.2rem #B30E16;
 }
 .show > .btn-ghost-primary.dropdown-toggle {
   color: #fff;
@@ -2012,7 +2012,7 @@ input[type=button].btn-block {
   border-color: #dc3545;
 }
 .show > .btn-ghost-primary.dropdown-toggle:focus {
-  box-shadow: 0 0 0 0.2rem rgba(50, 31, 219, 0.5);
+  box-shadow: 0 0 0 0.2rem #B30E16;
 }
 
 .btn-ghost-secondary {
