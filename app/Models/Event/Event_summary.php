@@ -19,7 +19,7 @@ class Event_summary extends Model
     protected $fillable = [
         'event_id',
         'expenses_id',
-        'allocationUsed',
+        'expenses_used',
         'overBudget',
     ];
 
