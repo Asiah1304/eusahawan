@@ -118,6 +118,33 @@ class DocumentController extends Controller
 
     }
 
+    public function listDocumentDownload($type,$tableName,$refer_id){
+
+
+        $documents = ($type == 'general') ? Upload::where('type',$type)->orderBy('created_at','DESC')->get() : 
+                                            Upload::where(['type'      => $type,
+                                                            'tableName'=> $tableName,
+                                                            'refer_id' => $refer_id
+                                                        ])->orderBy('created_at','DESC')->get();
+
+        
+        return DataTables::of($documents)
+        ->editColumn('created_at', function ($user) {
+            return [
+                'display' => Carbon::parse($user->created_at)->format('D,d M Y'),
+            ];
+        })
+        ->escapeColumns([])
+        ->addIndexColumn()
+        ->addColumn('action','
+        <a  class="btn btn-labeled btn-success" type="button" data-toggle="tooltip" data-placement="top" title="View" href="/download/{{$path}}">
+            <i class="fa fa-download"></i>
+        </a>        
+        ')
+        ->make(true);
+
+    }
+
     public function deleteDocumentById($id){
         if(Upload::find($id)->exists()) Upload::find($id)->delete();
         Notify::error("Successfully delete file.", "Delete",["closeButton" => true]);
