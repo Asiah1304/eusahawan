@@ -12,7 +12,6 @@
 @endsection
 
 @section('content')
-
 <div class="container-fluid ">
     <div class="fade-in">
         <div class="py-4">
@@ -354,111 +353,116 @@
                     </div> 
                                 
                 </div>
-
-                <div class="row" id="budget">
-                    <div class="col-12 ">
-                        <div class="border rounded bg-white col-md-auto mb-3 mt-3">
-                            <div class="box-title border-bottom p-3">
-                            <h6 class="m-0">Budget Report</h6>
-                            </div>
-                            <div class="box-body p-3">
-                            <p class="mb-1"><b>Instructions </b></p>
-                                <div class="border-bottom p-3">
-                                        1. Used amount must always below then budget amount.
-                                        <br>
-                                        2. If used amount over than budget amount, admin can update the budget amount, but the budget amount in event details must remain as it is.
-                                        <br>
-                                        3. Budget Report must be complete first before proceed to closed the event
+                <form action="/events/event-summary" method="POST" class="allocation_budget"  id="allocation_budget">
+                    @csrf
+                    <div class="row" id="budget">
+                        <div class="col-12 ">
+                            <div class="border rounded bg-white col-md-auto mb-3 mt-3">
+                                <div class="box-title border-bottom p-3">
+                                <h6 class="m-0">Budget Report</h6>
                                 </div>
-                                <br>
-                                    <div class="row">
-                                        <label class="control-label col font-weight-bold" for="field1"> Expenses Type :
-                                        </label>
-                                        <label class="control-label col font-weight-bold" for="field1"> Payment Reason :
-                                        </label>
-                                        <label class="control-label col font-weight-bold" for="field1"> Budget Amount :
-                                        </label>
-                                    </div>                                        
-                                    <div class="row expenses-controls">
-                                        <!-- Input -->
-                                        @if($event->get('expenses'))
-                                            @foreach( $event->get('expenses') as $expensess)
-                                                <div class="input-group mt-5 col-sm-12 expenses-entry">
-                                                    <select name="expenses-type[]" class="form-control input-group-prepend col-sm-4 expenses" disabled>
-                                                        <option disabled selected hidden>Expenses Type</option>
-                                                    @foreach ($expenses as $expense)
-                                                        <option value="{{ $expense->_id }}"  {{($expense->_id == $expensess['type'] ? 'selected' :'' )}} >{{ ucfirst($expense->name)}}</option>
-                                                    @endforeach
-                                                    </select>
+                                <div class="box-body p-3">
+                                <p class="mb-1"><b>Instructions </b></p>
+                                    <div class="border-bottom p-3">
+                                            1. Used amount must always below then budget amount.
+                                            <br>
+                                            2. If used amount over than budget amount, admin can update the budget amount, but the budget amount in event details must remain as it is.
+                                            <br>
+                                            3. Budget Report must be complete first before proceed to closed the event
+                                    </div>
+                                    <br>
+                                        <div class="row">
+                                            <label class="control-label col font-weight-bold" for="field1"> Expenses Type :
+                                            </label>
+                                            <label class="control-label col font-weight-bold" for="field1"> Payment Reason :
+                                            </label>
+                                            <label class="control-label col font-weight-bold" for="field1"> Budget Amount :
+                                            </label>
+                                        </div>                                        
+                                        <div class="row expenses-controls">
+                                            <!-- Input -->
+                                            @if($event->get('expenses'))
+                                                @foreach( $event->get('expenses') as $index => $expensess)
+                                                    <div class="input-group mt-5 col-sm-12 expenses-entry">
+                                                        <select name="expenses-type[]" class="form-control input-group-prepend col-sm-4 expenses" disabled>
+                                                            <option disabled selected hidden>Expenses Type</option>
+                                                        @foreach ($expenses as $expense)
+                                                            <option value="{{ $expense->_id }}"  {{($expense->_id == $expensess['type'] ? 'selected' :'' )}} >{{ ucfirst($expense->name)}}</option>
+                                                        @endforeach
+                                                        </select>
 
-                                                    <select name="reasons-type[]" class="form-control input-group-prepend col-sm-4 expenses" disabled> 
-                                                            <option disabled selected hidden>Payment Reason</option>
-                                                    @foreach ($reasons as $reason)
-                                                        <option value="{{ $reason->_id }}" {{($reason->_id == $expensess['reason'] ? 'selected' :'' )}}>{{ ucfirst($reason->name)}}</option>
-                                                    @endforeach
-                                                    </select>
-                                                    <div class="input-group-prepend expenses">
-                                                        <span class="input-group-text">RM </span>
+                                                        <select name="reasons-type[]" class="form-control input-group-prepend col-sm-4 expenses" disabled> 
+                                                                <option disabled selected hidden>Payment Reason</option>
+                                                        @foreach ($reasons as $reason)
+                                                            <option value="{{ $reason->_id }}" {{($reason->_id == $expensess['reason'] ? 'selected' :'' )}}>{{ ucfirst($reason->name)}}</option>
+                                                        @endforeach
+                                                        </select>
+                                                        <div class="input-group-prepend expenses">
+                                                            <span class="input-group-text">RM </span>
+                                                        </div>
+                                                        <input class="form-control expenses" name="expenses-fee[]" id="fee-{{$index}}" type="number" step="0.01"  value="{{$expensess['value']}}" disabled>
                                                     </div>
-                                                    <input class="form-control expenses" name="expenses-fee[]" type="number" step="0.01" placeholder="100.00" value="{{$expensess['value']}}" disabled>
-                                                </div>
-                                                <div class="input-group col-sm-12">
-                                                        <div class="col"></div>
-                                                        <div class="col">
-                                                            <label class="form-label font-weight-bold pull-right mt-2"> Used Amount
-                                                            <span class="text-danger">*</span> :
-                                                            </label> 
-                                                        </div>                                                   
-                                                        <div class="input-group-prepend mt-2">
-                                                            <span class="input-group-text">RM </span>
-                                                        </div>
-                                                        <input class="form-control mt-2" name="expenses-used[]" type="number" step="0.01" placeholder="100.00" value="" required> 
-                                                </div>
-                                                <div class="input-group col-sm-12">
-                                                        <div class="col"></div>
-                                                        <div class="col">
-                                                            <label class="form-label font-weight-bold pull-right mt-2"> Over Budget Amount :
-                                                            </label> 
-                                                        </div>                                                   
-                                                        <div class="input-group-prepend mt-2">
-                                                            <span class="input-group-text">RM </span>
-                                                        </div>
-                                                        <input class="form-control mt-2" name="expenses-used[]" type="number" step="0.01" placeholder="100.00" value="" > 
-                                                </div>
-                                                
-                                            @endforeach
-                                        @endif
-                                    </div> 
-                                    @if($event->get('expenses'))
-                                    <div class="row">
-                                        <div class="input-group col-sm-12">
-                                            <div class="col"></div>
-                                            <div class="col"></div>                                                   
-                                            <div class="col-6 p-3" style="border-bottom: 3px solid;color: grey;"></div>
-                                        </div>
-                                        <div class="input-group col-sm-12">
-                                            <div class="col"></div>
-                                            <div class="col">
-                                                <label class="form-label font-weight-bold pull-right mt-2"> Total Used Amount
-                                                <span class="text-danger">*</span> :
-                                                </label> 
-                                            </div>                                                   
-                                            <div class="input-group-prepend mt-2">
-                                                <span class="input-group-text">RM </span>
+                                                    <div class="input-group col-sm-12">
+                                                            <div class="col"></div>
+                                                            <div class="col">
+                                                                <label class="form-label font-weight-bold pull-right mt-2"> Used Amount
+                                                                <span class="text-danger">*</span> :
+                                                                </label> 
+                                                            </div>                                                   
+                                                            <div class="input-group-prepend mt-2">
+                                                                <span class="input-group-text">RM </span>
+                                                            </div>
+                                                            <input class="form-control mt-2" name="expenses_used[]"  id="exUsed_{{$index}}" type="number" step="0.01"  required> 
+                                                    </div>
+                                                    <div class="input-group col-sm-12">
+                                                            <div class="col"></div>
+                                                            <div class="col">
+                                                                <label class="form-label font-weight-bold pull-right mt-2"> Over Budget Amount :
+                                                                </label> 
+                                                            </div>                                                   
+                                                            <div class="input-group-prepend mt-2">
+                                                                <span class="input-group-text">RM </span>
+                                                            </div>
+                                                            <input class="form-control mt-2" name="overBudget[]" id="over_{{$index}}" type="number" step="0.01"  value="0" required> 
+                                                    </div>
+                                                    <input type="hidden" name="expenses_id[]" value="{{$expensess['type']}}" />
+
+                                                @endforeach
+                                            @endif
+                                        </div> 
+                                        @if($event->get('expenses'))
+                                        <div class="row">
+                                            <div class="input-group col-sm-12">
+                                                <div class="col"></div>
+                                                <div class="col"></div>                                                   
+                                                <div class="col-6 p-3" style="border-bottom: 3px solid;color: grey;"></div>
                                             </div>
-                                            <input class="form-control mt-2" name="expenses-used[]" type="number" step="0.01" placeholder="100.00" value="" required> 
+                                            <div class="input-group col-sm-12">
+                                                <div class="col"></div>
+                                                <div class="col">
+                                                    <label class="form-label font-weight-bold pull-right mt-2"> Total Used Amount
+                                                    <span class="text-danger">*</span> :
+                                                    </label> 
+                                                </div>                                                   
+                                                <div class="input-group-prepend mt-2">
+                                                    <span class="input-group-text">RM </span>
+                                                </div>
+                                                <input class="form-control mt-2" id="total" type="number" step="0.01" placeholder="100.00" value="0" > 
+                                            </div>
                                         </div>
                                     </div>
-                                </div>
-                                @endif
-                        </div>
-                    </div>                                 
-                </div>
-                <div class="mb-3 mt-3 ml-3" id="buttonFinish">
-                    <button class="font-weight-bold btn btn-success rounded p-3 pull-right" form="event_validator" type="submit" value="Submit" {{(!$status_penaziran) ? 'disabled': ''}}>
-                        &nbsp;&nbsp;&nbsp;&nbsp;  Finished Event &nbsp;&nbsp;&nbsp;&nbsp;
-                    </button>
-                </div>
+                                    @endif
+                            </div>
+                        </div>                                 
+                    </div>
+                    <input type="hidden" name="event_id" value="{{$event->get('_id')}}" />
+
+                    <div class="mb-3 mt-3 ml-3" id="buttonFinish">
+                        <button class="font-weight-bold btn btn-success rounded p-3 pull-right" form="allocation_budget" type="submit" value="Submit" {{(!$status_penaziran) ? 'disabled': ''}}>
+                            &nbsp;&nbsp;&nbsp;&nbsp;  Finished Event &nbsp;&nbsp;&nbsp;&nbsp;
+                        </button>
+                    </div>
+                </form>
             </div>
         </div>
 
@@ -519,6 +523,34 @@
 
 
 $(document).ready(function() {
+$('#total').keydown(function(){ return false;});
+$('[id^="over_"]').focusout(function() { calcTotal();});
+$('[id^="exUsed_"]').focusout(function() {
+   let exUsed_val = $(this).val();
+   let id = $(this).attr('id');
+   var index = id.split('_').pop();
+   var val =$('#fee-'+index).val();
+     
+   if(parseFloat(exUsed_val) > parseFloat(val)) {
+        $(this).val("");
+   }else{
+      calcTotal();
+   }
+});
+
+
+function calcTotal(){
+    let count =Number("{{count($event->get('expenses'))}}");
+        var total = 0.00;
+        for(let i=0 ;i <count;i++){
+            var item = $('#exUsed_'+String(i)).val();
+            var item2 = $('#over_'+String(i)).val();
+            if(item != "") total += parseFloat(item);
+            if(item2 !="") total += parseFloat(item2);
+        }
+        $('#total').val(total);
+}
+  
 
    
 $('#assign-penazir').on('show.bs.modal', function(e) {

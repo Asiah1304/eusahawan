@@ -94,9 +94,10 @@ Route::middleware(['auth','auth.lock'])->group(function () {
             Route::post('/create-events', [EventController::class, 'createEvent'])->name('create.events.post'); 
 
             Route::prefix('/events')->group(function () { 
-                Route::post('/change-penazir/{id}', [EventController::class, 'changePenazir'])->name('events.penazir.change');  
+                Route::post('/change-penazir/{id}', [EventController::class, 'changePenazir'])->name('events.penazir.change');
                 Route::get('/ongoing-events', [EventController::class, 'ongoingEvent'])->name('events.ongoing'); 
                 Route::get('/closed-events', [EventController::class, 'closedEvent'])->name('events.closed'); 
+                Route::post('/event-summary',[EventController::class, 'finishedEvent'])->name('events.finished'); 
                 /***************QR LINK */
                 Route::get('/attendance-links/{event_id}', [EventController::class, 'attendanceLink'])->name('events.attendance.link'); 
                 Route::get('/create-attendance/{event_id}',[EventController::class, 'createAttendance'])->name('events.ongoing.attendance.create');

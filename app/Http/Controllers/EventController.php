@@ -15,6 +15,7 @@ use  App\Models\User;
 use  App\Models\Event\Event;
 use  App\Models\Event\Event_status;
 use  App\Models\Event\Event_attendees;
+use  App\Models\Event\Event_summary;
 use App\Models\Event\Event_QrLink;
 use App\Models\Event\Event_attendance as Attendance;
 use App\Models\Event\Audit\Auditor_event as Penazir;
@@ -698,6 +699,30 @@ class EventController extends Controller
 
         $invoice = PDF::loadView('event.attendance.print-qrcode-attendance',compact('event','qrlink'));
         return $invoice->stream();
+    }
+
+    #************************FINISHED EVENT****************************#
+    public function finishedEvent(Request $request){
+
+        try {
+            $validated = $request->validate([
+                'expenses_used.*' => 'required|regex:/^\d+(\.\d{1,2})?$/',
+                'overBudget.*' => 'required|regex:/^\d+(\.\d{1,2})?$/',
+            ]);
+
+            Event_status::where('event_id',$request->event_id)
+             ->update(['status' => 'finish',
+                   'finish_by' => Auth::id()
+                ]);
+            Event_summary::create($request->all());
+            Notify::success("Event Finished Successfully!", "Close Event",["closeButton" => true]);
+
+
+        } catch (Throwable $e) {
+            Notify::error("Failed To Update Event!", "Close Event",["closeButton" => true]);
+        }
+        
+        return redirect('/events/closed-events');
     }
 
 }
