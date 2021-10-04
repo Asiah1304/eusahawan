@@ -14,8 +14,67 @@
                 <div class="row">
                     <!-- Main Content -->
                         <div class="col-12">
+                        <div class="border rounded bg-white col-md-auto mb-3 mt-3">
+                                <div class="box-title border-bottom p-3">
+                                <h6 class="m-0">Auditor Details</h6>
+                                </div>
+                                <div class="box-body p-3">                                        
+                                    <div class="row">
+                                        <!-- Input -->
+                                        <div class="col-md-6 mb-3 mb-sm-6">
+                                            <div class="form-group">
+                                                <label for="name" class="form-label font-weight-bold">
+                                                Name
+                                                </label>
+                                                <div class="form-group">
+                                                    <input class="form-control " id="name" value="{{$attandee->auditStatus->auditor->details->fullName}}" readonly>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <!-- End Input -->
+                                        <!-- Input -->
+                                        <div class="col-md-6 mb-3 mb-sm-6">
+                                            <div class="form-group">
+                                                <label for="nric" class="form-label font-weight-bold">
+                                                Identity Number
+                                                </label>
+                                                <div class="form-group">
+                                                    <input class="form-control" id="nric"  value="{{substr($attandee->auditStatus->auditor->nric,0,6)}}-{{substr($attandee->auditStatus->auditor->nric,6,2)}}-{{substr($attandee->auditStatus->auditor->nric,8,4) }}" required readonly>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <!-- End Input -->
+                                    </div>
+                                    <div class="row">
+                                        <!-- Input -->
+                                        <div class="col-md-6 mb-3 mb-sm-6">
+                                            <div class="form-group">
+                                                <label for="email" class="form-label font-weight-bold">
+                                                Email
+                                                </label>
+                                                <div class="form-group">
+                                                    <input class="form-control " id="email"  value="{{$attandee->auditStatus->auditor->email}}" readonly>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <!-- End Input -->
+                                        <!-- Input -->
+                                        <div class="col-md-6 mb-3 mb-sm-6">
+                                            <div class="form-group">
+                                                <label for="category" class="form-label font-weight-bold">
+                                                Category
+                                                </label>
+                                                <div class="form-group">
+                                                    <input class="form-control" id="category" value="{{$attandee->auditStatus->auditor->role->name}}" required readonly>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <!-- End Input -->
+                                    </div> 
+                                </div>
+                            </div>
                             
-                            <div class="border rounded bg-white col-md-auto">
+                            <div class="border rounded bg-white col-md-auto mb-3 mt-3">
                                 <div class="box-title border-bottom p-3">
                                 <h6 class="m-0">Participant Details</h6>
                                 </div>
@@ -62,11 +121,11 @@
                                         <!-- Input -->
                                         <div class="col-md-6 mb-3 mb-sm-6">
                                             <div class="form-group">
-                                                <label for="phone" class="form-label font-weight-bold">
-                                                Phone Number
+                                                <label for="category" class="form-label font-weight-bold">
+                                                Category
                                                 </label>
                                                 <div class="form-group">
-                                                    <input class="form-control" id="phone"   value="{{$attandee->participant->details->phoneNumber}}" required readonly>
+                                                    <input class="form-control" id="category"   value="{{$attandee->participant->role->name}}" required readonly>
                                                 </div>
                                             </div>
                                         </div>

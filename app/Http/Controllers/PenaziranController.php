@@ -193,4 +193,58 @@ class PenaziranController extends Controller
 
     }
 
+    public function listPenaziranByPenazir($auditor_id){
+        $auditcollection = collect(Audit_mark::where('auditor_id',$auditor_id)->where('status','complete')->get());
+
+        $audits = $auditcollection->map(function($audit) use ($auditcollection){
+            return [
+                'id' => $audit->auditee->_id,
+                'event_name'=> ucwords($audit->event->name),
+                'attandance_name' => ucwords($audit->auditee->participant->details->fullName),
+                'attandance_nric' => ucwords($audit->auditee->participant->nric),
+                'attandance_role' => ucwords($audit->auditee->participant->role->name)
+            ];
+        });
+
+        return DataTables::of($audits)
+        ->escapeColumns([])
+        ->addIndexColumn()
+        ->addColumn('action', '
+        <a  class="btn btn-labeled btn-success" type="button" data-toggle="tooltip" data-placement="top" title="View" href="/mye-usahawan/penaziran-details/{{$id}}">
+            <i class="fa fa-eye "></i>
+        </a>
+        ')
+       ->make(true);
+
+    }
+
+
+    public function listPenaziranByDitazir($user_id){
+        $attandeescollection = collect(Event_attendees::where('user_id',$user_id)->where('status','approve')->get());
+
+        $attandees = $attandeescollection->map(function($attandee) use ($attandeescollection){
+            if($attandee->auditStatus != NULL){
+                $mark= $attandee->auditStatus->where('status','complete')->first();
+                return [
+                    'id' => $attandee->_id,
+                    'event_name'=> ucwords($attandee->event->name),
+                    'auditor_name' => ucwords($mark->auditor->details->fullName),
+                    'auditor_nric' => ucwords($mark->auditor->nric),
+                    'auditor_role' => ucwords($mark->auditor->role->name)
+                ];
+            } 
+        })->filter();
+
+        return DataTables::of($attandees)
+        ->escapeColumns([])
+        ->addIndexColumn()
+        ->addColumn('action', '
+        <a  class="btn btn-labeled btn-success" type="button" data-toggle="tooltip" data-placement="top" title="View" href="/mye-usahawan/penaziran-details/{{$id}}">
+            <i class="fa fa-eye "></i>
+        </a>
+        ')
+       ->make(true);
+
+    }
+
 }
