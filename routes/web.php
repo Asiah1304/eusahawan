@@ -76,6 +76,7 @@ Route::middleware(['auth','auth.lock'])->group(function () {
         
         Route::get('/general-document', [DocumentController::class, 'index'])->name('general.document');
         Route::get('/list-document/{type}/{refer}/{id}', [DocumentController::class, 'listDocument'])->name('list.document');
+        Route::get('/list-document-download/{type}/{refer}/{id}', [DocumentController::class, 'listDocumentDownload'])->name('list.document.download');
        
         Route::get('/events', [EventController::class, 'index'])->name('get.list.events');
 
@@ -154,6 +155,8 @@ Route::middleware(['auth','auth.lock'])->group(function () {
             Route::post('/penaziran-mark', [PenaziranController::class, 'createAttendessMark'])->name('event.penaziran.mark.post');
             Route::get('/list-event', [PenaziranController::class, 'listEventAnugerah'])->name('event.list.anugerah');
             Route::get('/list-attendees-event/{event_id}', [PenaziranController::class, 'listPenaziranProcess'])->name('event.penaziran.attendees.list');
+            Route::get('/penaziran-details/{id}', [PenaziranController::class, 'viewPenaziranDetails'])->name('event.penaziran.details.view');
+
         }); 
 
         Route::prefix('/mye-usahawan')->group(function () {     

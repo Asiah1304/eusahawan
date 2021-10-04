@@ -77,10 +77,12 @@ class PenaziranController extends Controller
         ->addColumn('action', '
         @if($status != "complete")
             <a  class="btn btn-labeled btn-info" type="button" data-toggle="tooltip" data-placement="top" title="Menazir" href="/penazirans/create-penaziran/{{$id}}">
-            <i class="fa fa-clipboard "></i>
+                <i class="fa fa-clipboard "></i>
             </a>
         @else
-            <label> view here </label>
+            <a  class="btn btn-labeled btn-success" type="button" data-toggle="tooltip" data-placement="top" title="View" href="/penazirans/penaziran-details/{{$id}}">
+                <i class="fa fa-eye "></i>
+            </a>
         @endif
         ')
        ->make(true);
@@ -174,6 +176,21 @@ class PenaziranController extends Controller
         }
         if($request->status =='draft') return back();
         else return redirect('/penazirans/list-participants/'.$request->event_id);
+    }
+
+    public function viewPenaziranDetails($id){
+        $attandee = Event_attendees::find($id);
+        $event_id = $attandee->event_id;
+        $audit = collect(Audit_mark::where(['event_id'=>$event_id,
+                                    'auditor_id' => Auth::id(),
+                                    'attendees_id'=> $id])->first());
+        //getting all document uploaded for this user  based on Audit_mark
+        $documents = collect(Upload::where('refer_id',$audit->get('_id'))->get());
+
+        return view('report.penaziran.view-penaziran')->with('attandee',$attandee)
+                                                        ->with('audit', ($audit) ? $audit: collect())
+                                                        ->with('document', ($documents) ? $documents: collect() );
+
     }
 
 }
