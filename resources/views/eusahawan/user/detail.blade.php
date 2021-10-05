@@ -4,6 +4,8 @@
 <link type="text/css" rel="stylesheet" href="{{asset('/vendor/admire/bootstrapvalidator/css/bootstrapValidator.min.css')}}"/>
 <link type="text/css" rel="stylesheet" href="{{asset('/css/admire/login.css')}}"/>
 <link type="text/css" rel="stylesheet" href="{{asset('/vendor/admire/wow/css/animate.css')}}"/>
+<link rel="stylesheet" type="text/css" href="{{asset('/app-assets/vendors/css/tables/datatable/datatables.min.css')}}">
+    <link rel="stylesheet" type="text/css" href="{{asset('/css/filter-style.css')}}">
 @endsection
 
 @section('content')
@@ -36,9 +38,12 @@
                                  <button class="btn btn-ghost-primary" id="buttonReport" onclick="showData(2)">
                                     Report
                                  </button>
+                                 @if(in_array($user->get('role'),['student','entrepreneur']))
                                  <button class="btn btn-ghost-primary" id="buttonPenaziran" onclick="showData(3)">
                                     Penaziran
                                  </button>
+                                 @endif
+
                               </div>
                            <div class="row">
 
@@ -207,7 +212,6 @@
                                     <!-- End Input -->
                                  </div>
                               </div>
-                              
                            </div>
                            <div class=" rounded  col-sm-4" id="education">
                               <div class="border rounded bg-white mb-3 mt-0">
@@ -308,19 +312,33 @@
                                  </p>
                               </div>
                               <div class="box-body p-3">
+                                 <div class="row">
+                                       <div class="col s12" style="overflow: auto">
+                                          @if(in_array($user->get('role'),['student','entrepreneur']))
+                                          <table id="table" class="table table-striped table-bordered dataTable no-footer" style="width:100%;"></table>
+                                          @else
+                                          <table id="table-penaziran" class="table table-striped table-bordered dataTable no-footer" style="width:100%;"></table>
+                                          @endif
+                                       </div>  
+                                 </div>
                               </div>
-                                
-                            </div>
-
-                            <div class="border rounded bg-white" id="penaziran">
-                              <div class="box-title border-bottom p-3">
-                                 <h6 class="m-0">Penaziran Reports</h6>
-                                 <p class="mb-0 mt-0 small">List of {{$user->get('role')}} penaziran reports.
-                                 </p>
+                           </div>
+                           @if(in_array($user->get('role'),['student','entrepreneur']))
+                           <div class="border rounded bg-white" id="penaziran">
+                           <div class="box-title border-bottom p-3">
+                              <h6 class="m-0">Penaziran Reports</h6>
+                              <p class="mb-0 mt-0 small">List of {{$user->get('role')}} penaziran reports.
+                              </p>
+                           </div>
+                           <div class="box-body p-3">
+                           <div class="row">
+                                 <div class="col s12" style="overflow: auto">
+                                    <table id="table-ditazir" class="table table-striped table-bordered dataTable no-footer" style="width:100%;"></table>
+                                 </div>  
                               </div>
-                              <div class="box-body p-3">
-                              </div>
-                            </div>
+                           </div>
+                           </div>
+                           @endif
                         </main>
                      </div>
                   </div>
@@ -335,6 +353,8 @@
 
 <script type="text/javascript" src="{{asset('/vendor/admire/wow/js/wow.min.js')}}"></script>
 <script type="text/javascript" src="{{asset('/js/admire/account-setting.js')}}"></script>
+<script src="{{asset('/app-assets/vendors/js/tables/datatable/datatables.min.js')}}"></script>
+
 <script>
    function showData($selected) {
       if($selected == 1){
@@ -372,6 +392,49 @@
 
 
    });
+
+   $(function () {
+       var table = $('#table').DataTable({
+       processing: true,
+       serverSide: true,
+       ajax: "{{ route('list.document.download',['private','report_user', $user->get('_id') ? $user->get('_id') : 'None' ]) }}",
+       columns: [
+           {data: 'DT_RowIndex', name: 'DT_RowIndex', title: "#", searchable: false, orderable: false},
+           {data: 'name', name: 'DocumentName', title: "Name"},
+           {data: 'desc', name: 'desc', title: "Description"},
+           {data: 'created_at.display', name: 'created_at', title: "Created On"},
+           {data: 'action', name: 'action', title: "Action"}
+       ]
+           });
+
+      var table1 = $('#table-penaziran').DataTable({
+       processing: true,
+       serverSide: true,
+       ajax: "{{ route('myeusahawan.penaziran.report.list',[$user->get('_id') ? $user->get('_id') : 'None']) }}",
+       columns: [
+           {data: 'DT_RowIndex', name: 'DT_RowIndex', title: "#", searchable: false, orderable: false},
+           {data: 'event_name', name: 'event_name', title: "Event Name"},
+           {data: 'attandance_name', name: 'attandance_name', title: "Auditee Name"},
+           {data: 'attandance_nric', name: 'attandance_nric', title: "Auditee NRIC"},
+           {data: 'attandance_role', name: 'attandance_role', title: "Auditee Role"},
+           {data: 'action', name: 'action', title: "Action"}
+       ]
+      });
+
+      var table2 = $('#table-ditazir').DataTable({
+       processing: true,
+       serverSide: true,
+       ajax: "{{ route('myeusahawan.ditazir.report.list',[$user->get('_id') ? $user->get('_id') : 'None']) }}",
+       columns: [
+           {data: 'DT_RowIndex', name: 'DT_RowIndex', title: "#", searchable: false, orderable: false},
+           {data: 'event_name', name: 'event_name', title: "Event Name"},
+           {data: 'auditor_name', name: 'auditor_name', title: "Auditor Name"},
+           {data: 'auditor_nric', name: 'auditor_nric', title: "Auditor NRIC"},
+           {data: 'auditor_role', name: 'auditor_role', title: "Auditor Role"},
+           {data: 'action', name: 'action', title: "Action"}
+       ]
+      });
+}); 
 </script>
 
 @endsection

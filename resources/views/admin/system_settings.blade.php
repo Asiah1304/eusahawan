@@ -222,7 +222,7 @@
                 columns: [
                             {data: 'DT_RowIndex', name: 'DT_RowIndex', title: "#", searchable: false, orderable: false},
                             {data: 'state', name: 'state', title: "State Name"},
-                            {data: 'name', name: 'region', title: "Region Name"},
+                            {data: 'name', name: 'name', title: "Region Name"},
                             {data: 'action', name: 'action', title: "Action"}
                         ]
                 });

@@ -38,11 +38,11 @@ class Audit_mark extends Model
     }
 
     public function auditor(){
-        return $this->hasOne(User::class,'auditor_id','_id');
+        return $this->hasOne(User::class,'_id','auditor_id');
     }
 
     public function auditee(){
-        return $this->hasOne(Event_attendees::class,'attendees_id','_id');
+        return $this->hasOne(Event_attendees::class,'_id','attendees_id');
     }
     
 
