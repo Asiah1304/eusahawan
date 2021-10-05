@@ -83,6 +83,8 @@ Route::middleware(['auth','auth.lock'])->group(function () {
         Route::prefix('/reports')->middleware('can:isUserAndAdmin')->group(function () {
             Route::get('/', [ReportController::class, 'index'])->name('get.list.reports'); 
             Route::post('/', [ReportController::class, 'uploadFile'])->name('report.file.post'); 
+            Route::get('/review-report/{id}', [ReportController::class, 'reviewReport'])->name('event.review.report'); 
+
 
         });
         
@@ -114,6 +116,8 @@ Route::middleware(['auth','auth.lock'])->group(function () {
                 Route::get('/view-events/{id}', [EventController::class, 'viewEvent'])->name('view.events'); 
                 Route::get('/list-ongoing-events', [EventController::class, 'listOngoingEvent'])->name('events.list.ongoing'); 
                 Route::get('/list-closed-events', [EventController::class, 'listClosedEvent'])->name('event.list.closed');
+                Route::get('/list-finished-events', [EventController::class, 'listFinishedEvent'])->name('event.list.finished');
+
                 Route::get('/list-draft-events', [EventController::class, 'draftEvent'])->name('event.list.draft'); 
                 Route::get('/list-pending-events', [EventController::class, 'pendingEvent'])->name('event.list.pending'); 
                 Route::get('/list-approve-events', [EventController::class, 'approveEvent'])->name('event.list.approve'); 
