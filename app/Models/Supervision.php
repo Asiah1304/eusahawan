@@ -14,4 +14,13 @@ class Supervision extends Model
     ];
 
 
+    public function mentor(){
+        return $this->hasOne(User::class, '_id', 'mentor_id');
+    }
+
+    public function mentee(){
+        return $this->hasOne(User::class, '_id', 'mentee_id');
+    }
+
+
 }

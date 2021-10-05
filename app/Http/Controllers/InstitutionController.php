@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use Illuminate\Http\Request;
 use  App\Models\State;
 use  App\Models\User;
+use  App\Models\Supervision;
 use  App\Models\Institution;
 use  App\Models\Institution_status;
 use Illuminate\Support\Facades\Auth;
@@ -133,5 +134,46 @@ class InstitutionController extends Controller
         ->addIndexColumn()
        ->make(true);
 
+    }
+
+    #********************** Supervisor***********************#
+    public function viewSupervisor($role){
+        if(!in_array($role,['student','entrepreneur'])){
+            Notify::error("Unrecognize Action Method.", "Failed",["closeButton" => true]);
+            return redirect('/home')->withErrors('Unrecognize Action Method.');
+        }
+        return view('eusahawan.supervisor.'.$role);
+    }
+    public function listSupervisor($role){
+        if(!in_array($role,['student','entrepreneur'])){
+            Notify::error("Unrecognize Action Method.", "Failed",["closeButton" => true]);
+            return redirect('/home')->withErrors('Unrecognize Action Method.');
+        }
+        $supervision = collect(Supervision::where('mentor_id', Auth::id())->get());
+
+        $usercollection = $supervision->map(function($user) use ($role){
+            if($user->mentee->role->name == $role)  
+                return [
+                    'id' => $user->mentee->_id,
+                    'name' => ucwords($user->mentee->details->fullName),
+                    'nric' => $user->mentee->nric,
+                    'phone' => $user->mentee->details->phoneNumber,
+                    'email' => $user->mentee->email,   
+                    'state' => $user->mentee->details->state->name,
+                    'region' => $user->mentee->details->region->name,
+                ];
+            
+        })->filter();
+
+        return DataTables::of($usercollection)
+        ->escapeColumns([])
+        ->addIndexColumn()
+        ->addColumn('action','
+        <a  class="btn btn-labeled btn-info" type="button" data-toggle="tooltip" data-placement="top" title="View" href="/mye-usahawan/supervision-'.$role.'/{{$id}}">
+            <i class="fa fa-eye"></i>
+        </a>
+        ')
+        ->make(true);
+        
     }
 }
