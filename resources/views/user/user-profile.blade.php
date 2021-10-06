@@ -234,6 +234,7 @@
                                           <label id="name" class="form-label">
                                           Institution Name
                                           </label>
+                                          @can('isUser')
                                           <select class="form-control custom-select" id="institution" name="institution_id" >
                                                    <option value=""></option>
                                                    @if(count($institutions) > 0)
@@ -242,6 +243,21 @@
                                                       @endforeach
                                                    @endif
                                           </select>
+                                          @endcan
+                                          @can('isTutor')
+                                          @if(count($institutions) > 0)
+                                             @foreach ($institutions as $institution)
+                                                @if($institution->institution->_id == $user->get('institution_id'))
+                                                <input type="text" class="form-control" value="{{ ucfirst($institution->institution->name) }}" disabled>
+                                                @endif
+                                             @endforeach
+                                          @endif
+
+                                          @if(!$user->get('institution_id'))
+                                             <input type="text" class="form-control" value="" disabled>
+                                          @endif
+
+                                          @endcan
                                        </div>
                                     </div>
                                  </div>
