@@ -52,10 +52,22 @@ class UserController extends Controller
             //check if users did upload nric before
             $nric_pdf = Upload::retrieve_file('users',$user->_id)->first();
 
+            // return Auth::user()->mentee->mentor;
+
+
+            if(in_array(Auth::user()->role->name,['student','entrepreneur'])){
+                $mentorcollection = (Auth::user()->mentee) ? collect(Auth::user()->mentee->mentor->details) : collect();
+            }
+            else{
+                $mentorcollection = collect();
+            }
+
+
             return view('user.user-profile')->with('user',$usercollection)
                                             ->with('states',State::get())
                                             ->with('nric_file',collect($nric_pdf))
                                             ->with('institutions', $instcollection)
+                                            ->with('mentor', $mentorcollection)
                                             ->withSuccess('You have signed-in');
         }
         Notify::error("You are not allowed to access.", "Alert",["closeButton" => true]);
@@ -107,9 +119,17 @@ class UserController extends Controller
         $usercollection = User::getUser($user);
         //check if users did upload nric before
         $nric_pdf = Upload::retrieve_file('users',$user->_id)->first();
-   
+
+        if(in_array($usercollection['role'],['student','entrepreneur'])){
+            $mentorcollection = ($user->mentee) ? collect($user->mentee->mentor->details) : collect();
+        }
+        else{
+            $mentorcollection = collect();
+        }
+
         return view('eusahawan.user.detail')->with('user',$usercollection)
                                             ->with('states',State::get())
+                                            ->with('mentor', $mentorcollection)
                                             ->with('nric_file',collect($nric_pdf));
     }
 

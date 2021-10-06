@@ -262,6 +262,26 @@
                                     </div>
                                  </div>
                               </div>
+                              
+
+                              @can('isUser')
+                              <div class="border rounded bg-white mb-3 mt-0">
+                                 <div class="box-title border-bottom p-3">
+                                    <h6 class="m-0">Supervisor</h6>
+                                 </div>
+                                 <div class="box-body p-3">
+                                   
+                                    <div class="col">
+                                       <div class="form-group">
+                                          <label id="name" class="form-label">
+                                          Name
+                                          </label>
+                                          <input type="text" class="form-control" value="{{$mentor->get('fullName')}}" disabled>
+                                       </div>
+                                    </div>
+                                 </div>
+                              </div>
+                              @endcan
 
                                  
                                  <div class="border rounded bg-white">
