@@ -140,7 +140,9 @@ class AdminController extends Controller
                             'email' => $user->email,
                             'state' => collect($user->details->state)->get('name'),
                             'region'=> collect($user->details->region)->get('name'),
-                            'role' => $user->role->name
+                            'role' => $user->role->name,
+                            'mentor_id' => ($user->mentee) ? $user->mentee->mentor_id : '',
+                            'mentor_name' => ($user->mentee) ? $user->mentee->mentor->details->fullName : ''
                      ]);
                     return $data;
                             
@@ -155,7 +157,7 @@ class AdminController extends Controller
             <i class="fa fa-eye"></i>
         </a>
         @if(in_array($role,["student","entrepreneur"]))
-        <a  class="btn btn-labeled btn-success text-white" type="button"  data-placement="top" data-title="Assign" data-toggle="modal" data-target="#assign-mentor" data-value="{{$fullName}}" data-href="/mye-usahawan/assign-supervision/{{$id}}">
+        <a  class="btn btn-labeled btn-success text-white" type="button"  data-placement="top" data-title="Assign" data-toggle="modal" data-target="#assign-mentor" data-value="{{$fullName}}" data-id="{{$mentor_id}}" data-mentor="{{$mentor_name}}" data-href="/mye-usahawan/assign-supervision/{{$id}}">
             <i class="fa fa-user"></i>
         </a>  
         @endif

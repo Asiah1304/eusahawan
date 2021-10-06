@@ -57,12 +57,16 @@
                 
                     <div class="modal-body">
                         <div class="form-group">
+                            <label class="debug-url" data-error="wrong" data-success="right" for="defaultForm-email">Mentor Name</label>
+                            <input type="text" name="mentor_name" class="form-control mentor_name" disabled >
+                        </div> 
+                        <div class="form-group">
                             <label class="debug-url" data-error="wrong" data-success="right" for="defaultForm-email">Student Name</label>
                             <input type="text" name="name" class="form-control name" disabled >
                         </div> 
                         <div class="form-group">
                         <label  data-success="right" for="defaultForm-email">Mentor</label>
-                            <select class="form-control custom-select" id="mentor" name="mentor_id" required>
+                            <select class="form-control custom-select" name="mentor_id" id="mentor" required>
                                 <option value=""></option>
                                 @foreach ($mentors as $mentor)
                                     <option value="{{ $mentor->_id }}">{{ ucfirst($mentor->details->fullName)}}</option>
@@ -101,7 +105,10 @@
         $(document).ready(function() {
             $('#assign-mentor').on('show.bs.modal', function(e) {
                 var name = $(e.relatedTarget).data('value');
+                var mentor_name = $(e.relatedTarget).data('mentor');
                 $('.name').val(name);
+                $('.mentor_name').val(mentor_name);
+                
                 $(this).find('#modal_form').attr('action', $(e.relatedTarget).data('href'));
             });
 
