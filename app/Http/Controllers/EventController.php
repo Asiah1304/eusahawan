@@ -762,4 +762,40 @@ class EventController extends Controller
         
     }
 
+    public function listAllParticipants($event_id){
+        $participants_attendees= collect(Event_attendees::where(['event_id' => $event_id])->get());
+        $attendees = $participants_attendees->map(function($attendee) use ($participants_attendees){
+            return [
+                'id' => $attendee->_id,
+                'role' => ucwords($attendee->participant->role->name),
+                'name' => ucwords($attendee->participant->details->fullName),
+                'nric' => $attendee->participant->nric,
+                'phone' => $attendee->participant->details->phoneNumber,
+                'email' => $attendee->participant->email,
+                'status' => ucwords($attendee->status),
+            ];
+            
+        }); 
+
+        return DataTables::of($attendees)
+        ->escapeColumns([])
+        ->addIndexColumn()
+        ->editColumn('status',
+        '
+        @if($status == "Reject")
+            <span  class = "badge  badge-danger">
+            {{$status}}
+            </span>
+        @else
+            <span  class = "badge  badge-success">
+            {{$status}}
+            </span>
+        @endif
+        
+        '
+        )
+       ->make(true);
+
+    }
+
 }

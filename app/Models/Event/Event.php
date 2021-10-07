@@ -114,6 +114,7 @@ class Event extends Model
                     return $collect->name;
                 })
         )
+        ->put('status', ($event->status) ? $event->status->status : "No Status")
         ->put('expenses',
             collect($event->expenses)->map(function($collect){
                 return [
