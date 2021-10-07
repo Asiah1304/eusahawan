@@ -15,8 +15,12 @@ use  App\Models\User;
 use  App\Models\Event\Event;
 use  App\Models\Event\Event_status;
 use  App\Models\Event\Event_attendees;
+use  App\Models\Event\Event_summary;
 use App\Models\Event\Event_QrLink;
 use App\Models\Event\Event_attendance as Attendance;
+use App\Models\Event\Audit\Auditor_event as Penazir;
+use App\Models\Event\Audit\Audit_mark;
+
 
 use  App\Models\User_roles as Roles;
 use Carbon\Carbon;
@@ -35,10 +39,13 @@ class EventController extends Controller
         if(Auth::user()->role->name == 'admin')
             return view('event.index');
 
-        $todayDate = Carbon::now();
+        $string_todayDate = Carbon::now()->toDateString();
+        $todayDate = Carbon::parse($string_todayDate);
+
         $statuscollection = collect(Event_status::where('status','approve')->whereHas('event', function ($q) use ($todayDate){
-            return $q->where('register_before','>=', $todayDate->format("d/m/Y"));
+            return $q->where('register_before','>=', $todayDate);
         })->orderBy('created_at','DESC')->get());
+
         $events = $statuscollection->map(function($status) use ($statuscollection){
 
             return [
@@ -65,7 +72,7 @@ class EventController extends Controller
     public function create(){
       
         return view('event.create')
-        ->with('event',collect())
+        ->with('event',collect([]))
         ->with('programs',System_settings::where('tableName','Program Category')->get())
         ->with('participants',Roles::whereNotIn('name',['admin'])->get())
         ->with('penazirs',User::where(['isActive' => 1, 'isApproved' => 1, 'registerComplete' => 1])
@@ -102,7 +109,7 @@ class EventController extends Controller
         ->with('participants',Roles::whereNotIn('name',['admin'])->get())
         ->with('penazirs',User::where(['isActive' => 1, 'isApproved' => 1, 'registerComplete' => 1])
         ->whereHas('role', function ($q){
-            $q->whereIn('name',['teacher','instructor','secretariat']);
+            $q->whereIn('name',['teacher','instructor','secretariat','admin']);
         })->get())
         ->with('expenses',System_settings::where('tableName','Budget Expenses Type')->get())
         ->with('reasons',System_settings::where('tableName','Payment Reason')->get());
@@ -146,9 +153,6 @@ class EventController extends Controller
        
     }
     
-
-    
-
     public function pendingEvent(){
         $statuscollection = collect(Event_status::where('status','pending')->orderBy('created_at','DESC')->get());
         $events = $statuscollection->map(function($status) use ($statuscollection){
@@ -247,7 +251,6 @@ class EventController extends Controller
        ->make(true);
     }
 
-
     public function eventAction($action,$event_id){
         if(!in_array($action,['approve','reject','finish','cancel'])){
             Notify::error("Unrecognize Action Method.", "Failed",["closeButton" => true]);
@@ -271,55 +274,179 @@ class EventController extends Controller
         }
         
     }
+    /*********************FINISHED EVENT****************************** */
+    public function listFinishedEvent(){
+        $string_todayDate = Carbon::now()->toDateString();
+        $todayDate = Carbon::parse($string_todayDate);
+
+        $statuscollection = collect(Event_status::where('status','finish')
+        ->get());
 
 
-
-    /*********************REPORT EVENT****************************** */
-    public function reportEvent(){
-        return view('event.report');
-    }
-
-    public function listReportEvent(){
-        $users = User::where('isApproved',1)
-                        ->where('registerComplete',1)->get();
-
-        $usercollection = collect($users);
-
-        $users= $usercollection->map(function($user) use ($usercollection){
+        $events = $statuscollection->map(function($status) use ($statuscollection){
 
             return [
-                'id' => $user->_id,
-                'fullName' => ucwords($user->details->fullName),
-                'nric'=> $user->nric,
-                'roles' => ucwords($user->role->name),
-                'email' => $user->email,
-                'state' => collect($user->details->state)->get('name'),
-                'region'=> collect($user->details->region)->get('name'),
+                'id' => $status->event_id,
+                'name' => ucwords($status->event->name),
+                'anugerah' => ($status->event->isAward) ? 'Yes' : 'No',
+                'create_by' => ucwords($status->pendingBy->details->fullName),
+                'approve_by' => ucwords($status->approveBy->details->fullName),
+                'start_date' => $status->event->date_start->format('d/m/Y'),
+                'end_date' => $status->event->date_end->format('d/m/Y'),                
+                'category' => ($status->event->category) ? $status->event->category->name : 'No Category',
+                'type' => ($status->event->event_mode) ? ucwords($status->event->event_mode) : 'No Type',
+                'location'  => $status->event->location,              
             ];
             
         }); 
-        return DataTables::of($users)
+
+        return DataTables::of($events)
         ->escapeColumns([])
         ->addIndexColumn()
         ->addColumn('action', 
-        '<a  class="btn btn-labeled btn-info" type="button" data-toggle="tooltip" data-placement="top" title="Process" href="/events/create-report">
-            <i class="fa fa-edit"></i>
+        '<a  class="btn btn-labeled btn-info" type="button" data-toggle="tooltip" data-placement="top" title="Create Report" href="/reports/review-report/{{$id}}">
+            <i class="fa fa-clipboard"></i>
         </a>  
-        <a  class="btn btn-labeled btn-success text-white" type="button"  data-placement="top" title="Finished"  data-title="Closed" data-toggle="modal" data-target="#confirm-delete" data-value="{{$fullName}},{{$nric}}" data-href="">
-            <i class="fa fa-flag"></i>
-        </a>
         ')->make(true);
     }
 
-    public function createReport(){
+    /*********************CLOSED EVENT****************************** */
+    public function closedEvent(){
+
+        return view('event.closed-events');
+    }
+
+    public function listClosedEvent(){
+        $string_todayDate = Carbon::now()->toDateString();
+        $todayDate = Carbon::parse($string_todayDate);
+
+        $statuscollection = collect(Event_status::where('status','approve')
+        ->whereHas('event', function($q) use ($todayDate){
+            return $q->where('date_end', '<', $todayDate);
+        })->get());
+
+
+        $events = $statuscollection->map(function($status) use ($statuscollection){
+
+            return [
+                'id' => $status->event_id,
+                'name' => ucwords($status->event->name),
+                'anugerah' => ($status->event->isAward) ? 'Yes' : 'No',
+                'create_by' => ucwords($status->pendingBy->details->fullName),
+                'approve_by' => ucwords($status->approveBy->details->fullName),
+                'start_date' => $status->event->date_start->format('d/m/Y'),
+                'end_date' => $status->event->date_end->format('d/m/Y'),                
+                'category' => ($status->event->category) ? $status->event->category->name : 'No Category',
+                'type' => ($status->event->event_mode) ? ucwords($status->event->event_mode) : 'No Type',
+                'location'  => $status->event->location,              
+            ];
+            
+        }); 
+
+        return DataTables::of($events)
+        ->escapeColumns([])
+        ->addIndexColumn()
+        ->addColumn('action', 
+        '<a  class="btn btn-labeled btn-info" type="button" data-toggle="tooltip" data-placement="top" title="Create Report" href="/events/create-report/{{$id}}">
+            <i class="fa fa-clipboard"></i>
+        </a>  
+        ')->make(true);
+    }
+
+    public function createReport($id){
+        $event = Event::getEvent($id);
+        $status = $this->PenaziranIsComplete($id);
+        
         return view('event.create-report')
+        ->with('event',$event)
         ->with('programs',System_settings::where('tableName','Program Category')->get())
-        ->with('participants',Roles::whereIn('name',['student','entrepreneur'])->get())
-        ->with('penazirs',User::where(['registerComplete'=>1,'isApproved' => 1])
+        ->with('participants',Roles::whereNotIn('name',['admin'])->get())
+        ->with('penazirs',User::where(['isActive' => 1, 'isApproved' => 1, 'registerComplete' => 1])
         ->whereHas('role', function ($q){
-            $q->whereIn('name',['teacher','instructor','secretariat']);
+            $q->whereIn('name',['teacher','instructor','secretariat','admin']);
         })->get())
-        ->with('expenses',System_settings::where('tableName','Budget Expenses Type')->get());
+        ->with('expenses',System_settings::where('tableName','Budget Expenses Type')->get())
+        ->with('reasons',System_settings::where('tableName','Payment Reason')->get())
+        ->with('status_penaziran',$status);
+    }
+
+    private function PenaziranIsComplete($id){
+        $penazirs = Penazir::where('event_id',$id)->get();
+        $attendees_count = Event_attendees::where('event_id',$id)->count();
+        if ($attendees_count == 0) return true;
+        foreach( $penazirs as $penazir){
+                $completed_task = Audit_mark::where(['event_id' => $penazir->event_id,
+                'auditor_id' => $penazir->user->_id,
+                'status' => 'complete'
+            ])->count();
+            if(($attendees_count - $completed_task) > 0 ) return false;
+        }
+        return true;
+
+    }
+
+    public function listPenazirProgress($id){
+
+        $penazircollection = collect(Penazir::where('event_id',$id)->get());
+
+        $attendees_count = Event_attendees::where('event_id',$id)->count();
+     
+        $penazirs = $penazircollection->map(function($penazir) use ($penazircollection, $attendees_count){
+            $completed_task = Audit_mark::where(['event_id' => $penazir->event_id,
+                                                'auditor_id' => $penazir->user->_id,
+                                                'status' => 'complete'
+                                            ])->count();
+            return [
+                'id' => $penazir->user->_id,
+                'name' => ucwords($penazir->user->details->fullName),
+                'nric' => ucwords($penazir->user->nric),
+                'role' => ucwords($penazir->user->role->name),
+                'phone' => $penazir->user->details->phoneNumber,
+                'email' => $penazir->user->email, 
+                'status' => ($attendees_count == $completed_task ) ? 'completed' : 'incomplete',
+                'incomplete_count' => $attendees_count - $completed_task,
+
+            ];
+        });       
+        return DataTables::of($penazirs)
+        ->escapeColumns([])
+        ->addIndexColumn()
+        ->addColumn('badge','
+        <h5>
+            @if($status == "completed")
+                <span class = "badge  badge-success">Completed</h3>
+            @else
+                <span class = "badge  badge-danger">Incomplete</h3>
+                <label class="text-danger">{{$incomplete_count}} remaining</label>
+            @endif
+        </h5>
+        ')
+        ->addColumn('action', '
+        @if($status == "incomplete")
+            <a  class="btn btn-labeled btn-success text-white" type="button"  data-placement="top" data-title="Assign" data-toggle="modal" data-target="#assign-penazir"  data-value="{{$name}}" data-href="/events/change-penazir/{{$id}}">
+                <i class="fa fa-user"></i>
+            </a> 
+        @else
+            <span class = "badge  badge-info">Not Available</h3>
+        @endif 
+        ')
+       ->make(true);
+
+    }
+    public function changePenazir(Request $request, $auditor_id){
+        Penazir::where(['event_id'=> $request->event_id,
+                                    'user_id' => $auditor_id])
+                            ->update(['user_id' => $request->change_penazir_id]);
+        
+        $results = Audit_mark::where(['event_id'=> $request->event_id,
+                                        'auditor_id' => $auditor_id])
+                                        ->update(['user_id' => $request->change_penazir_id]);
+
+        
+   
+            Notify::success("Penazir Event Successfully Change!", "Event",["closeButton" => true]);      
+ 
+        return back();
     }
 
     public function myEvents(){
@@ -402,7 +529,6 @@ class EventController extends Controller
 
     }
 
-
     public function registerAction($action,$attendees_id){
         if(!in_array($action,['approve','reject'])){
             Notify::error("Unrecognize Action Method.", "Failed",["closeButton" => true]);
@@ -419,6 +545,8 @@ class EventController extends Controller
     public function ongoingEvent(){
         return view('event.ongoing-events');
     }
+
+  
 
     public function listOngoingEvent(){
         $string_todayDate = Carbon::now()->toDateString();
@@ -448,9 +576,12 @@ class EventController extends Controller
         ->escapeColumns([])
         ->addIndexColumn()
         ->addColumn('action', '
-        <a  class="btn btn-labeled btn-info" type="button" data-toggle="tooltip" data-placement="top" title="List Attendance"  href="/events/attendance-links/{{$id}}">
+        <a  class="btn btn-labeled btn-info" type="button" data-toggle="tooltip" data-placement="top" title="Create Attendance"  href="/events/attendance-links/{{$id}}">
             <i class="fa fa-qrcode"></i>
-        </a>    
+        </a>  
+        <a  class="btn btn-labeled btn-info" type="button" data-toggle="tooltip" data-placement="top" title="List All Attendance"  href="/events/attendance-all-participants/{{$id}}">
+            <i class="fa fa-list-ol"></i>
+        </a>   
         ')
        ->make(true);
     }
@@ -485,12 +616,12 @@ class EventController extends Controller
         ->escapeColumns([])
         ->addIndexColumn()
         ->addColumn('action', '
-        <a  class="btn btn-labeled btn-info" type="button" data-toggle="tooltip" data-placement="top" title="View attendance"  href="/events/view-attendance-participants/'.$event_id.'/{{$date}}">
+        <a  class="btn btn-labeled btn-info" type="button" data-toggle="tooltip" data-placement="top" title="View attendance"  href="/events/attendance-participants/'.$event_id.'/{{$date}}">
             <i class="fa fa-list-ol"></i>
         </a>    
         ')
         ->addColumn('qrcode', '
-        <a  class="btn btn-labeled btn-info" type="button" data-toggle="tooltip" data-placement="top" title="View QRCode"  href="/events/view-attendance-link/{{$id}}">
+        <a  class="btn btn-labeled btn-info" type="button" data-toggle="tooltip" data-placement="top" title="View QRCode"  href="/events/attendance-link/{{$id}}">
             <i class="fa fa-qrcode"></i>
         </a>    
         ')
@@ -559,6 +690,35 @@ class EventController extends Controller
        ->make(true);
 
     }
+
+    
+    public function viewAttendanceAllParticipants($event_id){
+        return view('event.attendance.participants-list-all')->with('event_id',$event_id);
+
+    }
+
+    public function listAttendanceAllParticipants($event_id){
+        $participants_attend= collect(Attendance::where(['event_id' => $event_id])->get());
+        $attendees = $participants_attend->map(function($attendee) use ($participants_attend){
+            return [
+                'id' => $attendee->_id,
+                'role' => ucwords($attendee->participant->role->name),
+                'name' => ucwords($attendee->participant->details->fullName),
+                'nric' => $attendee->participant->nric,
+                'phone' => $attendee->participant->details->phoneNumber,
+                'email' => $attendee->participant->email,
+                'attend_on' => $attendee->created_at->format('d/m/y H:i:s A'),
+            ];
+            
+        }); 
+
+        return DataTables::of($attendees)
+        ->escapeColumns([])
+        ->addIndexColumn()
+       ->make(true);
+
+    }
+
     public function viewAttendanceLink($qrink_id){
         $qrlink = Event_QrLink::find($qrink_id);
         $qrlink['event_name'] = $qrlink->event->name;
@@ -574,6 +734,32 @@ class EventController extends Controller
 
         $invoice = PDF::loadView('event.attendance.print-qrcode-attendance',compact('event','qrlink'));
         return $invoice->stream();
+    }
+
+    #************************FINISHED EVENT****************************#
+    public function finishedEvent(Request $request){
+
+        try {
+            $validated = $request->validate([
+                'expenses_used.*' => 'required|regex:/^\d+(\.\d{1,2})?$/',
+                'overBudget.*' => 'required|regex:/^\d+(\.\d{1,2})?$/',
+            ]);
+
+            Event_status::where('event_id',$request->event_id)
+             ->update(['status' => 'finish',
+                   'finish_by' => Auth::id()
+                ]);
+            Event_summary::create($request->all());
+            Notify::success("Event Finished Successfully!", "Close Event",["closeButton" => true]);
+
+            return redirect('/reports');
+
+        } catch (Throwable $e) {
+            Notify::error("Failed To Update Event!", "Close Event",["closeButton" => true]);
+            return redirect('/events/closed-events');
+
+        }
+        
     }
 
 }

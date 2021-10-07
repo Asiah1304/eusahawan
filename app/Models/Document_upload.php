@@ -22,6 +22,7 @@ class Document_upload extends Model
         'type',
         'tableName',
         'refer_id',
+        'desc',
         'name', 
         'path'
     ];
@@ -36,7 +37,7 @@ class Document_upload extends Model
         return Document_upload::where('tableName',$tableName)->where('refer_id',$refer_id)->get();
     }
 
-    public static function upload_file($tableName, $refer_id, $type, $folder, $file){
+    public static function upload_file($tableName, $refer_id, $type, $folder, $file, $desc='-'){
 
         #path example :: /nric/user_id
         #event/user_id
@@ -56,7 +57,7 @@ class Document_upload extends Model
         $name = $file->getClientOriginalName();
         $extension = $file->extension();
         $path =  join('/', array($type,$folder));
-        $filename= (in_array($folder,array('nric','penaziran'))) ? explode("/",$path)[1].'_'.$refer_id.'.'.$extension 
+        $filename= (in_array($folder,array('nric'))) ? explode("/",$path)[1].'_'.$refer_id.'.'.$extension 
                 :  explode("/",$path)[1].'_'.Carbon::now()->format("m-d-Y H:i:s.u").'.'.$extension;
         
         $storage = Storage::disk('local')->putFileAs(
@@ -65,7 +66,7 @@ class Document_upload extends Model
             $filename
         );
         //replace 
-        if(Document_upload::where('tableName',$tableName)->where('refer_id',$refer_id,)->first() &&  in_array($folder,array('nric','penaziran')))
+        if(Document_upload::where('tableName',$tableName)->where('refer_id',$refer_id,)->first() &&  in_array($folder,array('nric')))
         {
             $results=Document_upload::where('tableName',$tableName)->where('refer_id',$refer_id)
                 ->update([
@@ -79,7 +80,8 @@ class Document_upload extends Model
                     'tableName'=> $tableName,
                     'refer_id' => $refer_id,
                     'name' => $name,
-                    'path' => explode("/",$path)[0].'/'.$filename
+                    'path' => explode("/",$path)[0].'/'.$filename,
+                    'desc' => $desc,
                 ]);
         }
 

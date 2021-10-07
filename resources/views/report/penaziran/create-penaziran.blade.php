@@ -107,9 +107,9 @@
                                                                     </div>
                                                                     <div class="col-sm-6 mt-2">
                                                                         @if(!empty($audit->get('mark')))
-                                                                            <input type="number" class="form-control penaziran" name="mark[]" value="{{$audit->get('mark')[$index]}}" placeholder="100" required>                     
+                                                                            <input type="number" id="mark-{{$index}}" class="form-control penaziran" name="mark[]" value="{{$audit->get('mark')[$index]}}" placeholder="100" required>                     
                                                                         @else
-                                                                        <input type="number" class="form-control penaziran" name="mark[]" value="" placeholder="100" required>                     
+                                                                        <input type="number" id ="mark-{{$index}}" class="form-control penaziran" name="mark[]" value="" placeholder="100" required>                     
                                                                         @endif
                                                                     </div>
                                                                 @endforeach
@@ -124,6 +124,13 @@
                                     </div>
                                 </div>
                                     <input type="hidden" name="auditor_id" value="{{Auth::id()}}">
+                                    <input type='hidden' id='status' name="status" value='complete'>
+                                    <input type='hidden' name="type" value='private'>
+                                    <input type='hidden' name="event_id" value='{{$attandee->event_id}}'>
+                                     <input type="hidden" name="attendees_id" value="{{$attandee->_id}}">
+                                      @if(count($audit)>0 )
+                                            <input type="hidden" name="audit_id" value="{{$audit->get('_id')}}">
+                                       @endif
                                 <div class="border rounded bg-white col-md-auto mb-3 mt-3">
                                     <div class="box-title border-bottom p-3">
                                     <h6 class="m-0">Penaziran Attachment</h6>
@@ -132,24 +139,41 @@
                                         <div class="row form-group">
                                             <div class="col-12 col-md-12">
                                                 <div class="control-group" id="fields">
-                                                    <label class="control-label" for="field1"> File  
-                                                        <span class="text-danger">*</span>
-                                                    </label>
+                                                    <div class="row">
+                                                        <label class="control-label col" for="field1"> File  
+                                                            <span class="text-danger">*</span>
+                                                        </label>
+                                                        <label class="control-label col mr-5" for="field1"> Description  
+                                                            <span class="text-danger">*</span>
+                                                        </label>
+                                                    </div>
                                                     <div class="controls">
-                                                        <div class="entry input-group upload-input-group">
-                                                            <input type='hidden' id='status' name="status" value='complete'>
-                                                            <input type='hidden' name="type" value='private'>
-                                                            <input type='hidden' name="event_id" value='{{$attandee->event_id}}'>
-                                                            <input type="hidden" name="user_id" value="{{$attandee->user_id}}">
-                                                            @if(count($audit)>0 )
-                                                                <input type="hidden" name="audit_id" value="{{$audit->get('_id')}}">
-                                                            @endif
-                                                            <input class="form-control" id="attachment" name="penaziran_doc" type="file" accept="application/pdf" required>
+                                                        <div class="entry input-group upload-input-group mt-1">
+                                                   
+                                                            <input class="form-control"   name="penaziran_doc[]" type="file" accept="application/pdf" required>
+
+                                                            <input class="form-control ml-4 mr-2"   name="penaziran_desc[]" type="text" placeholder="Description" >
+                                                       
+                                                             <button class="btn btn-upload btn-success btn-add" type="button">
+                                                            <i class="fa fa-plus"></i>
+                                                        </button>
                                                         </div>
                                                     </div>
                                                 </div>
                                             </div>
                                         </div>
+                                    </div>
+                                </div>
+                                <div class="card">
+                                    <div class="card-header">
+                                        <h4 class="card-title">Uploaded Document</h4>
+                                    </div>
+                                    <div class="card-body">
+                                        <div class="row">
+                                        <div class="col s12" style="overflow: auto">
+                                            <table id="table" class="table table-striped table-bordered dataTable no-footer" style="width:100%;"></table>
+                                        </div>
+                                        </div>  
                                     </div>
                                 </div>
                                 <div class="mb-3 mt-3 ml-3">
@@ -167,6 +191,8 @@
                             </div>               
                     </div>
                 </form>
+
+               
             </div>
         </div>
     </div>
@@ -191,16 +217,37 @@
     $('#save').on("click",function() {
         //change event status to draft
         $('#status').val("draft");
-        $('#attachment').prop('required', false);
+        $('input').prop('required', false);
+        $('#mark-0').prop('required', true);
     
-    }); 
+    });
+    $( document ).ready(function() {
+       
+                var table = $('.table').DataTable({
+                        searching: false, 
+                        paging: false, 
+                        info: false,
+                        processing: true,
+                        serverSide: true,
+                        ajax: "{{ route('list.document',['private','audit_mark',$audit->get('_id') ? $audit->get('_id') : 'none']) }}",
+                        columns: [
+                            {data: 'DT_RowIndex', name: 'DT_RowIndex', title: "#", searchable: false, orderable: false},
+                            {data: 'name', name: 'DocumentName', title: "File Name"},
+                            {data: 'desc', name: 'desc', title: "Description"},
+                            {data: 'created_at.display', name: 'created_at', title: "Created On"},
+                            {data: 'action', name: 'action', title: "Action"}
+                        ]
+                });
+
+        
+    });
     $(document).on('click', '.btn-add', function (e) {
         e.preventDefault();
         var controlForm = $('.controls:first'),
             currentEntry = $(this).parents('.entry:first'),
             newEntry = $(currentEntry.clone()).appendTo(controlForm);
             newEntry.find('input[type=file]').val('');
-
+            newEntry.find('input[type=text]').val('');
         controlForm.find('.entry:not(:last) .btn-add')
             .removeClass('btn-add').addClass('btn-remove')
             .removeClass('btn-success').addClass('btn-danger')

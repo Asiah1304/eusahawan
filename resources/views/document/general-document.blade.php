@@ -20,17 +20,25 @@
                     <div class="row form-group">
                         <div class="col-12 col-md-12">
                             <div class="control-group" id="fields">
-                                <label class="control-label" for="field1"> File  </label>
+                                <div class="row">
+                                    <label class="control-label font-weight-bold col" for="field1"> File  
+                                        <span class="text-danger">*</span>
+                                    </label>
+                                    <label class="control-label font-weight-bold col mr-5" for="field1"> Description  
+                                        <span class="text-danger">*</span>
+                                    </label>
+                                </div>
                                 <div class="controls">
                                     <div class="entry input-group upload-input-group">
                                         <input type='hidden' name="type" value='general'>
-                                        <input class="form-control" name="fields[]" type="file" accept="application/pdf">
+                                        <input class="form-control" name="fields[]" type="file" accept="application/pdf" required>
+                                        <input class="form-control ml-4 mr-2"   name="fields_desc[]" type="text" placeholder="Description" >
                                         <button class="btn btn-upload btn-success btn-add" type="button">
                                             <i class="fa fa-plus"></i>
                                         </button>
                                     </div>
                                 </div>
-                                <button class="btn btn-primary pull-right mt-4">Upload</button>
+                                <button class="btn btn-info pull-right mt-4">Upload</button>
                             </div>
 
                         </div>
@@ -79,7 +87,10 @@
                 columns: [
                     {data: 'DT_RowIndex', name: 'DT_RowIndex', title: "#", searchable: false, orderable: false},
                     {data: 'name', name: 'DocumentName', title: "File Name"},
+                    {data: 'desc', name: 'desc', title: "Description"},
+
                     {data: 'created_at.display', name: 'created_at', title: "Created On"},
+
                     {data: 'action', name: 'action', title: "Action"}
                 ]
             });

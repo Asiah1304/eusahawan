@@ -27,16 +27,18 @@ class AuthServiceProvider extends ServiceProvider
 
         Gate::define('isAdmin', function($user) {
             return $user->role->name == 'admin';
-         });
+        });
+
+        Gate::define('isUserAndAdmin', function($user) {
+            return in_array($user->role->name, array('student','entrepreneur','admin'),true);
+        });
 
         Gate::define('isUser', function($user) {
             return in_array($user->role->name, array('student','entrepreneur'),true);
-            
         });
 
         Gate::define('isTutor', function($user) {
             return in_array($user->role->name, array('instructor','teacher','secretariat'),true);
-        
         });
 
         Gate::define('isNotUser', function($user) {
@@ -46,7 +48,6 @@ class AuthServiceProvider extends ServiceProvider
 
         Gate::define('isNotAdmin', function($user) {
             return in_array($user->role->name, array('student','entrepreneur','instructor','teacher','secretariat'),true);
-        
         });
         //
     }

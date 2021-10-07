@@ -17,7 +17,7 @@
                             List Pending Participants
                     </h4>
                 </div>
-                <div class="collapse multi-collapse" id="multiCollapseExample2">
+                <div class="collapse multi-collapse show" id="multiCollapseExample2">
                 <div class="card-body accordion-body">
                         <div class="row">
                             <div class="col s12" style="overflow: auto">

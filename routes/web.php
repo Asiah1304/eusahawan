@@ -14,6 +14,7 @@ use App\Http\Controllers\DocumentController;
 use App\Http\Controllers\CompanyController;
 use App\Http\Controllers\EventController;
 use App\Http\Controllers\EventAttendanceController;
+use App\Http\Controllers\ReportController;
 
 use App\Http\Controllers\PenaziranController;
 
@@ -72,39 +73,57 @@ Route::middleware(['auth','auth.lock'])->group(function () {
         Route::post('login/locked', [LockController::class, 'unlock'])->withoutMiddleware('auth.lock')->name('login.unlock');
         Route::post('/update-profile/{id}', [UserController::class, 'updateProfile'])->name('update.profile'); 
         Route::get('/get-region', [UserController::class, 'getRegion']);
+        
         Route::get('/general-document', [DocumentController::class, 'index'])->name('general.document');
         Route::get('/list-document/{type}/{refer}/{id}', [DocumentController::class, 'listDocument'])->name('list.document');
+        Route::get('/list-document-download/{type}/{refer}/{id}', [DocumentController::class, 'listDocumentDownload'])->name('list.document.download');
+       
+        Route::get('/events', [EventController::class, 'index'])->name('get.list.events');
 
-        Route::get('/events', [EventController::class, 'index'])->name('get.list.events'); 
+        Route::prefix('/reports')->middleware('can:isUserAndAdmin')->group(function () {
+            Route::get('/', [ReportController::class, 'index'])->name('get.list.reports'); 
+            Route::post('/', [ReportController::class, 'uploadFile'])->name('report.file.post'); 
+            Route::get('/review-report/{id}', [ReportController::class, 'reviewReport'])->name('event.review.report'); 
+
+
+        });
+        
+        
 
 
         Route::middleware('can:isAdmin')->group(function(){
             Route::post('general-uploads', [DocumentController::class, 'uploadFile'])->name('upload.post.file.general'); 
             Route::get('/create-events', [EventController::class, 'create'])->name('create.events');
             Route::post('/create-events', [EventController::class, 'createEvent'])->name('create.events.post'); 
-       
 
-            Route::prefix('/events')->group(function () {   
+            Route::prefix('/events')->group(function () { 
+                Route::post('/change-penazir/{id}', [EventController::class, 'changePenazir'])->name('events.penazir.change');
                 Route::get('/ongoing-events', [EventController::class, 'ongoingEvent'])->name('events.ongoing'); 
+                Route::get('/closed-events', [EventController::class, 'closedEvent'])->name('events.closed'); 
+                Route::post('/event-summary',[EventController::class, 'finishedEvent'])->name('events.finished'); 
                 /***************QR LINK */
                 Route::get('/attendance-links/{event_id}', [EventController::class, 'attendanceLink'])->name('events.attendance.link'); 
                 Route::get('/create-attendance/{event_id}',[EventController::class, 'createAttendance'])->name('events.ongoing.attendance.create');
                 Route::get('/print-qrcode-attendance/{event_id}',[EventController::class, 'printQRCodeAttendance'])->name('events.print.qrcode.attendance');
                 Route::get('/list-attendance-links/{event_id}', [EventController::class, 'listAttendanceLink'])->name('events.list.attendance.link'); 
-                Route::get('/view-attendance-link/{qr_id}',[EventController::class, 'viewAttendanceLink'])->name('events.attendance.link.view');
-                Route::get('/view-attendance-participants/{event_id}/{date}',[EventController::class, 'viewAttendanceParticipants'])->name('events.attendance.participants.view');
+                Route::get('/attendance-link/{qr_id}',[EventController::class, 'viewAttendanceLink'])->name('events.attendance.link.view');
+                Route::get('/attendance-participants/{event_id}/{date}',[EventController::class, 'viewAttendanceParticipants'])->name('events.attendance.participants.view');
                 Route::get('/list-attendance-participants/{event_id}/{date}',[EventController::class, 'listAttendanceParticipants'])->name('events.attendance.participants.list');
-
+                Route::get('/attendance-all-participants/{event_id}',[EventController::class, 'viewAttendanceAllParticipants'])->name('events.attendance.all.participants.view');
+                Route::get('/list-attendance-all-participants/{event_id}',[EventController::class, 'listAttendanceAllParticipants'])->name('events.attendance.all.participants.list');
                 /******************** */
                 Route::get('/update-events/{id}', [EventController::class, 'updateEvent'])->name('update.events'); 
                 Route::get('/view-events/{id}', [EventController::class, 'viewEvent'])->name('view.events'); 
                 Route::get('/list-ongoing-events', [EventController::class, 'listOngoingEvent'])->name('events.list.ongoing'); 
+                Route::get('/list-closed-events', [EventController::class, 'listClosedEvent'])->name('event.list.closed');
+                Route::get('/list-finished-events', [EventController::class, 'listFinishedEvent'])->name('event.list.finished');
+
                 Route::get('/list-draft-events', [EventController::class, 'draftEvent'])->name('event.list.draft'); 
                 Route::get('/list-pending-events', [EventController::class, 'pendingEvent'])->name('event.list.pending'); 
                 Route::get('/list-approve-events', [EventController::class, 'approveEvent'])->name('event.list.approve'); 
                 Route::get('/list-reject-events', [EventController::class, 'rejectEvent'])->name('event.list.reject'); 
-                Route::get('/list-report-events', [EventController::class, 'listReportEvent'])->name('event.list.report'); 
-                Route::get('/create-report', [EventController::class, 'createReport'])->name('event.create.report'); 
+                Route::get('/list-penazir-progress/{event_id}', [EventController::class, 'listPenazirProgress'])->name('event.list.penazir.progress'); 
+                Route::get('/create-report/{id}', [EventController::class, 'createReport'])->name('event.create.report'); 
                 Route::get('/reports', [EventController::class, 'reportEvent'])->name('event.report'); 
                 Route::get('/pending-events', [EventController::class, 'pendingEvent'])->name('pending.events');
                 Route::get('/event-action/{action}/{id}',[EventController::class, 'eventAction'])->name('events.method.action');
@@ -122,7 +141,6 @@ Route::middleware(['auth','auth.lock'])->group(function () {
             Route::get('/event/register/{event_id}/{id}', [EventController::class, 'registerEvent'])->name('register.events');
         });
 
-
         Route::middleware('can:isUser')->group(function () {
             Route::get('/company', [CompanyController::class, 'index'])->name('company.details.get');
             Route::post('/company', [CompanyController::class, 'create'])->name('company.details.post');
@@ -133,15 +151,17 @@ Route::middleware(['auth','auth.lock'])->group(function () {
 
 
         });
+
         Route::prefix('/penazirans')->middleware('can:isNotUser')->group(function () {
             Route::get('/', [PenaziranController::class, 'index'])->name('penaziran.index');
-            Route::get('list-partipant/{event_id}', [PenaziranController::class, 'penaziranProcess'])->name('penaziran.event.index');
+            Route::get('list-participants/{event_id}', [PenaziranController::class, 'penaziranProcess'])->name('penaziran.event.index');
             Route::get('/create-penaziran/{id}', [PenaziranController::class, 'create'])->name('penaziran.event.create');
             Route::post('/penaziran-mark', [PenaziranController::class, 'createAttendessMark'])->name('event.penaziran.mark.post');
             Route::get('/list-event', [PenaziranController::class, 'listEventAnugerah'])->name('event.list.anugerah');
             Route::get('/list-attendees-event/{event_id}', [PenaziranController::class, 'listPenaziranProcess'])->name('event.penaziran.attendees.list');
-        }); 
+            Route::get('/penaziran-details/{id}', [PenaziranController::class, 'viewPenaziranDetails'])->name('event.penaziran.details.view');
 
+        }); 
 
         Route::prefix('/mye-usahawan')->group(function () {     
             Route::middleware('can:isAdmin')->group(function () {
@@ -171,6 +191,9 @@ Route::middleware(['auth','auth.lock'])->group(function () {
                 Route::get('/pending-institution', [AdminController::class, 'pendingInstitution'])->name('myeusahawan.institution.pending'); 
                 Route::get('/list-pending-institution', [AdminController::class, 'listPendingInstitution'])->name('myeusahawan.institution.pending.list'); 
                 Route::get('/list-active-institution', [AdminController::class, 'listActiveInstitution'])->name('myeusahawan.institution.active.list'); 
+                Route::get('/list-penaziran-report/{auditor_id}', [PenaziranController::class, 'listPenaziranByPenazir'])->name('myeusahawan.penaziran.report.list'); 
+                Route::get('/penaziran-details/{id}', [PenaziranController::class, 'viewPenaziranDetails'])->name('myeusahawan.epenaziran.details.view');
+                Route::get('/list-ditazir-report/{user_id}', [PenaziranController::class, 'listPenaziranByDitazir'])->name('myeusahawan.ditazir.report.list'); 
 
 
             });
@@ -183,12 +206,20 @@ Route::middleware(['auth','auth.lock'])->group(function () {
                 Route::get('/update-institution/{id}', [InstitutionController::class, 'updateInstitution'])->name('myeusahawan.institution.update-institution');
                 Route::post('/update-institution/{id}', [InstitutionController::class, 'updateInstitution'])->name('myeusahawan.institution.update-post-institution');
                 Route::get('/list-student-teacher/{id}', [InstitutionController::class, 'listStudentTeacher'])->name('myeusahawan.institution.students.list'); 
+                
+                #*********Supervisor***********#
+                Route::get('/supervisor-user/{category}', [InstitutionController::class, 'viewSupervisor'])->name('myeusahawan.institution.supervisor.view'); 
+                Route::get('/list-supervisor-user/{category}', [InstitutionController::class, 'listSupervisor'])->name('myeusahawan.institution.supervisor.list'); 
+                Route::get('/supervision-student/{id}', [UserController::class, 'userDetail'])->name('eusahawan.supervisor.student.detail');
+                Route::get('/supervision-entrepreneur/{id}', [UserController::class, 'userDetail'])->name('eusahawan.supervisor.entrepreneur.detail');
 
 
             }); 
 
             Route::middleware('can:isNotUser')->group(function () {
                 Route::get('/institution/{id}', [InstitutionController::class, 'viewInstitution'])->name('myeusahawan.institution.view-institution');
+                Route::get('/select-institution/{id}', [UserController::class, 'updateInstitutionIstutor'])->name('myeusahawan.institution.select-institution');
+                Route::post('/select-institution/{id}', [UserController::class, 'updateInstitutionIstutor'])->name('myeusahawan.institution.select-post-institution');
     
             }); 
 

@@ -140,7 +140,9 @@ class AdminController extends Controller
                             'email' => $user->email,
                             'state' => collect($user->details->state)->get('name'),
                             'region'=> collect($user->details->region)->get('name'),
-                            'role' => $user->role->name
+                            'role' => $user->role->name,
+                            'mentor_id' => ($user->mentee) ? $user->mentee->mentor_id : '',
+                            'mentor_name' => ($user->mentee) ? $user->mentee->mentor->details->fullName : ''
                      ]);
                     return $data;
                             
@@ -151,11 +153,11 @@ class AdminController extends Controller
         ->escapeColumns([])
         ->addIndexColumn()
         ->addColumn('action','
-        <a  class="btn btn-labeled btn-primary" type="button" data-toggle="tooltip" data-placement="top" title="View" href="/mye-usahawan/{{$role}}/{{$id}}">
+        <a  class="btn btn-labeled btn-info" type="button" data-toggle="tooltip" data-placement="top" title="View" href="/mye-usahawan/{{$role}}/{{$id}}">
             <i class="fa fa-eye"></i>
         </a>
-        @if(in_array($role,["student","entreprenuer"]))
-        <a  class="btn btn-labeled btn-success text-white" type="button"  data-placement="top" data-title="Assign" data-toggle="modal" data-target="#assign-mentor" data-value="{{$fullName}}" data-href="/mye-usahawan/assign-supervision/{{$id}}">
+        @if(in_array($role,["student","entrepreneur"]))
+        <a  class="btn btn-labeled btn-success text-white" type="button"  data-placement="top" data-title="Assign" data-toggle="modal" data-target="#assign-mentor" data-value="{{$fullName}}" data-id="{{$mentor_id}}" data-mentor="{{$mentor_name}}" data-href="/mye-usahawan/assign-supervision/{{$id}}">
             <i class="fa fa-user"></i>
         </a>  
         @endif
@@ -246,7 +248,7 @@ class AdminController extends Controller
         ->escapeColumns([])
         ->addIndexColumn()
         ->addColumn('action','
-        <a  class="btn btn-labeled btn-primary" type="button" data-toggle="tooltip" data-placement="top" title="View" href="/mye-usahawan/institution/{{$id}}">
+        <a  class="btn btn-labeled btn-info" type="button" data-toggle="tooltip" data-placement="top" title="View" href="/mye-usahawan/institution/{{$id}}">
             <i class="fa fa-eye"></i>
         </a>')
         ->make(true);
@@ -377,6 +379,7 @@ class AdminController extends Controller
          return view('admin.create-admin');
     }
     public function createAdmin(Request $request){
+        // return $request->only('email');
         $request->validate([ 'password' => 'min:6|required_with:confirmpassword|same:confirmpassword' ]);
         $admin=$request->validate([
             'nric' => 'required|numeric',
@@ -389,7 +392,8 @@ class AdminController extends Controller
             'phoneNumber' => 'required',       
         ]);
         
-       if(!User::where($admin)->where('role_id',$this->id)->first()){
+        
+       if(!User::where([$request->only('email')])->where('roles_id',$this->id)->first()){
         $user = User::create([
             'nric' => $request->nric,
             'email' => $request->email,
@@ -403,10 +407,17 @@ class AdminController extends Controller
         Details::create(array_merge(['user_id'=>$user['_id']],$admin_details));
         if($request->file('profileImg')) $this->filetransfer->upload_profileImg($request->file('profileImg'),$user['_id']);
 
-        return back()->with('message', "Admin Added successfully!");
+        Notify::success("Successfully create new admin.", "Success",["closeButton" => true]);
+
+        return redirect('/admin-tools/list-admin');
+
 
         }
-        else  return back()->with('error', "Admin Added Failed!");
+        else{
+            Notify::error("Error create new admin", "Error",["closeButton" => true]);
+            return redirect('/admin-tools/list-admin');
+
+        }
     
     }
 

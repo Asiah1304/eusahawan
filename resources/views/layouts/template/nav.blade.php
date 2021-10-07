@@ -58,17 +58,14 @@ if(!function_exists('renderDropdown')){
                     <li class="c-sidebar-nav-item"><a class="c-sidebar-nav-link" href="/events/ongoing-events">
                         <span class="c-sidebar-nav-icon"></span> Ongoing Events</a>
                     </li>
+                    <li class="c-sidebar-nav-item"><a class="c-sidebar-nav-link" href="/events/closed-events">
+                        <span class="c-sidebar-nav-icon"></span> Closed Events</a>
+                    </li>
                 </ul>
             </li>
             <li class="c-sidebar-nav-item"><a class="c-sidebar-nav-link" href="/events/registrations">
                 <i class=" c-sidebar-nav-icon fa fa-registered"></i>
                 </svg> Registrations</a>
-            </li>
-            <li class="c-sidebar-nav-item">
-                <a class="c-sidebar-nav-link" href="/events/reports">
-                    <i class=" c-sidebar-nav-icon fa fa-list-alt"></i>
-                    Reports
-                </a>
             </li>
         @endcan
         @can('isNotAdmin')
@@ -103,6 +100,23 @@ if(!function_exists('renderDropdown')){
                 @endcan
                 </ul>
             </li>
+            @can('isTutor')
+                @if(Auth::user()->institution)
+                    <li class="c-sidebar-nav-item c-sidebar-nav-dropdown"><a class="c-sidebar-nav-link c-sidebar-nav-dropdown-toggle" >
+                        <i class=" c-sidebar-nav-icon fa fa-users"></i>
+                        Supervisor</a>
+                        <ul class="c-sidebar-nav-dropdown-items">
+                            <!-- Teacher/Instructor/Secratariat -->
+                            <li class="c-sidebar-nav-item"><a class="c-sidebar-nav-link" href="/mye-usahawan/supervisor-user/student">
+                                <span class="c-sidebar-nav-icon"></span> Student</a>
+                            </li>
+                            <li class="c-sidebar-nav-item"><a class="c-sidebar-nav-link" href="/mye-usahawan/supervisor-user/entrepreneur">
+                                <span class="c-sidebar-nav-icon"></span> Entrepreneur</a>
+                            </li>
+                        </ul>
+                    </li>
+                @endif
+            @endcan
            
             @can('isAdmin')
             <!-- Admin -->
@@ -135,12 +149,14 @@ if(!function_exists('renderDropdown')){
         @endcanany
             <li class="c-sidebar-nav-title">My Reports</li>
             <!-- Student/Entrepreneur -->
+            @if( Gate::check('isAdmin') || Gate::check('isUser') ) 
             <li class="c-sidebar-nav-item">
-                <a class="c-sidebar-nav-link" href="/">
+                <a class="c-sidebar-nav-link" href="/reports">
                     <i class=" c-sidebar-nav-icon fa fa-list-alt"></i>
                     Reports
                 </a>
             </li>
+            @endif
 
             @can('isNotUser')
             <!-- Teacher/Instructor/Secratariat -->

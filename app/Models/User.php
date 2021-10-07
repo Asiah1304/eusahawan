@@ -99,11 +99,11 @@ class User extends Authenticatable
     }
 
     public function mentor(){
-        return $this->hasOne(Supervision::class,'mentor_id','_id');
+        return $this->hasMany(Supervision::class,'mentor_id','_id');
     }
     
     public function mentee(){
-        return $this->hasMany(Supervision::class,'mentee_id','_id');
+        return $this->hasOne(Supervision::class,'mentee_id','_id');
     } 
 
 

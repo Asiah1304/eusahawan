@@ -39,6 +39,19 @@
                               </div>
                               <div class="box-body p-3">
                                  @csrf
+                                 @if ($errors->any())
+                                 <div class="row">
+                                    <div class="col-sm-12 mb-2">
+                                       <div class="alert alert-danger">
+                                          <ul>
+                                             @foreach ($errors->all() as $error)
+                                                   <li>{{ $error }}</li>
+                                             @endforeach
+                                          </ul>
+                                       </div>
+                                    </div>
+                                 </div>
+                                @endif
                                  <div class="row">
                                     <!-- Input -->
                                     <div class="col-sm-6 mb-2">

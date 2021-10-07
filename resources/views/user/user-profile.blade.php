@@ -234,6 +234,7 @@
                                           <label id="name" class="form-label">
                                           Institution Name
                                           </label>
+                                          @can('isUser')
                                           <select class="form-control custom-select" id="institution" name="institution_id" >
                                                    <option value=""></option>
                                                    @if(count($institutions) > 0)
@@ -242,10 +243,45 @@
                                                       @endforeach
                                                    @endif
                                           </select>
+                                          @endcan
+                                          @can('isTutor')
+                                          @if(count($institutions) > 0)
+                                             @foreach ($institutions as $institution)
+                                                @if($institution->institution->_id == $user->get('institution_id'))
+                                                <input type="text" class="form-control" value="{{ ucfirst($institution->institution->name) }}" disabled>
+                                                @endif
+                                             @endforeach
+                                          @endif
+
+                                          @if(!$user->get('institution_id'))
+                                             <input type="text" class="form-control" value="" disabled>
+                                          @endif
+
+                                          @endcan
                                        </div>
                                     </div>
                                  </div>
                               </div>
+                              
+
+                              @can('isUser')
+                              <div class="border rounded bg-white mb-3 mt-0">
+                                 <div class="box-title border-bottom p-3">
+                                    <h6 class="m-0">Supervisor</h6>
+                                 </div>
+                                 <div class="box-body p-3">
+                                   
+                                    <div class="col">
+                                       <div class="form-group">
+                                          <label id="name" class="form-label">
+                                          Name
+                                          </label>
+                                          <input type="text" class="form-control" value="{{$mentor->get('fullName')}}" disabled>
+                                       </div>
+                                    </div>
+                                 </div>
+                              </div>
+                              @endcan
 
                                  
                                  <div class="border rounded bg-white">
@@ -259,7 +295,15 @@
                                              Highest Education Level
                                              </label>
                                              <div class="form-group">
-                                                <input type="text" class="form-control" name="eduLevel" id="eduLevel" value="{{$user->get('eduLevel')}}" placeholder="Ex. Diploma" >
+                                                <!-- <input type="text" class="form-control" name="eduLevel" id="eduLevel" value="{{$user->get('eduLevel')}}" placeholder="Ex. Diploma" > -->
+                                                <select class="form-control custom-select" id="eduLevel" name="eduLevel" >
+                                                   <option value=""></option>
+                                                   <option value="SPM" {{($user->get('eduLevel') == "SPM" ? 'selected' :'' )}}>SPM</option>
+                                                   <option value="Diploma" {{($user->get('eduLevel') == "Diploma" ? 'selected' :'' )}}>Diploma</option>
+                                                   <option value="Degree" {{($user->get('eduLevel') == "Degree" ? 'selected' :'' )}}>Degree</option>
+                                                   <option value="Master" {{($user->get('eduLevel') == "Master" ? 'selected' :'' )}}>Master</option>
+                                                   <option value="Phd" {{($user->get('eduLevel') == "Phd" ? 'selected' :'' )}}>Phd</option>
+                                                </select>
                                              </div>
                                           </div>
                                        </div>
