@@ -143,9 +143,9 @@ class Event extends Model
         $logoImg = $request->file('logoimg');
         $isAward = ($request->exists('isAward')) ? 1 : 0;
 
-        if($request->exists('date_start')) $event['date_start'] = Carbon::createFromFormat('d/m/Y', $request->date_start); 
-        if($request->exists('date_end')) $event['date_end'] = Carbon::createFromFormat('d/m/Y', $request->date_end); 
-        if($request->exists('register_before')) $event['register_before'] = Carbon::createFromFormat('d/m/Y', $request->register_before); 
+        if($request->exists('date_start')) $event['date_start'] = Carbon::createFromFormat('d/m/Y H:i:s', $request->date_start." 00:00:00"); 
+        if($request->exists('date_end')) $event['date_end'] = Carbon::createFromFormat('d/m/Y H:i:s', $request->date_end." 00:00:00"); 
+        if($request->exists('register_before')) $event['register_before'] = Carbon::createFromFormat('d/m/Y H:i:s', $request->register_before." 00:00:00");
 
         if(empty($event_id)){
             $event_id =Event::create(array_merge(

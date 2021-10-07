@@ -116,9 +116,9 @@ class EventController extends Controller
     }
 
     public function createEvent(Request $request){
-       
-        if($request->status) $results = Event::createEvent($request);
+     
 
+        if($request->status) $results = Event::createEvent($request);
         Notify::success("Event Successfully Created!", "Create Event",["closeButton" => true]);
         return redirect('/events');
     }

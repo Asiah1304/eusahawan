@@ -83,7 +83,10 @@ Route::middleware(['auth','auth.lock'])->group(function () {
         Route::prefix('/reports')->middleware('can:isUserAndAdmin')->group(function () {
             Route::get('/', [ReportController::class, 'index'])->name('get.list.reports'); 
             Route::post('/', [ReportController::class, 'uploadFile'])->name('report.file.post'); 
-            Route::get('/review-report/{id}', [ReportController::class, 'reviewReport'])->name('event.review.report'); 
+            Route::get('/review-report/{id}', [ReportController::class, 'reviewReport'])->name('event.review.report');
+            Route::get('/list-participants-attendance/{event_id}', [ReportController::class, 'listAttendance'])->name('event.report.attendance.list');
+            Route::get('/list-participants-mark/{event_id}', [ReportController::class, 'listAttendeesMark'])->name('event.report.mark.list');
+
 
 
         });

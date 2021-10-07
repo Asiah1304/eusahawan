@@ -7,6 +7,8 @@
 <link rel="stylesheet" type="text/css" href="{{asset('/app-assets/vendors/css/forms/selects/select2.css')}}">
 <link rel="stylesheet" type="text/css" href="{{asset('/css/filter-style.css')}}">
 <link rel="stylesheet" type="text/css" href="/app-assets/vendors/css/pickers/daterange/daterangepicker.css">
+<link rel="stylesheet" type="text/css" href="{{asset('/app-assets/vendors/css/tables/datatable/datatables.min.css')}}">
+
 
 
 @endsection
@@ -25,6 +27,9 @@
                     </button>
                     <button class="btn btn-ghost-primary" id="buttonBudget" onclick="showData(3)">
                     Budget Expenses
+                    </button>
+                    <button class="btn btn-ghost-primary" id="buttonAttendance" onclick="showData(4)">
+                    Attendance Summary
                     </button>
                 </div>
 
@@ -342,6 +347,20 @@
                             </div>
                         </div>
 
+                        <div class="border rounded bg-white col-md-auto mt-4">
+                            <div class="box-title border-bottom p-3">
+                                <h6 class="m-0">List Penaziran Report</h6>
+                            </div>
+                           
+                            <div class="card-body ">                     
+                                <div class="row mt-2">
+                                    <div class="col s12" style="overflow: auto">
+                                        <table id="table2" class="table table-striped table-bordered dataTable no-footer" style="width: 100% !important;"></table>
+                                    </div>
+                                </div>  
+                            </div>
+                        </div>  
+
                         
                     </div> 
                                 
@@ -441,8 +460,40 @@
                             </div>
                         </div>                                 
                     </div>
-                    <input type="hidden" name="event_id" value="{{$event->get('_id')}}" />
+                    
+                    <div class="row" id="attendance">
+                        <div class="col-12 ">
+                            <div class="border rounded bg-white col-md-auto mb-3 mt-3">
+                                <div class="box-title border-bottom p-3">
+                                <h6 class="m-0">Attendance Report</h6>
+                                </div>
+                                <div class="box-body p-3">
+                                    <p class="mb-1">
+                                        
+                                    
+                                            <div class="column">
+                                                <label class="control-label col font-weight-bold" for="field1"> Event Duration : {{$records->get('event_duration')}} Days
+                                                </label>
+                                                <label class="control-label col font-weight-bold" for="field1"> Total Participants : {{$records->get('total_participant')}} participants
+                                                </label>
+                                            </div>
+                                    </p>
+                                 </div>
 
+                                
+                                        
+                                    <div class="card-body ">                     
+                                                <div class="row mt-2">
+                                                    <div class="col s12" style="overflow: auto">
+                                                        <table id="table3" class="table table-striped table-bordered dataTable no-footer" style="width: 100% !important;"></table>
+                                                    </div>
+                                                </div>  
+                                    </div>
+                                  
+                                     
+                            </div>
+                        </div>                                 
+                    </div>
             </div>
         </div>
 
@@ -490,7 +541,18 @@
 
 @section('javascript')
 
-<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.js"></script>
+<script src="https://cdn.datatables.net/1.11.3/js/jquery.dataTables.min.js"></script>
+
+
+
+<script src="https://cdn.datatables.net/buttons/2.0.1/js/dataTables.buttons.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.1.3/jszip.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.1.53/pdfmake.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.1.53/vfs_fonts.js"></script>
+<script src="https://cdn.datatables.net/buttons/2.0.1/js/buttons.html5.min.js"></script>
+<script src="https://cdn.datatables.net/buttons/2.0.1/js/buttons.print.min.js"></script>
+
 <script type="text/javascript" src="{{asset('js/admire/components.js')}}"></script>
 
 <script type="text/javascript" src="{{asset('/app-assets/vendors/js/forms/select/select2.full.min.js')}}"></script>
@@ -541,6 +603,46 @@ var table = $('#table1').DataTable({
             {data: 'phone', name: 'phone', title: "Phone Number"},
         ]
 });
+
+var table = $('#table2').DataTable({
+        searching: false, 
+        paging: false, 
+        info: false,
+        processing: true,
+        serverSide: true,
+        ajax: "{{ route('event.list.penazir.progress',$event->get('_id')) }}",
+        columns: [
+            {data: 'DT_RowIndex', name: 'DT_RowIndex', title: "#", searchable: false, orderable: false},
+            {data: 'name', name: 'name', title: "Name"},
+            {data: 'nric', name: 'nric', title: "Identity Number"},
+            {data: 'role', name: 'role', title: "Category"},
+            {data: 'email', name: 'email', title: "Email"},
+            {data: 'phone', name: 'phone', title: "Phone Number"},
+        ]
+});
+
+
+var table = $('#table3').DataTable({
+        paging: true, 
+        processing: true,
+        serverSide: true,
+        dom: 'lBfrtip',
+        buttons: [
+             'excel', 'pdf', 'print'
+        ],
+        ajax: "{{ route('event.report.attendance.list',$event->get('_id')) }}",
+        columns: [
+            {data: 'DT_RowIndex', name: 'DT_RowIndex', title: "#", searchable: false, orderable: false},
+            {data: 'name', name: 'name', title: "Name"},
+            {data: 'nric', name: 'nric', title: "Identity Number"},
+            {data: 'role', name: 'role', title: "Category"},
+            {data: 'email', name: 'email', title: "Email"},
+            {data: 'phoneNumber', name: 'phoneNumber', title: "Phone Number"},
+            {data: 'present', name: 'present', title: "Total Present"},
+            {data: 'absent', name: 'absent', title: "Total Absent"},
+
+        ]
+});
 });
 
    $(".select2").select2({
@@ -554,27 +656,45 @@ var table = $('#table1').DataTable({
             $("#event").show();
             $("#penaziran").hide();
             $("#budget").hide();
+            $('#attendance').hide();
             $("#buttonEvent").button('toggle');
             $("#buttonPenaziran").removeClass("active");
             $("#buttonBudget").removeClass("active");
+            $("#buttonAttendance").removeClass("active");
+
     
             }
             else if($selected == 2){
             $("#event").hide();
             $("#penaziran").show();
             $("#budget").hide();
+            $('#attendance').hide();
             $('#buttonPenaziran').button('toggle');
             $("#buttonEvent").removeClass("active");
             $("#buttonBudget").removeClass("active");
+            $("#buttonAttendance").removeClass("active");
 
-            }else{
+
+            }else if($selected == 3){
             $("#event").hide();
             $("#penaziran").hide();
             $("#budget").show();
+            $('#attendance').hide();
             $("#buttonEvent").removeClass("active");
             $("#buttonPenaziran").removeClass("active");
             $("#buttonBudget").button('toggle');
+            $("#buttonAttendance").removeClass("active");
+
             
+            }else if($selected == 4){
+                $("#event").hide();
+                $("#penaziran").hide();
+                $("#budget").hide();
+                $('#attendance').show();
+                $("#buttonEvent").removeClass("active");
+                $("#buttonPenaziran").removeClass("active");
+                $("#buttonBudget").removeClass("active");
+                $("#buttonAttendance").button('toggle');
             }
         }
 
