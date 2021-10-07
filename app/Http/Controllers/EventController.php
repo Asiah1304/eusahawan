@@ -372,7 +372,7 @@ class EventController extends Controller
 
     private function PenaziranIsComplete($id){
         $penazirs = Penazir::where('event_id',$id)->get();
-        $attendees_count = Event_attendees::where('event_id',$id)->count();
+        $attendees_count = Event_attendees::where('event_id',$id)->where('status','approve')->count();
         if ($attendees_count == 0) return true;
         foreach( $penazirs as $penazir){
                 $completed_task = Audit_mark::where(['event_id' => $penazir->event_id,
@@ -389,7 +389,7 @@ class EventController extends Controller
 
         $penazircollection = collect(Penazir::where('event_id',$id)->get());
 
-        $attendees_count = Event_attendees::where('event_id',$id)->count();
+        $attendees_count = Event_attendees::where('event_id',$id)->where('status','approve')->count();
      
         $penazirs = $penazircollection->map(function($penazir) use ($penazircollection, $attendees_count){
             $completed_task = Audit_mark::where(['event_id' => $penazir->event_id,
@@ -576,12 +576,15 @@ class EventController extends Controller
         ->escapeColumns([])
         ->addIndexColumn()
         ->addColumn('action', '
-        <a  class="btn btn-labeled btn-info" type="button" data-toggle="tooltip" data-placement="top" title="Create Attendance"  href="/events/attendance-links/{{$id}}">
-            <i class="fa fa-qrcode"></i>
-        </a>  
-        <a  class="btn btn-labeled btn-info" type="button" data-toggle="tooltip" data-placement="top" title="List All Attendance"  href="/events/attendance-all-participants/{{$id}}">
-            <i class="fa fa-list-ol"></i>
-        </a>   
+    
+            <a  class="btn btn-labeled btn-info " type="button" data-toggle="tooltip" data-placement="top" title="Create Attendance"  href="/events/attendance-links/{{$id}}">
+                <i class="fa fa-qrcode"></i>
+            </a> 
+            </br>
+            <a  class="btn btn-labeled btn-info mt-1" type="button" data-toggle="tooltip" data-placement="top" title="List All Attendance"  href="/events/attendance-all-participants/{{$id}}">
+                <i class="fa fa-list-ol"></i>
+            </a>   
+ 
         ')
        ->make(true);
     }
@@ -637,8 +640,9 @@ class EventController extends Controller
             return back();
         }else{
             
-            $end_date =  Carbon::parse($event['date_end']);
-            $today_date= Carbon::now()->timezone('Asia/Singapore');
+            $end_date =  Carbon::parse($event['date_end'])->format('d/m/Y');
+            $today_date= Carbon::now()->timezone('Asia/Singapore')->format('d/m/Y');
+           
             
             if($today_date > $end_date){
                 Notify::error("Event is Already Expired !", "Attendance",["closeButton" => true]);

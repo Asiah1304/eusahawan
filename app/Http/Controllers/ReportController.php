@@ -56,9 +56,13 @@ class ReportController extends Controller
 
     public function reviewReport($id){
         $event = Event::getEvent($id);
+        $start_date = Carbon::createFromFormat('d/m/Y', $event['date_start']);
+        $end_date = Carbon::createFromFormat('d/m/Y', $event['date_end']);
+
+
         $event_eloquent = Event::find($id);
         $records = collect([
-            "event_duration" => Carbon::parse($event['date_end'])->diffInDays(Carbon::parse($event['date_start'])) + 1,
+            "event_duration" => $end_date->diffInDays($start_date) + 1,
             "total_participant" => $event_eloquent->attendees->count(),
 
         ]);
@@ -77,12 +81,53 @@ class ReportController extends Controller
     }
 
     public function listAttendeesMark($event_id){
-        $mark = Audit_mark::where('event_id',$event_id)->get();
-        return $mark;
+        $audit_marks = Audit_mark::where('event_id',$event_id)->get();
+
+        $total_per_auditor = $audit_marks->map(function($mark) use ($event_id){
+            $total= 0;
+            $mark_array = $mark->mark;
+            foreach($mark_array as $value){ $total += $value;}
+            return [
+                'attendees_id' => $mark->attendees_id,
+                'name' => $mark->auditee->participant->details->fullName,
+                'nric' => $mark->auditee->participant->nric,
+                'role' => $mark->auditee->participant->role->name,
+                'email' => $mark->auditee->participant->email,
+                'total' => ($total/(100* count($mark_array))),
+            ];
+        });
+
+        $total_per_attendees = collect($total_per_auditor)->groupBy('attendees_id');
+        $total = $total_per_attendees->mapWithKeys(function ($group, $key) {
+            return [
+                $key =>
+                    [
+                        'attendees_id' => $key, // $key is what we grouped by, it'll be constant by each  group of rows
+                        'name' => $group->first()['name'],
+                        'nric' => $group->first()['nric'],
+                        'role' => $group->first()['role'],
+                        'email' => $group->first()['email'],
+                        'mark' => ($group->sum('total') /$group->count()) * 100  ,
+                      
+                    ]
+            ];
+        })->values();
+
+        return DataTables::of($total)
+        ->escapeColumns([])
+        ->addIndexColumn()
+        ->addColumn('action', 
+        '<a  class="btn btn-labeled btn-info" type="button" data-toggle="tooltip" data-placement="top" title="View Details" href="/reports/review-report/{{$attendees_id}}">
+            <i class="fa fa-eye"></i>
+        </a>  
+        ')
+        ->make(true);
+
+
     }
 
     public function listAttendance($event_id){
-        $participants = collect(Event_attendees::where('event_id',$event_id)->get());
+        $participants = collect(Event_attendees::where('event_id',$event_id)->where('status','approve')->get());
         $event = Event::find($event_id);
         $duration = Carbon::parse($event->date_end)->diffInDays(Carbon::parse($event->date_start)) + 1;
         $attendance = $participants->map(function($attendee) use($event_id,$duration) {

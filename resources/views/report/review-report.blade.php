@@ -335,7 +335,7 @@
                     <div class="col-12 mt-3">
                         <div class="border rounded bg-white col-md-auto">
                             <div class="box-title border-bottom p-3">
-                                <h6 class="m-0">List Penaziran Information</h6>
+                                <h6 class="m-0">List Penazir Information</h6>
                             </div>
                            
                             <div class="card-body ">                     
@@ -349,7 +349,7 @@
 
                         <div class="border rounded bg-white col-md-auto mt-4">
                             <div class="box-title border-bottom p-3">
-                                <h6 class="m-0">List Penaziran Report</h6>
+                                <h6 class="m-0">List Penaziran Report Information</h6>
                             </div>
                            
                             <div class="card-body ">                     
@@ -497,44 +497,7 @@
             </div>
         </div>
 
-        <div class="modal fade" id="assign-penazir" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true">
-            <div class="modal-dialog" role="document">   
-            <form  method="POST" class="modal_form"  id="modal_form">
-                @csrf
-                <div class="modal-content">
-                
-                    <div class="modal-header">
-                    <h4 class="modal-title" id="myModalLabel">Replace Penazir</h4>
-                        <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
-                    </div>
-                
-                    <div class="modal-body">
-                        <div class="form-group">
-                            <label class="debug-url" data-error="wrong" data-success="right" for="defaultForm-email">Penazir Name</label>
-                            <input type="text" name="name" class="form-control name" disabled >
-                        </div> 
-                        <div class="form-group">
-                        <label  data-success="right" for="defaultForm-email">New Penazir</label>
-                            <select class="form-control custom-select" name="change_penazir_id" required>
-                                <option value=""></option>
-                                @foreach ($penazirs as $penazir)
-                                @if(!in_array($penazir->_id, $event->get('penazirs')->toArray()))
-                                    <option value="{{ $penazir->_id }}" >{{ ucfirst($penazir->details->fullName)}}</option>
-                                @endif
-                                @endforeach
-                            </select>
-                    </div>                  
-                    </div>
-                    
-                    <div class="modal-footer">
-                         <input type="hidden" class="form-control penaziran" name="event_id" value= "{{$event->get('_id')}}" readonly>                     
-                        <button type="button" class="btn btn-default" data-dismiss="modal">Cancel</button>
-                        <button type="submit" form="modal_form" class="btn btn-success btn-ok text-white">Confirm</button>
-                    </div>
-                </div>
-            </form>
-            </div>
-        </div>
+   
     </div>
 </div>
 @endsection
@@ -588,16 +551,20 @@ $('#assign-penazir').on('show.bs.modal', function(e) {
         $(this).find('#modal_form').attr('action', $(e.relatedTarget).data('href'));
 });
 var table = $('#table1').DataTable({
-        searching: false, 
-        paging: false, 
-        info: false,
+        paging: true, 
+        processing: true,
+        serverSide: true,
+        dom: 'lBfrtip',
+        buttons: [
+             'excel', 'pdf', 'print'
+        ],
         processing: true,
         serverSide: true,
         ajax: "{{ route('event.list.penazir.progress',$event->get('_id')) }}",
         columns: [
             {data: 'DT_RowIndex', name: 'DT_RowIndex', title: "#", searchable: false, orderable: false},
             {data: 'name', name: 'name', title: "Name"},
-            {data: 'nric', name: 'nric', title: "Identity Number"},
+            {data: 'nric', name: 'nric', title: "NRIC"},
             {data: 'role', name: 'role', title: "Category"},
             {data: 'email', name: 'email', title: "Email"},
             {data: 'phone', name: 'phone', title: "Phone Number"},
@@ -605,19 +572,25 @@ var table = $('#table1').DataTable({
 });
 
 var table = $('#table2').DataTable({
-        searching: false, 
-        paging: false, 
-        info: false,
+        paging: true, 
         processing: true,
         serverSide: true,
-        ajax: "{{ route('event.list.penazir.progress',$event->get('_id')) }}",
+        dom: 'lBfrtip',
+        buttons: [
+             'excel', 'pdf', 'print'
+        ],
+        processing: true,
+        serverSide: true,
+        ajax: "{{ route('event.report.mark.list',$event->get('_id')) }}",
         columns: [
             {data: 'DT_RowIndex', name: 'DT_RowIndex', title: "#", searchable: false, orderable: false},
             {data: 'name', name: 'name', title: "Name"},
-            {data: 'nric', name: 'nric', title: "Identity Number"},
+            {data: 'nric', name: 'nric', title: "NRIC"},
             {data: 'role', name: 'role', title: "Category"},
             {data: 'email', name: 'email', title: "Email"},
-            {data: 'phone', name: 'phone', title: "Phone Number"},
+            {data: 'mark', name: 'mark', title: "Overall Marks"},
+            {data: 'action', name: 'action', title: "Action"},
+
         ]
 });
 
@@ -634,7 +607,7 @@ var table = $('#table3').DataTable({
         columns: [
             {data: 'DT_RowIndex', name: 'DT_RowIndex', title: "#", searchable: false, orderable: false},
             {data: 'name', name: 'name', title: "Name"},
-            {data: 'nric', name: 'nric', title: "Identity Number"},
+            {data: 'nric', name: 'nric', title: "NRIC"},
             {data: 'role', name: 'role', title: "Category"},
             {data: 'email', name: 'email', title: "Email"},
             {data: 'phoneNumber', name: 'phoneNumber', title: "Phone Number"},
