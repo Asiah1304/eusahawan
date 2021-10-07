@@ -21,7 +21,7 @@
                             <p class="mb-0 mt-0 small">This information will be used to register your school/institution.
                             </p>
                             @if($institution->status->isApproved == 1)
-                                <a  class="btn btn-labeled btn-primary pull-right text-white" type="button" data-toggle="tooltip" data-placement="top" title="Certificate">Download Certificates</a> 
+                                <a  class="btn btn-labeled btn-info pull-right text-white" type="button" data-toggle="tooltip" data-placement="top" title="Certificate">Download Certificates</a> 
                             @endif
                         </div>
                         <div class="box-body p-3">

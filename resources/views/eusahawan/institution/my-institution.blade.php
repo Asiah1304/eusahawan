@@ -3,12 +3,9 @@
 @section('css')
 <link rel="stylesheet" type="text/css" href="{{asset('/app-assets/vendors/css/tables/datatable/datatables.min.css')}}">
 <link rel="stylesheet" type="text/css" href="{{asset('/css/filter-style.css')}}">
-
 @endsection
 
 @section('content')
-
-
 <div class="container-fluid">
     <div class="fade-in">
         <div class="py-4">
@@ -23,7 +20,7 @@
                         <div class="box-title border-bottom p-3">
                             <h6 class="m-0">My Institution</h6>
                             @if(Auth::user()->institution)
-                            <a  class="btn btn-labeled btn-primary pull-right text-white" type="button" data-toggle="tooltip" data-placement="top" title="Certificate">Download Certificates</a> 
+                            <a  class="btn btn-labeled btn-info pull-right text-white" type="button" data-toggle="tooltip" data-placement="top" title="Certificate">Download Certificates</a> 
                             @endif
                         </div>
                         <div class="box-body p-3">
@@ -32,11 +29,11 @@
                                 <p class="text-center">
                                     Your registered institution has been <span class="badge bg-success text-white">approved</span> by administrator. 
                                     You can view your institution 
-                                    <a  class="btn btn-labeled btn-primary " type="button" href="/mye-usahawan/institution/{{$institution->_id}}">here</a> 
+                                    <a  class="btn btn-labeled btn-info " type="button" href="/mye-usahawan/institution/{{$institution->_id}}">here</a> 
                                     .
                                 </p>
                                 <p class="text-center">
-                                    You dont have any institution registered yet. Please update your institution in your account setting.
+                                    You dont have any institution registered yet. Please select your institution below.
                                 </p>
                             @else
                             <div class="card mt-5 ">
@@ -80,14 +77,13 @@
                                 by administrator.
                                 @endif
                             </p> 
+
+                            <p class="text-center">
+                                If your institution has been registered,please select your institution below.
+                            </p>
                         </div>
                     </div>
-
-
-                    @endif
-
-                
-                
+                    @endif             
                 @else
                 <!-- Dont have school registered -->
                 <div class="border rounded bg-white mb-3" id="profile">
@@ -96,9 +92,7 @@
                     </div>
                     <div class="box-body p-3">
                         <p class="text-center">
-                            You dont have any institution registered yet. Please update your institution in your 
-                            <a  class="btn btn-labeled btn-primary " type="button" data-toggle="tooltip" data-placement="top" title="Account Setting" href="/account-setting"> Account Setting</a> 
-                             .
+                            You dont have any institution registered yet. Please select your institution below.
                         </p>
                         <p class="text-center">
                             If your institution is not listed,  
@@ -108,7 +102,43 @@
                     </div>
                 </div>
                 @endif
+
+                @if(!Auth::user()->institution)
+
+                <div class="border rounded bg-white mb-3 mt-0">
+                    <form action="/mye-usahawan/select-institution/{{Auth::user()->id}}" method="POST" class="institution_form"  id="institution_form">
+                        @csrf
+                        <div class="box-title border-bottom p-3">
+                            <h6 class="m-0">Institution</h6>
+                        </div>
+                        <div class="box-body p-3">                        
+                        <div class="col">
+                            <div class="form-group">
+                                <label id="name" class="form-label">
+                                Name
+                                </label>
+                                @can('isTutor')
+                                <select class="form-control custom-select" id="institution_id" name="institution_id" >
+                                        <option value=""></option>
+                                        @if(count($institutions) > 0)
+                                            @foreach ($institutions as $institution)
+                                                <option value="{{ $institution->institution->_id }}">{{ ucfirst($institution->institution->name)}}</option>
+                                            @endforeach
+                                        @endif
+                                </select>
+
+                                @endcan
+                            </div>
+                        </div>
+                        <div class="mb-3 text-right">
+                            <button class="font-weight-bold btn btn-success rounded p-3" form="institution_form" type="submit" value="Submit">
+                            &nbsp;&nbsp;&nbsp;&nbsp;  Submit &nbsp;&nbsp;&nbsp;&nbsp;
+                            </button>
+                        </div>
+
+                    </form>
                 </div>
+                @endif
             </div>
         </div>
     </div>
@@ -116,8 +146,7 @@
 @endsection
 
 @section('javascript')
-<script type="text/javascript" src="{{asset('/js/admire/jquery.min.js')}}"></script>
-<script type="text/javascript" src="{{asset('/js/admire/institution.js')}}"></script>
+<script type="text/javascript" src="{{asset('/js/admire/jquery.min.js')}}"></script>\
 <script src="{{asset('/app-assets/vendors/js/tables/datatable/datatables.min.js')}}"></script>
 
 <script>
