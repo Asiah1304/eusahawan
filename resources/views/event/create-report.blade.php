@@ -254,7 +254,7 @@
 
                 <div class="row" id="penaziran">
                     <div class="col-12 ">
-                        <div class="border rounded bg-white col-md-auto mb-3 mt-3">
+                        <div class="border rounded bg-white col-md-auto mb-3">
                             <div class="box-title border-bottom p-3">
                             <h6 class="m-0">Anugerah Details</h6>
                             </div>
@@ -357,7 +357,7 @@
                     @csrf
                     <div class="row" id="budget">
                         <div class="col-12 ">
-                            <div class="border rounded bg-white col-md-auto mb-3 mt-3">
+                            <div class="border rounded bg-white col-md-auto mb-3">
                                 <div class="box-title border-bottom p-3">
                                 <h6 class="m-0">Budget Report</h6>
                                 </div>
@@ -512,13 +512,10 @@
 
 <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
 <script type="text/javascript" src="{{asset('js/admire/components.js')}}"></script>
-
 <script type="text/javascript" src="{{asset('/app-assets/vendors/js/forms/select/select2.full.min.js')}}"></script>
-
 <script src="{{asset('/app-assets/vendors/js/tables/datatable/datatables.min.js')}}"></script>
 <script type="text/javascript" src="{{asset('/app-assets/vendors/js/pickers/dateTime/moment-with-locales.min.js')}}"></script>
 <script type="text/javascript" src="{{asset('/app-assets/vendors/js/pickers/daterange/daterangepicker.js')}}"></script>
-
 <script>
 
 
