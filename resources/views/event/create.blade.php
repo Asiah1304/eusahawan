@@ -224,7 +224,8 @@
                                                         @endif
                                                     </div>
                                                     <!-- <input type="file" class="form-file-input button" name="bannerimg" onchange="readBannerImg(this);"> -->
-                                                    <input type="file" class="form-control" name="bannerimg" onchange="readBannerImg(this);" accept="image/*" required/>  
+                                                    
+                                                    <input type="file" class="form-control" name="bannerimg" onchange="readBannerImg(this);" accept="image/*" {{$event->get('bannerImg') ? '' : 'required'}}/>  
 
                                                 </div>
                                             </div>
@@ -244,7 +245,7 @@
                                                         <img src="{{asset('img/logo.png')}}" id='logoimg' class="img-fluid" width="50" height="50">
                                                         @endif
                                                     </div>
-                                                    <input type="file" class="form-control" name="logoimg" onchange="readLogoImg(this);" accept="image/*" required />
+                                                    <input type="file" class="form-control" name="logoimg" onchange="readLogoImg(this);" accept="image/*"  {{$event->get('logo') ? '' : 'required'}} />
 
 
                                                 </div>

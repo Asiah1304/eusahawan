@@ -1,14 +1,11 @@
 
 @extends('layouts.template.base')
 @section('css')
-<link type="text/css" rel="stylesheet" href="{{asset('/vendor/admire/bootstrapvalidator/css/bootstrapValidator.min.css')}}"/>
-<link type="text/css" rel="stylesheet" href="{{asset('/css/admire/login.css')}}"/>
-<link type="text/css" rel="stylesheet" href="{{asset('/vendor/admire/wow/css/animate.css')}}"/>
+<link rel="stylesheet" type="text/css" href="{{asset('/app-assets/vendors/css/tables/datatable/datatables.min.css')}}">
+
 <link rel="stylesheet" type="text/css" href="{{asset('/app-assets/vendors/css/forms/selects/select2.css')}}">
 <link rel="stylesheet" type="text/css" href="{{asset('/css/filter-style.css')}}">
 <link rel="stylesheet" type="text/css" href="/app-assets/vendors/css/pickers/daterange/daterangepicker.css">
-
-
 @endsection
 
 @section('content')
@@ -17,8 +14,19 @@
         <div class="py-4">
         
             <div class="container">
-                <div class="row">
+                @if($event->get('status') == 'approve')
+                <div class="rounded btn-group btn-group-toggle bg-white" data-toggle="buttons">
+                    <button class="btn btn-ghost-primary" id="buttonEvent" onclick="showData(1)" >
+                    Event
+                    </button>
+                    <button class="btn btn-ghost-primary" id="buttonParticipants" onclick="showData(2)">
+                    Participants
+                    </button>
+                </div>
+                @endif
+                <div class="row" id="event">
                     <!-- Main Content -->
+                        
                         <div class="col-12">
                             <div class="border rounded bg-white col-md-auto">
                                 <div class="box-title border-bottom p-3">
@@ -352,6 +360,25 @@
                             </div>
                         </div>               
                 </div>
+                @if($event->get('status') == 'approve')
+
+                <div class="row" id="list-participants">
+                    <div class="col-12">
+                        <div class="border rounded bg-white col-md-auto mb-3">
+                            <div class="box-title border-bottom p-3">
+                                <h6 class="m-0">Participant List</h6>
+                            </div>
+                            <div class="box-body p-3">                                        
+                                <div class="row">
+                                    <div class="col s12" style="overflow: auto">
+                                        <table id="table" class="table table-striped table-bordered dataTable no-footer" style="width: 100%;"></table>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>               
+                </div>
+                @endif
             </div>
         </div>
     </div>
@@ -359,9 +386,9 @@
 @endsection
 
 @section('javascript')
-<script type="text/javascript" src="{{asset('/js/admire/jquery.min.js')}}"></script>
-<script type="text/javascript" src="{{asset('/vendor/admire/bootstrapvalidator/js/bootstrapValidator.min.js')}}"></script>
-<script type="text/javascript" src="{{asset('/vendor/admire/wow/js/wow.min.js')}}"></script>
+
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+<script type="text/javascript" src="{{asset('js/admire/components.js')}}"></script>
 <script type="text/javascript" src="{{asset('/app-assets/vendors/js/forms/select/select2.full.min.js')}}"></script>
 <script type="text/javascript" src="{{asset('/app-assets/vendors/js/tables/datatable/datatables.min.js')}}"></script>
 <script type="text/javascript" src="{{asset('/app-assets/vendors/js/pickers/dateTime/moment-with-locales.min.js')}}"></script>
@@ -370,6 +397,39 @@
    $(".select2").select2({
         closeOnSelect: false
     });
+
+    $(function () {
+       var table = $('#table').DataTable({
+       processing: true,
+       serverSide: true,
+       ajax: "{{ route('events.all.participants.list',[$event->get('_id') ? $event->get('_id') : 'None' ]) }}",
+       columns: [
+           {data: 'DT_RowIndex', name: 'DT_RowIndex', title: "#", searchable: false, orderable: false},
+           {data: 'name', name: 'name', title: "Name"},
+           {data: 'nric', name: 'nric', title: "NRIC"},
+           {data: 'email', name: 'email', title: "Email"},
+           {data: 'phone', name: 'phone', title: "Phone Number"},
+           {data: 'status', name: 'status', title: "Status"}
+       ]
+           });
+    });
+    showData(1);
+
+        function showData($selected) {
+            if($selected == 1){
+            $("#event").show();
+            $("#list-participants").hide();
+            $("#buttonEvent").button('toggle');
+            $("#buttonParticipants").removeClass("active");
+    
+            }
+            else{
+            $("#event").hide();
+            $("#list-participants").show();
+            $('#buttonEvent').removeClass("active");
+            $("#buttonParticipants").button("toggle");
+            }
+        }
     
 </script>
 @endsection

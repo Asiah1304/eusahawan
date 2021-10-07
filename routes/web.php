@@ -83,7 +83,10 @@ Route::middleware(['auth','auth.lock'])->group(function () {
         Route::prefix('/reports')->middleware('can:isUserAndAdmin')->group(function () {
             Route::get('/', [ReportController::class, 'index'])->name('get.list.reports'); 
             Route::post('/', [ReportController::class, 'uploadFile'])->name('report.file.post'); 
-            Route::get('/review-report/{id}', [ReportController::class, 'reviewReport'])->name('event.review.report'); 
+            Route::get('/review-report/{id}', [ReportController::class, 'reviewReport'])->name('event.review.report');
+            Route::get('/list-participants-attendance/{event_id}', [ReportController::class, 'listAttendance'])->name('event.report.attendance.list');
+            Route::get('/list-participants-mark/{event_id}', [ReportController::class, 'listAttendeesMark'])->name('event.report.mark.list');
+
 
 
         });
@@ -112,6 +115,9 @@ Route::middleware(['auth','auth.lock'])->group(function () {
                 Route::get('/attendance-all-participants/{event_id}',[EventController::class, 'viewAttendanceAllParticipants'])->name('events.attendance.all.participants.view');
                 Route::get('/list-attendance-all-participants/{event_id}',[EventController::class, 'listAttendanceAllParticipants'])->name('events.attendance.all.participants.list');
                 /******************** */
+
+                Route::get('/list-all-participants/{event_id}', [EventController::class, 'listAllParticipants'])->name('events.all.participants.list');
+
                 Route::get('/update-events/{id}', [EventController::class, 'updateEvent'])->name('update.events'); 
                 Route::get('/view-events/{id}', [EventController::class, 'viewEvent'])->name('view.events'); 
                 Route::get('/list-ongoing-events', [EventController::class, 'listOngoingEvent'])->name('events.list.ongoing'); 

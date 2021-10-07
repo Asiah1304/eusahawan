@@ -36,7 +36,7 @@ class EventAttendanceController extends Controller
             $roles = Roles::select('_id as id', 'name')->where('name', '<>', 'admin')->get();
             return view('event.attendance.check-in')->with('event_id',$event_id)->with('token',$token)->with('roles',$roles);
         }else{
-             $participated=Event_attendees::where(['user_id'=>Auth::id() ,'event_id'=>$event_id])->first();
+             $participated=Event_attendees::where(['user_id'=>Auth::id() ,'event_id'=>$event_id,'status' => 'approve'])->first();
             if(empty($participated)){
                 Notify::error("User Not Participate In Event !", "Attendance",["closeButton" => true]);
                 return redirect('home');
@@ -70,7 +70,7 @@ class EventAttendanceController extends Controller
             return redirect(url()->previous());
         }
         
-        $participated=Event_attendees::where(['user_id'=>$user['_id'] ,'event_id'=>$request->event_id])->first();
+        $participated=Event_attendees::where(['user_id'=>$user['_id'] ,'event_id'=>$request->event_id,'status'=>'approve'])->first();
          if(empty($participated)){
                 Notify::error("User Not Participate In Event !", "Attendance",["closeButton" => true]);
                  return redirect(url()->previous());

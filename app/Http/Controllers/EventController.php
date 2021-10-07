@@ -116,9 +116,9 @@ class EventController extends Controller
     }
 
     public function createEvent(Request $request){
-       
-        if($request->status) $results = Event::createEvent($request);
+     
 
+        if($request->status) $results = Event::createEvent($request);
         Notify::success("Event Successfully Created!", "Create Event",["closeButton" => true]);
         return redirect('/events');
     }
@@ -372,7 +372,7 @@ class EventController extends Controller
 
     private function PenaziranIsComplete($id){
         $penazirs = Penazir::where('event_id',$id)->get();
-        $attendees_count = Event_attendees::where('event_id',$id)->count();
+        $attendees_count = Event_attendees::where('event_id',$id)->where('status','approve')->count();
         if ($attendees_count == 0) return true;
         foreach( $penazirs as $penazir){
                 $completed_task = Audit_mark::where(['event_id' => $penazir->event_id,
@@ -389,7 +389,7 @@ class EventController extends Controller
 
         $penazircollection = collect(Penazir::where('event_id',$id)->get());
 
-        $attendees_count = Event_attendees::where('event_id',$id)->count();
+        $attendees_count = Event_attendees::where('event_id',$id)->where('status','approve')->count();
      
         $penazirs = $penazircollection->map(function($penazir) use ($penazircollection, $attendees_count){
             $completed_task = Audit_mark::where(['event_id' => $penazir->event_id,
@@ -576,12 +576,15 @@ class EventController extends Controller
         ->escapeColumns([])
         ->addIndexColumn()
         ->addColumn('action', '
-        <a  class="btn btn-labeled btn-info" type="button" data-toggle="tooltip" data-placement="top" title="Create Attendance"  href="/events/attendance-links/{{$id}}">
-            <i class="fa fa-qrcode"></i>
-        </a>  
-        <a  class="btn btn-labeled btn-info" type="button" data-toggle="tooltip" data-placement="top" title="List All Attendance"  href="/events/attendance-all-participants/{{$id}}">
-            <i class="fa fa-list-ol"></i>
-        </a>   
+    
+            <a  class="btn btn-labeled btn-info " type="button" data-toggle="tooltip" data-placement="top" title="Create Attendance"  href="/events/attendance-links/{{$id}}">
+                <i class="fa fa-qrcode"></i>
+            </a> 
+            </br>
+            <a  class="btn btn-labeled btn-info mt-1" type="button" data-toggle="tooltip" data-placement="top" title="List All Attendance"  href="/events/attendance-all-participants/{{$id}}">
+                <i class="fa fa-list-ol"></i>
+            </a>   
+ 
         ')
        ->make(true);
     }
@@ -637,8 +640,9 @@ class EventController extends Controller
             return back();
         }else{
             
-            $end_date =  Carbon::parse($event['date_end']);
-            $today_date= Carbon::now()->timezone('Asia/Singapore');
+            $end_date =  Carbon::parse($event['date_end'])->format('d/m/Y');
+            $today_date= Carbon::now()->timezone('Asia/Singapore')->format('d/m/Y');
+           
             
             if($today_date > $end_date){
                 Notify::error("Event is Already Expired !", "Attendance",["closeButton" => true]);
@@ -760,6 +764,42 @@ class EventController extends Controller
 
         }
         
+    }
+
+    public function listAllParticipants($event_id){
+        $participants_attendees= collect(Event_attendees::where(['event_id' => $event_id])->get());
+        $attendees = $participants_attendees->map(function($attendee) use ($participants_attendees){
+            return [
+                'id' => $attendee->_id,
+                'role' => ucwords($attendee->participant->role->name),
+                'name' => ucwords($attendee->participant->details->fullName),
+                'nric' => $attendee->participant->nric,
+                'phone' => $attendee->participant->details->phoneNumber,
+                'email' => $attendee->participant->email,
+                'status' => ucwords($attendee->status),
+            ];
+            
+        }); 
+
+        return DataTables::of($attendees)
+        ->escapeColumns([])
+        ->addIndexColumn()
+        ->editColumn('status',
+        '
+        @if($status == "Reject")
+            <span  class = "badge  badge-danger">
+            {{$status}}
+            </span>
+        @else
+            <span  class = "badge  badge-success">
+            {{$status}}
+            </span>
+        @endif
+        
+        '
+        )
+       ->make(true);
+
     }
 
 }
