@@ -274,6 +274,41 @@ class EventController extends Controller
         }
         
     }
+    /*********************FINISHED EVENT****************************** */
+    public function listFinishedEvent(){
+        $string_todayDate = Carbon::now()->toDateString();
+        $todayDate = Carbon::parse($string_todayDate);
+
+        $statuscollection = collect(Event_status::where('status','finish')
+        ->get());
+
+
+        $events = $statuscollection->map(function($status) use ($statuscollection){
+
+            return [
+                'id' => $status->event_id,
+                'name' => ucwords($status->event->name),
+                'anugerah' => ($status->event->isAward) ? 'Yes' : 'No',
+                'create_by' => ucwords($status->pendingBy->details->fullName),
+                'approve_by' => ucwords($status->approveBy->details->fullName),
+                'start_date' => $status->event->date_start->format('d/m/Y'),
+                'end_date' => $status->event->date_end->format('d/m/Y'),                
+                'category' => ($status->event->category) ? $status->event->category->name : 'No Category',
+                'type' => ($status->event->event_mode) ? ucwords($status->event->event_mode) : 'No Type',
+                'location'  => $status->event->location,              
+            ];
+            
+        }); 
+
+        return DataTables::of($events)
+        ->escapeColumns([])
+        ->addIndexColumn()
+        ->addColumn('action', 
+        '<a  class="btn btn-labeled btn-info" type="button" data-toggle="tooltip" data-placement="top" title="Create Report" href="/reports/review-report/{{$id}}">
+            <i class="fa fa-clipboard"></i>
+        </a>  
+        ')->make(true);
+    }
 
     /*********************CLOSED EVENT****************************** */
     public function closedEvent(){
@@ -717,12 +752,14 @@ class EventController extends Controller
             Event_summary::create($request->all());
             Notify::success("Event Finished Successfully!", "Close Event",["closeButton" => true]);
 
+            return redirect('/reports');
 
         } catch (Throwable $e) {
             Notify::error("Failed To Update Event!", "Close Event",["closeButton" => true]);
+            return redirect('/events/closed-events');
+
         }
         
-        return redirect('/events/closed-events');
     }
 
 }
