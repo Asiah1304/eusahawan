@@ -219,8 +219,9 @@
                                     <h6 class="m-0">Education</h6>
                                  </div>
                                  <div class="box-body p-3">
-                                   
                                     <div class="col">
+
+                                       @if(in_array($user->get('role'),['student','entrepreneur']))
                                        <div class="form-group">
                                           <label id="name" class="form-label">
                                           Institution Name
@@ -229,7 +230,43 @@
                                              <input type="text" class="form-control" name="institution" id="institution" value="{{$user->get('institution')}}" disabled >
                                           </div>
                                        </div>
+                                       @else
+                                       <form action="/mye-usahawan/select-institution/{{$user->get('_id')}}" method="POST" class="institution_form"  id="institution_form">
+                                          @csrf
+                                          <div class="form-group">
+                                             <label id="name" class="form-label">
+                                             Institution Name
+                                             </label>
+                                             <div class="form-group">
+                                                <select class="form-control custom-select" id="institution" name="institution_id" >
+                                                         <option value=""></option>
+                                                         @if(count($institutions) > 0)
+                                                            @foreach ($institutions as $institution)
+                                                               <option value="{{ $institution->institution->_id }}" {{($institution->institution->_id == $user->get('institution_id') ? 'selected' :'' )}}>{{ ucfirst($institution->institution->name)}}</option>
+                                                            @endforeach
+                                                         @endif
+                                                </select>
+                                             </div>
+                                             @if ($errors->any())
+                                                <div class="alert alert-danger">
+                                                   <ul>
+                                                      @foreach ($errors->all() as $error)
+                                                            <li>{{ $error }}</li>
+                                                      @endforeach
+                                                   </ul>
+                                                </div>
+                                             @endif
+                                             <button class="font-weight-bold btn btn-success rounded " form="institution_form" type="submit" value="Submit">
+                                             &nbsp;&nbsp;&nbsp;&nbsp;  Submit &nbsp;&nbsp;&nbsp;&nbsp;
+                                             </button>
+                                             </div>
+                                       </form>
+                                       
+                                       @endif
+
+
                                     </div>
+
                                  </div>
                               </div>
 

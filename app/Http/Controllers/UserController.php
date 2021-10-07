@@ -119,25 +119,34 @@ class UserController extends Controller
         else{
             $mentorcollection = collect();
         }
+        $institutions  = Institution_status::where('isApproved',1)->get();
 
         return view('eusahawan.user.detail')->with('user',$usercollection)
                                             ->with('states',State::get())
                                             ->with('mentor', $mentorcollection)
-                                            ->with('nric_file',collect($nric_pdf));
+                                            ->with('nric_file',collect($nric_pdf))
+                                            ->with('institutions',$institutions);
     }
+    
 
     public function updateInstitutionIstutor(Request $request,$id){
 
+        
         $data = $request->validate([
             'institution_id' => 'required',
             ]);
-
         $user = User::where('_id',$id)->firstOrFail();
-        // return $data["institution_id"];
         $user->update(["institution_id" =>$data["institution_id"]]);
-        Notify::success("Successfully update your institution.", "Success",["closeButton" => true]);
-        return redirect('mye-usahawan/my-institution');
 
+        if(Auth::user()->role->name == 'admin'){
+            Notify::success("Successfully update institution.", "Success",["closeButton" => true]);
+            return redirect('mye-usahawan/' . $user->role->name .'/' . $id);
+        }
+        else{
+            
+            Notify::success("Successfully update your institution.", "Success",["closeButton" => true]);
+            return redirect('mye-usahawan/my-institution');
+        }
     }
 
 
