@@ -4,7 +4,7 @@
 <head>
     <title>Check-In | BUIPA</title>
     <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-    <link rel="shortcut icon" href="{{asset('/img/thelogo250x250.png')}}"/>
+    <link rel="shortcut icon" href="{{asset('/img/logo-pkink.png')}}"/>
     <!--Global styles -->
     <link type="text/css" rel="stylesheet" href="{{asset('/css/admire/components.css')}}" />
     <link type="text/css" rel="stylesheet" href="{{asset('/css/admire/custom.css')}}" />

@@ -4,7 +4,7 @@
 <head>
     <title>Sign Up | BUIPA</title>
     <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-    <link rel="shortcut icon" href="{{asset('/img/thelogo250x250.png')}}"/>
+    <link rel="shortcut icon" href="{{asset('/img/logo-pkink.png')}}"/>
     <!--Global styles -->
     <link type="text/css" rel="stylesheet" href="{{asset('/css/admire/components.css')}}" />
     <link type="text/css" rel="stylesheet" href="{{asset('/css/admire/custom.css')}}" />
@@ -58,12 +58,12 @@ z-index: 999999">
                         
 
                         <div class="bg-white login_content login_border_radius">
-                             <nav>
+                             <!-- <nav>
                                 <div class="nav nav-tabs" id="nav-tab" role="tablist">
                                     <button class="nav-link active" id="nav-nric-tab" data-bs-toggle="tab" data-bs-target="#nav-nric" type="button" role="tab" aria-controls="nav-nric" aria-selected="true">NRIC</button>
                                     <button class="nav-link" id="nav-passport-tab" data-bs-toggle="tab" data-bs-target="#nav-passport" type="button" role="tab" aria-controls="nav-passport" aria-selected="false">Passport Number</button>
                                 </div>
-                            </nav>
+                            </nav> -->
                             <div class="tab-content" id="nav-tabContent">
                                 <div class="tab-pane fade show active" id="nav-nric" role="tabpanel" aria-labelledby="nav-nric-tab">
                                     
@@ -137,7 +137,7 @@ z-index: 999999">
                                     </form>
                                     
                                 </div>
-                                <div class="tab-pane fade" id="nav-passport" role="tabpanel" aria-labelledby="nav-passport-tab">
+                                <!-- <div class="tab-pane fade" id="nav-passport" role="tabpanel" aria-labelledby="nav-passport-tab">
                                     <form class="form-horizontal login_validator m-b-20" id="register_valid_passport"
                                         action="/register" method="post">
                                         @csrf
@@ -205,7 +205,7 @@ z-index: 999999">
                                         </div>
                                     </form>                                     
 
-                                </div>
+                                </div> -->
                             </div>
                             
                         </div>
