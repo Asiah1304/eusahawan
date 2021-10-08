@@ -14,9 +14,6 @@ use App\Models\User_roles as Roles;
 use App\Models\User;
 use Helmesvs\Notify\Facades\Notify;
 
-
-
-
 class LoginController extends Controller
 {
     //
@@ -49,14 +46,36 @@ class LoginController extends Controller
         $request->merge(['roles_id'=>$request->roles]);
         $credentials = $request->only('nric','roles_id', 'password');
 
-        if (Auth::attempt($credentials)){
-            Notify::success("Successfully login.", "Success",["closeButton" => true]);
-            return redirect('home');
-        } 
+        if(Auth::validate($credentials)){
+            $user = Auth::getLastAttempted();
 
+            if($user->isActive){
+                Auth::attempt($credentials);
+                Notify::success("Successfully login.", "Success",["closeButton" => true]);
+                return redirect('home');
+            }
+            else{
+                // New user
+                if((($user->isActive == 0) && ($user->isApproved == 0)) && ($user->registerComplete == 0)){
+                    Notify::error("Please verify your email.", "Error",["closeButton" => true]);
+                    return redirect("verify-email");
+                }
+                else{
+                // Not an active user 
+                    Notify::error("Credential is banned. Please contact admin.", "Error",["closeButton" => true]);
+                    return redirect("login");
+                }
+                
+            }
+        }
 
         Notify::error("Credential is invalid.", "Error",["closeButton" => true]);
         return redirect("login");
+
+    }
+
+    public function verifyEmail(){
+        return view("auth.verifyEmail");
     }
 
     public function adminLogin()

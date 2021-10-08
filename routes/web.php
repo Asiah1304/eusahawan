@@ -46,6 +46,9 @@ Route::get('/sign-up', [RegisterController::class, 'Registration'])->name('sign-
 Route::post('/register', [RegisterController::class, 'Register'])->name('register');
 Route::get('/buipa/register',[RegisterController::class, 'registerAdmin'])->name('register-admin');
 
+Route::get('/verify-email', [LoginController::class, 'verifyEmail'])->name('verify-email');
+
+
 Route::post('/signout', [LogoutController::class, 'signOut'])->name('signout');
 
 Route::get('/forgot-password', [ForgotPasswordController::class, 'forgotPassword'])->name('forgotPassword');
