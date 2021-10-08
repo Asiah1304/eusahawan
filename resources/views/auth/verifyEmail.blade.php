@@ -59,7 +59,7 @@ z-index: 999999">
                         <br><br><br>
                                 <h4 class="text-center"> A verification email has been sent to your email.</h4>
                                 <br>
-                                <p class="text-center"> Please verify your email to proceed with the registration process.</p>
+                                <p class="text-center"> Please verify your email to proceed with log-in.</p>
                                 <p class="text-center"> Thank you.</p>
                             
                         </div>

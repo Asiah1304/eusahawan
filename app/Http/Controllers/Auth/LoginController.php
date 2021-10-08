@@ -48,24 +48,10 @@ class LoginController extends Controller
 
         if(Auth::validate($credentials)){
             $user = Auth::getLastAttempted();
-
             if($user->isActive){
                 Auth::attempt($credentials);
                 Notify::success("Successfully login.", "Success",["closeButton" => true]);
                 return redirect('home');
-            }
-            else{
-                // New user
-                if((($user->isActive == 0) && ($user->isApproved == 0)) && ($user->registerComplete == 0)){
-                    Notify::error("Please verify your email.", "Error",["closeButton" => true]);
-                    return redirect("verify-email");
-                }
-                else{
-                // Not an active user 
-                    Notify::error("Credential is banned. Please contact admin.", "Error",["closeButton" => true]);
-                    return redirect("login");
-                }
-                
             }
         }
 
