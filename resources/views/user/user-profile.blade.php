@@ -113,7 +113,12 @@
                                                 <span class="text-danger">*</span>
                                                 </label>
                                                 <div class="form-group">
+                                                   @if(($user->get('isApproved') == 0) || ($user->get('registerComplete') == 0))
+                                                   <input type="email" class="form-control" value="{{Auth::user()->email}}" placeholder="Email" disabled>
+                                                   <input type="hidden" class="form-control" name="email" id="email" value="{{Auth::user()->email}}" placeholder="Email">
+                                                   @else
                                                    <input type="email" class="form-control" name="email" id="email" value="{{Auth::user()->email}}" placeholder="Email">
+                                                   @endif
                                                 </div>
                                              </div>
                                        </div>
