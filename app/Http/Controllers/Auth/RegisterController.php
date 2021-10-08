@@ -28,7 +28,7 @@ class RegisterController extends Controller
         $data = $request->all();
         $check = $this->create($data);
 
-        if($check) return redirect("account-pending");
+        if($check) return redirect("verify-email");
         else return redirect("sign-up");
     }
 
@@ -50,14 +50,13 @@ class RegisterController extends Controller
                 'nric' => $data['nric'],
                 'email' => $data['email'],
                 'roles_id' => $data['roles'],
-                'isActive' => 1,
+                'isActive' => 0,
                 'registerComplete' => 0,
                 'isApproved' => 0,
                 'lockout_time' => 0,
                 'password' => Hash::make($data['password'])
             ]);
-            Auth::login($user);
-            Notify::success("Successfully create user!", "Success",["closeButton" => true]);
+            Notify::success("Successfully create user. Please verify your email.", "Success",["closeButton" => true]);
 
             return true;
         }else{

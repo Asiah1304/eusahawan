@@ -46,6 +46,9 @@ Route::get('/sign-up', [RegisterController::class, 'Registration'])->name('sign-
 Route::post('/register', [RegisterController::class, 'Register'])->name('register');
 Route::get('/buipa/register',[RegisterController::class, 'registerAdmin'])->name('register-admin');
 
+Route::get('/verify-email', [LoginController::class, 'verifyEmail'])->name('verify-email');
+
+
 Route::post('/signout', [LogoutController::class, 'signOut'])->name('signout');
 
 Route::get('/forgot-password', [ForgotPasswordController::class, 'forgotPassword'])->name('forgotPassword');
@@ -86,6 +89,8 @@ Route::middleware(['auth','auth.lock'])->group(function () {
             Route::get('/review-report/{id}', [ReportController::class, 'reviewReport'])->name('event.review.report');
             Route::get('/list-participants-attendance/{event_id}', [ReportController::class, 'listAttendance'])->name('event.report.attendance.list');
             Route::get('/list-participants-mark/{event_id}', [ReportController::class, 'listAttendeesMark'])->name('event.report.mark.list');
+            Route::get('/view-marks-details/{attendee_id}', [ReportController::class, 'viewPenaziranDetails'])->name('event.report.mark.view');
+
 
 
 

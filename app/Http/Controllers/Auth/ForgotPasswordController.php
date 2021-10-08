@@ -77,8 +77,8 @@ class ForgotPasswordController extends Controller
           
           $request->validate([
               'nric' => 'required|exists:users',
-              'password' => 'required|string|min:6|confirmed',
-              'password_confirmation' => 'required'
+              'password' => 'required|string|min:6|required_with:confirmpassword|same:confirmpassword',
+              'confirmpassword' => 'min:6'
           ]);
   
           $updatePassword = DB::table('password_resets')
@@ -90,15 +90,21 @@ class ForgotPasswordController extends Controller
           if(!$updatePassword){
               return back()->withInput()->with('error', 'Invalid token!');
           }
-  
-          $user = User::where('nric', $request->nric)->where('role_id',$updatePassword['role_id'])
-                      ->update(['password' => Hash::make($request->password)]);
- 
-        DB::table('password_resets')->where(['nric'=> $request->nric])->delete();
 
-        Notify::success("Successfully reset your password.", "Success",["closeButton" => true]);
+        $user = User::where('nric', $request->nric)->where('roles_id',$updatePassword['role_id'])
+        ->update(['password' => Hash::make($request->password), 'isActive' => 1]);
+        
+        if($user){
+            DB::table('password_resets')->where(['nric'=> $request->nric])->delete();
+            Notify::success("Successfully reset your password.", "Success",["closeButton" => true]);
+            return redirect('/login');
+        }
+        else{
+            Notify::error("Error in reset password. Please contact admin.", "Error",["closeButton" => true]);
+        }
 
-        return redirect('/login');
+        return redirect()->back();
+
       }
  
 }
