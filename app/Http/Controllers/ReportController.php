@@ -12,6 +12,8 @@ use Helmesvs\Notify\Facades\Notify;
 use  App\Models\Event\Event;
 use  App\Models\Event\Event_summary;
 use  App\Models\Event\Event_attendees;
+
+use  App\Models\Event\Audit\Auditor_event;
 use  App\Models\Event\Audit\Audit_mark;
 
 
@@ -117,7 +119,7 @@ class ReportController extends Controller
         ->escapeColumns([])
         ->addIndexColumn()
         ->addColumn('action', 
-        '<a  class="btn btn-labeled btn-info" type="button" data-toggle="tooltip" data-placement="top" title="View Details" href="/reports/review-report/{{$attendees_id}}">
+        '<a  class="btn btn-labeled btn-info" type="button" data-toggle="tooltip" data-placement="top" title="View Details" href="/reports/view-marks-details/{{$attendees_id}}">
             <i class="fa fa-eye"></i>
         </a>  
         ')
@@ -148,6 +150,11 @@ class ReportController extends Controller
         ->escapeColumns([])
         ->addIndexColumn()
         ->make(true);
+    }
+
+    public function viewPenaziranDetails($id){
+        $attandee_mark = Audit_mark::where('attendees_id',$id)->get();
+        return view('report.penaziran-details')->with('attandees',$attandee_mark);
     }
 
     

@@ -89,6 +89,8 @@ Route::middleware(['auth','auth.lock'])->group(function () {
             Route::get('/review-report/{id}', [ReportController::class, 'reviewReport'])->name('event.review.report');
             Route::get('/list-participants-attendance/{event_id}', [ReportController::class, 'listAttendance'])->name('event.report.attendance.list');
             Route::get('/list-participants-mark/{event_id}', [ReportController::class, 'listAttendeesMark'])->name('event.report.mark.list');
+            Route::get('/view-marks-details/{attendee_id}', [ReportController::class, 'viewPenaziranDetails'])->name('event.report.mark.view');
+
 
 
 
