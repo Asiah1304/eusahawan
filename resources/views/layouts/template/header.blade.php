@@ -60,7 +60,9 @@
                     <li class="breadcrumb-item active">Admin Details</li>
                     @elseif($i > 1 && in_array(Request::segment($i-1),array('student','entrepreneur','teacher','instructor','secretariat')))
                     <li class="breadcrumb-item active">{{ ucwords(Request::segment($i-1)) }} Details</li>
-                    @elseif($i > 1 && (in_array(Request::segment($i-1),array('update-events','view-events','create-report','attendance-links','attendance-all-participants','create-penaziran','list-participants','penaziran-details','admin-setting')) || (Request::segment($i-2) == 'attendance-participants') ))
+                    @elseif($i > 1 && (in_array(Request::segment($i-1),array('update-events','view-events','create-report',
+                    'attendance-links','attendance-all-participants','create-penaziran','list-participants','penaziran-details',
+                    'admin-setting','supervision-student','supervision-entrepreneur')) || (Request::segment($i-2) == 'attendance-participants') ))
 
                     @else
                     <li class="breadcrumb-item active">{{ ucwords(str_replace('-', ' ', Request::segment($i))) }}</li>
