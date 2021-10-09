@@ -152,7 +152,7 @@
                                 ajax: "{{ route('list.document.download',['private','audit_mark', $attandees[$i]->_id]) }}",
                                 columns: [
                                     {data: 'DT_RowIndex', name: 'DT_RowIndex', title: "#", searchable: false, orderable: false},
-                                    {data: 'name', name: 'DocumentName', title: "File Name"},
+                                    {data: 'name', name: 'name', title: "File Name"},
                                     {data: 'action', name: 'action', title: "Action"}
                                 ]
              });

@@ -4,6 +4,8 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\Auth\RegisterController;
 use App\Http\Controllers\Auth\ForgotPasswordController;
+use App\Http\Controllers\Auth\VerifyEmailController;
+
 use App\Http\Controllers\Auth\LogoutController;
 use App\Http\Controllers\LockController;
 
@@ -46,7 +48,8 @@ Route::get('/sign-up', [RegisterController::class, 'Registration'])->name('sign-
 Route::post('/register', [RegisterController::class, 'Register'])->name('register');
 Route::get('/buipa/register',[RegisterController::class, 'registerAdmin'])->name('register-admin');
 
-Route::get('/verify-email', [LoginController::class, 'verifyEmail'])->name('verify-email');
+Route::get('/verify-email/{user_id}', [VerifyEmailController::class, 'verifyEmail'])->name('verify.email');
+Route::get('/verify-email-form/{token}', [VerifyEmailController::class, 'VerifyForm'])->name('verify.email.form');
 
 
 Route::post('/signout', [LogoutController::class, 'signOut'])->name('signout');
