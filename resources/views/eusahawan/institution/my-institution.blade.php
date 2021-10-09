@@ -68,7 +68,7 @@
                                 Your institution 
                                 @if($institution->status->isApproved == -1)
                                 has been rejected. Please 
-                                <a  class="btn btn-labeled btn-primary " type="button" data-toggle="tooltip" data-placement="top" title="Update" href="/mye-usahawan/update-institution/{{$institution->_id}}">Update</a> 
+                                <a  class="btn btn-labeled btn-info " type="button" data-toggle="tooltip" data-placement="top" title="Update" href="/mye-usahawan/update-institution/{{$institution->_id}}">Update</a> 
                                 
                                 your institution for further action.
                                 @else
@@ -96,7 +96,7 @@
                         </p>
                         <p class="text-center">
                             If your institution is not listed,  
-                            <a  class="btn btn-labeled btn-primary " type="button" data-toggle="tooltip" data-placement="top" title="Register" href="/mye-usahawan/register-institution">Register</a> 
+                            <a  class="btn btn-labeled btn-info " type="button" data-toggle="tooltip" data-placement="top" title="Register" href="/mye-usahawan/register-institution">Register</a> 
                             here.
                         </p> 
                     </div>
