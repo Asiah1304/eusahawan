@@ -42,6 +42,12 @@ class VerifyEmailController extends Controller
                                 'role_id' => $roles_id
                               ])
                               ->first();
+        
+        if($verify){
+            $updated_at =$verify['updated_at'];
+            $updated_at_time =Carbon::Parse($updated_at)->addMinutes(15);
+        }
+
         if(!$verify){
             $token = Str::random(64);
 
@@ -53,15 +59,13 @@ class VerifyEmailController extends Controller
                 'created_at' => Carbon::now()->toDateTimeString(),
               ]);
 
-
             Mail::send('email.verifyemail', ['token' => $token], function($message) use($email){
                 $message->to($email);
                 $message->subject('Verify email');
             });
         }else if($updated_at_time < Carbon::now()) {
 
-            $updated_at =$verify['updated_at'];
-            $updated_at_time =Carbon::Parse($updated_at)->addMinutes(15);
+           
             $token =$verify['token'];
 
             DB::table('verify_emails')->where('_id',$verify['_id'])
