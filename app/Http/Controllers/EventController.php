@@ -47,7 +47,8 @@ class EventController extends Controller
         })->orderBy('created_at','DESC')->get());
 
         $events = $statuscollection->map(function($status) use ($statuscollection){
-
+               $total_attendees = Event_attendees::where(['event_id' => $status->event_id,
+                                         'status' => 'approve'])->count();
             return [
                 'id' => $status->event_id,
                 'name' => ucwords($status->event->name),
@@ -59,8 +60,8 @@ class EventController extends Controller
                 'location'  => $status->event->location,              
                 'banner'  => $status->event->bannerImg,              
                 'logo'  => $status->event->logo,              
-                'fee'  => $status->event->fee,              
-                'seats'  => ($status->event->seats == -1) ? "Unlimited" : $status->event->seats,              
+                'fee'  => $status->event->fee,    
+                'seats'  => ($status->event->seats == -1) ? "Unlimited" : (int) $status->event->seats - $total_attendees,              
             ];
             
         });
@@ -533,6 +534,18 @@ class EventController extends Controller
         if(!in_array($action,['approve','reject'])){
             Notify::error("Unrecognize Action Method.", "Failed",["closeButton" => true]);
             return back()->withErrors('Unrecognize Action Method.');
+        }
+
+        if($action == 'approve'){
+            $event_id = Event_attendees::find($attendees_id)->event_id;
+            $seats = Event::find($event_id)->seats;
+            $taken = Event_attendees::where(['event_id' => $event_id,
+                                             'status' => 'approve'])->count();
+            $left = $seats - $taken;
+            if($left <= 0){
+                Notify::error("No Seats Left for this Event.", "Failed",["closeButton" => true]);
+                return back()->withErrors('No Seats Left.');
+            } 
         }
 
         Event_attendees::find($attendees_id)->update(['status'=> $action]);
