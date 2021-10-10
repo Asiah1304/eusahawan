@@ -46,7 +46,6 @@ class User extends Authenticatable
      * @var array
      */
     protected $fillable = [
-        'name',
         'nric',
         'password',
         'roles_id',

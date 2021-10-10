@@ -455,8 +455,8 @@ class EventController extends Controller
             return [
                 'id' => $attendees->event_id,
                 'name' => ucwords($attendees->event->name),
-                'start_date' => $attendees->event->date_start,
-                'end_date' => $attendees->event->date_end,                
+                'start_date' => $attendees->event->date_start->format('d/m/Y '),
+                'end_date' => $attendees->event->date_end->format('d/m/Y '),                
                 'category' => ($attendees->event->category) ? $attendees->event->category->name : 'No Category',
                 'type' => ($attendees->event->event_mode) ? ucwords($attendees->event->event_mode) : 'No Type',
                 'location'  => $attendees->event->location,              
