@@ -314,7 +314,7 @@ class AdminController extends Controller
                     [
                             'id' => $datum->_id,
                             'name' => ucwords($datum->name),
-                            'created_at' => $datum->created_at->format('d-m-Y H:i:s'),
+                            'created_at' => $datum->created_at->format('d/m/Y H:i:s A'),
                      ];
                      if($tableName =='region') $data['state'] = $datum->state->name;
                     return $data;
@@ -465,7 +465,7 @@ class AdminController extends Controller
                      [
                              'id' => $datum->_id,
                              'name' => ucwords($datum->name),
-                             'created_at' => $datum->created_at->format('d-m-Y H:i:s'),
+                             'created_at' => $datum->created_at->format('d/m/Y H:i:s A'),
                       ];
                      return $data;
                              
