@@ -14,15 +14,15 @@
         <div class="py-4">
         
             <div class="container">
-            @if ($errors->any())
-                                    <div class="alert alert-danger">
-                                        <ul>
-                                            @foreach ($errors->all() as $error)
-                                                <li>{{ $error }}</li>
-                                            @endforeach
-                                        </ul>
-                                    </div>
-                                @endif
+                @if ($errors->any())
+                    <div class="alert alert-danger">
+                        <ul>
+                            @foreach ($errors->all() as $error)
+                                <li>{{ $error }}</li>
+                            @endforeach
+                        </ul>
+                    </div>
+                @endif
                 <form action="{{route('event.penaziran.mark.post')}}" method="POST" class="penaziran_event_validator"  id="penaziran_event_validator" enctype="multipart/form-data">
                     @csrf
                     <div class="row">

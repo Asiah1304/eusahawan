@@ -16,6 +16,15 @@
                 <h6 class="m-0">Report Attachment</h6>
                 </div>
                 <div class="box-body p-3">
+                @if ($errors->any())
+                    <div class="alert alert-danger">
+                        <ul>
+                            @foreach ($errors->all() as $error)
+                                <li>{{ $error }}</li>
+                            @endforeach
+                        </ul>
+                    </div>
+                @endif
                     <form action="/reports" method="post" enctype="multipart/form-data" class="form-horizontal">   
                     @csrf
                         <div class="row form-group">
