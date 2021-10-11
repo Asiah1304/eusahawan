@@ -68,6 +68,10 @@ class DocumentController extends Controller
     public function uploadFile(Request $request){
         if(Auth::user()->role->name =='admin' && $request->type == 'general')
         {
+            $files_upload = $request->validate([
+                'fields' => 'required|array',
+                'fields.*' => 'required|file|max:5120',
+            ]);
             $files = $request->file('fields');
             $description = $request->fields_desc;
             foreach ($files as $index => $file) {
@@ -92,7 +96,7 @@ class DocumentController extends Controller
         return DataTables::of($documents)
         ->editColumn('created_at', function ($user) {
             return [
-                'display' => Carbon::parse($user->created_at)->format('D,d M Y'),
+                'display' => Carbon::parse($user->created_at)->format('d/m/Y H:i:s A'),
             ];
         })
         ->escapeColumns([])
@@ -131,7 +135,7 @@ class DocumentController extends Controller
         return DataTables::of($documents)
         ->editColumn('created_at', function ($user) {
             return [
-                'display' => Carbon::parse($user->created_at)->format('D,d M Y'),
+                'display' => Carbon::parse($user->created_at)->format('d/m/Y H:i:s A'),
             ];
         })
         ->escapeColumns([])

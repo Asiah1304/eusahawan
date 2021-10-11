@@ -16,6 +16,8 @@ use  App\Models\Event\Event;
 use  App\Models\Event\Event_status;
 use  App\Models\Event\Event_attendees;
 use  App\Models\Event\Event_summary;
+use  App\Models\Event\Event_participant;
+
 use App\Models\Event\Event_QrLink;
 use App\Models\Event\Event_attendance as Attendance;
 use App\Models\Event\Audit\Auditor_event as Penazir;
@@ -46,24 +48,28 @@ class EventController extends Controller
             return $q->where('register_before','>=', $todayDate);
         })->orderBy('created_at','DESC')->get());
 
-        $events = $statuscollection->map(function($status) use ($statuscollection){
-
-            return [
-                'id' => $status->event_id,
-                'name' => ucwords($status->event->name),
-                'create_by' => ucwords($status->pendingBy->details->fullName),
-                'start_date' => $status->event->date_start->format('d/m/Y'),
-                'end_date' => $status->event->date_end->format('d/m/Y'),                
-                'category' => ($status->event->category) ? $status->event->category->name : 'No Category',
-                'type' => ($status->event->event_mode) ? ucwords($status->event->event_mode) : 'No Type',
-                'location'  => $status->event->location,              
-                'banner'  => $status->event->bannerImg,              
-                'logo'  => $status->event->logo,              
-                'fee'  => $status->event->fee,              
-                'seats'  => ($status->event->seats == -1) ? "Unlimited" : $status->event->seats,              
-            ];
+        $roles_user = Auth::user()->roles_id;
+        $events = $statuscollection->map(function($status) use ($roles_user){
+               $total_attendees = Event_attendees::where(['event_id' => $status->event_id,
+                                         'status' => 'approve'])->count();
+               $participants_roles = collect(Event_participant::where('event_id',$status->event_id)->get())->map(function($role_participant){ return $role_participant->roles_id;})->toArray();
+               if(in_array($roles_user,$participants_roles))
+                    return [
+                        'id' => $status->event_id,
+                        'name' => ucwords($status->event->name),
+                        'create_by' => ucwords($status->pendingBy->details->fullName),
+                        'start_date' => $status->event->date_start->format('d/m/Y'),
+                        'end_date' => $status->event->date_end->format('d/m/Y'),                
+                        'category' => ($status->event->category) ? $status->event->category->name : 'No Category',
+                        'type' => ($status->event->event_mode) ? ucwords($status->event->event_mode) : 'No Type',
+                        'location'  => $status->event->location,              
+                        'banner'  => $status->event->bannerImg,              
+                        'logo'  => $status->event->logo,              
+                        'fee'  => $status->event->fee,    
+                        'seats'  => ($status->event->seats == -1) ? "Unlimited" : (int) $status->event->seats - $total_attendees,              
+                    ];
             
-        });
+        })->filter();
             return view('event.all-events')
             ->with('events',$events);
 
@@ -455,8 +461,8 @@ class EventController extends Controller
             return [
                 'id' => $attendees->event_id,
                 'name' => ucwords($attendees->event->name),
-                'start_date' => $attendees->event->date_start,
-                'end_date' => $attendees->event->date_end,                
+                'start_date' => $attendees->event->date_start->format('d/m/Y '),
+                'end_date' => $attendees->event->date_end->format('d/m/Y '),                
                 'category' => ($attendees->event->category) ? $attendees->event->category->name : 'No Category',
                 'type' => ($attendees->event->event_mode) ? ucwords($attendees->event->event_mode) : 'No Type',
                 'location'  => $attendees->event->location,              
@@ -533,6 +539,18 @@ class EventController extends Controller
         if(!in_array($action,['approve','reject'])){
             Notify::error("Unrecognize Action Method.", "Failed",["closeButton" => true]);
             return back()->withErrors('Unrecognize Action Method.');
+        }
+
+        if($action == 'approve'){
+            $event_id = Event_attendees::find($attendees_id)->event_id;
+            $seats = Event::find($event_id)->seats;
+            $taken = Event_attendees::where(['event_id' => $event_id,
+                                             'status' => 'approve'])->count();
+            $left = $seats - $taken;
+            if($left <= 0){
+                Notify::error("No Seats Left for this Event.", "Failed",["closeButton" => true]);
+                return back()->withErrors('No Seats Left.');
+            } 
         }
 
         Event_attendees::find($attendees_id)->update(['status'=> $action]);

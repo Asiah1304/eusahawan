@@ -20,21 +20,8 @@
                                 <div class="media">
                                     <img class="mr-3" src="{{asset('storage/' . $event['logo'])}}" alt="logo " height="50" layout="fixed-height">
                                     <div class="media-body">
-                                        <h3 class="mt-0">By John Doe</h3>
-                                        <p>5 min ago</p>
+                                        <h3 class="mt-0">{{$event['name']}}</h3>
                                     </div>
-
-                                    <div class="dropdown custom-dropdown">
-                                        <div data-toggle="dropdown">
-                                            <i class="fa fa-ellipsis-v"></i>
-                                        </div>
-                                        <div class="dropdown-menu dropdown-menu-right">
-                                            <a class="dropdown-item" href="#">Option 1</a>
-                                            <a class="dropdown-item" href="#">Option 2</a>
-                                            <a class="dropdown-item" href="#">Option 3</a>
-                                        </div>
-                                    </div>
-
                                 </div>
                             </div>
 
@@ -45,21 +32,21 @@
 
                             <div class="card-body">
                                 <div class="row">
-                                    <div class="col-auto">
+                                <div class="col-auto">
                                         <h5>Date</h5>
-                                        <p>{{$event['start_date']}} - {{$event['end_date']}}</p>
+                                        <p class="text-body">{{$event['start_date']}} - {{$event['end_date']}}</p>
                                     </div>
                                     <div class="col-auto">
-                                        <h5>Tickets</h5>
-                                        <p>Avilable 26/ 100 {{$event['seats']}}</p>
+                                        <h5>Location</h5>
+                                        <p class="text-body">{{$event['location']}}</p>
                                     </div>
-                                </div>
-                            </div>
-                            <div class="card-sponsor">
-                                <div class="row justify-content-between">
-                                    
                                     <div class="col-auto">
-                                        <p>Free</p>
+                                        <h5>Fee</h5>
+                                        @if($event['fee'] < 1)
+                                        <p class="text-danger">Free</p>
+                                        @else
+                                        <p class="text-body">Fee : RM {{number_format($event['fee'], 2) }}</p>
+                                        @endif
                                     </div>
                                 </div>
                             </div>

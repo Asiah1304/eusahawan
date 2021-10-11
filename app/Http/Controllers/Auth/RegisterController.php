@@ -28,7 +28,8 @@ class RegisterController extends Controller
         $data = $request->all();
         $check = $this->create($data);
 
-        if($check) return redirect("verify-email");
+
+        if($check) return redirect("verify-email/".$check);
         else return redirect("sign-up");
     }
 
@@ -58,7 +59,7 @@ class RegisterController extends Controller
             ]);
             Notify::success("Successfully create user. Please verify your email.", "Success",["closeButton" => true]);
 
-            return true;
+            return $user->_id;
         }else{
             Notify::error("User already exist!", "Error",["closeButton" => true]);
             return false;

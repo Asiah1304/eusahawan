@@ -53,6 +53,9 @@ class LoginController extends Controller
                 Notify::success("Successfully login.", "Success",["closeButton" => true]);
                 return redirect('home');
             }
+            else if(!($user->isActive)){
+                return redirect('/verify-email/'.$user->_id);
+            }
         }
 
         Notify::error("Credential is invalid.", "Error",["closeButton" => true]);
@@ -60,9 +63,6 @@ class LoginController extends Controller
 
     }
 
-    public function verifyEmail(){
-        return view("auth.verifyEmail");
-    }
 
     public function adminLogin()
     {

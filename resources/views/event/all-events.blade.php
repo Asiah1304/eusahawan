@@ -154,23 +154,23 @@
                                 </div>
                             </div>
                             <div class="card-footer">
-                                    <ul>
-                                        <li>
-                                            @if($event['fee'] < 1)
-                                            <p class="text-danger">Free</p>
-                                            @else
-                                            <p class="text-body">Fee : RM {{number_format($event['fee'], 2) }}</p>
-                                            @endif
-                                        </li>
-                                    </ul>
-                                    <div class="pull-right">
-                                        <a class="btn btn-labeled btn-danger text-white"  data-href="/event/register/{{$event['id']}}/{{Auth::id()}}" 
-                                          data-title="{{$event['name']}}" data-location="{{$event['location']}}" data-start="{{$event['start_date']}}"
-                                          data-end="{{$event['end_date']}}" data-fee="RM {{number_format($event['fee'], 2) }}"
-                                         data-toggle="modal" data-target="#create-event">
-                                            <i class="text-white fa fa-calendar-check-o" ></i>Register</a>
-                                    </div>
+                                <ul>
+                                    <li>
+                                        @if($event['fee'] < 1)
+                                        <p class="text-danger">Free</p>
+                                        @else
+                                        <p class="text-body">Fee : RM {{number_format($event['fee'], 2) }}</p>
+                                        @endif
+                                    </li>
+                                </ul>
+                                <div class="pull-right">
+                                    <a class="btn btn-labeled btn-danger text-white {{is_numeric($event['seats']) ?  ($event['seats']  <= 0 ) ? 'disabled' : '' : '' }}"  data-href="/event/register/{{$event['id']}}/{{Auth::id()}}" 
+                                        data-title="{{$event['name']}}" data-location="{{$event['location']}}" data-start="{{$event['start_date']}}"
+                                        data-end="{{$event['end_date']}}" data-fee="RM {{number_format($event['fee'], 2) }}"
+                                        data-toggle="modal" data-target="#create-event" >
+                                        <i class="text-white fa fa-calendar-check-o" ></i>Register</a>
                                 </div>
+                            </div>
                         </div>
                     </div>
                     @endforeach                   

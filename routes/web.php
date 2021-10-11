@@ -4,6 +4,8 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\Auth\RegisterController;
 use App\Http\Controllers\Auth\ForgotPasswordController;
+use App\Http\Controllers\Auth\VerifyEmailController;
+
 use App\Http\Controllers\Auth\LogoutController;
 use App\Http\Controllers\LockController;
 
@@ -46,7 +48,8 @@ Route::get('/sign-up', [RegisterController::class, 'Registration'])->name('sign-
 Route::post('/register', [RegisterController::class, 'Register'])->name('register');
 Route::get('/buipa/register',[RegisterController::class, 'registerAdmin'])->name('register-admin');
 
-Route::get('/verify-email', [LoginController::class, 'verifyEmail'])->name('verify-email');
+Route::get('/verify-email/{user_id}', [VerifyEmailController::class, 'verifyEmail'])->name('verify.email');
+Route::get('/verify-email-form/{token}', [VerifyEmailController::class, 'VerifyForm'])->name('verify.email.form');
 
 
 Route::post('/signout', [LogoutController::class, 'signOut'])->name('signout');
@@ -204,7 +207,6 @@ Route::middleware(['auth','auth.lock'])->group(function () {
                 Route::get('/list-active-institution', [AdminController::class, 'listActiveInstitution'])->name('myeusahawan.institution.active.list'); 
                 Route::get('/list-penaziran-report/{auditor_id}', [PenaziranController::class, 'listPenaziranByPenazir'])->name('myeusahawan.penaziran.report.list'); 
                 Route::get('/penaziran-details/{id}', [PenaziranController::class, 'viewPenaziranDetails'])->name('myeusahawan.epenaziran.details.view');
-                Route::get('/list-ditazir-report/{user_id}', [PenaziranController::class, 'listPenaziranByDitazir'])->name('myeusahawan.ditazir.report.list'); 
 
 
             });
@@ -231,6 +233,7 @@ Route::middleware(['auth','auth.lock'])->group(function () {
                 Route::get('/institution/{id}', [InstitutionController::class, 'viewInstitution'])->name('myeusahawan.institution.view-institution');
                 Route::get('/select-institution/{id}', [UserController::class, 'updateInstitutionIstutor'])->name('myeusahawan.institution.select-institution');
                 Route::post('/select-institution/{id}', [UserController::class, 'updateInstitutionIstutor'])->name('myeusahawan.institution.select-post-institution');
+                Route::get('/list-ditazir-report/{user_id}', [PenaziranController::class, 'listPenaziranByDitazir'])->name('myeusahawan.ditazir.report.list'); 
     
             }); 
 

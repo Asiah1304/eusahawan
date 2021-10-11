@@ -346,7 +346,15 @@
                                 <h6 class="m-0">Budget Details   <span class="text-danger">*</span>
                                 </h6>
                                 </div>
-                                <div class="box-body p-3">                                        
+                                <div class="box-body p-3">      
+                                    <div class="row">
+                                        <label class="control-label col font-weight-bold" for="field1"> Expenses Type :
+                                        </label>
+                                        <label class="control-label col font-weight-bold" for="field1"> Payment Reason :
+                                        </label>
+                                        <label class="control-label col font-weight-bold" for="field1"> Budget Amount :
+                                        </label>
+                                    </div>                                      
                                     <div class="row expenses-controls">
                                         <!-- Input -->
                                         @if($event->get('expenses'))

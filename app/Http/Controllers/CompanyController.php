@@ -101,7 +101,7 @@ class CompanyController extends Controller
         return DataTables::of($productlist)
         ->editColumn('created_at', function ($user) {
             return [
-                'display' => Carbon::parse($user->created_at)->format('D,d M Y'),
+                'display' => Carbon::parse($user->created_at)->format('d/m/Y H:i:s A'),
             ];
         })
         ->escapeColumns([])

@@ -14,6 +14,15 @@
         <div class="py-4">
         
             <div class="container">
+                @if ($errors->any())
+                    <div class="alert alert-danger">
+                        <ul>
+                            @foreach ($errors->all() as $error)
+                                <li>{{ $error }}</li>
+                            @endforeach
+                        </ul>
+                    </div>
+                @endif
                 <form action="{{route('event.penaziran.mark.post')}}" method="POST" class="penaziran_event_validator"  id="penaziran_event_validator" enctype="multipart/form-data">
                     @csrf
                     <div class="row">
@@ -47,7 +56,7 @@
                                                     <span class="text-danger">*</span>
                                                     </label>
                                                     <div class="form-group">
-                                                        <input class="form-control" id="nric"  value="{{substr($attandee->participant->nric,0,6)}}-{{substr($attandee->participant->nric,6,2)}}-{{substr($attandee->participant->nric,8,4) }}" required readonly>
+                                                        <input class="form-control" id="nric"  value="{{substr($attandee->participant->nric,0,6)}}-{{substr($attandee->participant->nric,6,2)}}-{{substr($attandee->participant->nric,8,4) }}" readonly>
                                                     </div>
                                                 </div>
                                             </div>
@@ -75,7 +84,7 @@
                                                     <span class="text-danger">*</span>
                                                     </label>
                                                     <div class="form-group">
-                                                        <input class="form-control" id="phone"   value="{{$attandee->participant->details->phoneNumber}}" required readonly>
+                                                        <input class="form-control" id="phone"   value="{{$attandee->participant->details->phoneNumber}}" readonly>
                                                     </div>
                                                 </div>
                                             </div>
@@ -102,14 +111,13 @@
                                                                 @foreach( $attandee->event->audit_item as $index => $penaziran )
                                                                     <div class="col-sm-6 mt-2">
                                                                         <input type='hidden' value="{{$penaziran->_id}}" name="audit_item_id[]">
-                                                                        
                                                                         <input type="text" class="form-control penaziran" value="{{$penaziran->name}}" readonly>                     
                                                                     </div>
                                                                     <div class="col-sm-6 mt-2">
                                                                         @if(!empty($audit->get('mark')))
-                                                                            <input type="number" id="mark-{{$index}}" class="form-control penaziran" name="mark[]" value="{{$audit->get('mark')[$index]}}" placeholder="100" required>                     
+                                                                            <input type="number" id="mark-{{$index}}" class="form-control penaziran" name="mark[]" value="{{$audit->get('mark')[$index]}}" placeholder="100" >                     
                                                                         @else
-                                                                        <input type="number" id ="mark-{{$index}}" class="form-control penaziran" name="mark[]" value="" placeholder="100" required>                     
+                                                                            <input type="number" id ="mark-{{$index}}" class="form-control penaziran" name="mark[]" value="" placeholder="100" >                     
                                                                         @endif
                                                                     </div>
                                                                 @endforeach
@@ -138,25 +146,25 @@
                                     <div class="box-body p-3">
                                         <div class="row form-group">
                                             <div class="col-12 col-md-12">
-                                                <div class="control-group" id="fields">
+                                                <div class="control-group">
                                                     <div class="row">
-                                                        <label class="control-label col" for="field1"> File  
-                                                            <span class="text-danger">*</span>
+                                                        <label class="control-label col" > File
+                                                        <span class="text-danger">*</span>
                                                         </label>
-                                                        <label class="control-label col mr-5" for="field1"> Description  
-                                                            <span class="text-danger">*</span>
+                                                        <label class="control-label col mr-5"> Description
+                                                        <span class="text-danger">*</span>
                                                         </label>
                                                     </div>
                                                     <div class="controls">
                                                         <div class="entry input-group upload-input-group mt-1">
                                                    
-                                                            <input class="form-control"   name="penaziran_doc[]" type="file" accept="application/pdf" required>
+                                                            <input class="form-control" name="penaziran_doc[]" type="file" accept="application/pdf" >
 
-                                                            <input class="form-control ml-4 mr-2"   name="penaziran_desc[]" type="text" placeholder="Description" >
+                                                            <input class="form-control ml-4 mr-2" name="penaziran_desc[]" type="text" placeholder="Description">
                                                        
                                                              <button class="btn btn-upload btn-success btn-add" type="button">
-                                                            <i class="fa fa-plus"></i>
-                                                        </button>
+                                                                <i class="fa fa-plus"></i>
+                                                            </button>
                                                         </div>
                                                     </div>
                                                 </div>
@@ -177,7 +185,7 @@
                                     </div>
                                 </div>
                                 <div class="mb-3 mt-3 ml-3">
-                                    <button class="font-weight-bold btn btn-success rounded p-3 pull-right" form="penaziran_event_validator" type="submit" value="Submit">
+                                    <button class="font-weight-bold btn btn-success rounded p-3 pull-right" id="send" form="penaziran_event_validator" type="submit" value="Submit">
                                         &nbsp;&nbsp;&nbsp;&nbsp;  Submit &nbsp;&nbsp;&nbsp;&nbsp;
                                     </button>
                                     <button class="font-weight-bold btn btn-info rounded p-3 pull-right mr-3" id='save' form="penaziran_event_validator"  type="submit" value="Submit">
@@ -203,24 +211,40 @@
 <script type="text/javascript" src="{{asset('/js/admire/jquery.min.js')}}"></script>
 <script type="text/javascript" src="{{asset('/vendor/admire/bootstrapvalidator/js/bootstrapValidator.min.js')}}"></script>
 <script type="text/javascript" src="{{asset('/vendor/admire/wow/js/wow.min.js')}}"></script>
-<script type="text/javascript" src="{{asset('/js/admire/event.js')}}"></script>
-<script type="text/javascript" src="{{asset('/app-assets/vendors/js/forms/select/select2.full.min.js')}}"></script>
+<script type="text/javascript" src="{{asset('/js/buipa/create-penaziran.js')}}"></script>
 <script type="text/javascript" src="{{asset('/app-assets/vendors/js/tables/datatable/datatables.min.js')}}"></script>
-<script type="text/javascript" src="{{asset('/app-assets/vendors/js/pickers/dateTime/moment-with-locales.min.js')}}"></script>
-<script type="text/javascript" src="{{asset('/app-assets/vendors/js/pickers/daterange/daterangepicker.js')}}"></script>
-<script>
-   $(".select2").select2({
-        closeOnSelect: false
-    });
-    
+
+<script>   
 
     $('#save').on("click",function() {
         //change event status to draft
         $('#status').val("draft");
-        $('input').prop('required', false);
-        $('#mark-0').prop('required', true);
+
+        $('#penaziran_event_validator')
+        .bootstrapValidator('enableFieldValidators',
+        'mark[]', false, 'notEmpty');
+        $('#penaziran_event_validator')
+        .bootstrapValidator('enableFieldValidators',
+        'penaziran_doc[]', false, 'notEmpty');
+        $('#penaziran_event_validator')
+        .bootstrapValidator('enableFieldValidators',
+        'penaziran_desc[]', false, 'notEmpty');
     
     });
+
+    $('#send').on("click",function() {
+        var rows= $('#table tbody tr .dataTables_empty').length;
+        if(rows == 0){
+            $('#penaziran_event_validator')
+            .bootstrapValidator('enableFieldValidators',
+            'penaziran_doc[]', false, 'notEmpty');
+            $('#penaziran_event_validator')
+            .bootstrapValidator('enableFieldValidators',
+            'penaziran_desc[]', false, 'notEmpty');
+        }
+    
+    });
+
     $( document ).ready(function() {
        
                 var table = $('.table').DataTable({

@@ -166,6 +166,10 @@ class PenaziranController extends Controller
         }
         //document upload refer Model
         if($request->has('penaziran_doc')){
+            $audit_mark_files = $request->validate([
+                'penaziran_doc' => 'required|array',
+                'penaziran_doc.*' => 'required|file|max:5120',
+            ]);
             $files = $request->file('penaziran_doc');
             $description = $request->penaziran_desc;
            
