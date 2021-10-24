@@ -16,7 +16,7 @@ class RegisterController extends Controller
     //
 
     public function Register(Request $request)
-    {  
+    {
         $request->validate([
             'nric' => 'required|numeric',
             'email' => 'required|email',
@@ -27,9 +27,9 @@ class RegisterController extends Controller
            
         $data = $request->all();
         $check = $this->create($data);
+    
 
-
-        if($check) return redirect("verify-email/".$check);
+        if ($check) return redirect("verify-email/".$check);
         else return redirect("sign-up");
     }
 

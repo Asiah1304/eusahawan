@@ -49,7 +49,7 @@ z-index: 999999">
                                 <img src="{{asset('/img/logo-pkink.png')}}" alt="pkink logo" class="logo-img">
                                 <br>
                                 <span class="text-white">
-                                Badan Usahawan, Industri & Perhubungan Antarabangsa
+                                Bahagian Usahawan, Industri & Perhubungan Antarabangsa
                                 <br>
                                 <br>
                                     Check-In Event
