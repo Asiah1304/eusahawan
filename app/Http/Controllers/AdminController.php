@@ -392,7 +392,7 @@ class AdminController extends Controller
             'phoneNumber' => 'required',       
         ]);
         
-        info (User::where([$request->only('email')])->where('roles_id', $this->id)->first());
+        info ($request->only('email'));
        if(!User::where([$request->only('email')])->where('roles_id',$this->id)->first()){
         $user = User::create([
             'nric' => $request->nric,
