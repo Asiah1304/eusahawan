@@ -379,7 +379,7 @@ class AdminController extends Controller
          return view('admin.create-admin');
     }
     public function createAdmin(Request $request){
-        return $request->only('email');
+        // return $request->only('email');
         $request->validate([ 'password' => 'min:6|required_with:confirmpassword|same:confirmpassword' ]);
         $admin=$request->validate([
             'nric' => 'required|numeric',
