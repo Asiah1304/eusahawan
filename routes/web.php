@@ -260,7 +260,7 @@ Route::middleware(['auth','auth.lock'])->group(function () {
 
         });
 
-       
+           
 
 });
 
