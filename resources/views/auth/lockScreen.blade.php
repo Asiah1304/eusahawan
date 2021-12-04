@@ -46,7 +46,7 @@ z-index: 999999">
                                 <img src="{{asset('/img/logo-pkink.png')}}" alt="pkink logo" class="logo-img"> 
                                 <br>
                                 <span class="text-white">
-                                Bahagian Usahawan, Industri & Perhubungan Antarabangsa
+                                Bahagian Usahawan, IKS & Perhubungan Antarabangsa
                                 <br>
                                 <br>
                                 Lock Screen
