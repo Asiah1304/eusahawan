@@ -5,7 +5,8 @@
 <link type="text/css" rel="stylesheet" href="{{asset('/css/admire/login.css')}}"/>
 <link type="text/css" rel="stylesheet" href="{{asset('/vendor/admire/wow/css/animate.css')}}"/>
 <link rel="stylesheet" type="text/css" href="{{asset('/app-assets/vendors/css/tables/datatable/datatables.min.css')}}">
-    <link rel="stylesheet" type="text/css" href="{{asset('/css/filter-style.css')}}">
+<link rel="stylesheet" type="text/css" href="{{asset('/css/filter-style.css')}}">
+<style type="text/css"> </style>
 @endsection
 
 @section('content')
@@ -25,9 +26,15 @@
                                  @else
                                  <img src="{{ url('/assets/img/avatars/profile.png') }}" class="img-fluid rounded-circle" width="500" height="500">
                                  @endif
-                              </div>
+                              </div>                  
                               
-                           </div>                      
+                           </div>
+                           <!-- <button class="btnprn btn">Print</button> -->
+                           <!-- <a href="javascript:window.print()">Print</a> -->
+                           
+                           <button class="btn btn-info pull-right mt-4" onclick="Print()">Print</button>
+                          
+
                         </aside>
 
                         <main class="col-md-10">
@@ -401,6 +408,7 @@
                </div>
       </div>
 </div>
+
 @endsection
 
 @section('javascript')
@@ -410,6 +418,7 @@
 <script type="text/javascript" src="{{asset('/vendor/admire/wow/js/wow.min.js')}}"></script>
 <script type="text/javascript" src="{{asset('/js/admire/account-setting.js')}}"></script>
 <script src="{{asset('/app-assets/vendors/js/tables/datatable/datatables.min.js')}}"></script>
+
 
 <script>
    function showData($selected) {
@@ -442,12 +451,20 @@
       }
    }
 
-   $(document).ready(function() {
-      
+   function Print() {
+      $("#profile").show();
+      $("#education").show();
+      $("#report").show();
+      $("#penaziran").show();
+      window.print(); 
       showData(1);
+   }
 
-
+   $(document).ready(function() {      
+      showData(1);
    });
+
+   
 
    $(function () {
        var table = $('#table').DataTable({
