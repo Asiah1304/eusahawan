@@ -47,12 +47,22 @@
                                             <span class="text-danger">*</span>
                                         </label>
                                         <div class="form-group">
-                                        <select class="form-control custom-select" id="type" name="type" required>
+                                        <select class="form-control custom-select" id="type" name="type" required onchange='checkvalue(this.value)'>
                                             <option value=""></option>
                                                 <option value="JPN" >JPN</option>
                                                 <option value="YIK" >YIK</option>
                                                 <option value="Others" >Others</option>
                                         </select>
+                                        <input type="text" id="other_text" class="form-control" name="type" placeholder="Enter your institution type" required style='display:none'/>
+                                        <script>
+                                        function checkvalue(val)
+                                        {
+                                                if(val==="Others")
+                                                document.getElementById('other_text').style.display='block';
+                                                else
+                                                document.getElementById('other_text').style.display='none'; 
+                                            }
+                                        </script>
                                         </div>
                                     </div>
                                 </div>

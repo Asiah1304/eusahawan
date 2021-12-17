@@ -601,7 +601,8 @@ class EventController extends Controller
             </br>
             <a  class="btn btn-labeled btn-info mt-1" type="button" data-toggle="tooltip" data-placement="top" title="List All Attendance"  href="/events/attendance-all-participants/{{$id}}">
                 <i class="fa fa-list-ol"></i>
-            </a>   
+            </a> 
+                      
  
         ')
        ->make(true);
@@ -702,7 +703,10 @@ class EventController extends Controller
                 'phone' => $attendee->participant->details->phoneNumber,
                 'email' => $attendee->participant->email,
                 'attend_on' => $attendee->created_at->format('d/m/y H:i:s A'),
+                'event' => $attendee->event->name,
+
             ];
+          
             
         }); 
 
@@ -730,6 +734,10 @@ class EventController extends Controller
                 'phone' => $attendee->participant->details->phoneNumber,
                 'email' => $attendee->participant->email,
                 'attend_on' => $attendee->created_at->format('d/m/y H:i:s A'),
+                'event' => $attendee->event->name,
+                // 'date' => $attendee->event->date_start->format('d/m/y H:i:s A')
+
+
             ];
             
         }); 

@@ -15,11 +15,10 @@ use  App\Models\Institution_status;
 use  App\Models\System_settings;
 use  App\Models\Supervision;
 
-use Hash;
+
 use Illuminate\Support\Facades\Route;
 use Helmesvs\Notify\Facades\Notify;
-
-
+use Illuminate\Support\Facades\Hash;
 
 class AdminController extends Controller
 {

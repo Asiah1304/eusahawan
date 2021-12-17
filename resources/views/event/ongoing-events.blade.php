@@ -46,7 +46,7 @@
                 ajax: "{{ route('events.list.ongoing') }}",
                 columns: [
                     {data: 'DT_RowIndex', name: 'DT_RowIndex', title: "#", searchable: false, orderable: false},
-                    {data: 'name', name: 'fullName', title: "Name"},
+                    {data: 'name', name: 'fullName', title: "Event"},
                     {data: 'category', name: 'sector', title: "Program Category"},
                     {data: 'type', name: 'company', title: "Type"},
                     {data: 'location', name: 'location', title: "Location"},
