@@ -258,12 +258,19 @@ class EventController extends Controller
     }
 
     public function eventAction($action,$event_id){
-        if(!in_array($action,['approve','reject','finish','cancel'])){
+        if(!in_array($action,['approve','reject','finish','cancel','forceClose'])){
             Notify::error("Unrecognize Action Method.", "Failed",["closeButton" => true]);
             return back()->withErrors('Unrecognize Action Method.');
         }
-      
-        Event_status::where('event_id',$event_id)->update([$action.'_by' => Auth::id(), 'status'=> $action]);
+        if( $action == 'forceClose' ){
+            Event_status::where('event_id',$event_id)->update([$action.'_by' => Auth::id(), 'force'=> 'true','force_date'=>Carbon::now()->toDateTimeString()]);
+
+            Notify::success("Event Successfully Updated!", ucwords($action),["closeButton" => true]);
+            return redirect('/events/closed-events');
+        }else{
+            Event_status::where('event_id',$event_id)->update([$action.'_by' => Auth::id(), 'status'=> $action]);
+        }
+
         Notify::success("Event Successfully Updated!", ucwords($action),["closeButton" => true]);
         return redirect('/events');
 
@@ -326,9 +333,10 @@ class EventController extends Controller
         $string_todayDate = Carbon::now()->toDateString();
         $todayDate = Carbon::parse($string_todayDate);
 
-        $statuscollection = collect(Event_status::where('status','approve')
-        ->whereHas('event', function($q) use ($todayDate){
-            return $q->where('date_end', '<', $todayDate);
+        $statuscollection = collect(Event_status::where('force','true')->orWhere(function ($query) use ($todayDate) {
+            $query->where('status','approve')->whereHas('event', function($q) use ($todayDate){
+                return $q->where('date_end', '<', $todayDate);
+            });
         })->get());
 
 
@@ -570,7 +578,7 @@ class EventController extends Controller
         $string_todayDate = Carbon::now()->toDateString();
         $todayDate = Carbon::parse($string_todayDate);
       
-        $statuscollection = collect(Event_status::where('status','approve')
+        $statuscollection = collect(Event_status::where('force','false')->where('status','approve')
         ->whereHas('event', function($q) use ($todayDate){
             return $q->where('date_end', '>=', $todayDate)
             ->orWhere('date_start', '>=',$todayDate)->get();
@@ -595,7 +603,11 @@ class EventController extends Controller
         ->addIndexColumn()
         ->addColumn('action', '
     
-            <a  class="btn btn-labeled btn-info " type="button" data-toggle="tooltip" data-placement="top" title="Create Attendance"  href="/events/attendance-links/{{$id}}">
+            <a  class="btn btn-labeled btn-success " type="button" data-toggle="tooltip" data-placement="top" title="Close Event"  href="/events/event-action/forceClose/{{$id}}">
+                <i class="fa fa-check-square-o"></i>
+            </a> 
+            </br>
+            <a  class="btn btn-labeled btn-info mt-1" type="button" data-toggle="tooltip" data-placement="top" title="Create Attendance"  href="/events/attendance-links/{{$id}}">
                 <i class="fa fa-qrcode"></i>
             </a> 
             </br>

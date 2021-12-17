@@ -22,6 +22,7 @@ class Event_status extends Model
         'close_by',
         'finish_by',
         'status',
+        'force',
     ];
 
     protected $hidden = [

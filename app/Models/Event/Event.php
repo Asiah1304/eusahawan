@@ -151,10 +151,10 @@ class Event extends Model
         if(empty($event_id)){
             $event_id =Event::create(array_merge(
             ['isAward'=> $isAward],$event))['_id'];
-            Event_status::create(['event_id'=>$event_id , 'pending_by' => Auth::id(), 'status' => $request->status]);
+            Event_status::create(['event_id'=>$event_id , 'pending_by' => Auth::id(), 'status' => $request->status,'force' => 'false']);
         }else{
             Event::find($event_id)->update(array_merge(['isAward'=> $isAward],$event));
-            Event_status::where('event_id',$event_id)->update(['pending_by' => Auth::id(), 'status' => $request->status]); 
+            Event_status::where('event_id',$event_id)->update(['pending_by' => Auth::id(), 'status' => $request->status,'force' => 'false']); 
             Event::deleteRelatedEventUtils($event_id);
 
         }
