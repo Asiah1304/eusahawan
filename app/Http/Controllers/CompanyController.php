@@ -85,11 +85,18 @@ class CompanyController extends Controller
 
     public function createProduct(Request $request){
         $products = $request->products;
-        foreach ($products as $product) {
-            Product::create(['company_id' => $request->id,
-                             'name' => $product
+        $brand = $request->brand;
+        $description = $request->description;
+        $sijil = $request->sijil;
+        
+        Product::create(['company_id' => $request->id,
+        'name' => $products,
+        'brand' => $brand,
+        'description' => $description,
+        'sijil' => $sijil                          
+
                             ]);
-        }
+        
         Notify::success("Successfully create product.", "Success",["closeButton" => true]);
         return back();
 
@@ -98,7 +105,9 @@ class CompanyController extends Controller
     public function listProducts($company_id){
 
         $productlist= Product::where('company_id',$company_id)->get();
+        info($productlist);
         return DataTables::of($productlist)
+
         ->editColumn('created_at', function ($user) {
             return [
                 'display' => Carbon::parse($user->created_at)->format('d/m/Y H:i:s A'),
@@ -112,6 +121,8 @@ class CompanyController extends Controller
             </a>  
         
         ')
+
+
         ->make(true);
     }
 

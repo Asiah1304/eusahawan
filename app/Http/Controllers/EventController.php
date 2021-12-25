@@ -716,6 +716,11 @@ class EventController extends Controller
                 'email' => $attendee->participant->email,
                 'attend_on' => $attendee->created_at->format('d/m/y H:i:s A'),
                 'event' => $attendee->event->name,
+                'date' => $attendee->event->date_start->format('d/m/y'),
+                'venue'  => $attendee->event->location            
+
+
+
 
             ];
           
@@ -747,7 +752,9 @@ class EventController extends Controller
                 'email' => $attendee->participant->email,
                 'attend_on' => $attendee->created_at->format('d/m/y H:i:s A'),
                 'event' => $attendee->event->name,
-                // 'date' => $attendee->event->date_start->format('d/m/y H:i:s A')
+                'date' => $attendee->event->date_start->format('d/m/y'),
+                'venue'  => $attendee->event->location            
+
 
 
             ];

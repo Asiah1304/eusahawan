@@ -285,32 +285,88 @@
                     <div class="col-12">
                         <div class="border rounded bg-white col-md-auto">
                             <div class="box-title border-bottom p-3">
-                                <h6 class="m-0">Product</h6>
+                                <h6 class="m-0">Product Details</h6>
                             </div>
                             <div class="box-body p-3">
                                 <form action="/company/create-product" method="post" enctype="multipart/form-data" class="form-horizontal" >   
                                 @csrf
+                                
+
                                 <div class="row">
-                                    <!-- Input -->
-                                    <div class="col-sm-12 mb-2">
-                                        <div class="form-group">
-                                            <label class="form-label font-weight-bold">
-                                            Product
-                                            </label>
-                                            <div class="product-controls">
-                                                <div class="product-entry input-group upload-input-group">
-                                                    <input type="text" class="form-control product" name="products[]" placeholder="Product Name" required>   
-                                                    <input type="hidden"  name="id" value="{{$company->get('_id')}}">                     
-                                                    <button class="btn btn-upload btn-success product-add" type="button">
-                                                        <i class="fa fa-plus"></i>
-                                                    </button>
+                                        <!-- Input -->
+                                        <div class="col-md-6 mb-3 mb-sm-6">
+                                            <div class="form-group">
+                                                <label class="form-label font-weight-bold">
+                                                Product Name
+                                                <span class="text-danger">*</span>
+                                                </label>
+                                                <div class="product-controls">
+                                                    <div class="product-entry input-group upload-input-group">
+                                                        <input type="text" class="form-control product" name="products" placeholder="Product Name" required>   
+                                                        <input type="hidden"  name="id" value="{{$company->get('_id')}}">                     
+                                                        <!-- <button class="btn btn-upload btn-success product-add" type="button">
+                                                            <i class="fa fa-plus"></i>
+                                                        </button> -->
+                                                    </div>
                                                 </div>
-                                                </div>
-                                            <button class="btn btn-info pull-right mt-4">Submit</button>
+                                            </div>                                            
                                         </div>
-                                    </div>
-                                    <!-- End Input -->
-                                </div>
+                                        <!-- End Input -->
+                                        <!-- Input -->
+                                        <div class="col-sm-6 mb-2">
+                                            <div class="form-group">
+                                                <label  class="form-label font-weight-bold">
+                                                Brand
+                                                <span class="text-danger">*</span>
+                                                </label>
+                                                <div class="product-controls">
+                                                    <div class="product-entry input-group upload-input-group">
+                                                        <input type="text" class="form-control product" name="brand" placeholder="Brand" required>   
+                                                        <!-- <button class="btn btn-upload btn-success product-add" type="button">
+                                                            <i class="fa fa-plus"></i>
+                                                        </button> -->
+                                                    </div>
+                                                </div>
+                                            </div>
+                            
+                                        </div>
+                                        <!-- End Input -->
+                                        
+                                        <!-- Input -->
+                                        <div class="col-sm-12 mb-2">
+                                            <div class="form-group">
+                                                <label id="description" class="form-label font-weight-bold">
+                                                Description
+                                                <span class="text-danger">*</span>
+                                                </label>
+                                                <textarea class="form-control product" rows=5  name="description" placeholder="Description Product" required></textarea>
+                                            </div> 
+                                            <label id="address" class="form-label font-weight-bold">
+                                            Pensijilan
+                                            <span class="text-danger">*</span>
+                                            </label><br/>
+                                            <input type="checkbox" name="sijil[]" value="Halal"> Halal <br/>
+                                            <input type="checkbox" name="sijil[]" value="GMP"> GMP <br/>
+                                            <input type="checkbox" name="sijil[]" value="MeSTI"> MeSTI <br/>
+                                            <input type="checkbox" name="sijil[]" value="ISO"> ISO <br/>
+                                            <input type="checkbox" name="sijil[]" value="HACCP"> HACCP <br/><br/> 
+                                            
+                                            
+                                            <button class="btn btn-info pull-right mt-4">Submit</button>
+
+                                        </div>
+                                        <!-- End Input -->
+
+                                        
+
+                                                                           
+
+
+                                </div>     
+
+
+
+                                    
                                 </form> 
                             </div>
                         </div>
@@ -377,7 +433,10 @@
                 ajax: "{{ route('company.product.list',[$company->get('_id') ?? 'none']) }}",
                 columns: [
                     {data: 'DT_RowIndex', name: 'DT_RowIndex', title: "#", searchable: false, orderable: false},
-                    {data: 'name', name: 'DocumentName', title: "File Name"},
+                    {data: 'name', name: 'DocumentName', title: "Product Name"},
+                    {data: 'brand', name: 'brand', title: "Brand"},
+                    {data: 'description', name: 'DocumentDescription', title: "Description"},
+                    {data: 'sijil', name: 'DocumentSijil', title: "Pensijilan"},
                     {data: 'created_at.display', name: 'created_at', title: "Created On"},
                     {data: 'action', name: 'action', title: "Action"}
                 ]
@@ -400,6 +459,8 @@
                 for (var index in data) {
                    option = $("<option value='" + data[index]._id + "'>" + data[index].name + '</option>'); 
                    $select.append(option);
+
+                   
                    if(data[index]._id == '{{$company->get("region_id")}}')
                         $('option[value='+data[index]._id+']').attr('selected','selected');
                   

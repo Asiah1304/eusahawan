@@ -17,6 +17,9 @@ class Company_product extends Model
     protected $fillable = [
         'company_id',
         'name',
+        'brand',
+        'description',
+        'sijil'
     ];
 
     protected $hidden = [

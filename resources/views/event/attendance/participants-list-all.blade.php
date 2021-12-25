@@ -50,6 +50,7 @@
                     {data: 'DT_RowIndex', name: 'DT_RowIndex', title: "#", searchable: false, orderable: false},
                     {data: 'event', name: 'name', title: "Event Name"},
                     {data: 'date', name: 'date_start', title: "Date"},
+                    {data: 'venue', name: 'venue', title: "Venue"},
                     {data: 'name', name: 'name', title: "Participant Name"},
                     {data: 'nric', name: 'nric', title: "Identity Number"},
                     {data: 'role', name: 'role', title: "Category"},
