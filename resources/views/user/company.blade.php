@@ -342,7 +342,7 @@
                                                 <textarea class="form-control product" rows=5  name="description" placeholder="Description Product" required></textarea>
                                             </div> 
                                             <label id="address" class="form-label font-weight-bold">
-                                            Pensijilan
+                                            Certificate
                                             <span class="text-danger">*</span>
                                             </label><br/>
                                             <input type="checkbox" name="sijil[]" value="Halal"> Halal <br/>
@@ -351,22 +351,32 @@
                                             <input type="checkbox" name="sijil[]" value="ISO"> ISO <br/>
                                             <input type="checkbox" name="sijil[]" value="HACCP"> HACCP <br/><br/> 
                                             
-                                            
-                                            <button class="btn btn-info pull-right mt-4">Submit</button>
 
                                         </div>
-                                        <!-- End Input -->
+                                        <div class="col-md-6 mb-3 mb-sm-6">
+                                            <div class="form-group">
+                                                <label id="email" class="form-label font-weight-bold">
+                                                Product Image
+                                                <span class="text-danger">*</span>
+                                                </label>
+                                                <div class="form-group">
+                                                    <div class="p-3 d-flex align-items-center">
+                                                        <img src="{{asset('img/banner.jpg')}}" id='productimg' class="img-fluid" width="200" height="120">
+                                                    </div>
+                                                    
+                                                    <input type="file" class="form-control" name="productimg" onchange="readProductImg(this);" accept="image/*" required/>  
 
-                                        
-
-                                                                           
-
+                                                </div>
+                                            </div>
+                                            
+                                        </div>
+                                        <div class="col-md-12 mb-3 mb-sm-12">
+                                            <button class="btn btn-info pull-right mt-4">Submit</button>
+                                        </div>
+                                        <!-- End Input -->                 
 
                                 </div>     
 
-
-
-                                    
                                 </form> 
                             </div>
                         </div>
@@ -437,6 +447,7 @@
                     {data: 'brand', name: 'brand', title: "Brand"},
                     {data: 'description', name: 'DocumentDescription', title: "Description"},
                     {data: 'sijil', name: 'DocumentSijil', title: "Pensijilan"},
+                    {data: 'productImg', name: 'Product', title: "Product"},
                     {data: 'created_at.display', name: 'created_at', title: "Created On"},
                     {data: 'action', name: 'action', title: "Action"}
                 ]
@@ -471,6 +482,20 @@
 
 
     showData(1);
+    function readProductImg(input){
+        if(input.files && input.files[0]){
+            var reader = new FileReader();
+
+            reader.onload = function (e) {
+                $('#productimg')
+                    .attr('src', e.target.result)
+                    .width(400)
+                    .height(320);
+            };
+
+            reader.readAsDataURL(input.files[0]);
+        }
+    }
 
     function showData($selected) {
         if($selected == 1){

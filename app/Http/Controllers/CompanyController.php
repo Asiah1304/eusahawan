@@ -12,6 +12,7 @@ use Illuminate\Support\Facades\Auth;
 use Yajra\DataTables\Facades\DataTables;
 use Carbon\Carbon;
 use Helmesvs\Notify\Facades\Notify;
+use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Facades\Validator;
 
 
@@ -84,34 +85,57 @@ class CompanyController extends Controller
     }
 
     public function createProduct(Request $request){
+
         $products = $request->products;
         $brand = $request->brand;
         $description = $request->description;
         $sijil = $request->sijil;
         
-        Product::create(['company_id' => $request->id,
+        $result = Product::create(['company_id' => $request->id,
         'name' => $products,
         'brand' => $brand,
         'description' => $description,
         'sijil' => $sijil                          
 
                             ]);
+
+        $extension = $request->file('productimg')->extension();
+        $filename ='productImg_'.md5(time().rand()).'.'.$extension;
+        $path='public/company_'.$request->id;
+        $storage = Storage::disk('local')->putFileAs(
+            $path,
+            $request->file('productimg'),
+            $filename
+        );
+
+        Product::find($result->id)->update(['productImg' =>'company_'.$request->id.'/'.$filename]);    
         
         Notify::success("Successfully create product.", "Success",["closeButton" => true]);
         return back();
 
     }
+    
 
     public function listProducts($company_id){
 
         $productlist= Product::where('company_id',$company_id)->get();
         info($productlist);
+        
         return DataTables::of($productlist)
 
         ->editColumn('created_at', function ($user) {
             return [
                 'display' => Carbon::parse($user->created_at)->format('d/m/Y H:i:s A'),
             ];
+        })->editColumn('brand', function ($user) {
+            return $user->brand?$user->brand:'';
+        })->editColumn('description', function ($user) {
+            return  $user->description?$user->description:'';
+        })->editColumn('sijil', function ($user) {
+            return $user->sijil?$user->sijil:'';
+        })->editColumn('productImg', function ($user) {
+            // return $user->productImg?'<img src="{{"asset(storage/. $user->productImg)}}" class="img" width="50" height="30">':'';
+            return $user->productImg?'<img src="/storage/'.$user->productImg.'" class="img" width="50" height="30">':'no';
         })
         ->escapeColumns([])
         ->addIndexColumn()
