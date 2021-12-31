@@ -119,13 +119,20 @@ class UserController extends Controller
         else{
             $mentorcollection = collect();
         }
-        $institutions  = Institution_status::where('isApproved',1)->get();
+        $institutions  = Institution_status::where('isApproved',1)->get();   
+       
+        
+
+        // dd ($usercollection); 
+             
+
 
         return view('eusahawan.user.detail')->with('user',$usercollection)
                                             ->with('states',State::get())
                                             ->with('mentor', $mentorcollection)
                                             ->with('nric_file',collect($nric_pdf))
                                             ->with('institutions',$institutions);
+                                            
     }
     
 

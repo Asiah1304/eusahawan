@@ -42,18 +42,29 @@
                                  <button class="btn btn-ghost-primary" id="buttonProfile" onclick="showData(1)">
                                     Profile
                                  </button>
-                                 <button class="btn btn-ghost-primary" id="buttonReport" onclick="showData(2)">
+
+                                 @if(in_array($user->get('role'),['student','entrepreneur']))
+                                 <button class="btn btn-ghost-primary" id="buttonCompany" onclick="showData(2)">
+                                   Company
+                                 </button>
+                                 @endif
+                                 @if(in_array($user->get('role'),['student','entrepreneur']))
+                                 <button class="btn btn-ghost-primary" id="buttonProduct" onclick="showData(3)">
+                                   Product
+                                 </button>
+                                 @endif                                 
+                                 <button class="btn btn-ghost-primary" id="buttonReport" onclick="showData(4)">
                                     Report
                                  </button>
                                  @if(in_array($user->get('role'),['student','entrepreneur']))
-                                 <button class="btn btn-ghost-primary" id="buttonPenaziran" onclick="showData(3)">
+                                 <button class="btn btn-ghost-primary" id="buttonPenaziran" onclick="showData(5)">
                                     Penaziran
                                  </button>
                                  @endif
+                               
 
-                              </div>
+                           </div>
                            <div class="row">
-
                            <div class="border rounded bg-white col-sm-8" id="profile">
                               <div class="box-title border-bottom p-3">
                                  <h6 class="m-0">Update Basic Information</h6>
@@ -367,6 +378,326 @@
                           
                            </div>
                            </div>
+                           @if(in_array($user->get('role'),['student','entrepreneur']))
+                           
+                           <div class="border rounded bg-white col-sm-8" id="company">
+                              <div class="box-title border-bottom p-3" >
+                                 <h6 class="m-0">Company Profile</h6>
+                                 <p class="mb-0 mt-0 small">This information will be used to contact you.
+                                 </p>
+                              </div>
+                              <div class="box-body p-3">
+                                 <div class="row">
+                                    <!-- Input -->
+                                    <div class="col-sm-6 mb-2">
+                                       <div class="form-group">
+                                          <label id="CompanyName" class="form-label font-weight-bold">
+                                          Company Name
+                                          <span class="text-danger">*</span>
+                                          </label>
+                                          <div class="form-group">
+                                             <input type="text" class="form-control" name="CompanyName" id="CompanyName" value="{{isset($user['company']['name'])?$user['company']['name']:''}}" disabled>
+                                          </div>
+                                       </div>
+                                    </div>
+                                    <!-- End Input -->
+                                    <!-- Input -->
+                                    <div class="col-sm-6 mb-2">
+                                       <div class="form-group">
+                                          <label id="SSMNo" class="form-label font-weight-bold">
+                                          No SSM                                          
+                                          <span class="text-danger">*</span>
+                                          </label>
+                                          <div class="form-group">
+                                             <input type="text" class="form-control" name="SSMNo" id="SSMNo" value="{{isset($user['company']['SSMNo'])?$user['company']['SSMNo']:''}}"disabled>
+                                          </div>
+                                       </div>
+                                    </div>
+                                    <!-- End Input -->
+                                 </div>
+                                 <div class="row">
+                                       <!-- Input -->
+                                    <div class="col-md-6 mb-3 mb-sm-6">
+                                          <div class="form-group">
+                                             <label id="nameLabel" class="form-label font-weight-bold">
+                                             Established Date 
+                                             <span class="text-danger">*</span>
+                                             </label>
+                                             <div class="form-group">
+                                                <input type="text" class="form-control" name="name" value="{{isset($user['company']['dateEstablished'])?$user['company']['dateEstablished']:''}}" disabled>
+                                             </div>
+                                          </div>
+                                    </div>
+                                    
+                                 </div>
+                                 <div class="row">
+                                    <!-- Input -->
+                                    <div class="col-sm-12 mb-2">
+                                       <div class="form-group">
+                                          <label id="address" class="form-label font-weight-bold">
+                                          Address
+                                          <span class="text-danger">*</span>
+                                          </label>
+                                          <div class="form-group">
+                                             <textarea rows=5 class="form-control"  name="address" value="{{isset($user['company']['address'])?$user['company']['address']:''}}" disabled></textarea>
+                                          </div>
+                                       </div>
+                                       
+                                    </div>
+                                    <!-- End Input -->
+                                 
+                                 </div>
+                                 <div class="row">
+                                    <!-- Input -->
+                                    <div class="col-sm-6 mb-2">
+                                       <div class="form-group">
+                                             <label id="email" class="form-label font-weight-bold">
+                                             Email address
+                                             <span class="text-danger">*</span>
+                                             </label>
+                                             <div class="form-group">
+                                                <input type="email" class="form-control" name="email" id="email" value="{{isset($user['company']['email'])?$user['company']['email']:''}}" disabled>
+                                             </div>
+                                          </div>
+                                    </div>
+                                    <!-- End Input -->
+                                    <!-- Input -->
+                                    <div class="col-sm-6 mb-2">
+                                       <div class="form-group">
+                                          <label id="phoneNumber" class="form-label font-weight-bold">
+                                          Phone Number
+                                          <span class="text-danger">*</span>
+                                          </label>
+                                          <div class="form-group">
+                                             <input type="text" class="form-control" type="tel" name="phoneNumber" id="phoneNumber" value="{{isset($user['company']['phoneNumber'])?$user['company']['phoneNumber']:''}}" disabled>
+                                          </div>
+                                       </div>
+                                    </div>
+                                    <!-- End Input -->
+                                 
+                                 </div>
+                                 
+                                 <div class="row">
+                                    <!-- Input -->
+                                    <div class="col-sm-6 mb-2">
+                                       <div class="form-group">
+                                          <label id="state" class="form-label font-weight-bold">
+                                          State
+                                          <span class="text-danger">*</span>
+                                          </label>
+                                          <div class="form-group">
+                                          <input type="text" class="form-control" name="state" id="state" value="{{$user->get('state_company')}}" disabled >
+                                          </div>
+                                       </div>
+                                    </div>
+                                    <!-- End Input -->
+                                    <!-- Input -->
+                                    <div class="col-sm-6 mb-2">
+                                       <div class="form-group">
+                                          <label id="region" class="form-label font-weight-bold">
+                                          Region
+                                          <span class="text-danger">*</span>
+                                          </label>
+                                          <div class="form-group">
+                                          <input type="text" class="form-control" name="region" id="region" value="{{$user->get('region_company')}}" disabled >
+                                          </div>
+                                       </div>
+                                    </div>
+                                    <!-- End Input -->
+                                 </div>
+                                 <div class="row">
+                                    <!-- Input -->
+                                    <div class="col-sm-6 mb-2">
+                                       <div class="form-group">
+                                          <label id="postcode" class="form-label font-weight-bold">
+                                          Postcode
+                                          <span class="text-danger">*</span>
+                                          </label>
+                                          <div class="form-group">
+                                             <input type="text" class="form-control" name="postcode" id="postcode" value="{{isset($user['company']['postcode'])?$user['company']['postcode']:''}}" disabled>
+                                          </div>
+                                       </div>
+                                    </div>
+                                    <!-- End Input -->
+                                    <!-- Input -->
+                                    <div class="col-sm-6 mb-2">
+                                       <div class="form-group">
+                                          <label id="service_sector" class="form-label font-weight-bold">
+                                          Service Sector
+                                          <span class="text-danger">*</span>
+                                          </label>
+                                          <div class="form-group">
+                                             <input type="text" class="form-control" name="service_sector" id="postcode" value="{{$user->get('sector_name')}}" disabled>
+                                          </div>
+                                       </div>
+                                    </div>
+                                    <!-- End Input -->
+                                 </div>
+                              </div>
+                           </div>
+
+                           <div class="border rounded bg-white col-sm-8" id="product">
+                              <div class="box-title border-bottom p-3" >
+                                 <h6 class="m-0">Product</h6>
+                                 <p class="mb-0 mt-0 small">This information will be used to contact you.
+                                 </p>
+                              </div>
+                              <div class="box-body p-3">
+                                 <div class="row">
+                                    <!-- Input -->
+                                    <div class="col-sm-6 mb-2">
+                                       <div class="form-group">
+                                          <label id="CompanyName" class="form-label font-weight-bold">
+                                          Company Name
+                                          <span class="text-danger">*</span>
+                                          </label>
+                                          <div class="form-group">
+                                             <input type="text" class="form-control" name="CompanyName" id="CompanyName" value="{{isset($user['company']['name'])?$user['company']['name']:''}}" disabled>
+                                          </div>
+                                       </div>
+                                    </div>
+                                    <!-- End Input -->
+                                    <!-- Input -->
+                                    <div class="col-sm-6 mb-2">
+                                       <div class="form-group">
+                                          <label id="SSMNo" class="form-label font-weight-bold">
+                                          No SSM                                          
+                                          <span class="text-danger">*</span>
+                                          </label>
+                                          <div class="form-group">
+                                             <input type="text" class="form-control" name="SSMNo" id="SSMNo" value="{{isset($user['company']['SSMNo'])?$user['company']['SSMNo']:''}}"disabled>
+                                          </div>
+                                       </div>
+                                    </div>
+                                    <!-- End Input -->
+                                 </div>
+                                 <div class="row">
+                                       <!-- Input -->
+                                    <div class="col-md-6 mb-3 mb-sm-6">
+                                          <div class="form-group">
+                                             <label id="nameLabel" class="form-label font-weight-bold">
+                                             Established Date 
+                                             <span class="text-danger">*</span>
+                                             </label>
+                                             <div class="form-group">
+                                                <input type="text" class="form-control" name="name" value="{{isset($user['company']['dateEstablished'])?$user['company']['dateEstablished']:''}}" disabled>
+                                             </div>
+                                          </div>
+                                    </div>
+                                    
+                                 </div>
+                                 <div class="row">
+                                    <!-- Input -->
+                                    <div class="col-sm-12 mb-2">
+                                       <div class="form-group">
+                                          <label id="address" class="form-label font-weight-bold">
+                                          Address
+                                          <span class="text-danger">*</span>
+                                          </label>
+                                          <div class="form-group">
+                                             <textarea rows=5 class="form-control"  name="address" value="{{isset($user['company']['address'])?$user['company']['address']:''}}" disabled></textarea>
+                                          </div>
+                                       </div>
+                                       
+                                    </div>
+                                    <!-- End Input -->
+                                 
+                                 </div>
+                                 <div class="row">
+                                    <!-- Input -->
+                                    <div class="col-sm-6 mb-2">
+                                       <div class="form-group">
+                                             <label id="email" class="form-label font-weight-bold">
+                                             Email address
+                                             <span class="text-danger">*</span>
+                                             </label>
+                                             <div class="form-group">
+                                                <input type="email" class="form-control" name="email" id="email" value="{{isset($user['company']['email'])?$user['company']['email']:''}}" disabled>
+                                             </div>
+                                          </div>
+                                    </div>
+                                    <!-- End Input -->
+                                    <!-- Input -->
+                                    <div class="col-sm-6 mb-2">
+                                       <div class="form-group">
+                                          <label id="phoneNumber" class="form-label font-weight-bold">
+                                          Phone Number
+                                          <span class="text-danger">*</span>
+                                          </label>
+                                          <div class="form-group">
+                                             <input type="text" class="form-control" type="tel" name="phoneNumber" id="phoneNumber" value="{{isset($user['company']['phoneNumber'])?$user['company']['phoneNumber']:''}}" disabled>
+                                          </div>
+                                       </div>
+                                    </div>
+                                    <!-- End Input -->
+                                 
+                                 </div>
+                                 
+                                 <div class="row">
+                                    <!-- Input -->
+                                    <div class="col-sm-6 mb-2">
+                                       <div class="form-group">
+                                          <label id="state" class="form-label font-weight-bold">
+                                          State
+                                          <span class="text-danger">*</span>
+                                          </label>
+                                          <div class="form-group">
+                                          <input type="text" class="form-control" name="state" id="state" value="{{$user->get('state_company')}}" disabled >
+                                          </div>
+                                       </div>
+                                    </div>
+                                    <!-- End Input -->
+                                    <!-- Input -->
+                                    <div class="col-sm-6 mb-2">
+                                       <div class="form-group">
+                                          <label id="region" class="form-label font-weight-bold">
+                                          Region
+                                          <span class="text-danger">*</span>
+                                          </label>
+                                          <div class="form-group">
+                                          <input type="text" class="form-control" name="region" id="region" value="{{$user->get('region_company')}}" disabled >
+                                          </div>
+                                       </div>
+                                    </div>
+                                    <!-- End Input -->
+                                 </div>
+                                 <div class="row">
+                                    <!-- Input -->
+                                    <div class="col-sm-6 mb-2">
+                                       <div class="form-group">
+                                          <label id="postcode" class="form-label font-weight-bold">
+                                          Postcode
+                                          <span class="text-danger">*</span>
+                                          </label>
+                                          <div class="form-group">
+                                             <input type="text" class="form-control" name="postcode" id="postcode" value="{{isset($user['company']['postcode'])?$user['company']['postcode']:''}}" disabled>
+                                          </div>
+                                       </div>
+                                    </div>
+                                    <!-- End Input -->
+                                    <!-- Input -->
+                                    <div class="col-sm-6 mb-2">
+                                       <div class="form-group">
+                                          <label id="service_sector" class="form-label font-weight-bold">
+                                          Service Sector
+                                          <span class="text-danger">*</span>
+                                          </label>
+                                          <div class="form-group">
+                                             <input type="text" class="form-control" name="service_sector" id="postcode" value="{{$user->get('sector_name')}}" disabled>
+                                          </div>
+                                       </div>
+                                    </div>
+                                    <!-- End Input -->
+                                 </div>
+                              </div>
+                           </div>
+                           @endif
+
+                           
+                           
+                        
+
+
 
                            <div class="border rounded bg-white" id="report">
                               <div class="box-title border-bottom p-3">
@@ -386,6 +717,7 @@
                                  </div>
                               </div>
                            </div>
+                           
                            @if(in_array($user->get('role'),['student','entrepreneur']))
                            <div class="border rounded bg-white" id="penaziran">
                            <div class="box-title border-bottom p-3">
@@ -425,9 +757,13 @@
       if($selected == 1){
          $("#profile").show();
          $("#education").show();
+         $("#company").hide();
+         $("#product").hide();
          $("#report").hide();
          $("#penaziran").hide();
          $("#buttonProfile").addClass("active");
+         $("#buttonCompany").removeClass("active");
+         $("#buttonProduct").removeClass("active");
          $("#buttonReport").removeClass("active");
          $("#buttonPenaziran").removeClass("active");
 
@@ -435,17 +771,51 @@
       else if($selected == 2){
          $("#profile").hide();
          $("#education").hide();
+         $("#company").show();
+         $("#product").hide();
+         $("#report").hide();
+         $("#penaziran").hide();
+         $("#buttonProfile").removeClass("active");
+         $("#buttonCompany").addClass("active");
+         $("#buttonProduct").removeClass("active");
+         $("#buttonReport").removeClass("active");
+         $("#buttonPenaziran").removeClass("active");
+      }
+      else if($selected == 3){
+         $("#profile").hide();
+         $("#education").hide();
+         $("#company").hide();
+         $("#product").show();
+         $("#report").hide();
+         $("#penaziran").hide();
+         $("#buttonProfile").removeClass("active");
+         $("#buttonCompany").removeClass("active");
+         $("#buttonProduct").addClass("active");
+         $("#buttonReport").removeClass("active");
+         $("#buttonPenaziran").removeClass("active");
+      }
+      else if($selected == 4){
+         $("#profile").hide();
+         $("#education").hide();
+         $("#company").hide();
+         $("#product").hide();
          $("#report").show();
          $("#penaziran").hide();
          $("#buttonProfile").removeClass("active");
+         $("#buttonCompany").removeClass("active");
+         $("#buttonProduct").removeClass("active");
          $("#buttonReport").addClass("active");
          $("#buttonPenaziran").removeClass("active");
       }else{
          $("#profile").hide();
          $("#education").hide();
+         $("#company").hide();
+         $("#product").hide();
          $("#report").hide();
          $("#penaziran").show();
          $("#buttonProfile").removeClass("active");
+         $("#buttonCompany").removeClass("active");
+         $("#buttonProduct").removeClass("active");
          $("#buttonReport").removeClass("active");
          $("#buttonPenaziran").addClass("active");
       }
@@ -454,6 +824,8 @@
    function Print() {
       $("#profile").show();
       $("#education").show();
+      $("#product").show();
+      $("#ecompany").show();
       $("#report").show();
       $("#penaziran").show();
       window.print(); 
