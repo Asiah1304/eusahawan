@@ -19,8 +19,8 @@ class Company_product extends Model
         'name',
         'brand',
         'description',
-        'sijil'
-
+        'sijil',
+        'productImg'
     ];
 
     protected $hidden = [
