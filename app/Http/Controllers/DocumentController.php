@@ -1,6 +1,8 @@
 <?php
 
 namespace App\Http\Controllers;
+
+use App\Models\Document_event;
 use  App\Models\User_details as UserDetails;
 use  App\Models\Document_upload as Upload;
 use App\Models\Event\Event;
@@ -22,8 +24,7 @@ class DocumentController extends Controller
     }
 
     public function index(){
-        return view('document.general-document');       
-       
+        return view('document.general-document');
     }
 
     public static function upload_profileImg($file,$user_id){
@@ -73,11 +74,24 @@ class DocumentController extends Controller
                 'fields.*' => 'required|file|max:5120',
             ]);
             $files = $request->file('fields');
+            $type_user = $request->user;
+            $event = $request->event;
+            
             $description = $request->fields_desc;
             foreach ($files as $index => $file) {
                 $desc = ($description[$index]) ? $description[$index] : '-' ;
-                Upload::upload_file('users',Auth::id(),'general','general',$file,$desc);
+                $document = Upload::upload_file('users',Auth::id(),'general','general',$file,$desc);
+                foreach($type_user as $user){
+                    $inputs = ['event_id' => $event,'document_id' => $document->id,'role' => $user];
+
+                    Document_event::create($inputs);
+                }
+                 
             }
+
+           
+
+
         }
         //for private type please refer Document_upload Model
         return back()->with('message','Upload Successfully!!');
@@ -86,8 +100,12 @@ class DocumentController extends Controller
     public function listDocument($type,$tableName,$refer_id){
 
 
-        $documents = ($type == 'general') ? Upload::where('type',$type)->orderBy('created_at','DESC')->get() : 
-                                            Upload::where(['type'      => $type,
+        $documents = ($type == 'general') ? Upload::whereHas("document_event", function ($q) {
+            $q->where('role', "=", Auth::user()->role->name);
+        })->where('type',$type)->orderBy('created_at','DESC')->get() : 
+                                            Upload::whereHas("document_event", function ($q) {
+                                                $q->where('role', "=", Auth::user()->role->name);
+                                            })->where(['type'      => $type,
                                                             'tableName'=> $tableName,
                                                             'refer_id' => $refer_id
                                                         ])->orderBy('created_at','DESC')->get();

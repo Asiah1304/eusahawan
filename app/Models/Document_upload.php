@@ -33,6 +33,10 @@ class Document_upload extends Model
         'updated_at'
     ];
 
+    public function document_event() {
+        return $this->hasMany(Document_event::class,'document_id','_id');
+    }
+
     public static function retrieve_file($tableName, $refer_id){
         return Document_upload::where('tableName',$tableName)->where('refer_id',$refer_id)->get();
     }
