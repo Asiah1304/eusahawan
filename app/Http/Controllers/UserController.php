@@ -52,7 +52,7 @@ class UserController extends Controller
                 $q->whereIn('name',['entrepreneur']);
             })->count();
 
-            $users = User::whereNotNull('last_seen')->where('last_seen','>',now()->subMinutes(1))->count();
+            $users = User::whereNotNull('last_seen')->where('last_seen','>',now()->subMinutes(2))->count();
             $events = Event::count();
             $result = Event_expense::all();
             $total = 0;
