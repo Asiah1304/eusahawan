@@ -131,16 +131,30 @@ class User extends Authenticatable
             ['role' => $user->role->name,
             "institution" => ($user->institution) ? collect($user->institution)->get('name') : '', 
             'state_name'=>  ($user->details) ? collect($user->details->state)->get('name') : "", 
-            'region_name' => ($user->details) ?collect($user->details->region)->get('name') : ''
-       ]))
+            'region_name' => ($user->details) ?collect($user->details->region)->get('name') : '',
+            'state_company' => ($user->company) ?collect($user->company->state)->get('name') : '',
+            'region_company' => ($user->company) ?collect($user->company->region)->get('name') : '',
+            'sector_name' => ($user->company) ?collect($user->company->sector)->get('name') : '',
+
+
+
+        ]))
         ->merge(collect($user->details)->map(function($details){
             return $details;
         }))
         ->merge(collect($user->occupation)->map(function($occupation){
             return $occupation;
-        }));
+            
+        }))
+        // ->merge(collect($user->company_products)->map(function($company_products){
+        //     return $company_products;
+            
+        // }))
+       
+        ->merge(collect(['company' => collect($user->company)]));
         
         return $collection;
+
     }
 
     public static function updateUser(Request $request,$id){
