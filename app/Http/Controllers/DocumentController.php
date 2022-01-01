@@ -24,7 +24,8 @@ class DocumentController extends Controller
     }
 
     public function index(){
-        return view('document.general-document');
+        $events = Event::all();
+        return view('document.general-document')->with('events',$events);
     }
 
     public static function upload_profileImg($file,$user_id){
@@ -81,12 +82,17 @@ class DocumentController extends Controller
             foreach ($files as $index => $file) {
                 $desc = ($description[$index]) ? $description[$index] : '-' ;
                 $document = Upload::upload_file('users',Auth::id(),'general','general',$file,$desc);
-                foreach($type_user as $user){
-                    $inputs = ['event_id' => $event,'document_id' => $document->id,'role' => $user];
-
+                if(is_array($type_user)){
+                    foreach($type_user as $user){
+                        $inputs = ['event_id' => $event,'document_id' => $document->id,'role' => $user];
+    
+                        Document_event::create($inputs);
+                    }
+                }else{
+                    $inputs = ['event_id' => $event,'document_id' => $document->id,'role' => 'admin'];
+    
                     Document_event::create($inputs);
                 }
-                 
             }
 
            
@@ -101,24 +107,54 @@ class DocumentController extends Controller
 
 
         $documents = ($type == 'general') ? Upload::whereHas("document_event", function ($q) {
-            $q->where('role', "=", Auth::user()->role->name);
+            if (Auth::user()->role->name !='admin') {
+                $q->where('role', "=", Auth::user()->role->name);
+            }
         })->where('type',$type)->orderBy('created_at','DESC')->get() : 
                                             Upload::whereHas("document_event", function ($q) {
-                                                $q->where('role', "=", Auth::user()->role->name);
+                                                if (Auth::user()->role->name !='admin') {
+                                                    $q->where('role', "=", Auth::user()->role->name);
+                                                }
                                             })->where(['type'      => $type,
                                                             'tableName'=> $tableName,
                                                             'refer_id' => $refer_id
                                                         ])->orderBy('created_at','DESC')->get();
 
-        
+        info($documents);
         return DataTables::of($documents)
         ->editColumn('created_at', function ($user) {
+            return [
+                'display' => Carbon::parse($user->created_at)->format('d/m/Y H:i:s A'),
+            ];
+        })->editColumn('created_at', function ($user) {
             return [
                 'display' => Carbon::parse($user->created_at)->format('d/m/Y H:i:s A'),
             ];
         })
         ->escapeColumns([])
         ->addIndexColumn()
+        ->addColumn('event', function ($user) {
+            if (Auth::user()->role->name =='admin') {
+                foreach($user->document_event as $event){
+                    if ($event->event) {
+                        return str_limit($event->event->name, 50, '...');
+                    }else{
+                        return 'No Event';
+                    }
+                    
+                }
+            }else{
+                foreach($user->document_event->where('role', "=", Auth::user()->role->name) as $event){
+                    if ($event->event) {
+                        return str_limit($event->event->name, 50, '...');
+                    }else{
+                        return 'No Event';
+                    }
+                    
+                }
+            }
+            
+        })
         ->addColumn('action','
         <a  class="btn btn-labeled btn-success" type="button" data-toggle="tooltip" data-placement="top" title="View" href="/download/{{$path}}">
             <i class="fa fa-download"></i>
