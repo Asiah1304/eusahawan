@@ -23,6 +23,10 @@ class Event_expense extends Model
         'updated_at',
         'created_at'
     ];
+
+    protected $casts = [
+        'expenses' => 'decimal:2',
+    ];
     
     public function event(){
         return $this->belongsTo(Event::class, 'event_id', '_id');

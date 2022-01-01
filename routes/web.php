@@ -64,7 +64,6 @@ Route::get('/events/attendance/{event_id}/{token}', [EventAttendanceController::
 Route::post('/events/attendance/check-in', [EventAttendanceController::class, 'checkInWithoutLogin'])->name('events.attendance.post');
 
 
-
 Route::middleware(['auth','auth.lock'])->group(function () {
 
     Route::get('/user-profile', [UserController::class, 'profile'])->name('profile'); 
@@ -73,6 +72,7 @@ Route::middleware(['auth','auth.lock'])->group(function () {
     Route::get('/deleteFileUpload/{id}',[DocumentController::class, 'deleteDocumentById'])->name('file.download.delete');
 
         Route::get('/home', [UserController::class, 'index'])->name('home'); 
+        Route::get('/notice', [UserController::class, 'notice'])->name('notice'); 
         Route::get('/account-setting', [UserController::class, 'profile'])->name('account-setting');
         Route::get('/admin-setting/{id}', [AdminController::class, 'viewAdmin'])->middleware('can:isAdmin')->name('admin.view.admin.update');
         Route::get('/lock-screen', [LockController::class, 'locked'])->withoutMiddleware('auth.lock')->name('login.locked');
@@ -93,10 +93,6 @@ Route::middleware(['auth','auth.lock'])->group(function () {
             Route::get('/list-participants-attendance/{event_id}', [ReportController::class, 'listAttendance'])->name('event.report.attendance.list');
             Route::get('/list-participants-mark/{event_id}', [ReportController::class, 'listAttendeesMark'])->name('event.report.mark.list');
             Route::get('/view-marks-details/{attendee_id}', [ReportController::class, 'viewPenaziranDetails'])->name('event.report.mark.view');
-
-
-
-
         });
         
         

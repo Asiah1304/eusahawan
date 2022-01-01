@@ -10,6 +10,10 @@ use  App\Models\State;
 use  App\Models\Region;
 use App\Models\Institution_status;
 use  App\Models\Document_upload as Upload;
+use App\Models\Event\Event;
+use App\Models\Event\Event_expense;
+use App\Models\Notice;
+use Carbon\Carbon;
 use Helmesvs\Notify\Facades\Notify;
 
 use Illuminate\Support\Facades\Auth;
@@ -24,16 +28,44 @@ class UserController extends Controller
 
     }
 
+    public function notice(){
+        return Notice::where('start','<' ,now())->where('end','>',now())->where(function($query){
+            if( Auth::user()->role->name != 'admin')
+            return $query
+            ->where('role','all')
+            ->orWhere('role', '=', Auth::user()->role->name);
+        })->get();
+    }
+
     public function index(){
+
+        
         if (Auth::check()){
             $status = Auth::user()->registerComplete;
             $isApproved = Auth::user()->isApproved;
             if (!$status || !$isApproved){
                 Notify::error("Account currently pending at admin approval", "Alert",["closeButton" => true]);
                 return redirect('account-pending');
-            } 
+            }
+            
+            $entrepreneur = User::whereHas('role', function ($q){
+                $q->whereIn('name',['entrepreneur']);
+            })->count();
+
+            $users = User::whereNotNull('last_seen')->where('last_seen','>',now()->subMinutes(1))->count();
+            $events = Event::count();
+            $result = Event_expense::all();
+            $total = 0;
+
+            foreach($result as $data){
+                $total += number_format((double)$data->expenses, 2, '.', '');
+            }
 
             return view('dashboard')
+                        ->with('entrepreneur',$entrepreneur)
+                        ->with('users',$users)
+                        ->with('events',$events)
+                        ->with('expenses',$total)
                         ->withSuccess('Signed in');
         }        
        
