@@ -123,7 +123,7 @@ class UserController extends Controller
        
         
 
-        // dd ($usercollection); 
+        dd ($usercollection); 
              
 
 

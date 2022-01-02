@@ -138,6 +138,7 @@ class User extends Authenticatable
 
 
 
+
         ]))
         ->merge(collect($user->details)->map(function($details){
             return $details;
@@ -145,12 +146,11 @@ class User extends Authenticatable
         ->merge(collect($user->occupation)->map(function($occupation){
             return $occupation;
             
-        }))
-        // ->merge(collect($user->company_products)->map(function($company_products){
-        //     return $company_products;
+        }))  
+        ->merge(collect($user->company->product)->map(function($product){
+            return $product;
             
-        // }))
-       
+        }))                      
         ->merge(collect(['company' => collect($user->company)]));
         
         return $collection;

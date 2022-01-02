@@ -50,4 +50,8 @@ class Company extends Model
         return $this->hasOne(System_settings::class, '_id','system_settings_id');
     }
 
+    public function product()
+    {
+        return $this->hasMany(Company_product::class, '_id','company_id');
+    }
 }
