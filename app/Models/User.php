@@ -55,6 +55,7 @@ class User extends Authenticatable
         'registerComplete',
         'isActive',
         'isApproved',
+        'last_seen',
     ];
 
     /**
@@ -74,6 +75,7 @@ class User extends Authenticatable
      */
     protected $casts = [
         'email_verified_at' => 'datetime',
+        'last_seen' => 'datetime',
     ];
 
     public function role()

@@ -16,7 +16,7 @@
                         </button>
                         <div class="dropdown-menu dropdown-menu-right"><a class="dropdown-item" href="#">Action</a><a class="dropdown-item" href="#">Another action</a><a class="dropdown-item" href="#">Something else here</a></div>
                       </div>
-                      <div class="text-value-lg">9.823</div>
+                      <div class="text-value-lg">{{$users}}</div>
                       <div>Members online</div>
                     </div>
                     <div class="c-chart-wrapper mt-3 mx-3" style="height:70px;">
@@ -33,8 +33,8 @@
                           <use xlink:href="assets/icons/coreui/free-symbol-defs.svg#cui-location-pin"></use>
                         </svg>
                       </button>
-                      <div class="text-value-lg">9.823</div>
-                      <div>Members online</div>
+                      <div class="text-value-lg">{{$entrepreneur}}</div>
+                      <div>Entrepreneur</div>
                     </div>
                     <div class="c-chart-wrapper mt-3 mx-3" style="height:70px;">
                       <canvas class="chart" id="card-chart2" height="70"></canvas>
@@ -53,8 +53,8 @@
                         </button>
                         <div class="dropdown-menu dropdown-menu-right"><a class="dropdown-item" href="#">Action</a><a class="dropdown-item" href="#">Another action</a><a class="dropdown-item" href="#">Something else here</a></div>
                       </div>
-                      <div class="text-value-lg">9.823</div>
-                      <div>Members online</div>
+                      <div class="text-value-lg">{{$events}}</div>
+                      <div>Program</div>
                     </div>
                     <div class="c-chart-wrapper mt-3" style="height:70px;">
                       <canvas class="chart" id="card-chart3" height="70"></canvas>
@@ -73,8 +73,8 @@
                         </button>
                         <div class="dropdown-menu dropdown-menu-right"><a class="dropdown-item" href="#">Action</a><a class="dropdown-item" href="#">Another action</a><a class="dropdown-item" href="#">Something else here</a></div>
                       </div>
-                      <div class="text-value-lg">9.823</div>
-                      <div>Members online</div>
+                      <div class="text-value-lg">RM {{number_format($expenses, 2) }}</div>
+                      <div>Expenses</div>
                     </div>
                     <div class="c-chart-wrapper mt-3 mx-3" style="height:70px;">
                       <canvas class="chart" id="card-chart4" height="70"></canvas>
@@ -229,6 +229,29 @@
               </div>
             </div>
           </div>
+
+          <div class="modal show" id="noticeModal" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true">
+            <div class="modal-dialog">
+                <div class="modal-content">
+                
+                    <div class="modal-header">
+                        <h4 class="modal-title">PAPARAN IKLAN</h4>
+        
+                        <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+                    </div>
+                
+                    <div class="modal-body">
+                        <p class="debug-url"></p>
+                        <div id="noticeBody"></div>
+                        
+                    </div>
+                    
+                    <div class="modal-footer">
+                        
+                    </div>
+                </div>
+            </div>
+        </div>
 @endsection
 
 @section('javascript')
@@ -236,4 +259,28 @@
     <script src="{{ asset('js/Chart.min.js') }}"></script>
     <script src="{{ asset('js/coreui-chartjs.bundle.js') }}"></script>
     <script src="{{ asset('js/main.js') }}" defer></script>
+
+    <script>
+      $(document).ready(function() {
+            $.ajax({
+                type: 'GET', //THIS NEEDS TO BE GET
+                url: '/notice',
+                success: function (data) {
+
+                    content = '';
+                    $.each(data,function (key, val) {
+                      content += "<h5> "+ val.title +"</h5>";
+                      content += "<p> "+ val.content +"</p>";
+                      content += "<br>";
+                    });
+                    $("#noticeBody").html( content );
+                },
+                error: function() { 
+                    console.log(data);
+                }
+            });
+             $('#noticeModal').modal('show');
+            
+      });
+    </script>
 @endsection

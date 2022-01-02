@@ -17,6 +17,8 @@ use App\Models\Event\Audit\Audit_mark;
 
 use Illuminate\Http\Request;
 use  App\Http\Controllers\DocumentController;
+use App\Models\Document_event;
+use App\Models\Document_upload;
 use Illuminate\Support\Facades\Auth;
 use Carbon\Carbon;
 
@@ -52,6 +54,10 @@ class Event extends Model
     public function participants(){
         return $this->hasMany(Event_participant::class, 'event_id','_id');
  
+    }
+
+    public function document_event() {
+        return $this->hasMany(Document_event::class,'event_id','_id');
     }
 
     public function status(){

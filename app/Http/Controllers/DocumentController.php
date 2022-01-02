@@ -1,6 +1,8 @@
 <?php
 
 namespace App\Http\Controllers;
+
+use App\Models\Document_event;
 use  App\Models\User_details as UserDetails;
 use  App\Models\Document_upload as Upload;
 use App\Models\Event\Event;
@@ -22,8 +24,8 @@ class DocumentController extends Controller
     }
 
     public function index(){
-        return view('document.general-document');       
-       
+        $events = Event::all();
+        return view('document.general-document')->with('events',$events);
     }
 
     public static function upload_profileImg($file,$user_id){
@@ -73,11 +75,29 @@ class DocumentController extends Controller
                 'fields.*' => 'required|file|max:5120',
             ]);
             $files = $request->file('fields');
+            $type_user = $request->user;
+            $event = $request->event;
+            
             $description = $request->fields_desc;
             foreach ($files as $index => $file) {
                 $desc = ($description[$index]) ? $description[$index] : '-' ;
-                Upload::upload_file('users',Auth::id(),'general','general',$file,$desc);
+                $document = Upload::upload_file('users',Auth::id(),'general','general',$file,$desc);
+                if(is_array($type_user)){
+                    foreach($type_user as $user){
+                        $inputs = ['event_id' => $event,'document_id' => $document->id,'role' => $user];
+    
+                        Document_event::create($inputs);
+                    }
+                }else{
+                    $inputs = ['event_id' => $event,'document_id' => $document->id,'role' => 'admin'];
+    
+                    Document_event::create($inputs);
+                }
             }
+
+           
+
+
         }
         //for private type please refer Document_upload Model
         return back()->with('message','Upload Successfully!!');
@@ -86,21 +106,55 @@ class DocumentController extends Controller
     public function listDocument($type,$tableName,$refer_id){
 
 
-        $documents = ($type == 'general') ? Upload::where('type',$type)->orderBy('created_at','DESC')->get() : 
-                                            Upload::where(['type'      => $type,
+        $documents = ($type == 'general') ? Upload::whereHas("document_event", function ($q) {
+            if (Auth::user()->role->name !='admin') {
+                $q->where('role', "=", Auth::user()->role->name);
+            }
+        })->where('type',$type)->orderBy('created_at','DESC')->get() : 
+                                            Upload::whereHas("document_event", function ($q) {
+                                                if (Auth::user()->role->name !='admin') {
+                                                    $q->where('role', "=", Auth::user()->role->name);
+                                                }
+                                            })->where(['type'      => $type,
                                                             'tableName'=> $tableName,
                                                             'refer_id' => $refer_id
                                                         ])->orderBy('created_at','DESC')->get();
 
-        
+        info($documents);
         return DataTables::of($documents)
         ->editColumn('created_at', function ($user) {
+            return [
+                'display' => Carbon::parse($user->created_at)->format('d/m/Y H:i:s A'),
+            ];
+        })->editColumn('created_at', function ($user) {
             return [
                 'display' => Carbon::parse($user->created_at)->format('d/m/Y H:i:s A'),
             ];
         })
         ->escapeColumns([])
         ->addIndexColumn()
+        ->addColumn('event', function ($user) {
+            if (Auth::user()->role->name =='admin') {
+                foreach($user->document_event as $event){
+                    if ($event->event) {
+                        return str_limit($event->event->name, 50, '...');
+                    }else{
+                        return 'No Event';
+                    }
+                    
+                }
+            }else{
+                foreach($user->document_event->where('role', "=", Auth::user()->role->name) as $event){
+                    if ($event->event) {
+                        return str_limit($event->event->name, 50, '...');
+                    }else{
+                        return 'No Event';
+                    }
+                    
+                }
+            }
+            
+        })
         ->addColumn('action','
         <a  class="btn btn-labeled btn-success" type="button" data-toggle="tooltip" data-placement="top" title="View" href="/download/{{$path}}">
             <i class="fa fa-download"></i>

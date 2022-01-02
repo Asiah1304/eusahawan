@@ -37,6 +37,7 @@
                                         <span class="text-danger">*</span>
                                     </label>
                                 </div>
+
                                 <div class="controls">
                                     <div class="entry input-group upload-input-group">
                                         <input type='hidden' name="type" value='general'>
@@ -47,8 +48,31 @@
                                         </button>
                                     </div>
                                 </div>
+                                <br>
+                                <label id="View By" class="form-label font-weight-bold">
+                                Access By
+                                </label><br/>
+                                <input type="checkbox" name="user[]" value="student"> Student <br/>
+                                <input type="checkbox" name="user[]" value="entrepreneur"> Entrepreneur <br/>
+                                <input type="checkbox" name="user[]" value="teacher"> Teacher <br/>
+                                <input type="checkbox" name="user[]" value="instructor"> Instructor <br/>
+                                <input type="checkbox" name="user[]" value="secretariat"> Secretariat <br/><br/> 
+
+                                <div class="form-group">
+                                    <label for="event" class="col-form-label">Event</label>
+                                    <div class="input-group input-group-prepend">
+                                        <select class="form-control" id="event" name="event">
+                                            <option ></option>
+                                            @foreach ($events as $event)
+                                                <option value="{{ $event->_id }}">{{ ucfirst($event->name)}}( {{ ucfirst($event->location)}} )</option>
+                                            @endforeach
+                                        </select>
+                                    </div>
+                                </div>
+                                
                                 <button class="btn btn-info pull-right mt-4">Upload</button>
                             </div>
+                            
 
                         </div>
                     </div>
@@ -96,6 +120,7 @@
                 columns: [
                     {data: 'DT_RowIndex', name: 'DT_RowIndex', title: "#", searchable: false, orderable: false},
                     {data: 'name', name: 'DocumentName', title: "File Name"},
+                    {data: 'event', name: 'EventName', title: "Event Name"},
                     {data: 'desc', name: 'desc', title: "Description"},
 
                     {data: 'created_at.display', name: 'created_at', title: "Created On"},
