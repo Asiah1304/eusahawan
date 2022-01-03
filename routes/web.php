@@ -255,6 +255,18 @@ Route::middleware(['auth','auth.lock'])->group(function () {
             Route::get('/list-finance-settings/{category}', [AdminController::class, 'listFinanceSettings'])->name('admin.finance.system.list'); 
             Route::post('/finance-settings', [AdminController::class, 'createFinanceSettings'])->name('admin.finance.setting.post'); 
 
+            Route::get('/signboard-settings',[AdminController::class,'signboardSettings'])->name('admin.settings.signboard');
+            Route::post('/signboard-settings',[AdminController::class,'createSignboardSettings'])->name('admin.settings.signboard.post');
+            Route::get('/list-signboard-settings', [AdminController::class, 'listSignboardSettings'])->name('admin.settings.signboard.list');
+            Route::get('/delete-signboard-settings/{id}', [AdminController::class, 'deleteSignboardSettings'])->name('admin.settings.signboard.delete'); 
+
+
+
+     
+
+
+
+
         });
 
            

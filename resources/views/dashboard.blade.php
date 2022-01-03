@@ -14,7 +14,7 @@
                             <use xlink:href="assets/icons/coreui/free-symbol-defs.svg#cui-settings"></use>
                           </svg>
                         </button>
-                        <div class="dropdown-menu dropdown-menu-right"><a class="dropdown-item" href="#">Action</a><a class="dropdown-item" href="#">Another action</a><a class="dropdown-item" href="#">Something else here</a></div>
+                        <!-- <div class="dropdown-menu dropdown-menu-right"><a class="dropdown-item" href="#">Action</a><a class="dropdown-item" href="#">Another action</a><a class="dropdown-item" href="#">Something else here</a></div> -->
                       </div>
                       <div class="text-value-lg">{{$users}}</div>
                       <div>Members online</div>
@@ -51,7 +51,7 @@
                             <use xlink:href="assets/icons/coreui/free-symbol-defs.svg#cui-settings"></use>
                           </svg>
                         </button>
-                        <div class="dropdown-menu dropdown-menu-right"><a class="dropdown-item" href="#">Action</a><a class="dropdown-item" href="#">Another action</a><a class="dropdown-item" href="#">Something else here</a></div>
+                        <!-- <div class="dropdown-menu dropdown-menu-right"><a class="dropdown-item" href="#">Action</a><a class="dropdown-item" href="#">Another action</a><a class="dropdown-item" href="#">Something else here</a></div> -->
                       </div>
                       <div class="text-value-lg">{{$events}}</div>
                       <div>Program</div>
@@ -66,12 +66,12 @@
                   <div class="card text-white bg-danger">
                     <div class="card-body pb-0">
                       <div class="btn-group float-right">
-                        <button class="btn btn-transparent dropdown-toggle p-0" type="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                        <!-- <button class="btn btn-transparent dropdown-toggle p-0" type="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false"> -->
                           <svg class="c-icon">
                             <use xlink:href="assets/icons/coreui/free-symbol-defs.svg#cui-settings"></use>
                           </svg>
                         </button>
-                        <div class="dropdown-menu dropdown-menu-right"><a class="dropdown-item" href="#">Action</a><a class="dropdown-item" href="#">Another action</a><a class="dropdown-item" href="#">Something else here</a></div>
+                        <!-- <div class="dropdown-menu dropdown-menu-right"><a class="dropdown-item" href="#">Action</a><a class="dropdown-item" href="#">Another action</a><a class="dropdown-item" href="#">Something else here</a></div> -->
                       </div>
                       <div class="text-value-lg">RM {{number_format($expenses, 2) }}</div>
                       <div>Expenses</div>
@@ -84,14 +84,14 @@
                 <!-- /.col-->
               </div>
               <!-- /.row-->
-              <div class="card">
+              <!-- <div class="card">
                 <div class="card-body">
                   <div class="row">
                     <div class="col-sm-5">
                       <h4 class="card-title mb-0">Traffics</h4>
                       <div class="small text-muted">September 2019</div>
                     </div>
-                    <!-- /.col-->
+                    /.col
                     <div class="col-sm-7 d-none d-md-block">
                       <button class="btn btn-primary float-right" type="button">
                         <svg class="c-icon">
@@ -110,9 +110,9 @@
                         </label>
                       </div>
                     </div>
-                    <!-- /.col-->
+                    /.col
                   </div>
-                  <!-- /.row-->
+                  /.row
                   <div class="c-chart-wrapper" style="height:300px;margin-top:40px;">
                     <canvas class="chart" id="main-chart" height="300"></canvas>
                   </div>
@@ -151,7 +151,7 @@
                     </div>
                   </div>
                 </div>
-              </div>
+              </div> -->
               <!-- /.card-->
               <div class="row">
                 <div class="col-sm-6 col-lg-4">
@@ -236,14 +236,22 @@
                 
                     <div class="modal-header">
                         <h4 class="modal-title">PAPARAN IKLAN</h4>
-        
+                        
                         <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
                     </div>
                 
                     <div class="modal-body">
                         <p class="debug-url"></p>
                         <div id="noticeBody"></div>
+                        @foreach($notices as $notice)
+                        <h3 class="modal-title">{{$notice->title}}</h3>
+                        <h5 class="modal-title">{{$notice->content}}</h5>
+
+
                         
+                            <!-- {{$notice->title}}
+                            {{$notice->content}} -->
+                          @endforeach
                     </div>
                     
                     <div class="modal-footer">

@@ -61,11 +61,14 @@ class UserController extends Controller
                 $total += number_format((double)$data->expenses, 2, '.', '');
             }
 
+            $notices = Notice::all();
+
             return view('dashboard')
                         ->with('entrepreneur',$entrepreneur)
                         ->with('users',$users)
                         ->with('events',$events)
                         ->with('expenses',$total)
+                        ->with('notices',$notices)
                         ->withSuccess('Signed in');
         }        
        
@@ -155,7 +158,7 @@ class UserController extends Controller
        
         
 
-        dd ($usercollection); 
+        // dd ($usercollection); 
              
 
 

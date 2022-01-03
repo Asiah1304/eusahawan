@@ -12,10 +12,10 @@ use  App\Models\Region;
 use  App\Models\User_roles as Roles;
 use  App\Models\User_details as Details;
 use  App\Models\Institution_status;
+use App\Models\Notice;
 use  App\Models\System_settings;
 use  App\Models\Supervision;
-
-
+use Carbon\Carbon;
 use Illuminate\Support\Facades\Route;
 use Helmesvs\Notify\Facades\Notify;
 use Illuminate\Support\Facades\Hash;
@@ -487,4 +487,71 @@ class AdminController extends Controller
           System_settings::create($data);
           return redirect('admin-tools/finance-settings');
       }
+
+
+    public function signboardSettings(){
+        return view('admin.signboard-settings');
+    }
+
+    public function createSignboardSettings(Request $request){
+        $data =$request->validate([
+            'title' => 'required',
+            'content' => 'required',
+            'role' => 'required',
+        ]);
+        Notice::create($data);
+
+        return redirect('admin-tools/signboard-settings');
+    }
+
+
+    public function listSignboardSettings(){
+      
+       $data = Notice::orderBy('created_at','DESC')->get();
+       
+       return DataTables::of($data)
+       ->editColumn('created_at', function ($data) {
+        return [
+            'display' => Carbon::parse($data->created_at)->format('d/m/Y H:i:s A'),
+        ];})
+        ->escapeColumns([])
+        ->addIndexColumn()
+        ->addColumn('action', '
+        <a  class="btn btn-labeled btn-danger" type="button"  data-placement="top" data-title="Cancel"  href="/admin-tools/delete-signboard-settings/">
+            <i class="fa fa-trash"></i>
+        </a>
+        ')->make(true);
+
+
+    }
+
+    public function deleteSignboardSettings($id)
+    {
+        Notice::find($id)->delete();
+        $status = Notice::deleteSignboardSettings($id);
+        if($status){
+            Notify::success("Event Successfully Deleted!", "Delete",["closeButton" => true]);
+            return back();
+        }else{
+            Notify::error("Event not Found.", "Failed",["closeButton" => true]);
+            return back()->withErrors('Unrecognize Action Method.');
+        } 
+
+        // Notify::error("Delete item in " . strtolower($id) . ".", "Delete",["closeButton" => true]);
+        // return back()->with('message', "Delete Successfull");
+
+
+
+    }
+
+    
+
+
+
+
+  
+
+
+
+
 }

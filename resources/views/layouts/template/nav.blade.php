@@ -205,7 +205,10 @@ if(!function_exists('renderDropdown')){
                     </li>
                     <li class="c-sidebar-nav-item"><a class="c-sidebar-nav-link" href="/admin-tools/finance-settings">
                         <span class="c-sidebar-nav-icon"></span> Accounting</a>
-                    </li>                  
+                    </li>
+                    <li class="c-sidebar-nav-item"><a class="c-sidebar-nav-link" href="/admin-tools/signboard-settings">
+                        <span class="c-sidebar-nav-icon"></span> Signboard Settings</a>
+                    </li>                               
                 </ul>
             </li>
             @endcan
