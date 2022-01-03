@@ -58,21 +58,21 @@
                                             
                                         </div>
 
-                                        <div class="col-sm-12 mb-2">
+                                        <div class="col-sm-6 mb-2">
                                             <div class="form-group">
                                                 <label for="start-date">Start Date
                                                 <span class="text-danger">*</span>
                                                 </label>
-                                                <input type="date" id="start-date" name="start-date">                                               
+                                                <input type="datetime-local" class="form-control"  id="start-date" name="start">                                               
                                             </div>                                            
                                         </div>
                                         <!-- End Input -->
-                                        <div class="col-sm-12 mb-2">
+                                        <div class="col-sm-6 mb-2">
                                             <div class="form-group">
                                                 <label for="end-date">End Date
                                                 <span class="text-danger">*</span>
                                                 </label>
-                                                <input type="date" id="end-date" name="end-date">                                               
+                                                <input type="datetime-local" class="form-control" id="end-date" name="end">                                               
                                             </div>                                            
                                         </div>
                                     
@@ -141,8 +141,8 @@
                     {data: 'title', name: 'title', title: "Title"},
                     {data: 'content', name: 'content', title: "Content"},
                     {data: 'role', name: 'role', title: "role"},
-                    {data: 'start', name: 'start', title: "Start"},
-                    {data: 'end', name: 'end', title: "End"},
+                    {data: 'start.display', name: 'start', title: "Start"},
+                    {data: 'end.display', name: 'end', title: "End"},
                     {data: 'created_at.display', name: 'created_at', title: "Created On"},
                     {data: 'action', name: 'action', title: "Action"}
                 ]
