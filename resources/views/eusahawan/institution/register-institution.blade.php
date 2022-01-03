@@ -47,7 +47,7 @@
                                             <span class="text-danger">*</span>
                                         </label>
                                         <div class="form-group">
-                                        <select class="form-control custom-select" id="type" name="type" required onchange='checkvalue(this.value)'>
+                                        <select class="form-control custom-select" id="type_choice" name="type_choice" required onchange='checkvalue(this.value)'>
                                             <option value=""></option>
                                                 <option value="JPN" >JPN</option>
                                                 <option value="YIK" >YIK</option>
@@ -61,6 +61,7 @@
                                                 document.getElementById('other_text').style.display='block';
                                                 else
                                                 document.getElementById('other_text').style.display='none'; 
+                                                document.getElementById('other_text').value = document.getElementById('type_choice').value;
                                             }
                                         </script>
                                         </div>
