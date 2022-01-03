@@ -1,7 +1,6 @@
 <?php
 
 namespace App\Providers;
-namespace App\Providers\URL;
 
 use Illuminate\Support\Facades\URL;
 use Illuminate\Support\ServiceProvider;
