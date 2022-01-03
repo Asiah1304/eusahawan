@@ -149,10 +149,7 @@ class User extends Authenticatable
             return $occupation;
             
         }))  
-        ->merge(collect($user->company->product)->map(function($product){
-            return $product;
-            
-        }))                      
+                          
         ->merge(collect(['company' => collect($user->company)]));
         
         return $collection;
