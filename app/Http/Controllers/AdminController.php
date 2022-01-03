@@ -498,8 +498,31 @@ class AdminController extends Controller
             'title' => 'required',
             'content' => 'required',
             'role' => 'required',
+            'start' => 'required',
+            'end' => 'required',
         ]);
-        Notice::create($data);
+
+        if(count($request->role) == 5){
+            Notice::create([
+                'title'=>$request->title,
+                'content'=>$request->content,
+                'role'=>'all',
+                'start'=>Carbon::parse($request->start)->toDateTimeString(),
+                'end'=>Carbon::parse($request->end)->toDateTimeString(),
+            ]);
+        }else{
+            foreach($request->role as $role){
+                Notice::create([
+                    'title'=>$request->title,
+                    'content'=>$request->content,
+                    'role'=>$role,
+                    'start'=>Carbon::parse($request->start)->toDateTimeString(),
+                    'end'=>Carbon::parse($request->end)->toDateTimeString(),
+                ]);  
+            }
+        }
+
+        Notify::success("Successfully create new notification.", "Success",["closeButton" => true]);
 
         return redirect('admin-tools/signboard-settings');
     }
@@ -510,6 +533,16 @@ class AdminController extends Controller
        $data = Notice::orderBy('created_at','DESC')->get();
        
        return DataTables::of($data)
+        ->editColumn('start', function ($data) {
+            return [
+                'display' => Carbon::parse($data->start)->format('d/m/Y H:i:s A'),
+            ];
+        })
+        ->editColumn('end', function ($data) {
+            return [
+                'display' => Carbon::parse($data->end)->format('d/m/Y H:i:s A'),
+            ];
+        })
        ->editColumn('created_at', function ($data) {
         return [
             'display' => Carbon::parse($data->created_at)->format('d/m/Y H:i:s A'),
