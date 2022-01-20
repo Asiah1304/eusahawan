@@ -346,9 +346,16 @@
                                             <span class="text-danger">*</span>
                                             </label><br/>
                                             <!-- <input type="checkbox" name="sijil[]" value="Halal"> Halal <br/> -->
-                                            <input type="checkbox" id="sijil1" name="sijil[]" value="Halal" onclick="myFunction1()"> Halal <br/>
+                                            <input type="checkbox" id="sijil" name="sijil[]" value="Halal" onclick="myFunction1()"> Halal <br/>
                                             <!-- <input type="file" id="sijil_file1" style="display:none" name="sijil_file[]" accept="application/pdf" required>   -->
-                                            <input type="file" id="sijil_file1" style="display:none" name="productSijil[]" onchange="readProductSijil(this);" accept="application/pdf" required/>  
+                                            <input type="file" id="sijil_file" style="display:none" name="productSijil[]" onchange="readProductSijil(this);" accept="application/pdf" required/>  
+
+                                            <input type="checkbox" id="sijil" name="sijil[]" value="GMP" onclick="myFunction1()"> GMP <br/>
+                                            <input type="checkbox" id="sijil" name="sijil[]" value="MeSTI" onclick="myFunction1()"> MeSTI <br/>
+                                            <input type="checkbox" id="sijil" name="sijil[]" value="ISO" onclick="myFunction1()"> ISO <br/>
+                                            <input type="checkbox" id="sijil" name="sijil[]" value="HACCP" onclick="myFunction1()"> HACCP <br/>
+
+
                               
                                             <!-- <input type="checkbox" name="sijil[]" value="GMP"> GMP <br/>
                                             <input type="checkbox" name="sijil[]" value="MeSTI"> MeSTI <br/>
@@ -502,8 +509,8 @@
     }
 
     function myFunction1() {
-    var checkBox = document.getElementById("sijil1");
-    var file = document.getElementById("sijil_file1");
+    var checkBox = document.getElementById("sijil");
+    var file = document.getElementById("sijil_file");
     if (checkBox.checked == true){
         file.style.display = "block";
     } else {
