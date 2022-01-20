@@ -363,7 +363,7 @@
                                             <label id="address" class="form-label font-weight-bold">
                                             Proof of Certificate
                                             </label><br/>
-                                            <input type="file" name="productSijil" onchange="readProductSijil(this);" accept="application/pdf" required/>  
+                                            <input type="file" name="productSijil" onchange="readProductSijil(this);" accept="application/pdf" multiple/>  
                                         </div>
                                         <div class="col-md-6 mb-3 mb-sm-6">
                                             <div class="form-group">
