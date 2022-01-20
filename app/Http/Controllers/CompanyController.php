@@ -111,10 +111,10 @@ class CompanyController extends Controller
         Product::find($result->id)->update(['productImg' =>'company_'.$request->id.'/'.$filename]);  
 
         if(count($request->productSijil) > 0){
+            dd($request->file('productSijil'));
             foreach (($request->productSijil) as $key => $cert) {
                 # code...
-                dd($cert);
-                $extension = $request->file('productSijil')->extension();
+                $extension = $cert->extension();
                 $filename = 'productSijil_' .$key. md5(time() . rand()) . '.' . $extension;
                 $path = 'public/sijil_' . $request->id;
                 $storage = Storage::disk('local')->putFileAs(
