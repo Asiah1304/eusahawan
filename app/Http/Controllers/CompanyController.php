@@ -122,7 +122,7 @@ class CompanyController extends Controller
                     $filename
                 );
 
-                Product::find($result->id)->update(['productSijil' => 'sijil_' . $request->id . '/' . $filename[$key]);  
+                Product::find($result->id)->update(['productSijil' => 'sijil_' . $request->id . '/' . $filename[$key]]);  
             } 
         }
          
