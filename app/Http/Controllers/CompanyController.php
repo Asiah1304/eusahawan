@@ -113,6 +113,7 @@ class CompanyController extends Controller
         if(count($request->productSijil) > 0){
             foreach (($request->productSijil) as $key => $cert) {
                 # code...
+                dd($cert)
                 $extension = $request->file('productSijil')->extension();
                 $filename = 'productSijil_' .$key. md5(time() . rand()) . '.' . $extension;
                 $path = 'public/sijil_' . $request->id;
