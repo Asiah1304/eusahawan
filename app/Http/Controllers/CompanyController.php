@@ -14,8 +14,7 @@ use Carbon\Carbon;
 use Helmesvs\Notify\Facades\Notify;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Facades\Validator;
-
-
+use LengthException;
 
 class CompanyController extends Controller
 {
@@ -86,42 +85,47 @@ class CompanyController extends Controller
 
     public function createProduct(Request $request){
 
-        // $products = $request->products;
-        // $brand = $request->brand;
-        // $description = $request->description;
-        // $sijil = $request->sijil;
+        $products = $request->products;
+        $brand = $request->brand;
+        $description = $request->description;
+        $sijil = $request->sijil;
         
 
         
-        // $result = Product::create([
-        //     'company_id' => $request->id,
-        //     'name' => $products,
-        //     'brand' => $brand,
-        //     'description' => $description,
-        //     'sijil' => $sijil
-        // ]);
+        $result = Product::create([
+            'company_id' => $request->id,
+            'name' => $products,
+            'brand' => $brand,
+            'description' => $description,
+            'sijil' => $sijil
+        ]);
 
-        // $extension = $request->file('productimg')->extension();
-        // $filename ='productImg_'.md5(time().rand()).'.'.$extension;
-        // $path='public/company_'.$request->id;
-        // $storage = Storage::disk('local')->putFileAs(
-        //     $path,
-        //     $request->file('productimg'),
-        //     $filename
-        // );
-        // Product::find($result->id)->update(['productImg' =>'company_'.$request->id.'/'.$filename]);  
-
-        dd($request->productSijil);
-        $extension = $request->file('productSijil')->extension();
-        $filename ='productSijil_'.md5(time().rand()).'.'.$extension;
-        $path='public/sijil_'.$request->id;
+        $extension = $request->file('productimg')->extension();
+        $filename ='productImg_'.md5(time().rand()).'.'.$extension;
+        $path='public/company_'.$request->id;
         $storage = Storage::disk('local')->putFileAs(
             $path,
-            $request->file('productSijil'),
+            $request->file('productimg'),
             $filename
         );
+        Product::find($result->id)->update(['productImg' =>'company_'.$request->id.'/'.$filename]);  
 
-        Product::find($result->id)->update(['productSijil' =>'sijil_'.$request->id.'/'.$filename]);    
+        if(count($request->productSijil) > 0){
+            foreach (($request->productSijil) as $key => $cert) {
+                # code...
+                $extension = $request->file('productSijil')->extension();
+                $filename = 'productSijil_' .$key. md5(time() . rand()) . '.' . $extension;
+                $path = 'public/sijil_' . $request->id;
+                $storage = Storage::disk('local')->putFileAs(
+                    $path,
+                    $request->file('productSijil'),
+                    $filename
+                );
+
+                Product::find($result->id)->update(['productSijil' => 'sijil_' . $request->id . '/' . $filename]);  
+            } 
+        }
+         
 
         
         Notify::success("Successfully create product.", "Success",["closeButton" => true]);
