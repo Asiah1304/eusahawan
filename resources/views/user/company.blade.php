@@ -347,11 +347,11 @@
                                             Certificate
                                             </label><br/>
                                             <!-- <input type="checkbox" name="sijil[]" value="Halal"> Halal <br/> -->
-                                            <input type="checkbox" id="sijil" name="sijil[]" value="Halal" onclick="myFunction1()"> Halal <br/>
-                                            <input type="checkbox" id="sijil" name="sijil[]" value="GMP" onclick="myFunction1()"> GMP <br/>
-                                            <input type="checkbox" id="sijil" name="sijil[]" value="MeSTI" onclick="myFunction1()"> MeSTI <br/>
-                                            <input type="checkbox" id="sijil" name="sijil[]" value="ISO" onclick="myFunction1()"> ISO <br/>
-                                            <input type="checkbox" id="sijil" name="sijil[]" value="HACCP" onclick="myFunction1()"> HACCP <br/>
+                                            <input type="checkbox" id="sijil-halal" name="sijil[]" value="Halal" onclick="myFunction1()"> Halal <br/>
+                                            <input type="checkbox" id="sijil-gmp" name="sijil[]" value="GMP" onclick="myFunction1()"> GMP <br/>
+                                            <input type="checkbox" id="sijil-mesti" name="sijil[]" value="MeSTI" onclick="myFunction1()"> MeSTI <br/>
+                                            <input type="checkbox" id="sijil-iso" name="sijil[]" value="ISO" onclick="myFunction1()"> ISO <br/>
+                                            <input type="checkbox" id="sijil-haccp" name="sijil[]" value="HACCP" onclick="myFunction1()"> HACCP <br/>
                                             <!-- <input type="file" id="sijil_file1" style="display:none" name="sijil_file[]" accept="application/pdf" required>   -->
                                             {{-- <input type="file" id="sijil_file" style="display:none" name="productSijil[]" onchange="readProductSijil(this);" accept="application/pdf" required/>   --}}
                                             <!-- <input type="checkbox" name="sijil[]" value="GMP"> GMP <br/>
@@ -363,7 +363,7 @@
                                             <label id="address" class="form-label font-weight-bold">
                                             Proof of Certificate
                                             </label><br/>
-                                            <input type="file" name="productSijil[]" onchange="readProductSijil(this);" accept="application/pdf" required/>  
+                                            <input type="file" name="productSijil" onchange="readProductSijil(this);" accept="application/pdf" required/>  
                                         </div>
                                         <div class="col-md-6 mb-3 mb-sm-6">
                                             <div class="form-group">
@@ -510,9 +510,13 @@
     }
 
     function myFunction1() {
-    var checkBox = document.getElementById("sijil");
+    var halal = document.getElementById("sijil-halal");
+    var gmp = document.getElementById("sijil-gmp");
+    var mesti = document.getElementById("sijil-mesti");
+    var iso = document.getElementById("sijil-iso");
+    var haccp = document.getElementById("sijil-haccp");
     var file = document.getElementById("sijil_file");
-    if (checkBox.checked == true){
+    if (halal.checked == true || gmp.checked == true || mesti.checked == true || iso.checked == true || haccp.checked == true){
         file.style.display = "block";
     } else {
         file.style.display = "none";
