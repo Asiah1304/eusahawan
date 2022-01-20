@@ -345,11 +345,15 @@
                                             Certificate
                                             <span class="text-danger">*</span>
                                             </label><br/>
-                                            <input type="checkbox" name="sijil[]" value="Halal"> Halal <br/>
-                                            <input type="checkbox" name="sijil[]" value="GMP"> GMP <br/>
+                                            <!-- <input type="checkbox" name="sijil[]" value="Halal"> Halal <br/> -->
+                                            <input type="checkbox" id="sijil1" name="sijil[]" value="Halal" onclick="myFunction1()"> Halal <br/>
+                                            <!-- <input type="file" id="sijil_file1" style="display:none" name="sijil_file[]" accept="application/pdf" required>   -->
+                                            <input type="file" id="sijil_file1" style="display:none" name="productSijil[]" onchange="readProductSijil(this);" accept="application/pdf" required/>  
+                              
+                                            <!-- <input type="checkbox" name="sijil[]" value="GMP"> GMP <br/>
                                             <input type="checkbox" name="sijil[]" value="MeSTI"> MeSTI <br/>
                                             <input type="checkbox" name="sijil[]" value="ISO"> ISO <br/>
-                                            <input type="checkbox" name="sijil[]" value="HACCP"> HACCP <br/><br/> 
+                                            <input type="checkbox" name="sijil[]" value="HACCP"> HACCP <br/><br/>  -->
                                             
 
                                         </div>
@@ -496,6 +500,33 @@
             reader.readAsDataURL(input.files[0]);
         }
     }
+
+    function myFunction1() {
+    var checkBox = document.getElementById("sijil1");
+    var file = document.getElementById("sijil_file1");
+    if (checkBox.checked == true){
+        file.style.display = "block";
+    } else {
+        file.style.display = "none";
+    }
+    }
+
+    function readProductSijil(input){
+        if(input.files && input.files[0]){
+            var reader = new FileReader();
+
+            reader.onload = function (e) {
+                $('#productSijil')
+                    .attr('src', e.target.result)
+                    // .width(400)
+                    // .height(320);
+            };
+
+            reader.readAsDataURL(input.files[0]);
+        }
+    }
+
+
 
     function showData($selected) {
         if($selected == 1){

@@ -19,6 +19,7 @@ class Company_product extends Model
         'name',
         'brand',
         'description',
+        'productSijil',
         'sijil',
         'productImg'
     ];

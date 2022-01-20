@@ -91,6 +91,8 @@ class CompanyController extends Controller
         $description = $request->description;
         $sijil = $request->sijil;
         
+
+        
         $result = Product::create(['company_id' => $request->id,
         'name' => $products,
         'brand' => $brand,
@@ -107,8 +109,19 @@ class CompanyController extends Controller
             $request->file('productimg'),
             $filename
         );
+        Product::find($result->id)->update(['productImg' =>'company_'.$request->id.'/'.$filename]);  
 
-        Product::find($result->id)->update(['productImg' =>'company_'.$request->id.'/'.$filename]);    
+        $extension = $request->file('productSijil')->extension();
+        $filename ='productSijil_'.md5(time().rand()).'.'.$extension;
+        $path='public/sijil_'.$request->id;
+        $storage = Storage::disk('local')->putFileAs(
+            $path,
+            $request->file('productSijil'),
+            $filename
+        );
+
+        Product::find($result->id)->update(['productSijil' =>'sijil_'.$request->id.'/'.$filename]);    
+
         
         Notify::success("Successfully create product.", "Success",["closeButton" => true]);
         return back();
