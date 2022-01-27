@@ -33,7 +33,6 @@ use Illuminate\Support\Facades\Auth;
 | contains the "web" middleware group. Now create something great!
 |
 */
-
 Route::get('/', function () {
     return redirect('login');
 });
@@ -62,6 +61,9 @@ Route::post('reset-password', [ForgotPasswordController::class, 'submitResetPass
 
 Route::get('/events/attendance/{event_id}/{token}', [EventAttendanceController::class, 'attendance'])->name('events.attendance');
 Route::post('/events/attendance/check-in', [EventAttendanceController::class, 'checkInWithoutLogin'])->name('events.attendance.post');
+Route::get('/certificate/{event_id}', [EventController::class, 'certificate'])->name('certificate');
+
+
 
 
 Route::middleware(['auth','auth.lock'])->group(function () {
@@ -143,6 +145,15 @@ Route::middleware(['auth','auth.lock'])->group(function () {
                 Route::get('/attendees-approval/{action}',[EventController::class, 'approvalAttendees'])->name('events.register.attendees.approval');
                 Route::get('/register-action/{action}/{id}',[EventController::class, 'registerAction'])->name('events.registrations.action');
 
+                /*****Certificate*****/
+                Route::get('/certificate-links/{event_id}', [EventController::class, 'certificateLink'])->name('event.certificate.link');
+                Route::get('/create-certificate/{event_id}',[EventController::class, 'createCertificate'])->name('event.certificate.create');
+
+
+
+
+
+
             });        
           
         });
@@ -150,6 +161,13 @@ Route::middleware(['auth','auth.lock'])->group(function () {
         Route::middleware('can:isNotAdmin')->group(function(){
             Route::get('/events/my-events', [EventController::class, 'myEvents'])->name('event.my.events');
             Route::get('/event/register/{event_id}/{id}', [EventController::class, 'registerEvent'])->name('register.events');
+            Route::get('/certificate-user', [EventController::class, 'certificateUser'])->name('certificate.user');
+            Route::get('/list-certificate-user', [EventController::class, 'listCertificateUser'])->name('list.user.certificate.');
+            // Route::resource('users','UserController');
+
+
+
+
         });
 
         Route::middleware('can:isUser')->group(function () {
@@ -259,14 +277,6 @@ Route::middleware(['auth','auth.lock'])->group(function () {
             Route::post('/signboard-settings',[AdminController::class,'createSignboardSettings'])->name('admin.settings.signboard.post');
             Route::get('/list-signboard-settings', [AdminController::class, 'listSignboardSettings'])->name('admin.settings.signboard.list');
             Route::get('/delete-signboard-settings/{id}', [AdminController::class, 'deleteSignboardSettings'])->name('admin.settings.signboard.delete'); 
-
-
-
-     
-
-
-
-
         });
 
            

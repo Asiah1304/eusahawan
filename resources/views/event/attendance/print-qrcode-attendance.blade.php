@@ -12,7 +12,7 @@
         <br><br>
         <div class="login_logo login_border_radius1 ">
             <h3 class="center">
-                <img src="{{asset('/img/logo-pkink.png')}}" alt="buipa logo" class="img" width="100" height="100"> 
+                <img src="{{public_path('logo-pkink.png')}}" alt="buipa logo" class="img" width="100" height="100"> 
                 <br>
                 BUIPA EVENT ATTENDANCE
             </h3>

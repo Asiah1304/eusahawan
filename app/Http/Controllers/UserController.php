@@ -1,6 +1,8 @@
 <?php
 
 namespace App\Http\Controllers;
+
+use App\Imports\UsersImport;
 use Illuminate\Http\Request;
 use  App\Models\User_roles as Roles;
 use  App\Models\User_details as UserDetails;
@@ -11,14 +13,18 @@ use  App\Models\Region;
 use App\Models\Institution_status;
 use  App\Models\Document_upload as Upload;
 use App\Models\Event\Event;
+use App\Models\Event\Event_attendance;
 use App\Models\Event\Event_expense;
 use App\Models\Notice;
+use Barryvdh\DomPDF\PDF as DomPDFPDF;
 use Carbon\Carbon;
 use Helmesvs\Notify\Facades\Notify;
-
 use Illuminate\Support\Facades\Auth;
 use Yajra\DataTables\Facades\DataTables;
-
+use PDF;
+use Maatwebsite\Excel\Facades\Excel;
+use App\Http\Controllers\Controller;
+use Spatie\MediaLibrary\Conversions\ImageGenerators\Pdf as ImageGeneratorsPdf;
 
 class UserController extends Controller
 {
@@ -29,7 +35,7 @@ class UserController extends Controller
     }
 
     public function notice(){
-        return Notice::where('start','<' ,now())->where('end','>',now())->where(function($query){
+        return Notice::where('start','>=' ,now())->where('end','>=',now())->where(function($query){
             if( Auth::user()->role->name != 'admin')
             return $query
             ->where('role','all')
@@ -38,9 +44,11 @@ class UserController extends Controller
     }
 
     public function index(){
+     
 
         
         if (Auth::check()){
+            $user = Auth::user()->role->name;  
             $status = Auth::user()->registerComplete;
             $isApproved = Auth::user()->isApproved;
             if (!$status || !$isApproved){
@@ -50,22 +58,34 @@ class UserController extends Controller
             
             $entrepreneur = User::whereHas('role', function ($q){
                 $q->whereIn('name',['entrepreneur']);
-            })->count();
+            })->count();          
+            
 
             $users = User::whereNotNull('last_seen')->where('last_seen','>',now()->subMinutes(2))->count();
-            $events = Event::count();
+            $events = Event::count();       
+
+
+
             $result = Event_expense::all();
             $total = 0;
 
             foreach($result as $data){
                 $total += number_format((double)$data->expenses, 2, '.', '');
-            }
+            } 
+            
+            // dd($eventuser);
+
+
+
+          
 
             return view('dashboard')
                         ->with('entrepreneur',$entrepreneur)
                         ->with('users',$users)
-                        ->with('events',$events)
+                        ->with('events',$events)                        
                         ->with('expenses',$total)
+                        ->with('user',$user)
+
                         ->withSuccess('Signed in');
         }        
        
@@ -188,7 +208,12 @@ class UserController extends Controller
         }
     }
 
+    public function import() 
+    {
+        // Excel::import(new UsersImport, 'users.xlsx');  
+        Excel::import(new UsersImport, request()->file('your_file'));      
 
-
-   
+        return redirect('/home');
+        // ->with('success', 'All good!');
+    }   
 }

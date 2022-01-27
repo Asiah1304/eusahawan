@@ -41,7 +41,7 @@
                 columns: [
                     {data: 'DT_RowIndex', name: 'DT_RowIndex', title: "#", searchable: false, orderable: false},
                     {data: 'name', name: 'name', title: "Name"},
-                    {data: 'anugerah', name: 'anuerage', title: "Anugerah"},
+                    {data: 'anugerah', name: 'anugerah', title: "Anugerah"},
                     {data: 'category', name: 'category', title: "Program Category"},
                     {data: 'type', name: 'type', title: "Type"},
                     {data: 'location', name: 'location', title: "Location"},

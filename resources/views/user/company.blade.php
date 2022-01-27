@@ -344,7 +344,7 @@
                                         </div>
                                         <div class="col-md-6 mb-3 mb-sm-6">
                                             <label id="address" class="form-label font-weight-bold">
-                                            Certificate
+                                            Certificate (Optional)
                                             </label><br/>
                                             <!-- <input type="checkbox" name="sijil[]" value="Halal"> Halal <br/> -->
                                             <input type="checkbox" id="sijil-halal" name="sijil[]" value="Halal" onclick="myFunction1()"> Halal <br/>
@@ -353,7 +353,7 @@
                                             <input type="checkbox" id="sijil-iso" name="sijil[]" value="ISO" onclick="myFunction1()"> ISO <br/>
                                             <input type="checkbox" id="sijil-haccp" name="sijil[]" value="HACCP" onclick="myFunction1()"> HACCP <br/>
                                             <!-- <input type="file" id="sijil_file1" style="display:none" name="sijil_file[]" accept="application/pdf" required>   -->
-                                            {{-- <input type="file" id="sijil_file" style="display:none" name="productSijil[]" onchange="readProductSijil(this);" accept="application/pdf" required/>   --}}
+                                            <!-- {{-- <input type="file" id="sijil_file" style="display:none" name="productSijil[]" onchange="readProductSijil(this);" accept="application/pdf" required/>   --}} -->
                                             <!-- <input type="checkbox" name="sijil[]" value="GMP"> GMP <br/>
                                             <input type="checkbox" name="sijil[]" value="MeSTI"> MeSTI <br/>
                                             <input type="checkbox" name="sijil[]" value="ISO"> ISO <br/>
@@ -361,7 +361,7 @@
                                         </div>
                                         <div class="col-md-6 mb-3 mb-sm-6" style="display:none" id="sijil_file">
                                             <label id="address" class="form-label font-weight-bold">
-                                            Proof of Certificate
+                                            Proof of Certificate (Multiple Attachment)
                                             </label><br/>
                                             <input type="file" name="productSijil[]" onchange="readProductSijil(this);" accept="application/pdf" multiple/>  
                                         </div>
@@ -458,7 +458,8 @@
                     {data: 'name', name: 'DocumentName', title: "Product Name"},
                     {data: 'brand', name: 'brand', title: "Brand"},
                     {data: 'description', name: 'DocumentDescription', title: "Description"},
-                    {data: 'sijil', name: 'DocumentSijil', title: "Pensijilan"},
+                    {data: 'sijil', name: 'DocumentSijil', title: "Certificate"},
+                    {data: 'productSijil', name: 'productSijil', title: "Proof Certificate"},
                     {data: 'productImg', name: 'Product', title: "Product"},
                     {data: 'created_at.display', name: 'created_at', title: "Created On"},
                     {data: 'action', name: 'action', title: "Action"}
