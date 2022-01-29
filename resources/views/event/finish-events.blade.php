@@ -2,6 +2,8 @@
 
 @section('css')
     <link rel="stylesheet" type="text/css" href="{{asset('/app-assets/vendors/css/tables/datatable/datatables.min.css')}}">
+    <link rel="stylesheet" type="text/css" href="{{asset('/app-assets/vendors/css/forms/selects/select2.css')}}">
+
     <link rel="stylesheet" type="text/css" href="{{asset('/css/filter-style.css')}}">
 @endsection
 
@@ -9,8 +11,39 @@
 <div class="container-fluid ">
     <div class="fade-in">
         <div class="card">
+            <div class="card-body">
+                <form id="form-filters" class="form form-horizontal form-bordered">
+                    <div class="form-body">
+                        <div class="form-group row mx-auto">
+                            <label class="col-sm-3 label-control" for="category">Program Category</label>
+                            <div class="col-sm-9">
+                                <div class="position-relative">
+                                    <input type="text" id="category" class = "form-control">
+                                </div>
+                            </div>
+                        </div>
+                        <div class="form-group row mx-auto">
+                            <label class="col-sm-3 label-control" for="date">Event Start</label>
+                            <div class="col-sm-9">
+                                <div class="position-relative">
+                                    <input type="text" id="date" class = "form-control" >
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-sm-12 mb-1">
+                                <button class="btn mt-1 btn-info float-right" id="filterbtn"
+                                        type="button"><i class="la la-filter"></i> Apply 
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+        <div class="card">
             <div class="card-header">
-                <h4 class="card-title">List Finish Event</h4>
+                <h4 class="card-title">List Finish Event  </h4>
             </div>
             <div class="card-body">
                 <div class="row">
@@ -28,10 +61,40 @@
 @section('javascript')
     <script type="text/javascript" src="{{asset('js/admire/components.js')}}"></script>
     <script src="{{asset('/app-assets/vendors/js/tables/datatable/datatables.min.js')}}"></script>
+    <script src="{{asset('/app-assets/vendors/js/extensions/dropzone.min.js')}}"></script>
     <script src="{{asset('/app-assets/vendors/js/jquery-toast/jquery.toast.min.js')}}"></script>
+    <script src="{{asset('/app-assets/vendors/js/forms/select/select2.full.min.js')}}"></script>
+
 
     
     <script>
+
+        $(".select2").select2({
+            closeOnSelect: false
+        });
+
+        // $('#filterbtn').click(function(){
+        //     var category = $('#program_category').val();
+        //     var table = $('.table').DataTable();
+        //     table.column(3).search(category);
+        //     table.draw();
+
+
+        $('#filterbtn').click(function(){
+            const filter = [
+            $('#category').val(),
+            $('#date').toString().val()
+        ];
+        console.log(filter);
+        var table = $('.table').DataTable();
+        for (let i = 0; i < filter.length; i++){
+            // if(filter[i] != "") 
+            table.column(i+3).search(filter[i]).draw();
+        }
+    });
+        
+
+         
          
         $(function () {
             var table = $('.table').DataTable({
@@ -43,12 +106,12 @@
                     {data: 'name', name: 'name', title: "Name"},
                     {data: 'anugerah', name: 'anuerage', title: "Anugerah"},
                     {data: 'category', name: 'category', title: "Program Category"},
+                    {data: 'start_date', name: 'start_date', title: "Event Start"},
+                    {data: 'end_date', name: 'end_date', title: "Event End"},
                     {data: 'type', name: 'type', title: "Type"},
                     {data: 'location', name: 'location', title: "Location"},
                     {data: 'create_by', name: 'create_by', title: "Created By"},
-                    {data: 'approve_by', name: 'approve_by', title: "Approved By"},
-                    {data: 'start_date', name: 'start_date', title: "Event Start"},
-                    {data: 'end_date', name: 'end_date', title: "Event End"},
+                    {data: 'approve_by', name: 'approve_by', title: "Approved By"},                    
                     {data: 'action', name: 'action', title: "Action"}
                 ]
                     });
