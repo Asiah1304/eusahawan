@@ -19,6 +19,7 @@
                             <div class="col-sm-9">
                                 <div class="position-relative">
                                     <input type="text" id="category" class = "form-control">
+                                    
                                 </div>
                             </div>
                         </div>
@@ -26,7 +27,8 @@
                             <label class="col-sm-3 label-control" for="date">Event Start</label>
                             <div class="col-sm-9">
                                 <div class="position-relative">
-                                    <input type="text" id="date" class = "form-control" >
+                                    <input type="date" id="date" class = "form-control" name="date">
+                                    
                                 </div>
                             </div>
                         </div>
@@ -83,7 +85,8 @@
         $('#filterbtn').click(function(){
             const filter = [
             $('#category').val(),
-            $('#date').toString().val()
+            $('#date').val()
+            
         ];
         console.log(filter);
         var table = $('.table').DataTable();
