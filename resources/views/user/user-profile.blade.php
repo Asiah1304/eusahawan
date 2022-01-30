@@ -373,7 +373,7 @@
                            </div>
                            <div class="mb-3 mt-3 text-right col-md-8 ml-3">
                               <button class="font-weight-bold btn btn-success rounded p-3" form="account_setting_validator" type="submit" value="Submit">
-                              &nbsp;&nbsp;&nbsp;&nbsp;  Submit &nbsp;&nbsp;&nbsp;&nbsp;
+                              &nbsp;&nbsp;&nbsp;&nbsp;  Update &nbsp;&nbsp;&nbsp;&nbsp;
 
                               </button>
                            </div>

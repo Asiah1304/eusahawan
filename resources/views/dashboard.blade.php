@@ -62,6 +62,8 @@
                   </div>
                 </div>
                 <!-- /.col-->
+                @if($user == 'admin')                      
+
                 <div class="col-sm-6 col-lg-3">
                   <div class="card text-white bg-danger">
                     <div class="card-body pb-0">
@@ -72,16 +74,19 @@
                           </svg>
                         </button>
                         <!-- <div class="dropdown-menu dropdown-menu-right"><a class="dropdown-item" href="#">Action</a><a class="dropdown-item" href="#">Another action</a><a class="dropdown-item" href="#">Something else here</a></div> -->
-                      </div>
+                      </div>                      
                       <div class="text-value-lg">RM {{number_format($expenses, 2) }}</div>
                       <div>Expenses</div>
+                      
                     </div>
                     <div class="c-chart-wrapper mt-3 mx-3" style="height:70px;">
                       <canvas class="chart" id="card-chart4" height="70"></canvas>
                     </div>
                   </div>
                 </div>
+                @endif
                 <!-- /.col-->
+               
               </div>
               <!-- /.row-->
               <div class="card">
@@ -121,7 +126,7 @@
 
                     content = '';
                     $.each(data,function (key, val) {
-                      content += "<h4> "+ val.title +"</h4><p style='text-transform:capitalize'> ("+ val.role +")</p>";
+                      content += "<h4> "+ val.title +"</h4><p style='text-transform:capitalize'></p>";
                       content += "<p> "+ val.content +"</p>";
                       content += "<br>";
                     });

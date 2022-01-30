@@ -82,6 +82,7 @@
                                 <label id="View By" class="form-label font-weight-bold">
                                 View By
                                 </label><br/>
+                                <input type="checkbox" id="select-all"> Select All <br/>
                                 <input type="checkbox" name="role[]" value="student"> Student <br/>
                                 <input type="checkbox" name="role[]" value="entrepreneur"> Entrepreneur <br/>
                                 <input type="checkbox" name="role[]" value="teacher"> Teacher <br/>
@@ -150,7 +151,15 @@
           
 
 
-        });        
+        }); 
+        $(document).ready(function() {
+            $('#select-all').click(function() {
+                var checked = this.checked;
+                $('input[type="checkbox"]').each(function() {
+                    this.checked = checked;
+                });
+            })
+        });       
     </script>
 
 @endsection

@@ -550,7 +550,7 @@ class AdminController extends Controller
         ->escapeColumns([])
         ->addIndexColumn()
         ->addColumn('action', '
-        <a  class="btn btn-labeled btn-danger" type="button"  data-placement="top" data-title="Cancel"  href="/admin-tools/delete-signboard-settings/">
+        <a  class="btn btn-labeled btn-danger" type="button"  data-placement="top" data-title="Cancel"  href="/admin-tools/delete-signboard-settings/{{$_id}}">
             <i class="fa fa-trash"></i>
         </a>
         ')->make(true);
@@ -561,15 +561,10 @@ class AdminController extends Controller
     public function deleteSignboardSettings($id)
     {
         Notice::find($id)->delete();
-        $status = Notice::deleteSignboardSettings($id);
-        if($status){
-            Notify::success("Event Successfully Deleted!", "Delete",["closeButton" => true]);
-            return back();
-        }else{
-            Notify::error("Event not Found.", "Failed",["closeButton" => true]);
-            return back()->withErrors('Unrecognize Action Method.');
-        } 
-
+        // $status = Notice::deleteSignboardSettings($id);
+        Notify::success("Event Successfully Deleted!", "Delete",["closeButton" => true]);
+        return redirect()->route('admin.settings.signboard');
+        
         // Notify::error("Delete item in " . strtolower($id) . ".", "Delete",["closeButton" => true]);
         // return back()->with('message', "Delete Successfull");
 

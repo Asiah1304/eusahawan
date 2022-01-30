@@ -28,6 +28,7 @@ use  App\Models\User_roles as Roles;
 use Carbon\Carbon;
 use Illuminate\Support\Str;
 use PDF;
+set_time_limit(6000);
 // use QRCode;
 
 class EventController extends Controller
@@ -363,7 +364,8 @@ class EventController extends Controller
         ->addColumn('action', 
         '<a  class="btn btn-labeled btn-info" type="button" data-toggle="tooltip" data-placement="top" title="Create Report" href="/events/create-report/{{$id}}">
             <i class="fa fa-clipboard"></i>
-        </a>  
+        </a>
+        </br>  
         ')->make(true);
     }
 
@@ -846,5 +848,76 @@ class EventController extends Controller
        ->make(true);
 
     }
+
+    public function certificateLink($event_id){
+        $event = Event::where('_id',$event_id)->firstOrFail();
+        return view('event.attendance.certificate')->with('event',$event);
+
+    }
+
+    public function createCertificate($event_id){
+
+        $event = Event::where('_id',$event_id)->firstOrFail();
+        return view('event.attendance.createcertificate');
+        
+       
+    }
+
+    public function certificate(Request $request,$event_id){
+        set_time_limit(6000);
+
+        $user =Auth::User();
+        $usercollection = User::getUser($user);
+        $event = Event::where('_id',$event_id)->firstOrFail();
+        // dd($event);
+
+  
+      
+        $pdf = PDF::loadView('event.attendance.certificate',compact('usercollection','event'));
+        return $pdf->download('certificate.pdf');
+        
+        // return view('event.attendance.certificate',compact('usercollection','event'));
+    }
+
+
+    public function certificateUser(){
+
+    
+        return view('event.attendance.certificate-user');
+    }
+
+    
+
+    public function listCertificateUser(){
+        set_time_limit(6000);
+
+
+        $eventcollection= collect(Event_attendees::where(['user_id'=> Auth::id(),'status'=>'approve'])->orderBy('created_at','DESC')->get());
+        $events = $eventcollection->map(function($attendees) use ($eventcollection){
+            return [
+                'id' => $attendees->event_id,
+                'name' => ucwords($attendees->event->name),
+                'start_date' => $attendees->event->date_start->format('d/m/Y '),
+                'end_date' => $attendees->event->date_end->format('d/m/Y '),                
+                'category' => ($attendees->event->category) ? $attendees->event->category->name : 'No Category',
+                'type' => ($attendees->event->event_mode) ? ucwords($attendees->event->event_mode) : 'No Type',
+                'location'  => $attendees->event->location,              
+                'banner'  => $attendees->event->bannerImg,              
+                'logo'  => $attendees->event->logo,   
+                'fee'  => $attendees->event->fee,              
+                'seats'  => ($attendees->event->seats == -1) ? "Unlimited" : $attendees->event->seats,              
+            ];
+        }); 
+        return view('event.attendance.certificate-user')
+        ->with('events', $events);
+    }
+
+
+
+    
+
+    
+  
+
 
 }

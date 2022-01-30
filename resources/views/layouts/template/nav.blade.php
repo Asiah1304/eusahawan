@@ -176,7 +176,7 @@ if(!function_exists('renderDropdown')){
                 </a>
             </li>
             <li class="c-sidebar-nav-item">
-                <a class="c-sidebar-nav-link" href="/">
+                <a class="c-sidebar-nav-link" href="/list-certificate-user">
                     <i class=" c-sidebar-nav-icon fa fa-certificate"></i>
                     Certificates
                 </a>
@@ -184,12 +184,14 @@ if(!function_exists('renderDropdown')){
         
         <li class="c-sidebar-nav-title">Settings</li>
            @can('isUser')
-            <li class="c-sidebar-nav-item">
-                <a class="c-sidebar-nav-link" href="/company">
-                    <i class=" c-sidebar-nav-icon fa fa-industry"></i>
-                    Company Profile
-                </a>
-            </li>
+           @if(Auth::user()->role->name == 'entrepreneur')
+                <li class="c-sidebar-nav-item">
+                    <a class="c-sidebar-nav-link" href="/company">
+                        <i class=" c-sidebar-nav-icon fa fa-industry"></i>
+                        Company Profile
+                    </a>
+                </li>
+           @endif
             @endcan
             @can('isAdmin')
             <!-- Admin -->
