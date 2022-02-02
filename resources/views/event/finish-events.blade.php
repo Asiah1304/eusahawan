@@ -18,7 +18,7 @@
                             <label class="col-sm-3 label-control" for="category">Program Category</label>
                             <div class="col-sm-9">
                                 <div class="position-relative">
-                                    <input type="text" id="category" class = "form-control">
+                                    <input type="text" id="category" class = "form-control" placeholder="Eg. Protune">
                                     
                                 </div>
                             </div>
@@ -27,7 +27,8 @@
                             <label class="col-sm-3 label-control" for="date">Event Start</label>
                             <div class="col-sm-9">
                                 <div class="position-relative">
-                                    <input type="date" id="date" class = "form-control" name="date">
+                                    <!-- <input type="date" id="date" class = "form-control" name="date"> -->
+                                    <input type="text" placeholder="Date" class = "form-control date_start" onfocus="(this.type='date')" onblur="(this.type='text')" id="date" name="date">
                                     
                                 </div>
                             </div>
@@ -83,16 +84,19 @@
 
 
         $('#filterbtn').click(function(){
+            // var  mydate = new Date(form.date.value);
+
             const filter = [
             $('#category').val(),
-            $('#date').val()
+            $('#date').val(),          
+            
             
         ];
         console.log(filter);
         var table = $('.table').DataTable();
         for (let i = 0; i < filter.length; i++){
             // if(filter[i] != "") 
-            table.column(i+3).search(filter[i]).draw();
+            table.column(i+2).search(filter[i]).draw();
         }
     });
         
@@ -107,12 +111,12 @@
                 columns: [
                     {data: 'DT_RowIndex', name: 'DT_RowIndex', title: "#", searchable: false, orderable: false},
                     {data: 'name', name: 'name', title: "Name"},
-                    {data: 'anugerah', name: 'anuerage', title: "Anugerah"},
                     {data: 'category', name: 'category', title: "Program Category"},
                     {data: 'start_date', name: 'start_date', title: "Event Start"},
                     {data: 'end_date', name: 'end_date', title: "Event End"},
-                    {data: 'type', name: 'type', title: "Type"},
+                    // {data: 'type', name: 'type', title: "Type"},
                     {data: 'location', name: 'location', title: "Location"},
+                    {data: 'anugerah', name: 'anugerah', title: "Award"},
                     {data: 'create_by', name: 'create_by', title: "Created By"},
                     {data: 'approve_by', name: 'approve_by', title: "Approved By"},                    
                     {data: 'action', name: 'action', title: "Action"}
