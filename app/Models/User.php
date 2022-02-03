@@ -56,6 +56,7 @@ class User extends Authenticatable
         'isActive',
         'isApproved',
         'last_seen',
+        'isBanned',
     ];
 
     /**
