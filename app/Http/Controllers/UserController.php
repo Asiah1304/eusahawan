@@ -24,6 +24,8 @@ use Yajra\DataTables\Facades\DataTables;
 use PDF;
 use Maatwebsite\Excel\Facades\Excel;
 use App\Http\Controllers\Controller;
+use App\Http\Controllers\Event_status;
+use App\Models\Event\Event_status as EventEvent_status;
 use Spatie\MediaLibrary\Conversions\ImageGenerators\Pdf as ImageGeneratorsPdf;
 
 class UserController extends Controller
@@ -59,26 +61,22 @@ class UserController extends Controller
             $entrepreneur = User::whereHas('role', function ($q){
                 $q->whereIn('name',['entrepreneur']);
             })->count();          
-            
-
             $users = User::whereNotNull('last_seen')->where('last_seen','>',now()->subMinutes(2))->count();
-            $events = Event::count();       
+            $events = EventEvent_status::where('status','approve')->count(); 
 
 
+            $result = Event_expense::whereHas('event',function($q){
+                return $q->whereHas('status',function($w){
 
-            $result = Event_expense::all();
-            $total = 0;
-
+                    return $w->where('status','approve');
+                });
+            })->get();
+            $total=0;
+   
             foreach($result as $data){
                 $total += number_format((double)$data->expenses, 2, '.', '');
             } 
             
-            // dd($eventuser);
-
-
-
-          
-
             return view('dashboard')
                         ->with('entrepreneur',$entrepreneur)
                         ->with('users',$users)
@@ -87,6 +85,7 @@ class UserController extends Controller
                         ->with('user',$user)
 
                         ->withSuccess('Signed in');
+         
         }        
        
     }

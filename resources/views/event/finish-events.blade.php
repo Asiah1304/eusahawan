@@ -13,22 +13,36 @@
         <div class="card">
             <div class="card-body">
                 <form id="form-filters" class="form form-horizontal form-bordered">
+                @csrf
                     <div class="form-body">
                         <div class="form-group row mx-auto">
                             <label class="col-sm-3 label-control" for="category">Program Category</label>
+                            <!-- <div class="input-group input-group-prepend">
+                                    <select class="form-control" id="category" name="category">
+                                           
+                                            @foreach($programs as $program)
+                                            <option value="{{ $program->name }}">{{ucfirst($program->name)}}</option>
+                                            @endforeach
+                                    </select>
+                                    </d"form-groupiv> -->
                             <div class="col-sm-9">
-                                <div class="position-relative">
-                                    <input type="text" id="category" class = "form-control" placeholder="Eg. Protune">
-                                    
+                                 <div class="position-relative">
+
+                                <select class="select2 form-control" id="category" name="category">
+                                                    @foreach ($programs as $program)
+                                                    <option value="{{ $program->name }}">{{ucfirst($program->name)}}</option>
+                                                    @endforeach
+                                </select>
                                 </div>
+
                             </div>
                         </div>
                         <div class="form-group row mx-auto">
                             <label class="col-sm-3 label-control" for="date">Event Start</label>
                             <div class="col-sm-9">
                                 <div class="position-relative">
-                                    <!-- <input type="date" id="date" class = "form-control" name="date"> -->
-                                    <input type="text" placeholder="Date" class = "form-control date_start" onfocus="(this.type='date')" onblur="(this.type='text')" id="date" name="date">
+                                    <input type="date" id="date" class = "form-control" name="date">
+                                    <!-- <input type="text" placeholder="Date" class = "form-control date_start" onfocus="(this.type='date')" onblur="(this.type='text')" id="date" name="date"> -->
                                     
                                 </div>
                             </div>
@@ -86,18 +100,22 @@
         $('#filterbtn').click(function(){
             // var  mydate = new Date(form.date.value);
 
-            const filter = [
-            $('#category').val(),
-            $('#date').val(),          
+        //     const filter = [
+        //     $('#category').val(),
+
+        //     $('#date').val(),  
+        //     var  mydate = new Date(form.date.value);        
             
             
-        ];
-        console.log(filter);
-        var table = $('.table').DataTable();
-        for (let i = 0; i < filter.length; i++){
-            // if(filter[i] != "") 
-            table.column(i+2).search(filter[i]).draw();
-        }
+        // ];
+        // console.log(filter);
+        var  mydate = new Date(form.date.value);        
+
+        // var table = $('.table').DataTable();
+        // for (let i = 0; i < filter.length; i++){
+        //     // if(filter[i] != "") 
+        //     table.column(i+2).search(filter[i]).draw();
+        // }
     });
         
 
@@ -122,7 +140,10 @@
                     {data: 'action', name: 'action', title: "Action"}
                 ]
                     });
-        });        
+        });  
+        
+        
+        
     </script>
 
 @endsection

@@ -305,8 +305,8 @@ class EventController extends Controller
                 'anugerah' => ($status->event->isAward) ? 'Yes' : 'No',
                 'create_by' => ucwords($status->pendingBy->details->fullName),
                 'approve_by' => ucwords($status->approveBy->details->fullName),
-                'start_date' => $status->event->date_start->format('Y-m-d'),
-                'end_date' => $status->event->date_end->format('Y-m-d'),                
+                'start_date' => $status->event->date_start->format('d/m/Y'),
+                'end_date' => $status->event->date_end->format('d/m/Y'),                
                 'category' => ($status->event->category) ? $status->event->category->name : 'No Category',
                 'type' => ($status->event->event_mode) ? ucwords($status->event->event_mode) : 'No Type',
                 'location'  => $status->event->location,              
@@ -339,6 +339,7 @@ class EventController extends Controller
                 return $q->where('date_end', '<', $todayDate);
             });
         })->get());
+        
 
 
         $events = $statuscollection->map(function($status) use ($statuscollection){
