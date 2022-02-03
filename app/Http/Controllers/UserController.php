@@ -188,6 +188,25 @@ class UserController extends Controller
     }
     
 
+    public function userBanned($id){
+        
+        $user = User::findOrFail($id);
+        $user->update(["isBanned" => 1]);
+        Notify::success("Successfully banned user account.", "Success",["closeButton" => true]);
+        return redirect()->back();
+                                            
+    }
+
+    public function userPermitted($id){
+        
+        $user = User::findOrFail($id);
+        $user->update(["isBanned" =>0]);
+        Notify::success("Successfully permitted user account.", "Success",["closeButton" => true]);
+        return redirect()->back();
+                                            
+    }
+    
+
     public function updateInstitutionIstutor(Request $request,$id){
 
         
