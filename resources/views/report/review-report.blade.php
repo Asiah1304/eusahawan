@@ -467,20 +467,23 @@
                                 <div class="box-title border-bottom p-3">
                                 <h6 class="m-0">Attendance Report</h6>
                                 </div>
-                                <div class="box-body p-3">
-                                    <p class="mb-1">
-                                        
-                                    
-                                            <div class="column">
-                                                <label class="control-label col font-weight-bold" for="field1"> Event Duration : {{$records->get('event_duration')}} Days
-                                                </label>
-                                                <label class="control-label col font-weight-bold" for="field1"> Total Participants : {{$records->get('total_participant')}} participants
-                                                </label>
+                                <div class="box-body p-3"> 
+                                            <div class="center">
+                                            <style>
+                                            h3 {text-align: center;} 
+                                            h5 {text-align: center;} 
+                                            label{text-align: center;}
+                                            </style>                       
+                                            <h3 text-align:center class="m-0">{{$event->get('name')}}</h3>
+                                            <h5 class="m-0">{{$event->get('location')}}</h5>
+                                            <h5 class="m-0">{{$event->get('date_start')}}</h5></br>
+                                            <label class="control-label col font-weight-bold" for="field1"> Event Duration : {{$records->get('event_duration')}} Days
+                                            </label>
+                                            <label class="control-label col font-weight-bold" for="field1"> Total Participants : {{$records->get('total_participant')}} participants
+                                            </label>
+                                            <!-- </div> -->
                                             </div>
-                                    </p>
-                                 </div>
-
-                                
+                                </div>                            
                                         
                                     <div class="card-body ">                     
                                                 <div class="row mt-2">
@@ -609,6 +612,8 @@ var table = $('#table3').DataTable({
             {data: 'name', name: 'name', title: "Name"},
             {data: 'nric', name: 'nric', title: "NRIC"},
             {data: 'role', name: 'role', title: "Category"},
+            {data: 'institution', name: 'institution', title: "Institution"},
+            {data: 'company', name: 'company', title: "Company"},
             {data: 'email', name: 'email', title: "Email"},
             {data: 'phoneNumber', name: 'phoneNumber', title: "Phone Number"},
             {data: 'present', name: 'present', title: "Total Present"},
