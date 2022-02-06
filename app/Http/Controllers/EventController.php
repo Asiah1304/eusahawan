@@ -339,6 +339,7 @@ class EventController extends Controller
                 return $q->where('date_end', '<', $todayDate);
             });
         })->get());
+        
 
 
         $events = $statuscollection->map(function($status) use ($statuscollection){
@@ -515,9 +516,18 @@ class EventController extends Controller
 
         $attendeescollection = collect(Event_attendees::where(['status'=>$action])->get());
         $pending = $attendeescollection->map(function($attendees) use ($attendeescollection){
+            $data=array();
+            if (in_array($attendees->participant->role->name, array('student','teacher','instructor','entrepreneur','secretariat'),true)) {
+                $data['institution'] = ($attendees->participant->institution ) ? $attendees->participant->institution->name :'Not Assigned' ;
+                $data['company'] = ($attendees->participant->company) ? $attendees->participant->company->name :'No Company Name' ;
+            }
+            // else if (in_array($attendees->participant->role->name, array('student','teacher','instructor','entrepreneur','secretariat'),true)){
+            //     $data['company'] = ($attendees->participant->company) ? $attendees->participant->company->name :'No Company Name' ;
 
-            return [
-                'id' => $attendees->_id,
+            // }
+            $data=array_merge($data,
+            
+            [   'id' => $attendees->_id,
                 'event'=>ucwords($attendees->event->name),
                 'status'=> $attendees->status,
                 'name' => ucwords($attendees->participant->details->fullName),
@@ -525,7 +535,9 @@ class EventController extends Controller
                 'role' => ucwords($attendees->participant->role->name),
                 'phone' => $attendees->participant->details->phoneNumber,
                 'email' => $attendees->participant->email,   
-            ];
+            ]);
+            return $data;
+     
             
         });
 
@@ -585,6 +597,7 @@ class EventController extends Controller
             return $q->where('date_end', '>=', $todayDate)
             ->orWhere('date_start', '>=',$todayDate)->get();
         })->get());
+
         $events = $statuscollection->map(function($status) use ($statuscollection){
 
             return [
@@ -598,8 +611,10 @@ class EventController extends Controller
                 'type' => ($status->event->event_mode) ? ucwords($status->event->event_mode) : 'No Type',
                 'location'  => $status->event->location,              
             ];
-            
+     
         }); 
+    
+
         return DataTables::of($events)
         ->escapeColumns([])
         ->addIndexColumn()
@@ -869,8 +884,6 @@ class EventController extends Controller
         $user =Auth::User();
         $usercollection = User::getUser($user);
         $event = Event::where('_id',$event_id)->firstOrFail();
-        // dd($event);
-
   
       
         $pdf = PDF::loadView('event.attendance.certificate',compact('usercollection','event'));
