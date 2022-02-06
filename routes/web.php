@@ -70,7 +70,7 @@ Route::middleware(['auth','auth.lock'])->group(function () {
 
     Route::get('/user-profile', [UserController::class, 'profile'])->name('profile'); 
     Route::get('/account-pending', function () { return view('user.account-pending');})->name('account-pending');
-    Route::get('/download/{type}/{path}', [DocumentController::class, 'downloadFile'])->name('file.download.get');
+    Route::get('/download/{folder}/{path}', [DocumentController::class, 'downloadFile'])->name('file.download.get')->where('path', '.*');;
     Route::get('/deleteFileUpload/{id}',[DocumentController::class, 'deleteDocumentById'])->name('file.download.delete');
 
         Route::get('/home', [UserController::class, 'index'])->name('home'); 
