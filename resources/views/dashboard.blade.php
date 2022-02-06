@@ -76,7 +76,7 @@
                         <!-- <div class="dropdown-menu dropdown-menu-right"><a class="dropdown-item" href="#">Action</a><a class="dropdown-item" href="#">Another action</a><a class="dropdown-item" href="#">Something else here</a></div> -->
                       </div>                      
                       <div class="text-value-lg">RM {{number_format($expenses, 2) }}</div>
-                      <div>Expenses</div>
+                      <div>Budget </div>
                       
                     </div>
                     <div class="c-chart-wrapper mt-3 mx-3" style="height:70px;">

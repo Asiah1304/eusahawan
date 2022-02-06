@@ -12,8 +12,10 @@
        <br><br>
        <span style="font-size:20px"><b>{{$usercollection['fullName']}}</b></span><br/><br/>
        <span style="font-size:20px"><b>{{$usercollection['nric']}}</b></span><br/><br/>
+       @if($usercollection['institution'] != '')
        <span style="font-size:15px"><i>dari</i></span><br/><br/>
        <span style="font-size:20px"><b>{{$usercollection['institution']}}</b></span><br/><br/>
+       @endif
        <span style="font-size:15px"><i>telah menyertai</i></span><br/><br/>
        <span style="font-size:20px"><b>{{$event->name}}</b></span><br/><br/>
        <span style="font-size:15px"><i>anjuran</i></span><br/><br/>
@@ -25,7 +27,9 @@
        <span style="font-size:15px"><b>AB. AZIZ BIN YUNUS</b></span><br/>
        <span style="font-size:15px"><i>Ketua Pegawai Eksekutif Kumpulan PKINK</i></span><br><br>
        <div class="row">
+       @if($event['category']['name'] != 'LASAK')
        <img src="{{public_path('logo-tunas.png')}}" alt="tunas logo" class="logo-sijil-img" width="100" height="55">
+       @endif
        <!-- <img src="{{storage_path('app/public/logo-tunas.png')}}" alt="tunas logo" class="logo-sijil-img" width="153" height="105"> -->
        <img src="{{public_path('kala-logo.png')}}" alt="tunas logo" class="logo-sijil-img" width="100" height="55">
        <!-- <img src="{{storage_path('app/public/kala-logo.png')}}" alt="tunas logo" class="logo-sijil-img" width="153" height="105"> -->

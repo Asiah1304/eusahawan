@@ -162,12 +162,12 @@ class AdminController extends Controller
         </a>  
         @endif
         @if($isBanned == 0)
-        <a  class="btn btn-labeled btn-success" type="button" data-toggle="tooltip" data-placement="top" title="View" href="/mye-usahawan/banned/{{$role}}/{{$id}}">
+        <a  class="btn btn-labeled btn-success" type="button" data-toggle="tooltip" data-placement="top" title="Ban" href="/mye-usahawan/banned/{{$role}}/{{$id}}">
             <i class="fa fa-unlock"></i>
         </a>
         @endif
         @if($isBanned == 1)
-        <a  class="btn btn-labeled btn-danger" type="button" data-toggle="tooltip" data-placement="top" title="View" href="/mye-usahawan/permitted/{{$role}}/{{$id}}">
+        <a  class="btn btn-labeled btn-danger" type="button" data-toggle="tooltip" data-placement="top" title="Remove ban" href="/mye-usahawan/permitted/{{$role}}/{{$id}}">
             <i class="fa fa-lock"></i>
         </a>
         @endif
