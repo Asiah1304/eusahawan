@@ -117,7 +117,7 @@
                 
                 processing: true,
                 serverSide: true,
-                ajax: "{{ route('list.document',['general','none','none']) }}",
+                ajax: "{{ route('list.document.event',['general','none','none']) }}",
                 columns: [
                     {data: 'DT_RowIndex', name: 'DT_RowIndex', title: "#", searchable: false, orderable: false},
                     {data: 'name', name: 'DocumentName', title: "File Name"},
