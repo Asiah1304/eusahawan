@@ -103,78 +103,6 @@ class DocumentController extends Controller
         return back()->with('message','Upload Successfully!!');
     }
 
-    public function listDocumentEvent($type,$tableName,$refer_id){
-        $documents = ($type == 'general') ? Upload::whereHas("document_event", function ($q) {
-            if (Auth::user()->role->name !='admin') {
-                $q->where('role', "=", Auth::user()->role->name);
-            }
-        })->where('type',$type)->orderBy('created_at','DESC')->get() : 
-                                            Upload::whereHas("document_event", function ($q) {
-                                                if (Auth::user()->role->name !='admin') {
-                                                    $q->where('role', "=", Auth::user()->role->name);
-                                                }
-                                            })->where(['type'      => $type,
-                                                            'tableName'=> $tableName,
-                                                            'refer_id' => $refer_id
-                                                        ])->orderBy('created_at','DESC')->get();
-
-        info($documents);
-        return DataTables::of($documents)
-        ->editColumn('created_at', function ($user) {
-            return [
-                'display' => Carbon::parse($user->created_at)->format('d/m/Y H:i:s A'),
-            ];
-        })->editColumn('created_at', function ($user) {
-            return [
-                'display' => Carbon::parse($user->created_at)->format('d/m/Y H:i:s A'),
-            ];
-        })
-        ->escapeColumns([])
-        ->addIndexColumn()
-        ->addColumn('event', function ($user) {
-            if (Auth::user()->role->name =='admin') {
-                foreach($user->document_event as $event){
-                    if ($event->event) {
-                        return str_limit($event->event->name, 50, '...');
-                    }else{
-                        return 'No Event';
-                    }
-                    
-                }
-            }else{
-                foreach($user->document_event->where('role', "=", Auth::user()->role->name) as $event){
-                    if ($event->event) {
-                        return str_limit($event->event->name, 50, '...');
-                    }else{
-                        return 'No Event';
-                    }
-                    
-                }
-            }
-            
-        })
-        ->addColumn('action','
-        <a  class="btn btn-labeled btn-success" type="button" data-toggle="tooltip" data-placement="top" title="View" href="/download/{{$path}}">
-            <i class="fa fa-download"></i>
-        </a>
-        @if(  $type=="general")
-            @can("isAdmin")
-                <a  class="btn btn-labeled btn-danger text-white" type="button"  data-placement="top" data-toggle="tooltip" href="/deleteFileUpload/{{$_id}}">
-                    <i class="fa fa-trash"></i>
-                </a>  
-            @endcan
-        @else
-            <a  class="btn btn-labeled btn-danger text-white" type="button"  data-placement="top" data-toggle="tooltip" href="/deleteFileUpload/{{$_id}}">
-                <i class="fa fa-trash"></i>
-            </a>  
-        @endif
-        
-        ')
-        ->make(true);
-
-
-    }
-
     public function listDocument($type,$tableName,$refer_id){
 
 
@@ -283,33 +211,4 @@ class DocumentController extends Controller
         return back();
 
     }
-
-    public function listDocumentDownloadEvent($type,$tableName,$refer_id){
-        $documents = ($type == 'general') ? Upload::where('type',$type)->orderBy('created_at','DESC')->get() : 
-                                            Upload::where(['type'      => $type,
-                                                            'tableName'=> $tableName,
-                                                            'refer_id' => $refer_id
-                                                        ])->orderBy('created_at','DESC')->get();
-
-        
-        return DataTables::of($documents)
-        ->editColumn('created_at', function ($user) {
-            return [
-                'display' => Carbon::parse($user->created_at)->format('d/m/Y H:i:s A'),
-            ];
-        })
-        ->escapeColumns([])
-        ->addIndexColumn()
-        ->addColumn('action','
-        <a  class="btn btn-labeled btn-success" type="button" data-toggle="tooltip" data-placement="top" title="View" href="/download/{{$path}}">
-            <i class="fa fa-download"></i>
-        </a>        
-        ')
-        ->make(true);
-
-
-        
-    }
-
-
 }

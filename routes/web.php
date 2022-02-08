@@ -70,7 +70,7 @@ Route::middleware(['auth','auth.lock'])->group(function () {
 
     Route::get('/user-profile', [UserController::class, 'profile'])->name('profile'); 
     Route::get('/account-pending', function () { return view('user.account-pending');})->name('account-pending');
-    Route::get('/download/{folder}/{path}', [DocumentController::class, 'downloadFile'])->where('path', '.*')->name('file.download.get');
+    Route::get('/download/{folder}/{path}', [DocumentController::class, 'downloadFile'])->name('file.download.get');
     Route::get('/deleteFileUpload/{id}',[DocumentController::class, 'deleteDocumentById'])->name('file.download.delete');
 
         Route::get('/home', [UserController::class, 'index'])->name('home'); 
@@ -83,9 +83,6 @@ Route::middleware(['auth','auth.lock'])->group(function () {
         Route::get('/get-region', [UserController::class, 'getRegion']);
         
         Route::get('/general-document', [DocumentController::class, 'index'])->name('general.document');
-        Route::get('/list-document-event/{type}/{refer}/{id}', [DocumentController::class, 'listDocumentEvent'])->name('list.document.event');
-        Route::get('/list-document-download-event/{type}/{refer}/{id}', [DocumentController::class, 'listDocumentDownloadEvent'])->name('list.document.download.event');
-
         Route::get('/list-document/{type}/{refer}/{id}', [DocumentController::class, 'listDocument'])->name('list.document');
         Route::get('/list-document-download/{type}/{refer}/{id}', [DocumentController::class, 'listDocumentDownload'])->name('list.document.download');
        
