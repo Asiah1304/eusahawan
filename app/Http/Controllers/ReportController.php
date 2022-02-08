@@ -39,7 +39,10 @@ class ReportController extends Controller
             ->with('programs',System_settings::where('tableName','Program Category')->get());
          
         else
-            return view('report.index');
+            return view('report.index')
+            ->with('programs',System_settings::where('tableName','Program Category')->get());
+
+
     }
     public function uploadFile(Request $request){
         try{
