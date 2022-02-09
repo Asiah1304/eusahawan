@@ -22,7 +22,7 @@ use Helmesvs\Notify\Facades\Notify;
 use Illuminate\Support\Facades\Auth;
 use Yajra\DataTables\Facades\DataTables;
 use PDF;
-use Maatwebsite\Excel\Facades\Excel;
+// use Maatwebsite\Excel\Facades\Excel;
 use App\Http\Controllers\Controller;
 use App\Http\Controllers\Event_status;
 use App\Models\Event\Event_status as EventEvent_status;
@@ -226,12 +226,12 @@ class UserController extends Controller
         }
     }
 
-    public function import() 
-    {
-        // Excel::import(new UsersImport, 'users.xlsx');  
-        Excel::import(new UsersImport, request()->file('your_file'));      
+    // public function import() 
+    // {
+    //     // Excel::import(new UsersImport, 'users.xlsx');  
+    //     Excel::import(new UsersImport, request()->file('your_file'));      
 
-        return redirect('/home');
-        // ->with('success', 'All good!');
-    }   
+    //     return redirect('/home');
+    //     // ->with('success', 'All good!');
+    // }   
 }
