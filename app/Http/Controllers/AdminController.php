@@ -140,6 +140,7 @@ class AdminController extends Controller
                             'state' => collect($user->details->state)->get('name'),
                             'region'=> collect($user->details->region)->get('name'),
                             'role' => $user->role->name,
+                            'isBanned' => $user->isBanned,
                             'mentor_id' => ($user->mentee) ? $user->mentee->mentor_id : '',
                             'mentor_name' => ($user->mentee) ? $user->mentee->mentor->details->fullName : ''
                      ]);
@@ -159,6 +160,16 @@ class AdminController extends Controller
         <a  class="btn btn-labeled btn-success text-white" type="button"  data-placement="top" data-title="Assign" data-toggle="modal" data-target="#assign-mentor" data-value="{{$fullName}}" data-id="{{$mentor_id}}" data-mentor="{{$mentor_name}}" data-href="/mye-usahawan/assign-supervision/{{$id}}">
             <i class="fa fa-user"></i>
         </a>  
+        @endif
+        @if($isBanned == 0)
+        <a  class="btn btn-labeled btn-success" type="button" data-toggle="tooltip" data-placement="top" title="Ban" href="/mye-usahawan/banned/{{$role}}/{{$id}}">
+            <i class="fa fa-unlock"></i>
+        </a>
+        @endif
+        @if($isBanned == 1)
+        <a  class="btn btn-labeled btn-danger" type="button" data-toggle="tooltip" data-placement="top" title="Remove ban" href="/mye-usahawan/permitted/{{$role}}/{{$id}}">
+            <i class="fa fa-lock"></i>
+        </a>
         @endif
         ')
         ->make(true);

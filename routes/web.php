@@ -177,6 +177,8 @@ Route::middleware(['auth','auth.lock'])->group(function () {
             Route::post('/company/create-product', [CompanyController::class, 'createProduct'])->name('company.product.create');
             Route::get('/company/list-product/{company_id}', [CompanyController::class, 'listProducts'])->name('company.product.list');
             Route::get('/company/delete-product/{id}', [CompanyController::class, 'deleteProducts'])->name('company.product.delete');
+            Route::get('/company/download-sijil', [CompanyController::class, 'downloadSijil'])->name('company.sijil.download');
+
 
 
         });
@@ -210,6 +212,18 @@ Route::middleware(['auth','auth.lock'])->group(function () {
                 Route::get('/instructor/{id}', [UserController::class, 'userDetail'])->name('eusahawan.active.instructor.detail'); 
                 Route::get('/secretariat/{id}', [UserController::class, 'userDetail'])->name('eusahawan.active.secretariat.detail'); 
                 Route::get('/teacher/{id}', [UserController::class, 'userDetail'])->name('eusahawan.active.teacher.detail'); 
+
+                Route::get('/banned/student/{id}', [UserController::class, 'userBanned'])->name('eusahawan.active.student.banned');
+                Route::get('/banned/entrepreneur/{id}', [UserController::class, 'userBanned'])->name('eusahawan.active.entrepreneur.banned');
+                Route::get('/banned/instructor/{id}', [UserController::class, 'userBanned'])->name('eusahawan.active.instructor.banned'); 
+                Route::get('/banned/secretariat/{id}', [UserController::class, 'userBanned'])->name('eusahawan.active.secretariat.banned'); 
+                Route::get('/banned/teacher/{id}', [UserController::class, 'userBanned'])->name('eusahawan.active.teacher.banned'); 
+
+                Route::get('/permitted/student/{id}', [UserController::class, 'userPermitted'])->name('eusahawan.active.student.permitted');
+                Route::get('/permitted/entrepreneur/{id}', [UserController::class, 'userPermitted'])->name('eusahawan.active.entrepreneur.permitted');
+                Route::get('/permitted/instructor/{id}', [UserController::class, 'userPermitted'])->name('eusahawan.active.instructor.permitted'); 
+                Route::get('/permitted/secretariat/{id}', [UserController::class, 'userPermitted'])->name('eusahawan.active.secretariat.permitted'); 
+                Route::get('/permitted/teacher/{id}', [UserController::class, 'userPermitted'])->name('eusahawan.active.teacher.permitted'); 
 
                 Route::post('/assign-supervision/{id}', [AdminController::class, 'assignSupervision'])->name('eusahawan.assign.supervision'); 
 

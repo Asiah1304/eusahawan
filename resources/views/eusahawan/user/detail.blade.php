@@ -43,7 +43,7 @@
                                     Profile
                                  </button>
 
-                                 @if(in_array($user->get('role'),['student','entrepreneur']))
+                                 @if(in_array($user->get('role'),['entrepreneur']))
                                  <button class="btn btn-ghost-primary" id="buttonCompany" onclick="showData(2)">
                                    Company
                                  </button>
@@ -658,8 +658,7 @@
    function Print() {
       $("#profile").show();
       $("#education").show();
-      $("#product").show();
-      $("#ecompany").show();
+      $("#company").show();
       $("#report").show();
       $("#penaziran").show();
       window.print(); 

@@ -62,9 +62,10 @@
                                     <label for="event" class="col-form-label">Event</label>
                                     <div class="input-group input-group-prepend">
                                         <select class="form-control" id="event" name="event">
-                                            <option ></option>
+                                                <option value=""></option>
+                                           
                                             @foreach ($events as $event)
-                                                <option value="{{ $event->_id }}">{{ ucfirst($event->name)}}( {{ ucfirst($event->location)}} )</option>
+                                                <option value="{{ $event->_id }}">{{ ucfirst($event->name)}} ( {{ ucfirst($event->location)}} )</option>
                                             @endforeach
                                         </select>
                                     </div>

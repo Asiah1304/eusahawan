@@ -3,10 +3,10 @@
 namespace App\Http\Middleware;
 use Illuminate\Support\Facades\Auth;
 use App\Traits\LockableTrait;
-
+use Session;
 use Closure;
 use Illuminate\Http\Request;
-
+use Helmesvs\Notify\Facades\Notify;
 
 class AuthLock 
 {
@@ -26,6 +26,13 @@ class AuthLock
            return $next($request);
         }    
 
+        if(Auth::user()->isBanned == 1){
+            Auth::logout();
+            Session::flush(); 
+            Notify::error("Your account was banned.", "BANNED",["closeButton" => true]);
+            return redirect('login');
+        }
+        
         // If the user does not have this feature enabled, then just return next.
         if (!$request->user()->hasLockoutTime()) {
 

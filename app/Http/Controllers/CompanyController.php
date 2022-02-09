@@ -15,6 +15,7 @@ use Helmesvs\Notify\Facades\Notify;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Facades\Validator;
 use LengthException;
+use \Illuminate\Auth\Access\Response;
 
 class CompanyController extends Controller
 {
@@ -125,6 +126,7 @@ class CompanyController extends Controller
                 Product::find($result->id)->update(['productSijil' => 'sijil_' . $request->id . '/' . $filename[$key]]);  
             } 
         }
+       
          
 
         
@@ -152,15 +154,19 @@ class CompanyController extends Controller
         })->editColumn('sijil', function ($user) {
             return $user->sijil?$user->sijil:'';
         })->editColumn('productImg', function ($user) {
-            // return $user->productImg?'<img src="{{"asset(storage/. $user->productImg)}}" class="img" width="50" height="30">':'';
-            return $user->productImg?'<img src="/storage/'.$user->productImg.'" class="img" width="50" height="30">':'no';
+            return $user->productImg?'<img src="{{"asset(storage/. $user->productImg)}}" class="img" width="50" height="30">':'';
+            // return $user->productImg?'<img src="/storage/'.$user->productImg.'" class="img" width="50" height="30">':'no';
         })
         ->escapeColumns([])
         ->addIndexColumn()
         ->addColumn('action','
+            <a  class="btn btn-labeled btn-success" type="button" data-toggle="tooltip" data-placement="top" title="View Proof" href="/company/download-sijil" >
+            <i class="fa fa-download"></i>
+            </a>
             <a  class="btn btn-labeled btn-danger text-white" type="button"  data-placement="top" data-toggle="tooltip" href="/company/delete-product/{{$_id}}">
                 <i class="fa fa-trash"></i>
             </a>  
+            
         
         ')
 
@@ -174,6 +180,12 @@ class CompanyController extends Controller
 
         return back();
     }
+
+    public function downloadSijil(Request $request,$id){
+        
+        
+    }
+ 
 
     
 
