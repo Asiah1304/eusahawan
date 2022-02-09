@@ -19,7 +19,7 @@
         
             <div class="container">
                 <div class="rounded btn-group btn-group-toggle bg-white" data-toggle="buttons">
-                    <button class="btn btn-ghost-primary" id="buttonEvent" onclick="showData(1)" style>
+                    <button class="btn btn-ghost-primary" id="buttonEvent" onclick="showData(1)">
                     Event
                     </button>
                     <button class="btn btn-ghost-primary" id="buttonPenaziran" onclick="showData(2)">
@@ -30,8 +30,9 @@
                     </button>
                     <button class="btn btn-ghost-primary" id="buttonAttendance" onclick="showData(4)">
                     Attendance Summary
-                    </button>
+                    </button> 
                 </div>
+                 <button class="btn btn-info " onclick="Print()">Print</button>
 
                 <div class="row" id="event">
                     <div class="col-12">
@@ -713,6 +714,15 @@ var table = $('#table3').DataTable({
                 $("#buttonBudget").removeClass("active");
                 $("#buttonAttendance").button('toggle');
             }
+        }
+
+        function Print() {
+            $("#event").show();
+            $("#penaziran").show();
+            $("#budget").show();
+            $("#attendance").show();
+            window.print(); 
+            showData(1);
         }
 
 
