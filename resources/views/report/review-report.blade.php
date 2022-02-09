@@ -559,7 +559,20 @@ var table = $('#table1').DataTable({
         serverSide: true,
         dom: 'lBfrtip',
         buttons: [
-             'excel', 'pdf', 'print'
+            {extend:'excel',
+              
+              messageTop: "EVENT NAME : {{$event->get('name')}}"+","+" VENUE : {{$event->get('location')}}"+","+" START DATE : {{$event->get('date_start')}}",
+           }, {extend:'pdf',
+            
+              messageTop: "EVENT NAME : {{$event->get('name')}}"+","+" VENUE : {{$event->get('location')}}"+","+" START DATE : {{$event->get('date_start')}}",
+           }, 
+           {extend:'print',
+              customize: function (win) {
+              $(win.document.body)
+                  .css('font-size', '13pt')
+              },
+              messageTop: "EVENT NAME : {{$event->get('name')}}"+"&nbsp &nbsp &nbsp &nbsp &nbsp"+"VENUE : {{$event->get('location')}}"+"&nbsp &nbsp &nbsp &nbsp &nbsp"+"START DATE : {{$event->get('date_start')}}",
+           }
         ],
         processing: true,
         serverSide: true,
@@ -580,7 +593,20 @@ var table = $('#table2').DataTable({
         serverSide: true,
         dom: 'lBfrtip',
         buttons: [
-             'excel', 'pdf', 'print'
+            {extend:'excel',
+              
+              messageTop: "EVENT NAME : {{$event->get('name')}}"+","+" VENUE : {{$event->get('location')}}"+","+" START DATE : {{$event->get('date_start')}}",
+           }, {extend:'pdf',
+            
+              messageTop: "EVENT NAME : {{$event->get('name')}}"+","+" VENUE : {{$event->get('location')}}"+","+" START DATE : {{$event->get('date_start')}}",
+           }, 
+           {extend:'print',
+              customize: function (win) {
+              $(win.document.body)
+                  .css('font-size', '13pt')
+              },
+              messageTop: "EVENT NAME : {{$event->get('name')}}"+"&nbsp &nbsp &nbsp &nbsp &nbsp"+"VENUE : {{$event->get('location')}}"+"&nbsp &nbsp &nbsp &nbsp &nbsp"+"START DATE : {{$event->get('date_start')}}",
+           }
         ],
         processing: true,
         serverSide: true,
@@ -604,7 +630,20 @@ var table = $('#table3').DataTable({
         serverSide: true,
         dom: 'lBfrtip',
         buttons: [
-             'excel', 'pdf', 'print'
+            {extend:'excel',
+              
+                messageTop: "EVENT NAME : {{$event->get('name')}}"+","+" VENUE : {{$event->get('location')}}"+","+" START DATE : {{$event->get('date_start')}}",
+             }, {extend:'pdf',
+              
+                messageTop: "EVENT NAME : {{$event->get('name')}}"+","+" VENUE : {{$event->get('location')}}"+","+" START DATE : {{$event->get('date_start')}}",
+             }, 
+             {extend:'print',
+                customize: function (win) {
+                $(win.document.body)
+                    .css('font-size', '13pt')
+                },
+                messageTop: "EVENT NAME : {{$event->get('name')}}"+"&nbsp &nbsp &nbsp &nbsp &nbsp"+"VENUE : {{$event->get('location')}}"+"&nbsp &nbsp &nbsp &nbsp &nbsp"+"START DATE : {{$event->get('date_start')}}",
+             }
         ],
         ajax: "{{ route('event.report.attendance.list',$event->get('_id')) }}",
         columns: [
