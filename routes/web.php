@@ -84,6 +84,7 @@ Route::middleware(['auth','auth.lock'])->group(function () {
         
         Route::get('/general-document', [DocumentController::class, 'index'])->name('general.document');
         Route::get('/list-document/{type}/{refer}/{id}', [DocumentController::class, 'listDocument'])->name('list.document');
+        Route::get('/list-document-event/{type}/{refer}/{id}', [DocumentController::class, 'listDocumentEvent'])->name('list.document.event');
         Route::get('/list-document-download/{type}/{refer}/{id}', [DocumentController::class, 'listDocumentDownload'])->name('list.document.download');
        
         Route::get('/events', [EventController::class, 'index'])->name('get.list.events');
@@ -102,6 +103,7 @@ Route::middleware(['auth','auth.lock'])->group(function () {
 
         Route::middleware('can:isAdmin')->group(function(){
             Route::post('general-uploads', [DocumentController::class, 'uploadFile'])->name('upload.post.file.general'); 
+            Route::post('general-uploads-event', [DocumentController::class, 'uploadFileEvent'])->name('upload.post.file.general.event'); 
             Route::get('/create-events', [EventController::class, 'create'])->name('create.events');
             Route::post('/create-events', [EventController::class, 'createEvent'])->name('create.events.post'); 
 
