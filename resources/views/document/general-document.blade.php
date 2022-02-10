@@ -24,7 +24,7 @@
                     <div class="float-left"><strong>Upload in Multi Selection</strong> </div>
                 </div>
                 <div class="card-body card-block">
-                    <form action="general-uploads" method="post" enctype="multipart/form-data" class="form-horizontal">   
+                    <form action="general-uploads-event" method="post" enctype="multipart/form-data" class="form-horizontal">   
                         @csrf
                     <div class="row form-group">
                         <div class="col-12 col-md-12">
@@ -62,9 +62,10 @@
                                     <label for="event" class="col-form-label">Event</label>
                                     <div class="input-group input-group-prepend">
                                         <select class="form-control" id="event" name="event">
-                                            <option ></option>
+                                                <option value=""></option>
+                                           
                                             @foreach ($events as $event)
-                                                <option value="{{ $event->_id }}">{{ ucfirst($event->name)}}( {{ ucfirst($event->location)}} )</option>
+                                                <option value="{{ $event->_id }}">{{ ucfirst($event->name)}} ( {{ ucfirst($event->location)}} )</option>
                                             @endforeach
                                         </select>
                                     </div>
@@ -116,7 +117,7 @@
                 
                 processing: true,
                 serverSide: true,
-                ajax: "{{ route('list.document',['general','none','none']) }}",
+                ajax: "{{ route('list.document.event',['general','none','none']) }}",
                 columns: [
                     {data: 'DT_RowIndex', name: 'DT_RowIndex', title: "#", searchable: false, orderable: false},
                     {data: 'name', name: 'DocumentName', title: "File Name"},

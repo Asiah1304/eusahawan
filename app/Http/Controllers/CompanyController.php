@@ -15,6 +15,7 @@ use Helmesvs\Notify\Facades\Notify;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Facades\Validator;
 use LengthException;
+use \Illuminate\Auth\Access\Response;
 
 class CompanyController extends Controller
 {
@@ -111,20 +112,19 @@ class CompanyController extends Controller
         Product::find($result->id)->update(['productImg' =>'company_'.$request->id.'/'.$filename]);  
 
         if(!empty($request->productSijil)){
-            foreach (($request->file('productSijil')) as $key => $cert) {
                 # code...
-                $extension = $cert->extension();
-                $filename = 'productSijil_' .$key. md5(time() . rand()) . '.' . $extension;
+                $extension = $request->file('productSijil')->extension();
+                $filename = 'productSijil_'. md5(time() . rand()) . '.' . $extension;
                 $path = 'public/sijil_' . $request->id;
                 $storage = Storage::disk('local')->putFileAs(
                     $path,
-                    $cert,
+                    $request->file('productSijil'),
                     $filename
                 );
 
-                Product::find($result->id)->update(['productSijil' => 'sijil_' . $request->id . '/' . $filename[$key]]);  
-            } 
+                Product::find($result->id)->update(['productSijil' => 'sijil_' . $request->id . '/' . $filename]);  
         }
+       
          
 
         
@@ -137,7 +137,6 @@ class CompanyController extends Controller
     public function listProducts($company_id){
 
         $productlist= Product::where('company_id',$company_id)->get();
-        info($productlist);
         
         return DataTables::of($productlist)
 
@@ -152,15 +151,22 @@ class CompanyController extends Controller
         })->editColumn('sijil', function ($user) {
             return $user->sijil?$user->sijil:'';
         })->editColumn('productImg', function ($user) {
-            // return $user->productImg?'<img src="{{"asset(storage/. $user->productImg)}}" class="img" width="50" height="30">':'';
-            return $user->productImg?'<img src="/storage/'.$user->productImg.'" class="img" width="50" height="30">':'no';
+            return $user->productImg?'<img src="{{"asset(storage/. $user->productImg)}}" class="img" width="50" height="30">':'';
+            // return $user->productImg?'<img src="/storage/'.$user->productImg.'" class="img" width="50" height="30">':'no';
+        })->editColumn('productSijil', function ($user) {
+            return 'hi';
+            // return $user->productImg?'<img src="/storage/'.$user->productImg.'" class="img" width="50" height="30">':'no';
         })
         ->escapeColumns([])
         ->addIndexColumn()
         ->addColumn('action','
+            <a  class="btn btn-labeled btn-success" type="button" data-toggle="tooltip" data-placement="top" title="View Proof" href="/company/download-sijil?path={{$productSijil}}" >
+            <i class="fa fa-download"></i>
+            </a>
             <a  class="btn btn-labeled btn-danger text-white" type="button"  data-placement="top" data-toggle="tooltip" href="/company/delete-product/{{$_id}}">
                 <i class="fa fa-trash"></i>
             </a>  
+            
         
         ')
 
@@ -174,6 +180,16 @@ class CompanyController extends Controller
 
         return back();
     }
+
+    public function downloadSijil(Request $request){
+        $download_path = 'public/'.$request->path;
+        $file = Storage::disk('local')->get($download_path);
+         
+        return Response($file)
+                ->header('Content-Type', 'application/octet-stream');
+        
+    }
+ 
 
     
 

@@ -67,7 +67,7 @@ class DocumentController extends Controller
                 ->header('Content-Type', 'application/octet-stream');
     }
 
-    public function uploadFile(Request $request){
+    public function uploadFileEvent(Request $request){
         if(Auth::user()->role->name =='admin' && $request->type == 'general')
         {
             $files_upload = $request->validate([
@@ -103,7 +103,7 @@ class DocumentController extends Controller
         return back()->with('message','Upload Successfully!!');
     }
 
-    public function listDocument($type,$tableName,$refer_id){
+    public function listDocumentEvent($type,$tableName,$refer_id){
 
 
         $documents = ($type == 'general') ? Upload::whereHas("document_event", function ($q) {
@@ -119,8 +119,6 @@ class DocumentController extends Controller
                                                             'tableName'=> $tableName,
                                                             'refer_id' => $refer_id
                                                         ])->orderBy('created_at','DESC')->get();
-
-        info($documents);
         return DataTables::of($documents)
         ->editColumn('created_at', function ($user) {
             return [
@@ -155,6 +153,63 @@ class DocumentController extends Controller
             }
             
         })
+        ->addColumn('action','
+        <a  class="btn btn-labeled btn-success" type="button" data-toggle="tooltip" data-placement="top" title="View" href="/download/{{$path}}">
+            <i class="fa fa-download"></i>
+        </a>
+        @if(  $type=="general")
+            @can("isAdmin")
+                <a  class="btn btn-labeled btn-danger text-white" type="button"  data-placement="top" data-toggle="tooltip" href="/deleteFileUpload/{{$_id}}">
+                    <i class="fa fa-trash"></i>
+                </a>  
+            @endcan
+        @else
+            <a  class="btn btn-labeled btn-danger text-white" type="button"  data-placement="top" data-toggle="tooltip" href="/deleteFileUpload/{{$_id}}">
+                <i class="fa fa-trash"></i>
+            </a>  
+        @endif
+        
+        ')
+        ->make(true);
+
+    }
+
+    public function uploadFile(Request $request){
+        if(Auth::user()->role->name =='admin' && $request->type == 'general')
+        {
+            $files_upload = $request->validate([
+                'fields' => 'required|array',
+                'fields.*' => 'required|file|max:5120',
+            ]);
+            $files = $request->file('fields');
+            $description = $request->fields_desc;
+            foreach ($files as $index => $file) {
+                $desc = ($description[$index]) ? $description[$index] : '-' ;
+                Upload::upload_file('users',Auth::id(),'general','general',$file,$desc);
+            }
+        }
+        //for private type please refer Document_upload Model
+        return back()->with('message','Upload Successfully!!');
+    }
+
+    public function listDocument($type,$tableName,$refer_id){
+
+
+        $documents = ($type == 'general') ? Upload::where('type',$type)->orderBy('created_at','DESC')->get() : 
+                                            Upload::where(['type'      => $type,
+                                                            'tableName'=> $tableName,
+                                                            'refer_id' => $refer_id
+                                                        ])->orderBy('created_at','DESC')->get();
+
+        
+        return DataTables::of($documents)
+        ->editColumn('created_at', function ($user) {
+            return [
+                'display' => Carbon::parse($user->created_at)->format('d/m/Y H:i:s A'),
+            ];
+        })
+        ->escapeColumns([])
+        ->addIndexColumn()
         ->addColumn('action','
         <a  class="btn btn-labeled btn-success" type="button" data-toggle="tooltip" data-placement="top" title="View" href="/download/{{$path}}">
             <i class="fa fa-download"></i>

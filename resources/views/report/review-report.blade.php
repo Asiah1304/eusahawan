@@ -19,7 +19,7 @@
         
             <div class="container">
                 <div class="rounded btn-group btn-group-toggle bg-white" data-toggle="buttons">
-                    <button class="btn btn-ghost-primary" id="buttonEvent" onclick="showData(1)" style>
+                    <button class="btn btn-ghost-primary" id="buttonEvent" onclick="showData(1)">
                     Event
                     </button>
                     <button class="btn btn-ghost-primary" id="buttonPenaziran" onclick="showData(2)">
@@ -30,8 +30,9 @@
                     </button>
                     <button class="btn btn-ghost-primary" id="buttonAttendance" onclick="showData(4)">
                     Attendance Summary
-                    </button>
+                    </button> 
                 </div>
+                 <button class="btn btn-info " onclick="Print()">Print</button>
 
                 <div class="row" id="event">
                     <div class="col-12">
@@ -467,20 +468,23 @@
                                 <div class="box-title border-bottom p-3">
                                 <h6 class="m-0">Attendance Report</h6>
                                 </div>
-                                <div class="box-body p-3">
-                                    <p class="mb-1">
-                                        
-                                    
-                                            <div class="column">
-                                                <label class="control-label col font-weight-bold" for="field1"> Event Duration : {{$records->get('event_duration')}} Days
-                                                </label>
-                                                <label class="control-label col font-weight-bold" for="field1"> Total Participants : {{$records->get('total_participant')}} participants
-                                                </label>
+                                <div class="box-body p-3"> 
+                                            <div class="center">
+                                            <style>
+                                            h3 {text-align: center;} 
+                                            h5 {text-align: center;} 
+                                            label{text-align: center;}
+                                            </style>                       
+                                            <h3 text-align:center class="m-0">{{$event->get('name')}}</h3>
+                                            <h5 class="m-0">{{$event->get('location')}}</h5>
+                                            <h5 class="m-0">{{$event->get('date_start')}}</h5></br>
+                                            <label class="control-label col font-weight-bold" for="field1"> Event Duration : {{$records->get('event_duration')}} Days
+                                            </label>
+                                            <label class="control-label col font-weight-bold" for="field1"> Total Participants : {{$records->get('total_participant')}} participants
+                                            </label>
+                                            <!-- </div> -->
                                             </div>
-                                    </p>
-                                 </div>
-
-                                
+                                </div>                            
                                         
                                     <div class="card-body ">                     
                                                 <div class="row mt-2">
@@ -556,7 +560,20 @@ var table = $('#table1').DataTable({
         serverSide: true,
         dom: 'lBfrtip',
         buttons: [
-             'excel', 'pdf', 'print'
+            {extend:'excel',
+              
+              messageTop: "EVENT NAME : {{$event->get('name')}}"+","+" VENUE : {{$event->get('location')}}"+","+" START DATE : {{$event->get('date_start')}}",
+           }, {extend:'pdf',
+            
+              messageTop: "EVENT NAME : {{$event->get('name')}}"+","+" VENUE : {{$event->get('location')}}"+","+" START DATE : {{$event->get('date_start')}}",
+           }, 
+           {extend:'print',
+              customize: function (win) {
+              $(win.document.body)
+                  .css('font-size', '13pt')
+              },
+              messageTop: "EVENT NAME : {{$event->get('name')}}"+"&nbsp &nbsp &nbsp &nbsp &nbsp"+"VENUE : {{$event->get('location')}}"+"&nbsp &nbsp &nbsp &nbsp &nbsp"+"START DATE : {{$event->get('date_start')}}",
+           }
         ],
         processing: true,
         serverSide: true,
@@ -577,7 +594,20 @@ var table = $('#table2').DataTable({
         serverSide: true,
         dom: 'lBfrtip',
         buttons: [
-             'excel', 'pdf', 'print'
+            {extend:'excel',
+              
+              messageTop: "EVENT NAME : {{$event->get('name')}}"+","+" VENUE : {{$event->get('location')}}"+","+" START DATE : {{$event->get('date_start')}}",
+           }, {extend:'pdf',
+            
+              messageTop: "EVENT NAME : {{$event->get('name')}}"+","+" VENUE : {{$event->get('location')}}"+","+" START DATE : {{$event->get('date_start')}}",
+           }, 
+           {extend:'print',
+              customize: function (win) {
+              $(win.document.body)
+                  .css('font-size', '13pt')
+              },
+              messageTop: "EVENT NAME : {{$event->get('name')}}"+"&nbsp &nbsp &nbsp &nbsp &nbsp"+"VENUE : {{$event->get('location')}}"+"&nbsp &nbsp &nbsp &nbsp &nbsp"+"START DATE : {{$event->get('date_start')}}",
+           }
         ],
         processing: true,
         serverSide: true,
@@ -601,7 +631,20 @@ var table = $('#table3').DataTable({
         serverSide: true,
         dom: 'lBfrtip',
         buttons: [
-             'excel', 'pdf', 'print'
+            {extend:'excel',
+              
+                messageTop: "EVENT NAME : {{$event->get('name')}}"+","+" VENUE : {{$event->get('location')}}"+","+" START DATE : {{$event->get('date_start')}}",
+             }, {extend:'pdf',
+              
+                messageTop: "EVENT NAME : {{$event->get('name')}}"+","+" VENUE : {{$event->get('location')}}"+","+" START DATE : {{$event->get('date_start')}}",
+             }, 
+             {extend:'print',
+                customize: function (win) {
+                $(win.document.body)
+                    .css('font-size', '13pt')
+                },
+                messageTop: "EVENT NAME : {{$event->get('name')}}"+"&nbsp &nbsp &nbsp &nbsp &nbsp"+"VENUE : {{$event->get('location')}}"+"&nbsp &nbsp &nbsp &nbsp &nbsp"+"START DATE : {{$event->get('date_start')}}",
+             }
         ],
         ajax: "{{ route('event.report.attendance.list',$event->get('_id')) }}",
         columns: [
@@ -609,6 +652,8 @@ var table = $('#table3').DataTable({
             {data: 'name', name: 'name', title: "Name"},
             {data: 'nric', name: 'nric', title: "NRIC"},
             {data: 'role', name: 'role', title: "Category"},
+            {data: 'institution', name: 'institution', title: "Institution"},
+            {data: 'company', name: 'company', title: "Company"},
             {data: 'email', name: 'email', title: "Email"},
             {data: 'phoneNumber', name: 'phoneNumber', title: "Phone Number"},
             {data: 'present', name: 'present', title: "Total Present"},
@@ -669,6 +714,15 @@ var table = $('#table3').DataTable({
                 $("#buttonBudget").removeClass("active");
                 $("#buttonAttendance").button('toggle');
             }
+        }
+
+        function Print() {
+            $("#event").show();
+            $("#penaziran").show();
+            $("#budget").show();
+            $("#attendance").show();
+            window.print(); 
+            showData(1);
         }
 
 

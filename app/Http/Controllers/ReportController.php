@@ -29,16 +29,22 @@ use Carbon\Carbon;
 
 class ReportController extends Controller
 {
-    //
     public function index(){
+   
+
         if(Gate::check('isAdmin'))
-            return view('event.finish-events');
+        
+            return view('event.finish-events')
+            ->with('events',Event::all())
+            ->with('programs',System_settings::where('tableName','Program Category')->get());
+         
         else
-            return view('report.index');
+            return view('report.index')
+            ->with('programs',System_settings::where('tableName','Program Category')->get());
+
+
     }
-
     public function uploadFile(Request $request){
-
         try{
             $files = $request->file('report_doc');
             $description = $request->report_desc;
@@ -52,10 +58,8 @@ class ReportController extends Controller
         catch (Throwable $e) {
             Notify::error("Upload Report Failed.", "Report",["closeButton" => true]);
         }
-
         return redirect('/reports');
     }
-
     public function reviewReport($id){
         $event = Event::getEvent($id);
         $start_date = Carbon::createFromFormat('d/m/Y', $event['date_start']);
@@ -114,7 +118,6 @@ class ReportController extends Controller
                     ]
             ];
         })->values();
-
         return DataTables::of($total)
         ->escapeColumns([])
         ->addIndexColumn()
@@ -124,8 +127,6 @@ class ReportController extends Controller
         </a>  
         ')
         ->make(true);
-
-
     }
 
     public function listAttendance($event_id){
@@ -134,9 +135,15 @@ class ReportController extends Controller
         $duration = Carbon::parse($event->date_end)->diffInDays(Carbon::parse($event->date_start)) + 1;
         $attendance = $participants->map(function($attendee) use($event_id,$duration) {
             $present= $attendee->attendance->where('event_id',$event_id)->count();
+            $data=array();
+            if (in_array($attendee->participant->role->name, array('student','teacher','instructor','entrepreneur','secretariat'),true)) {
+                $data['institution'] = ($attendee->participant->institution ) ? $attendee->participant->institution->name :'Not Assigned' ;
+                $data['company'] = ($attendee->participant->company) ? $attendee->participant->company->name :'No Company Name' ;
+            }
 
-            return [
-                
+            $data=array_merge($data,
+            
+            [
                 'name' => $attendee->participant->details->fullName,
                 'nric' => $attendee->participant->nric,
                 'role' => $attendee->participant->role->name,
@@ -144,7 +151,9 @@ class ReportController extends Controller
                 'phoneNumber' => $attendee->participant->details->phoneNumber,
                 'present' => $present,
                 'absent' => ($duration - $present), 
-            ];
+            ]);
+            return $data;
+            
         });
         return DataTables::of($attendance)
         ->escapeColumns([])
