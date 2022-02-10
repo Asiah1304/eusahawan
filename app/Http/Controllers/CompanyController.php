@@ -151,7 +151,7 @@ class CompanyController extends Controller
         })->editColumn('sijil', function ($user) {
             return $user->sijil?$user->sijil:'';
         })->editColumn('productImg', function ($user) {
-            return $user->productImg?'<img src="{{"asset(storage/. $user->productImg)}}" class="img" width="50" height="30">':'';
+            return $user->productImg?'<img src="{{asset(storage/. $user->productImg)}}" class="img" width="50" height="30">':'';
             // return $user->productImg?'<img src="/storage/'.$user->productImg.'" class="img" width="50" height="30">':'no';
         })->editColumn('productSijil', function ($user) {
             return 'hi';
