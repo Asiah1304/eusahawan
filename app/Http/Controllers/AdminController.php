@@ -131,6 +131,7 @@ class AdminController extends Controller
                         $data['created_at'] = ($user->company) ? $user->company->dateEstablished : 0000;
 
                     }
+            info($user);
                     $data=array_merge($data,
                     [
                             'id' => $user->_id,
