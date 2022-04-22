@@ -90,6 +90,15 @@ z-index: 999999">
                                                 </div>
                                             </div>
                                             <div class="col-sm-12">
+                                                <label for="phoneNumber" class="col-form-label">Phone Number *</label>
+                                                <div class="input-group input-group-prepend">
+                                                    <span class="input-group-text border-right-0 rounded-left">
+                                                        <i class="fa fa-envelope text-danger"></i>
+                                                    </span>
+                                                    <input type="text" placeholder="Phone Number"  name="phoneNumber" id="phoneNumber" class="form-control"/>
+                                                </div>
+                                            </div>
+                                            <div class="col-sm-12">
                                                 <label for="roles" class="col-form-label">Category *</label>
                                                 <div class="input-group input-group-prepend">
                                                     <span class="input-group-text border-right-0 rounded-left">
@@ -133,6 +142,10 @@ z-index: 999999">
                                                     <button type="reset" class="btn btn-warning">Reset</button>
                                                 </div>
                                             </div>
+                                        </div>
+                                        <div class="form-group">
+                                            <label class="col-form-label">Already have an Account?</label>
+                                            <a href='/login' class="text-danger"><b>Login</b></a>
                                         </div>
                                     </form>
                                     

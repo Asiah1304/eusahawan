@@ -51,6 +51,7 @@ class User extends Authenticatable
         'roles_id',
         'institution_id',
         'email',
+        'phoneNumber',
         'lockout_time',
         'registerComplete',
         'isActive',

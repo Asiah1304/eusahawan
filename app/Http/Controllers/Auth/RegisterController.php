@@ -19,6 +19,7 @@ class RegisterController extends Controller
     {
         $request->validate([
             'nric' => 'required|numeric',
+            'phoneNumber' => 'required|numeric',
             'email' => 'required|email',
             'roles' => 'required',
             'password' => 'min:6|required_with:confirmpassword|same:confirmpassword',
@@ -35,7 +36,7 @@ class RegisterController extends Controller
 
     public function registration()
     {
-        $roles = Roles::select('_id as id', 'name')->where('name', '<>', 'admin')->get();
+        $roles = Roles::select('_id as id', 'name')->where([['name', '<>', 'admin'], ['name', '<>', 'instructor'],['name', '<>', 'teacher'],['name', '<>', 'student']])->get();
         return view('auth.signUp')->with('roles',$roles);
     }
 
@@ -50,6 +51,7 @@ class RegisterController extends Controller
             $user = User::create([
                 'nric' => $data['nric'],
                 'email' => $data['email'],
+                'phoneNumber' => $data['phoneNumber'],
                 'roles_id' => $data['roles'],
                 'isActive' => 0,
                 'registerComplete' => 0,

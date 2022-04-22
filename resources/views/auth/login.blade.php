@@ -104,7 +104,7 @@ z-index: 999999">
                                 </div>
                             </div>
                             <div class="form-group">
-                                <label class="col-form-label">Don't you have an Account? </label>
+                                <label class="col-form-label">Don't have an Account? </label>
                                 <a href='/sign-up' class="text-danger"><b>Sign Up</b></a>
                             </div>
                         </div>

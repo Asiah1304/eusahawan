@@ -31,7 +31,7 @@ class LoginController extends Controller
 
     public function index(){
 
-        $roles = Roles::select('_id as id', 'name')->where('name', '<>', 'admin')->get();
+        $roles = Roles::select('_id as id', 'name')->where([['name', '<>', 'admin'],['name', '<>', 'student']])->get();
         return view('auth.login')->with('roles',$roles);;
     }
 
