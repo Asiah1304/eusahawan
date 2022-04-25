@@ -33,6 +33,10 @@ class AuthServiceProvider extends ServiceProvider
             return in_array($user->role->name, array('student','entrepreneur','admin'),true);
         });
 
+        Gate::define('isSecretariatAndAdmin', function($user) {
+            return in_array($user->role->name, array('secretariat', 'admin'),true);
+        });
+
         Gate::define('isUser', function($user) {
             return in_array($user->role->name, array('student','entrepreneur'),true);
         });

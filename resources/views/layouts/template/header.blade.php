@@ -11,10 +11,11 @@
     <ul class="c-header-nav ml-auto mr-4">
         <li class="c-header-nav-item dropdown"><a class="c-header-nav-link" data-toggle="dropdown" href="#" role="button" aria-haspopup="true" aria-expanded="false">
         @if(!empty(Auth()->user()->details->profileImg))
-            <div class="c-avatar"><img class="c-avatar-img" src="{{ asset('storage/'.Auth()->user()->details->profileImg) }}" alt="{{Auth()->user()->nric}}">
+        {{ Auth()->user()->details->fullName }}
+        <div class="c-avatar"><img class="c-avatar-img" src="{{ asset('storage/'.Auth()->user()->details->profileImg) }}" alt="{{Auth()->user()->nric}}">   
         @else
+            <div class="mr-3">{{ Auth()->user()->details->fullName }} ({{ ucwords(Auth()->user()->role->name) }})</div>
             <div class="c-avatar"><img class="c-avatar-img" src="{{ url('/assets/img/avatars/profile.png') }}" alt="{{Auth()->user()->nric}}">
-
         @endif
             </div>
         </a>
