@@ -11,7 +11,7 @@
         <div class="py-4">
             <div class="container">
                 <div class="col-md-12">
-                @if(Auth::user()->institution || !empty($institution))
+                {{-- @if(Auth::user()->institution || !empty($institution))
 
                 <!-- Has school registered -->
                 
@@ -61,7 +61,7 @@
 
                     <div class="border rounded bg-white mb-3" id="profile">
                         <div class="box-title border-bottom p-3">
-                            <h6 class="m-0">My Institution</h6>
+                            <h6 class="m-0">Institutions</h6>
                         </div>
                         <div class="box-body p-3">
                             <p class="text-center">
@@ -84,11 +84,11 @@
                         </div>
                     </div>
                     @endif             
-                @else
+                @else --}}
                 <!-- Dont have school registered -->
                 <div class="border rounded bg-white mb-3" id="profile">
                     <div class="box-title border-bottom p-3">
-                        <h6 class="m-0">My Institution</h6>
+                        <h6 class="m-0">Institution</h6>
                     </div>
                     <div class="box-body p-3">
                         <p class="text-center">
@@ -99,7 +99,7 @@
                         </p> 
                     </div>
                 </div>
-                @endif
+                {{-- @endif --}}
 
                 @if(!Auth::user()->institution)
 
@@ -225,7 +225,8 @@
                     {data: 'name', name: 'name', title: "Name"},
                     {data: 'type', name: 'type', title: "Type"},
                     {data: 'state', name: 'state', title: "State"},
-                    {data: 'region', name: 'region', title: "Region"}
+                    {data: 'region', name: 'region', title: "Region"},
+                    {data: 'action', name: 'action', title: "Action"}
                 ]
                     });
         });    

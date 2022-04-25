@@ -141,9 +141,14 @@ class InstitutionController extends Controller
         ->escapeColumns([])
         ->addIndexColumn()
         ->addColumn('action','
+        <div>
         <a  class="btn btn-labeled btn-info" type="button" data-toggle="tooltip" data-placement="top" title="View" href="/mye-usahawan/institution/{{$id}}">
             <i class="fa fa-eye"></i>
-        </a>')
+        </a>
+        <a  class="btn btn-labeled btn-info" type="button" data-toggle="tooltip" data-placement="top" title="Edit" href="/mye-usahawan/update-institution/{{$id}}">
+            <i class="fa fa-pencil-square-o"></i>
+        </a>
+        </div>')
         ->make(true);
      }
 
