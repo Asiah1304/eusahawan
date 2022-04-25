@@ -243,9 +243,10 @@ Route::middleware(['auth','auth.lock'])->group(function () {
             });
 
             Route::middleware('can:isTutor')->group(function () {
-                Route::get('/register-institution', [InstitutionController::class, 'registerInstitution'])->name('myeusahawan.institution.register-institution');
-                Route::post('/register-institution', [InstitutionController::class, 'createInstitution'])->name('myeusahawan.institution.post.register-institution');
-                Route::get('/my-institution', [InstitutionController::class, 'myInstitution'])->name('myeusahawan.institution.my-institution');
+                Route::get('/register-institution', [InstitutionController::class, 'registerInstitution'])->middleware('can:isSecretariat')->name('myeusahawan.institution.register-institution');
+                Route::post('/register-institution', [InstitutionController::class, 'createInstitution'])->middleware('can:isSecretariat')->name('myeusahawan.institution.post.register-institution');
+                Route::get('/list-institution', [InstitutionController::class, 'listInstitution'])->middleware('can:isSecretariat')->name('myeusahawan.institution.list-institution');
+                Route::get('/my-institution', [InstitutionController::class, 'myInstitution'])->middleware('can:isSecretariat')->name('myeusahawan.institution.my-institution');
                 Route::get('/institution/{id}', [InstitutionController::class, 'viewInstitution'])->name('myeusahawan.institution.view-institution');
                 Route::get('/update-institution/{id}', [InstitutionController::class, 'updateInstitution'])->name('myeusahawan.institution.update-institution');
                 Route::post('/update-institution/{id}', [InstitutionController::class, 'updateInstitution'])->name('myeusahawan.institution.update-post-institution');

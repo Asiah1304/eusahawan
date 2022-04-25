@@ -86,7 +86,7 @@ if(!function_exists('renderDropdown')){
                 @can('isTutor')
                     <!-- Teacher/Instructor/Secratariat -->
                     <li class="c-sidebar-nav-item"><a class="c-sidebar-nav-link" href="/mye-usahawan/my-institution">
-                        <span class="c-sidebar-nav-icon"></span> My Institution</a>
+                        <span class="c-sidebar-nav-icon"></span>List of Institution</a>
                     </li>
                 @endcan
                 @can('isAdmin')

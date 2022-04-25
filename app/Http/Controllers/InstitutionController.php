@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use  App\Models\State;
+use  App\Models\Region;
 use  App\Models\User;
 use  App\Models\Supervision;
 use  App\Models\Institution;
@@ -49,13 +50,9 @@ class InstitutionController extends Controller
             ->with('institutions',$institutions);
         }
 
-        
-
         return view('eusahawan.institution.my-institution')
         ->with('institution',[])
-        ->with('institutions',$institutions);
-
-        
+        ->with('institutions',$institutions);        
     }
 
     public function registerInstitution(){
@@ -111,7 +108,7 @@ class InstitutionController extends Controller
             Institution_status::create([
                 'institution_id' => $institution_id,
                 'created_by' => Auth::id(),
-                'isApproved' => 0,
+                'isApproved' => 1,
 
             ]);
 
@@ -120,6 +117,37 @@ class InstitutionController extends Controller
         }
 
     }
+
+     public function listInstitution(){
+        $institutions = Institution_status::where('isApproved',1)->get();
+
+        $institutecollection = collect($institutions);
+        $institutions= $institutecollection->map(function($institute) use ($institutecollection){
+                    $data=
+                    [
+                            'id' => $institute->institution->_id,
+                            'name' => ucwords($institute->institution->name),
+                            'type' => $institute->institution->type,
+                            'createdBy' => $institute->user->details->fullName,
+                            'postcode'=> $institute->institution->postcode,
+                            'state' => collect($institute->institution->state)->get('name'),
+                            'region'=> collect($institute->institution->region)->get('name')
+                     ];
+                    return $data;
+                            
+        });
+
+        return DataTables::of($institutions)
+        ->escapeColumns([])
+        ->addIndexColumn()
+        ->addColumn('action','
+        <a  class="btn btn-labeled btn-info" type="button" data-toggle="tooltip" data-placement="top" title="View" href="/mye-usahawan/institution/{{$id}}">
+            <i class="fa fa-eye"></i>
+        </a>')
+        ->make(true);
+     }
+
+    
 
     public function listStudentTeacher($institution_id){
         $institudeUser = collect(User::where(['isApproved'=>1, 'registerComplete'=>1,'institution_id' => $institution_id])->get());

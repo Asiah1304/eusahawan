@@ -92,12 +92,10 @@
                     </div>
                     <div class="box-body p-3">
                         <p class="text-center">
-                            You dont have any institution registered yet. Please select your institution below.
+                            Add new institution
                         </p>
                         <p class="text-center">
-                            If your institution is not listed,  
-                            <a  class="btn btn-labeled btn-info " type="button" data-toggle="tooltip" data-placement="top" title="Register" href="/mye-usahawan/register-institution">Register</a> 
-                            here.
+                            <a  class="btn btn-labeled btn-info " type="button" data-toggle="tooltip" data-placement="top" title="Register" href="/mye-usahawan/register-institution">Create</a>
                         </p> 
                     </div>
                 </div>
@@ -105,7 +103,7 @@
 
                 @if(!Auth::user()->institution)
 
-                <div class="border rounded bg-white mb-3 mt-0">
+                {{-- <div class="border rounded bg-white mb-3 mt-0">
                     <form action="/mye-usahawan/select-institution/{{Auth::user()->id}}" method="POST" class="institution_form"  id="institution_form">
                         @csrf
                         <div class="box-title border-bottom p-3">
@@ -137,7 +135,30 @@
                         </div>
 
                     </form>
+                </div> --}}
+
+                <div class="container-fluid ">
+                    <div class="fade-in">        
+                        <div id="accordion-2" role="tablist" aria-multiselectable="true" class="o-accordion">
+                            <div class="card multi">
+                                <div class="card-header pull-left" >
+                                    <h4 class="card-title" > 
+                                            List of Institutions
+                                    </h4>
+                                </div>
+                                <div class="card-body accordion-body">
+                                    <div class="row">
+                                        <div class="col s12" style="overflow: auto">
+                                            <table id="table" class="table table-striped table-bordered dataTable no-footer" style="width: 100%;"></table>
+                                        </div>
+                                    </div>  
+                                </div>
+                            </div>
+                        </div>
+                    </div>
                 </div>
+
+
                 @endif
             </div>
         </div>
@@ -146,7 +167,7 @@
 @endsection
 
 @section('javascript')
-<script type="text/javascript" src="{{asset('/js/admire/jquery.min.js')}}"></script>\
+<script type="text/javascript" src="{{asset('/js/admire/jquery.min.js')}}"></script>
 <script src="{{asset('/app-assets/vendors/js/tables/datatable/datatables.min.js')}}"></script>
 
 <script>
@@ -192,6 +213,23 @@
                     });
 
    });
+
+
+   $(function () {
+                var table = $('#table').DataTable({
+                processing: true,
+                serverSide: true,
+                ajax: "{{ route('myeusahawan.institution.list-institution') }}",
+                columns: [
+                    {data: 'DT_RowIndex', name: 'DT_RowIndex', title: "#", searchable: false, orderable: false},
+                    {data: 'name', name: 'name', title: "Name"},
+                    {data: 'type', name: 'type', title: "Type"},
+                    {data: 'state', name: 'state', title: "State"},
+                    {data: 'region', name: 'region', title: "Region"}
+                ]
+                    });
+        });    
+
 </script>
 
 @endsection
