@@ -100,13 +100,14 @@ class AdminController extends Controller
     public function activeUsers(){
         $route_name = Route::currentRouteName(); 
         $role = substr($route_name, strrpos($route_name, '.' )+1);
+        $role_name = Roles::select('_id as id', 'name')->where('name', '<>', 'teacher')->get();
         // return $role;
         if(in_array($role, array('student','entrepreneur')))
             return view('eusahawan.user.'.$role.'-active')->with('mentors',User::whereHas('role', function ($q){
                 $q->whereIn('name',['teacher','instructor','secretariat']);
             })->where('registerComplete',1)->where('isApproved',1)->where('isActive',1)->get());
 
-        return view('eusahawan.user.'.$role.'-active');
+        return view('eusahawan.user.'.$role.'-active')->with('roles',$role_name);
     }
     public function listUsers($role){
 

@@ -7,6 +7,7 @@ use Illuminate\Http\Request;
 use Hash;
 use Illuminate\Support\Facades\Auth;
 use App\Models\User;
+use App\Models\User_details as UserDetail;
 use App\Models\User_roles as Roles;
 use Helmesvs\Notify\Facades\Notify;
 
@@ -69,6 +70,7 @@ class RegisterController extends Controller
      
     } 
 
+
     public function registerAdmin(Request $request){
         $request->validate([
             'nric' => 'required|numeric',
@@ -101,4 +103,67 @@ class RegisterController extends Controller
             return back()->with('errors','User already Exist!');
         }
     }
+
+
+
+    //secretariat
+
+    public function createTeacher(array $data)
+    {
+        $user = User::where([
+            ['nric', '=', $data['nric']],
+            ['roles_id', '=', $data['roles']],
+         ])->first();
+
+        if ($user ==null){
+            $user = User::create([
+                'nric' => $data['nric'],
+                'email' => $data['email'],
+                'phoneNumber' => $data['phoneNumber'],
+                'roles_id' => $data['roles'],
+                'isActive' => 0,
+                'registerComplete' => 0,
+                'isApproved' => 1,
+                'lockout_time' => 0,
+               // 'password' => Hash::make($data['password'])
+            ]);
+
+            Notify::success("Successfully create user. Waiting for email verification.", "Success",["closeButton" => true]);
+            return $user->_id;
+        }else{
+            Notify::error("User already exist!", "Error",["closeButton" => true]);
+            return false;
+        }
+     
+    } 
+
+
+
+    public function registerTeacher(Request $request)
+    {
+        $request->validate([
+            'nric' => 'required|numeric',
+            'phoneNumber' => 'required|numeric',
+            'email' => 'required|email',
+            'roles' => 'required',
+            'fullName' => 'required'
+            // 'password' => 'min:6|required_with:confirmpassword|same:confirmpassword',
+            // 'confirmpassword' => 'min:6',            
+        ]);
+           
+        $data = $request->all();
+        $check = $this->createTeacher($data);
+    
+
+        if ($check) return redirect("verify-email/".$check);
+        else return redirect("mye-usahawan.teachers");
+    }
+
+    public function registrationTeacher()
+    {
+        $role = Roles::select('_id as id', 'name')->where('name', '<>', 'teacher')->get();
+        return view('eusahawan.user.register-teacher')->with('role',$role);
+    }
+
+
 }
