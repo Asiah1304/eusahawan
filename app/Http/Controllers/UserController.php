@@ -215,7 +215,7 @@ class UserController extends Controller
         $user = User::where('_id',$id)->firstOrFail();
         $user->update(["institution_id" =>$data["institution_id"]]);
 
-        if(Auth::user()->role->name == 'admin'){
+        if(Auth::user()->role->name == 'admin' || Auth::user()->role->name == 'secretariat'){
             Notify::success("Successfully update institution.", "Success",["closeButton" => true]);
             return redirect('mye-usahawan/' . $user->role->name .'/' . $id);
         }
@@ -225,6 +225,76 @@ class UserController extends Controller
             return redirect('mye-usahawan/my-institution');
         }
     }
+
+    public function listUsers($role){
+
+        $users = User::whereHas('role', function ($q) use ($role){
+            $q->where('name',$role);
+        })
+        ->where(['isApproved' =>1,
+                 'registerComplete'=>1])
+        ->get();
+
+        $usercollection = collect($users);
+        $users= $usercollection->map(function($user) use ($usercollection){
+                   $data = array();
+                    if (in_array($user->role->name, array('student','teacher','instructor'),true)) {
+                        $data['institution'] = ($user->institution ) ? $user->institution->name :'Not Assigned' ;
+                    }
+                    else if ($user->role->name == 'entrepreneur'){
+                        $data['company'] = ($user->company) ? $user->company->name :'No Company Name' ;
+                        $data['sector'] = ($user->company) ? $user->company->sector->name :'No Sector' ;
+                        $data['state_company'] = ($user->company) ? $user->company->state->name :'No State' ;
+                        $data['region_company'] = ($user->company) ? $user->company->region->name :'No Region' ;
+                        $data['created_at'] = ($user->company) ? $user->company->dateEstablished : 0000;
+
+                    }
+
+                    $data=array_merge($data,
+                    [
+                            'id' => $user->_id,
+                            'fullName' => ucwords($user->details->fullName),
+                            'nric'=> $user->nric,
+                            'email' => $user->email,
+                            'state' => collect($user->details->state)->get('name'),
+                            'region'=> collect($user->details->region)->get('name'),
+                            'role' => $user->role->name,
+                            'isBanned' => $user->isBanned,
+                            'mentor_id' => ($user->mentee) ? $user->mentee->mentor_id : '',
+                            'mentor_name' => ($user->mentee) ? $user->mentee->mentor->details->fullName : ''
+                     ]);
+                    return $data;
+                            
+        });
+
+
+        return DataTables::of($users)
+        ->escapeColumns([])
+        ->addIndexColumn()
+        ->addColumn('action','
+        <a  class="btn btn-labeled btn-info" type="button" data-toggle="tooltip" data-placement="top" title="View" href="/mye-usahawan/{{$role}}/{{$id}}">
+            <i class="fa fa-eye"></i>
+        </a>
+        @if(in_array($role,["student","entrepreneur"]))
+        <a  class="btn btn-labeled btn-success text-white" type="button"  data-placement="top" data-title="Assign" data-toggle="modal" data-target="#assign-mentor" data-value="{{$fullName}}" data-id="{{$mentor_id}}" data-mentor="{{$mentor_name}}" data-href="/mye-usahawan/assign-supervision/{{$id}}">
+            <i class="fa fa-user"></i>
+        </a>  
+        @endif
+        @if($isBanned == 0)
+        <a  class="btn btn-labeled btn-success" type="button" data-toggle="tooltip" data-placement="top" title="Ban" href="/mye-usahawan/banned/{{$role}}/{{$id}}">
+            <i class="fa fa-unlock"></i>
+        </a>
+        @endif
+        @if($isBanned == 1)
+        <a  class="btn btn-labeled btn-danger" type="button" data-toggle="tooltip" data-placement="top" title="Remove ban" href="/mye-usahawan/permitted/{{$role}}/{{$id}}">
+            <i class="fa fa-lock"></i>
+        </a>
+        @endif
+        ')
+        ->make(true);
+
+    }
+
 
     // public function import() 
     // {

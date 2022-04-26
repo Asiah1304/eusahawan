@@ -83,9 +83,9 @@ if(!function_exists('renderDropdown')){
                 <i class=" c-sidebar-nav-icon fa fa-institution"></i>
                 Institution</a>
                 <ul class="c-sidebar-nav-dropdown-items">
-                @can('isTutor')
+                @can('isSecretariat')
                     <!-- Teacher/Instructor/Secratariat -->
-                    <li class="c-sidebar-nav-item"><a class="c-sidebar-nav-link" href="/mye-usahawan/institution">
+                    <li class="c-sidebar-nav-item"><a class="c-sidebar-nav-link" href="/mye-usahawan/my-institution">
                         <span class="c-sidebar-nav-icon"></span>List of Institution</a>
                     </li>
                 @endcan
