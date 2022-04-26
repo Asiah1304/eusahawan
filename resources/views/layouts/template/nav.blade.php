@@ -124,24 +124,32 @@ if(!function_exists('renderDropdown')){
                 <i class=" c-sidebar-nav-icon fa fa-users"></i>
                     User</a>
                 <ul class="c-sidebar-nav-dropdown-items">
+                    @can('isAdmin')
                     <li class="c-sidebar-nav-item"><a class="c-sidebar-nav-link" href="/mye-usahawan/pending-user">
                         <span class="c-sidebar-nav-icon"><i></i></span> Pending User</a>
                     </li>
                     <li class="c-sidebar-nav-item"><a class="c-sidebar-nav-link" href="/mye-usahawan/students">
                         <span class="c-sidebar-nav-icon"></span> Student</a>
-                    </li>
+                    </li>  
                     <li class="c-sidebar-nav-item"><a class="c-sidebar-nav-link" href="/mye-usahawan/entrepreneurs">
                         <span class="c-sidebar-nav-icon"></span> Entrepreneur</a>
-                    </li>
-                    <li class="c-sidebar-nav-item"><a class="c-sidebar-nav-link" href="/mye-usahawan/teachers">
-                        <span class="c-sidebar-nav-icon"></span> Teacher</a>
-                    </li>
-                    <li class="c-sidebar-nav-item"><a class="c-sidebar-nav-link" href="/mye-usahawan/instructors">
-                        <span class="c-sidebar-nav-icon"></span> Instructor</a>
                     </li>
                     <li class="c-sidebar-nav-item"><a class="c-sidebar-nav-link" href="/mye-usahawan/secretariats">
                         <span class="c-sidebar-nav-icon"></span> Secretariat</a>
                     </li>
+                    @endcan
+                    
+                    @can('isSecretariatAndAdmin')
+                    <li class="c-sidebar-nav-item"><a class="c-sidebar-nav-link" href="/mye-usahawan/teachers">
+                        <span class="c-sidebar-nav-icon"></span> Teacher</a>
+                    </li>    
+                    <li class="c-sidebar-nav-item"><a class="c-sidebar-nav-link" href="/mye-usahawan/instructors">
+                        <span class="c-sidebar-nav-icon"></span> Instructor</a>
+                    </li>
+                    <li class="c-sidebar-nav-item"><a class="c-sidebar-nav-link" href="/mye-usahawan/apprasers">
+                        <span class="c-sidebar-nav-icon"></span> Appraiser</a>
+                    </li>
+                    @endcan
                 </ul>
             </li>
             @endcan
