@@ -56,7 +56,7 @@
                     @if( $i > 1 && (Request::segment($i-1) == 'user'))
                     <li class="breadcrumb-item active">User Details</li>
                     @elseif($i > 1 && in_array(Request::segment($i-1),array('institution','update-institution')))
-                    <li class="breadcrumb-item active">Insitution Details</li>
+                    <li class="breadcrumb-item active">Institution Details</li>
                     @elseif($i > 1 && in_array(Request::segment($i-1),array('admin')))
                     <li class="breadcrumb-item active">Admin Details</li>
                     @elseif($i > 1 && in_array(Request::segment($i-1),array('student','entrepreneur','teacher','instructor','secretariat')))
