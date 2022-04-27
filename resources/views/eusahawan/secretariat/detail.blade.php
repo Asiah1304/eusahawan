@@ -300,7 +300,7 @@
                                           <label id="name" class="form-label">
                                           Name
                                           </label>
-                                          <input type="text" class="form-control" value="{{$mentor->get('fullName')}}" disabled>
+                                          <input type="text" class="form-control" value="{{$mentor->get('fullName')}}">
                                        </div>
                                     </div>
                                  </div>
@@ -318,7 +318,7 @@
                                           Highest Education Level
                                           </label>
                                           <div class="form-group">
-                                             <input type="text" class="form-control" name="eduLevel" id="eduLevel" value="{{$user->get('eduLevel')}}" disabled >
+                                             <input type="text" class="form-control" name="eduLevel" id="eduLevel" value="{{$user->get('eduLevel')}}">
                                           </div>
                                        </div>
                                     </div>
@@ -328,7 +328,7 @@
                                           Occupation
                                           </label>
                                           <div class="form-group">
-                                             <input type="text" class="form-control" name="occupation" id="occupation" value="" disabled >
+                                             <input type="text" class="form-control" name="occupation" id="occupation" value="">
                                           </div>
                                        </div>
                                     </div>
@@ -338,7 +338,7 @@
                                           Postion
                                           </label>
                                           <div class="form-group">
-                                             <input type="text" class="form-control" name="position" id="position" value="{{$user->get('position')}}" disabled >
+                                             <input type="text" class="form-control" name="position" id="position" value="{{$user->get('position')}}">
                                           </div>
                                        </div>
                                     </div>
@@ -348,7 +348,7 @@
                                           Expertise
                                           </label>
                                           <div class="form-group">
-                                             <input type="text" class="form-control" name="expertise" id="expertise" value="{{$user->get('expertise')}}" disabled >
+                                             <input type="text" class="form-control" name="expertise" id="expertise" value="{{$user->get('expertise')}}">
                                           </div>
                                        </div>
                                     </div>
@@ -358,7 +358,7 @@
                                           Start Year
                                           </label>
                                           <div class="form-group">
-                                             <input type="text" class="form-control" name="start_year" id="start_year" value="{{$user->get('start_year')}}" disabled >
+                                             <input type="text" class="form-control" name="start_year" id="start_year" value="{{$user->get('start_year')}}">
                                           </div>
                                        </div>
                                     </div>
@@ -368,7 +368,7 @@
                                           End Year
                                           </label>
                                           <div class="form-group">
-                                             <input type="text" class="form-control" name="end_year" id="end_year" value="{{$user->get('end_year')}}" disabled >
+                                             <input type="text" class="form-control" name="end_year" id="end_year" value="{{$user->get('end_year')}}">
                                           </div>
                                        </div>
                                     </div>

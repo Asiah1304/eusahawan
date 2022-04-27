@@ -217,7 +217,8 @@ class UserController extends Controller
 
         if(Auth::user()->role->name == 'admin' || Auth::user()->role->name == 'secretariat'){
             Notify::success("Successfully update institution.", "Success",["closeButton" => true]);
-            return redirect('mye-usahawan/' . $user->role->name .'/' . $id);
+            // return redirect('mye-usahawan/' . $user->role->name .'/' . $id);
+            return redirect()->back();
         }
         else{
             

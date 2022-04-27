@@ -18,6 +18,7 @@ use App\Http\Controllers\EventController;
 use App\Http\Controllers\EventAttendanceController;
 use App\Http\Controllers\ReportController;
 use App\Http\Controllers\SecretariatController;
+use App\Http\Controllers\TeacherController;
 
 use App\Http\Controllers\PenaziranController;
 
@@ -267,7 +268,12 @@ Route::middleware(['auth','auth.lock'])->group(function () {
                     Route::get('/entrepreneur/{id}', [SecretariatController::class, 'userDetail'])->name('eusahawan.sec.active.entrepreneur.detail');
                     Route::get('/instructor/{id}', [SecretariatController::class, 'userDetail'])->name('eusahawan.sec.active.instructor.detail'); 
                     Route::get('/secretariat/{id}', [SecretariatController::class, 'userDetail'])->name('eusahawan.sec.active.secretariat.detail'); 
-                    Route::get('/teacher/{id}', [SecretariatController::class, 'userDetail'])->name('eusahawan.sec.active.teacher.detail');
+                   // Route::get('/teacher/{id}', [SecretariatController::class, 'userDetail'])->name('eusahawan.sec.active.teacher.detail');
+
+                    Route::get('/teacher/profile/{id}', [TeacherController::class, 'profile'])->name('sec.teacher.profile');
+                    Route::post('/teacher/update-profile/{id}', [TeacherController::class, 'updateProfile'])->name('sec.teacher.update.profile'); 
+
+
                        
                     Route::get('/list-active-institution', [SecretariatController::class, 'listActiveInstitution'])->name('myeusahawan.sec.institution.active.list'); 
                     Route::get('/list-active-user/{category}', [SecretariatController::class, 'listUsersUser'])->name('myeusahawan.sec.user.list-users');
@@ -346,4 +352,4 @@ Route::middleware(['auth','auth.lock'])->group(function () {
 
 
 
-
+ 

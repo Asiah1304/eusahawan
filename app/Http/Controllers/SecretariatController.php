@@ -154,8 +154,8 @@ class SecretariatController extends Controller
         ->escapeColumns([])
         ->addIndexColumn()
         ->addColumn('action','
-        <a  class="btn btn-labeled btn-info" type="button" data-toggle="tooltip" data-placement="top" title="View" href="/mye-usahawan/sec/{{$role}}/{{$id}}">
-            <i class="fa fa-eye"></i>
+        <a  class="btn btn-labeled btn-info" type="button" data-toggle="tooltip" data-placement="top" title="Edit/View" href="/mye-usahawan/sec/{{$role}}/profile/{{$id}}">
+            <i class="fa fa-pencil-square-o"></i>
         </a>
         @if(in_array($role,["student","entrepreneur"]))
         <a  class="btn btn-labeled btn-success text-white" type="button"  data-placement="top" data-title="Assign" data-toggle="modal" data-target="#assign-mentor" data-value="{{$fullName}}" data-id="{{$mentor_id}}" data-mentor="{{$mentor_name}}" data-href="/mye-usahawan/sec/assign-supervision/{{$id}}">
