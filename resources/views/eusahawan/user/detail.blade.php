@@ -305,19 +305,6 @@
                                                          @endif
                                                 </select>
                                              </div>
-                                             @if ($errors->any())
-                                                <div class="alert alert-danger">
-                                                   <ul>
-                                                      @foreach ($errors->all() as $error)
-                                                            <li>{{ $error }}</li>
-                                                      @endforeach
-                                                   </ul>
-                                                </div>
-                                             @endif
-                                             <button class="font-weight-bold btn btn-success rounded " form="institution_form" type="submit" value="Submit" formaction="/mye-usahawan/select-institution/{{$user->get('_id')}}">
-                                             &nbsp;&nbsp;&nbsp;&nbsp;  Submit &nbsp;&nbsp;&nbsp;&nbsp;
-                                             </button>
-                                             </div>
                                           
                                        @else
 
