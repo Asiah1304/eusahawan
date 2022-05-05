@@ -56,7 +56,7 @@ class RegisterController extends Controller
                 'roles_id' => $data['roles'],
                 'isActive' => 0,
                 'registerComplete' => 0,
-                'isApproved' => 0,
+                'isApproved' => 1,
                 'lockout_time' => 0,
                 'password' => Hash::make($data['password'])
             ]);

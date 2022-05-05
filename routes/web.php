@@ -192,7 +192,7 @@ Route::middleware(['auth','auth.lock'])->group(function () {
             Route::get('list-participants/{event_id}', [PenaziranController::class, 'penaziranProcess'])->name('penaziran.event.index');
             Route::get('/create-penaziran/{id}', [PenaziranController::class, 'create'])->name('penaziran.event.create');
             Route::post('/penaziran-mark', [PenaziranController::class, 'createAttendessMark'])->name('event.penaziran.mark.post');
-            Route::get('/list-event', [PenaziranController::class, 'listEventAnugerah'])->name('event.list.anugerah');
+            Route::get('/liFst-event', [PenaziranController::class, 'listEventAnugerah'])->name('event.list.anugerah');
             Route::get('/list-attendees-event/{event_id}', [PenaziranController::class, 'listPenaziranProcess'])->name('event.penaziran.attendees.list');
             Route::get('/penaziran-details/{id}', [PenaziranController::class, 'viewPenaziranDetails'])->name('event.penaziran.details.view');
 
@@ -259,6 +259,8 @@ Route::middleware(['auth','auth.lock'])->group(function () {
 
                 Route::get('/list-active-institution', [AdminController::class, 'listActiveInstitution'])->name('myeusahawan.institution.active.list'); 
                 Route::get('/list-active-user/{category}', [UserController::class, 'listUsers'])->name('myeusahawan.user.list-users');
+                Route::get('/inactive-user', [UserController::class, 'inactiveUser'])->name('eusahawan.user.inactive'); 
+                Route::get('/list-inactive-user', [UserController::class, 'listInactiveUsers'])->name('myeusahawan.user.list-inactive-users'); 
                 Route::get('/user/{id}', [UserController::class, 'userDetail'])->name('view.user.detail'); 
 
                 Route::get('/banned/student/{id}', [UserController::class, 'userBanned'])->name('eusahawan.active.student.banned');

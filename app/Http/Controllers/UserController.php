@@ -135,8 +135,10 @@ class UserController extends Controller
         ]);
         }
        
+       // $roles_id = Roles::where('name', '=', 'secretariat')->first();
+        $user_now = User::where('_id', '=', $id)->first();
 
-        if(Auth::user()->role->name == "secretariat" || Auth::user()->role->name == "admin")
+        if( $user_now->role->name == "teacher" ||Auth::user()->role->name == "admin")
         {
              $data_institution = $request->validate([
             'institution_id' => 'required',
@@ -154,7 +156,7 @@ class UserController extends Controller
 
         if(($user->registerComplete == 1) AND ($user->isApproved == 1)){
             Notify::success("Successfully update user profile.", "Success",["closeButton" => true]);
-            if(Auth::user()->role->name == "secretariat" || Auth::user()->role->name == "admin"){
+            if($user_now->role->name == "teacher" || Auth::user()->role->name == "admin"){
                 $user->update(["institution_id" =>$data_institution["institution_id"]]);
             }
             $results = User::updateUser($request,$id);
@@ -329,6 +331,49 @@ class UserController extends Controller
         ')
         ->make(true);
 
+    }
+
+
+
+    public function inactiveUser(){
+        
+        return view('eusahawan.user.inactive')
+        ->with('roles', Roles::where(['name','<>','secretariat'])->get());
+    }
+
+    public function listInactiveUser(){
+
+        $users = User::where('isActive',0)->get();
+
+        $usercollection = collect($users);
+
+        $users= $usercollection->map(function($user) use ($usercollection){
+
+            return [
+                'id' => $user->_id,
+                'fullName' => ucwords($user->details->fullName),
+                'nric'=> $user->nric,
+                'roles' => ucwords($user->role->name),
+                'email' => $user->email,
+                'state' => collect($user->details->state)->get('name'),
+                'region'=> collect($user->details->region)->get('name'),
+            ];
+            
+        }); 
+        return DataTables::of($users)
+        ->escapeColumns([])
+        ->addIndexColumn()
+        ->addColumn('action', '
+        <a  class="btn btn-labeled btn-success" type="button" data-toggle="tooltip" data-placement="top" title="Approve" href="/mye-usahawan/admin-action/approve/{{$id}}">
+            <i class="fa fa-check"></i>
+        </a>  
+        <a  class="btn btn-labeled btn-warning" type="button"  data-placement="top" title="Reject"  data-title="Reject"   data-toggle="modal" data-target="#confirm-delete" data-value="{{$fullName}},{{$nric}}" data-href="/mye-usahawan/admin-action/reject/{{$id}}">
+            <i class="fa fa-remove"></i>
+        </a>  
+        <a  class="btn btn-labeled btn-danger" type="button"  data-placement="top" title="Cancel" data-title="Cancel"  data-toggle="modal" data-target="#confirm-delete" data-value="{{$fullName}},{{$nric}}" data-href="/mye-usahawan/admin-action/cancel/{{$id}}">
+            <i class="fa fa-trash"></i>
+        </a>
+        ')->make(true);
     }
 
 
