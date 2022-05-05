@@ -40,8 +40,7 @@
             </div>
             <div class="box-body p-3">
                 <p class="text-center">Add new teacher</p>             
-            <form id="register_valid_nric" class="form form-horizontal form-bordered login_validator" 
-                    action="register/teacher" method="post">
+            <form id="register_valid_nric" class="form form-horizontal form-bordered login_validator" action="/mye-usahawan/register/teacher" method="POST">
                     @csrf
             <div class="form-body">
                 <div class="form-group row mx-auto">
@@ -76,9 +75,26 @@
                         </div>
                     </div>
                 </div>
+
+                <div class="form-group row mx-auto">
+                    <label class="col-sm-2 label-control" for="institution">Institution</label>
+                    <div class="col-sm-9">
+                        <div class="position-relative">
+                            <select class="form-control" id="institution" name="institution_id" >
+                                <option value=""></option>
+                                @if(count($institutions) > 0)
+                                   @foreach ($institutions as $institution)
+                                      <option value="{{ $institution->institution->_id }}" >{{ ucfirst($institution->institution->name)}}</option>
+                                   @endforeach
+                                @endif
+                       </select>
+                        </div>
+                    </div>
+                </div>
+                   
                 <div class="row form-group">
                     <div class="col-sm-10 mb-1">
-                        <button class="btn mt-1 btn-info float-right" type="submit">
+                        <button class="btn mt-1 btn-info float-right" type="submit" value="Submit">
                             <i class="la la-filter"></i> Add New
                     </button>
                     </div>

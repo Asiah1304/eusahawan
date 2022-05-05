@@ -11,6 +11,7 @@ use  App\Models\State;
 use  App\Models\Region;
 use  App\Models\User_roles as Roles;
 use  App\Models\User_details as Details;
+use App\Models\Institution as Institutions;
 use  App\Models\Institution_status;
 use App\Models\Notice;
 use  App\Models\System_settings;
@@ -100,6 +101,7 @@ class AdminController extends Controller
     public function activeUsers(){
         $route_name = Route::currentRouteName(); 
         $role = substr($route_name, strrpos($route_name, '.' )+1);
+        $institutions = Institution_status::where('isApproved',1)->get();
         $role_name = Roles::select('_id as id', 'name')->where('name', '<>', 'teacher')->get();
         // return $role;
         if(in_array($role, array('student','entrepreneur')))
@@ -107,7 +109,7 @@ class AdminController extends Controller
                 $q->whereIn('name',['teacher','instructor','secretariat']);
             })->where('registerComplete',1)->where('isApproved',1)->where('isActive',1)->get());
 
-        return view('eusahawan.user.'.$role.'-active')->with('roles',$role_name);
+        return view('eusahawan.user.'.$role.'-active')->with('roles',$role_name)->with('institutions', $institutions);
     }
 
 

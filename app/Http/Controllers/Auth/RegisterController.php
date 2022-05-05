@@ -110,22 +110,31 @@ class RegisterController extends Controller
 
     public function createTeacher(array $data)
     {
+        $teacher =Roles::select('_id as id',)->where('name', 'teacher')->first();
+
         $user = User::where([
             ['nric', '=', $data['nric']],
             ['roles_id', '=', $data['roles']],
          ])->first();
 
-        if ($user ==null){
+        if ($user == null){
             $user = User::create([
                 'nric' => $data['nric'],
                 'email' => $data['email'],
                 'phoneNumber' => $data['phoneNumber'],
-                'roles_id' => $data['roles'],
+                'roles_id' => $teacher,
+                'institution_id' => $data['institution'],
                 'isActive' => 0,
                 'registerComplete' => 0,
                 'isApproved' => 1,
                 'lockout_time' => 0,
                // 'password' => Hash::make($data['password'])
+            ]);
+
+            $user = UserDetail::create([
+                'user_id' => $user->_id,
+                'fullName' => $data['fullName'],
+                
             ]);
 
             Notify::success("Successfully create user. Waiting for email verification.", "Success",["closeButton" => true]);
@@ -145,18 +154,56 @@ class RegisterController extends Controller
             'nric' => 'required|numeric',
             'phoneNumber' => 'required|numeric',
             'email' => 'required|email',
-            'roles' => 'required',
-            'fullName' => 'required'
-            // 'password' => 'min:6|required_with:confirmpassword|same:confirmpassword',
-            // 'confirmpassword' => 'min:6',            
+            'fullName' => 'required',
+            'institution_id' => 'required'
+                  
         ]);
+  // 'password' => 'min:6|required_with:confirmpassword|same:confirmpassword',
+            // 'confirmpassword' => 'min:6',    
+
            
         $data = $request->all();
-        $check = $this->createTeacher($data);
-    
 
-        if ($check) return redirect("verify-email/".$check);
-        else return redirect("mye-usahawan.teachers");
+        $teacher = Roles::where('name', 'teacher')->first();
+
+        $user = User::where([
+            ['nric', '=', $data['nric']],
+            ['roles_id', '=', $teacher->_id],
+         ])->first();
+
+        if ($user == null){
+            $user = User::create([
+                'nric' => $data['nric'],
+                'email' => $data['email'],
+                'roles_id' => $teacher->_id,
+                'institution_id' => $data['institution_id'],
+                'isActive' => 0,
+                'registerComplete' => 0,
+                'isApproved' => 1,
+                'lockout_time' => 0,
+               // 'password' => Hash::make($data['password'])
+            ]);
+
+            UserDetail::create([
+                'fullName' => $data['fullName'],
+                'user_id' => $user->_id,
+                'phoneNumber' => $data['phoneNumber'],
+                'address' => '',
+                'state_id' => '',
+                'region_id' => '',
+                'postcode' => '',
+
+            ]);
+
+            Notify::success("Successfully create user. Email verification was sent.", "Success",["closeButton" => true]);
+            return redirect("/mye-usahawan/teachers");
+        }
+
+        else {
+            Notify::error("User already exist!", "Error",["closeButton" => true]);
+            return redirect("/mye-usahawan/teachers");
+
+        }
     }
 
     public function registrationTeacher()
