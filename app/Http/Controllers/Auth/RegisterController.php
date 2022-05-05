@@ -179,7 +179,7 @@ class RegisterController extends Controller
                 'institution_id' => $data['institution_id'],
                 'isActive' => 0,
                 'registerComplete' => 0,
-                'isApproved' => 1,
+                'isApproved' => 0,
                 'lockout_time' => 0,
                // 'password' => Hash::make($data['password'])
             ]);

@@ -199,7 +199,7 @@
                                           </label>
                                           @if (Auth::user()->role->name == "secretariat")
                                           <div class="form-group">
-                                             <select class="form-control custom-select" id="state1" name="state_id1" required>
+                                             <select class="form-control custom-select" id="state1" name="state_id" required>
                                                 <option value=""></option>
                                                 @foreach ($states as $state)
                                                    <option value="{{ $state->_id }}" {{($state->_id == $user->get('state_id') ? 'selected' :'' )}}>{{ ucfirst($state->name)}}</option>
@@ -226,7 +226,7 @@
                                           @if (Auth::user()->role->name == "secretariat")
                                           <div class="form-group">
                                              <div class="form-group">
-                                                <select class="form-control custom-select" id="region1" name="region_id1" required>
+                                                <select class="form-control custom-select" id="region1" name="region_id" required>
                                                       <option></option>
                                                    </select>
                                              </div>
