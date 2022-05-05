@@ -122,15 +122,25 @@ class UserController extends Controller
 
     public function updateProfile(Request $request, $id){
 
-       $data =$request->validate([
-        'fullName' => 'required',
-        'phoneNumber' => 'required',
-        'dateofbirth' => 'required',
-        'address' => 'required',
-        'state_id' => 'required',
-        'region_id' => 'required',
-        'postcode' => 'required',
+        if(!Auth::user()->role->name == "admin")
+        {
+           $data =$request->validate([
+                'fullName' => 'required',
+                'phoneNumber' => 'required',
+                'dateofbirth' => 'required',
+                'address' => 'required',
+                'state_id' => 'required',
+                'region_id' => 'required',
+                'postcode' => 'required',
         ]);
+        }
+       
+
+         
+        $data_institution = $request->validate([
+            'institution_id' => 'required',
+            ]);
+
 
         $user = User::where('_id',$id)->firstOrFail();
         if(!$user->registerComplete){
@@ -141,6 +151,7 @@ class UserController extends Controller
 
         if(($user->registerComplete == 1) AND ($user->isApproved == 1)){
             Notify::success("Successfully update user profile.", "Success",["closeButton" => true]);
+            $user->update(["institution_id" =>$data_institution["institution_id"]]);
             $results = User::updateUser($request,$id);
             return redirect()->back();    
         }
@@ -164,6 +175,14 @@ class UserController extends Controller
         //check if users did upload nric before
         $nric_pdf = Upload::retrieve_file('users',$user->_id)->first();
 
+
+        if(in_array(User::findOrFail($id)->role->name, ['teacher', 'entrepreneur'])) {
+            $roles =  Roles::select('_id as id', 'name')->where([['name', '<>', 'admin'],
+            ['name', '<>', 'student'],
+            ['name', '<>', 'instructor'],
+            ['name', '<>', 'secretariat']])->get();
+        }
+
         if(in_array($usercollection['role'],['student','entrepreneur'])){
             $mentorcollection = ($user->mentee) ? collect($user->mentee->mentor->details) : collect();
         }
@@ -179,6 +198,10 @@ class UserController extends Controller
 
 
         return view('eusahawan.user.detail')->with('user',$usercollection)
+                                            ->with('roles', $roles)
+                                            ->with('user_id', $user->_id)
+                                            ->with('user_', $user)
+                                            ->with('regions', Region::get())
                                             ->with('states',State::get())
                                             ->with('mentor', $mentorcollection)
                                             ->with('nric_file',collect($nric_pdf))
@@ -273,9 +296,16 @@ class UserController extends Controller
         ->escapeColumns([])
         ->addIndexColumn()
         ->addColumn('action','
+        @can("isSecretariat")
+        <a  class="btn btn-labeled btn-info" type="button" data-toggle="tooltip" data-placement="top" title="View" href="/mye-usahawan/{{$role}}/{{$id}}">
+            <i class="fa fa-pencil-square-o"></i>
+        </a>
+        @endcan
+        @can("isAdmin")
         <a  class="btn btn-labeled btn-info" type="button" data-toggle="tooltip" data-placement="top" title="View" href="/mye-usahawan/{{$role}}/{{$id}}">
             <i class="fa fa-eye"></i>
         </a>
+        @endcan
         @if(in_array($role,["student","entrepreneur"]))
         <a  class="btn btn-labeled btn-success text-white" type="button"  data-placement="top" data-title="Assign" data-toggle="modal" data-target="#assign-mentor" data-value="{{$fullName}}" data-id="{{$mentor_id}}" data-mentor="{{$mentor_name}}" data-href="/mye-usahawan/assign-supervision/{{$id}}">
             <i class="fa fa-user"></i>

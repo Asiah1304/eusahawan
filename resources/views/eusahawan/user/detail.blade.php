@@ -6,6 +6,8 @@
 <link type="text/css" rel="stylesheet" href="{{asset('/vendor/admire/wow/css/animate.css')}}"/>
 <link rel="stylesheet" type="text/css" href="{{asset('/app-assets/vendors/css/tables/datatable/datatables.min.css')}}">
 <link rel="stylesheet" type="text/css" href="{{asset('/css/filter-style.css')}}">
+<link type="text/css" rel="stylesheet" href="{{asset('/vendor/admire/wow/css/animate.css')}}"/>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-datepicker/1.2.0/css/datepicker.min.css" rel="stylesheet">
 <style type="text/css"> </style>
 @endsection
 
@@ -16,6 +18,9 @@
             <div class="fade-in">
                <div class="py-4">
                   <div class="container">
+
+                   <form action="/update-profile/{{$user->get('_id')}}" method="POST" class="account_setting_validator"  id="account_setting_validator" enctype="multipart/form-data">   
+                     @csrf
                      <div class="row">
                         <!-- Main Content -->
                         <aside class="col-md-2">
@@ -36,7 +41,6 @@
                           
 
                         </aside>
-
                         <main class="col-md-10">
                            <div class="rounded btn-group btn-group-toggle bg-white" data-toggle="buttons">
                                  <button class="btn btn-ghost-primary" id="buttonProfile" onclick="showData(1)">
@@ -62,8 +66,8 @@
                                  </button>
                                  @endif
                                
-
                            </div>
+                           
                            <div class="row">
                            <div class="border rounded bg-white col-sm-8" id="profile">
                               <div class="box-title border-bottom p-3">
@@ -72,6 +76,7 @@
                                  </p>
                               </div>
                               <div class="box-body p-3">
+                                
                                  <div class="row">
                                     <!-- Input -->
                                     <div class="col-sm-6 mb-2">
@@ -81,7 +86,7 @@
                                           <span class="text-danger">*</span>
                                           </label>
                                           <div class="form-group">
-                                             <input type="text" class="form-control" name="name" id="name" value="{{$user->get('fullName')}}" disabled>
+                                             <input type="text" class="form-control" name="name" id="name" value="{{$user->get('fullName')}}" {{$user_->isApproved && $user_->registerComplete ? 'readonly' : 'required'}}>
                                           </div>
                                        </div>
                                     </div>
@@ -108,9 +113,20 @@
                                              Category
                                              <span class="text-danger">*</span>
                                              </label>
+                                             @if (Auth::user()->role->name == "admin" || Auth::user()->role->name == "teacher" || Auth::user()->role->name == "entrepreneur" )  
                                              <div class="form-group">
                                                 <input type="text" class="form-control" name="name" value="{{$user->get('role')}}" disabled>
                                              </div>
+                                             @elseif (Auth::user()->role->name == "secretariat")
+                                             <select class="form-group custom-select" id="category" name="roles_id" >
+                                                <option value={{$user_->role->name}}></option>
+                                                @if(count($roles) > 0)
+                                                   @foreach ($roles as $role)
+                                                      <option value="{{ $role->id }}" {{($role->id == $user->get('roles_id') ? 'selected' :'' )}}>{{ ucfirst($role->name)}}</option>
+                                                   @endforeach
+                                                @endif
+                                             </select>
+                                             @endif                                
                                           </div>
                                     </div>
                                     <!-- End Input -->
@@ -136,7 +152,7 @@
                                              <span class="text-danger">*</span>
                                              </label>
                                              <div class="form-group">
-                                                <input type="email" class="form-control" name="email" id="email" value="{{$user->get('email')}}" disabled>
+                                                <input type="email" class="form-control" name="email" id="email" value="{{$user->get('email')}}" {{ (Auth::user()->role->name == "secretariat" && Auth::user()->details->isChanged != 1) ? 'required' : 'readonly' }}>
                                              </div>
                                           </div>
                                     </div>
@@ -149,7 +165,7 @@
                                           <span class="text-danger">*</span>
                                           </label>
                                           <div class="form-group">
-                                             <input type="text" class="form-control" type="tel" name="phoneNumber" id="phoneNumber" value="{{$user->get('phoneNumber')}}" disabled>
+                                             <input type="text" class="form-control" type="tel" name="phoneNumber" id="phoneNumber" value="{{$user->get('phoneNumber')}}" {{ (Auth::user()->role->name == "secretariat") ? 'required' : 'readonly' }}>
                                           </div>
                                        </div>
                                     </div>
@@ -165,7 +181,7 @@
                                           <span class="text-danger">*</span>
                                           </label>
                                           <div class="form-group">
-                                             <textarea rows=5 class="form-control"  name="address" value="" disabled>{{$user->get('address')}}</textarea>
+                                             <textarea rows=5 class="form-control"  name="address" value="" {{ (Auth::user()->role->name == "secretariat") ? 'required' : 'readonly' }}>{{$user->get('address')}}</textarea>
                                           </div>
                                        </div>
                                        
@@ -181,9 +197,22 @@
                                           State
                                           <span class="text-danger">*</span>
                                           </label>
+                                          @if (Auth::user()->role->name == "secretariat")
                                           <div class="form-group">
-                                          <input type="text" class="form-control" name="state" id="state" value="{{$user->get('state_name')}}" disabled >
+                                             <select class="form-control custom-select" id="state1" name="state_id1" required>
+                                                <option value=""></option>
+                                                @foreach ($states as $state)
+                                                   <option value="{{ $state->_id }}" {{($state->_id == $user->get('state_id') ? 'selected' :'' )}}>{{ ucfirst($state->name)}}</option>
+                                                @endforeach
+                                             </select>
                                           </div>
+                                          @else
+                                          <div class="form-group">
+                                             <input type="text" class="form-control" name="state" id="state" value="{{$user->get('state_name')}}" disabled>
+                                          </div>
+                                          @endif
+                                         
+                                          
                                        </div>
                                     </div>
                                     <!-- End Input -->
@@ -194,9 +223,20 @@
                                           Region
                                           <span class="text-danger">*</span>
                                           </label>
+                                          @if (Auth::user()->role->name == "secretariat")
                                           <div class="form-group">
-                                          <input type="text" class="form-control" name="region" id="region" value="{{$user->get('region_name')}}" disabled >
+                                             <div class="form-group">
+                                                <select class="form-control custom-select" id="region1" name="region_id1" required>
+                                                      <option></option>
+                                                   </select>
+                                             </div>
                                           </div>
+                                          @else
+                                          <div class="form-group">
+                                          <input type="text" class="form-control" name="region" id="region" value="{{$user->get('region_name')}}" {{ (Auth::user()->role->name == "secretariat") ? 'required' : 'readonly' }}>
+                                          </div>
+
+                                          @endif
                                        </div>
                                     </div>
                                     <!-- End Input -->
@@ -210,7 +250,7 @@
                                           <span class="text-danger">*</span>
                                           </label>
                                           <div class="form-group">
-                                             <input type="text" class="form-control" name="postcode" id="postcode" value="{{$user->get('postcode')}}" disabled>
+                                             <input type="text" class="form-control" name="postcode" id="postcode" value="{{$user->get('postcode')}}" {{ (Auth::user()->role->name == "secretariat") ? 'required' : 'readonly' }}>
                                           </div>
                                        </div>
                                     </div>
@@ -249,8 +289,8 @@
                                           </div>
                                        </div>
                                        @else
-                                       <form action="/mye-usahawan/select-institution/{{$user->get('_id')}}" method="POST" class="institution_form"  id="institution_form">
-                                          @csrf
+                                       @if(Auth::user()->role->name == "admin")
+
                                           <div class="form-group">
                                              <label id="name" class="form-label">
                                              Institution Name
@@ -274,12 +314,37 @@
                                                    </ul>
                                                 </div>
                                              @endif
-                                             <button class="font-weight-bold btn btn-success rounded " form="institution_form" type="submit" value="Submit">
+                                             <button class="font-weight-bold btn btn-success rounded " form="institution_form" type="submit" value="Submit" formaction="/mye-usahawan/select-institution/{{$user->get('_id')}}">
                                              &nbsp;&nbsp;&nbsp;&nbsp;  Submit &nbsp;&nbsp;&nbsp;&nbsp;
                                              </button>
                                              </div>
-                                       </form>
-                                       
+                                          
+                                       @else
+
+                                       <form> 
+                                       <div class="form-group">
+                                          <label id="name" class="form-label">
+                                          Institution Name
+                                          </label>
+                                          @can('isTutor')
+                                          <select class="form-control custom-select" id="institution" name="institution_id" >
+                                                   <option value=""></option>
+                                                   @if(count($institutions) > 0)
+                                                      @foreach ($institutions as $institution)
+                                                         <option value="{{ $institution->institution->_id }}" {{($institution->institution->_id == $user->get('institution_id') ? 'selected' :'' )}}>{{ ucfirst($institution->institution->name)}}</option>
+                                                      @endforeach
+                                                   @endif
+                                          </select>
+                                          @if(!$user->get('institution_id'))
+                                             <input type="text" class="form-control" value="" >
+                                          @endif
+
+                                          @endcan
+                                       </div> 
+                                    </form>
+
+                                       @endif
+                                                                         
                                        @endif
 
 
@@ -317,9 +382,24 @@
                                           <label id="name" class="form-label">
                                           Highest Education Level
                                           </label>
-                                          <div class="form-group">
-                                             <input type="text" class="form-control" name="eduLevel" id="eduLevel" value="{{$user->get('eduLevel')}}" disabled >
+                                          @if (Auth::user()->role->name == "admin")
+                                            <div class="form-group">
+                                             <input type="text" class="form-control" name="eduLevel" id="eduLevel" value="{{$user->get('eduLevel')}}" {{ (Auth::user()->role->name == "secretariat") ? '' : 'readonly' }}>
                                           </div>
+                                          @else
+                                             <div class="form-group">
+                                             <!-- <input type="text" class="form-control" name="eduLevel" id="eduLevel" value="{{$user->get('eduLevel')}}" placeholder="Ex. Diploma" > -->
+                                             <select class="form-control custom-select" id="eduLevel" name="eduLevel" >
+                                                <option value=""></option>
+                                                <option value="SPM" {{($user->get('eduLevel') == "SPM" ? 'selected' :'' )}}>SPM</option>
+                                                <option value="Diploma" {{($user->get('eduLevel') == "Diploma" ? 'selected' :'' )}}>Diploma</option>
+                                                <option value="Degree" {{($user->get('eduLevel') == "Degree" ? 'selected' :'' )}}>Degree</option>
+                                                <option value="Master" {{($user->get('eduLevel') == "Master" ? 'selected' :'' )}}>Master</option>
+                                                <option value="Phd" {{($user->get('eduLevel') == "Phd" ? 'selected' :'' )}}>Phd</option>
+                                             </select>
+                                          </div>
+                                          @endif
+                                         
                                        </div>
                                     </div>
                                     <div class="col">
@@ -328,17 +408,17 @@
                                           Occupation
                                           </label>
                                           <div class="form-group">
-                                             <input type="text" class="form-control" name="occupation" id="occupation" value="" disabled >
+                                             <input type="text" class="form-control" name="occupation" id="occupation" value="" {{ (Auth::user()->role->name == "secretariat") ? '' : 'readonly' }}>
                                           </div>
                                        </div>
                                     </div>
                                     <div class="col">
                                        <div class="form-group">
                                           <label id="name" class="form-label">
-                                          Postion
+                                          Position
                                           </label>
                                           <div class="form-group">
-                                             <input type="text" class="form-control" name="position" id="position" value="{{$user->get('position')}}" disabled >
+                                             <input type="text" class="form-control" name="position" id="position" value="{{$user->get('position')}}" {{ (Auth::user()->role->name == "secretariat") ? '' : 'readonly' }} >
                                           </div>
                                        </div>
                                     </div>
@@ -348,7 +428,7 @@
                                           Expertise
                                           </label>
                                           <div class="form-group">
-                                             <input type="text" class="form-control" name="expertise" id="expertise" value="{{$user->get('expertise')}}" disabled >
+                                             <input type="text" class="form-control" name="expertise" id="expertise" value="{{$user->get('expertise')}}" {{ (Auth::user()->role->name == "secretariat") ? '' : 'readonly' }} >
                                           </div>
                                        </div>
                                     </div>
@@ -358,7 +438,7 @@
                                           Start Year
                                           </label>
                                           <div class="form-group">
-                                             <input type="text" class="form-control" name="start_year" id="start_year" value="{{$user->get('start_year')}}" disabled >
+                                             <input type="text" class="form-control" name="start_year" id="start_year" value="{{$user->get('start_year')}}" {{ (Auth::user()->role->name == "secretariat") ? '' : 'readonly' }} >
                                           </div>
                                        </div>
                                     </div>
@@ -368,16 +448,21 @@
                                           End Year
                                           </label>
                                           <div class="form-group">
-                                             <input type="text" class="form-control" name="end_year" id="end_year" value="{{$user->get('end_year')}}" disabled >
+                                             <input type="text" class="form-control" name="end_year" id="end_year" value="{{$user->get('end_year')}}" {{ (Auth::user()->role->name == "secretariat") ? '' : 'readonly' }} >
                                           </div>
                                        </div>
                                     </div>
                                    
                                  </div>
                               </div>
-                          
+                              <div class="mb-3 mt-3 text-right col-md-8 ml-3">
+                                 <button class="font-weight-bold btn btn-success rounded p-3" form="account_setting_validator" type="submit" value="Submit">
+                                 &nbsp;&nbsp;&nbsp;&nbsp;  Update &nbsp;&nbsp;&nbsp;&nbsp;
+                                 </button>
+                              </div>
                            </div>
                            </div>
+                           
                            @if(in_array($user->get('role'),['student','entrepreneur']))
                            
                            <div class="border rounded bg-white col-sm-8" id="company">
@@ -535,16 +620,9 @@
                                  </div>
                               </div>
                            </div>
+                       
 
-                         
                            @endif
-
-                           
-                           
-                        
-
-
-
                            <div class="border rounded bg-white" id="report">
                               <div class="box-title border-bottom p-3">
                                  <h6 class="m-0">Reports</h6>
@@ -564,7 +642,7 @@
                               </div>
                            </div>
                            
-                           @if(in_array($user->get('role'),['student','entrepreneur']))
+                           @if(in_array($user->get('role'),['student','entrepreneur', 'secretariat']))
                            <div class="border rounded bg-white" id="penaziran">
                            <div class="box-title border-bottom p-3">
                               <h6 class="m-0">Penaziran Reports</h6>
@@ -582,6 +660,9 @@
                            @endif
                         </main>
                      </div>
+
+                  </form>
+              
                   </div>
                </div>
       </div>
@@ -596,6 +677,8 @@
 <script type="text/javascript" src="{{asset('/vendor/admire/wow/js/wow.min.js')}}"></script>
 <script type="text/javascript" src="{{asset('/js/admire/account-setting.js')}}"></script>
 <script src="{{asset('/app-assets/vendors/js/tables/datatable/datatables.min.js')}}"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-datepicker/1.2.0/js/bootstrap-datepicker.min.js"></script>
+
 
 
 <script>
@@ -667,6 +750,42 @@
 
    $(document).ready(function() {      
       showData(1);
+
+      get_region();
+
+$('#state1').change(function(){
+   get_region();
+}); 
+
+function get_region(){
+   var state = $('#state1').val();
+      var $select = $('#region1');
+      var option;
+      $select.empty();
+      $.get( "/get-region", { state_id : state} )
+         .done(function( data ) {
+            for (var index in data) {
+               $option = $("<option value='" + data[index]._id + "'>" + data[index].name + '</option>'); 
+               $select.append($option);
+               if(data[index]._id == '{{$user->get("region_id")}}')
+                  $('option[value='+data[index]._id+']').attr('selected','selected');
+            }
+         });
+}
+
+var dp= $("#start_year").datepicker({
+   format: "yyyy",
+   viewMode: "years", 
+   minViewMode: "years",
+   autoclose:true
+}); 
+
+var dp= $("#end_year").datepicker({
+   format: "yyyy",
+   viewMode: "years", 
+   minViewMode: "years",
+   autoclose:true
+}); 
    });
 
    

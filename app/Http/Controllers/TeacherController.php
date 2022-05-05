@@ -37,6 +37,13 @@ class TeacherController extends Controller
             // return Auth::user()->mentee->mentor;
 
 
+            if(in_array(User::findOrFail($id)->role->name, ['teacher', 'entrepreneur'])) {
+                $roles =  Roles::select('_id as id', 'name')->where([['name', '<>', 'admin'],
+                ['name', '<>', 'student'],
+                ['name', '<>', 'instructor'],
+                ['name', '<>', 'secretariat']])->get();
+            }
+
             if(in_array(User::findOrFail($id)->role->name,['student','entrepreneur'])){
                 $mentorcollection = ($user->mentee) ? collect($user->mentee->mentor->details) : collect();
             }
@@ -47,6 +54,7 @@ class TeacherController extends Controller
 
             return view('eusahawan.secretariat.user-profile')->with('user',$usercollection)
                                             ->with('user_id', $user->_id)
+                                            ->with('roles', $roles)
                                             ->with('user_', $user)
                                             ->with('states',State::get())
                                             ->with('nric_file',collect($nric_pdf))
@@ -68,9 +76,11 @@ class TeacherController extends Controller
         'state_id' => 'required',
         'region_id' => 'required',
         'postcode' => 'required',
+        'roles_id' => 'required'
         ]);
 
         $user = User::where('_id',$id)->firstOrFail();
+        $user_details = Details::where('user_id',$id)->firstOrFail();
         if(!$user->registerComplete){
             $results = User::updateUser($request,$id);
             Notify::success("Successfully submit your profile. Please wait for admin approval.", "Success",["closeButton" => true]);
@@ -80,6 +90,13 @@ class TeacherController extends Controller
         if(($user->registerComplete == 1) AND ($user->isApproved == 1)){
             Notify::success("Successfully update user profile.", "Success",["closeButton" => true]);
             $results = User::updateUser($request,$id);
+            // if($user_details->isDirty('roles_id')) {
+            //     $links = session()->has('links') ? session('links') : [];
+            //     $currentLink = request()->path();
+            //     array_unshift($links, $currentLink);
+            //     session(['links' => $links]);
+            //     return redirect(session('links')[2]);
+            // }
             return redirect()->back();    
         }
 

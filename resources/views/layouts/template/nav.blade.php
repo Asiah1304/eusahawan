@@ -137,6 +137,8 @@ if(!function_exists('renderDropdown')){
                     <li class="c-sidebar-nav-item"><a class="c-sidebar-nav-link" href="/mye-usahawan/secretariats">
                         <span class="c-sidebar-nav-icon"></span> Secretariat</a>
                     </li>
+                    @endcan
+                    @can('isSecretariatAndAdmin')
                     <li class="c-sidebar-nav-item"><a class="c-sidebar-nav-link" href="/mye-usahawan/teachers">
                         <span class="c-sidebar-nav-icon"></span> Teacher</a>
                     </li>    
@@ -148,7 +150,7 @@ if(!function_exists('renderDropdown')){
                     </li>
                     @endcan
                     
-                    @can('isSecretariat')
+                    {{-- @can('isSecretariat')
                     <li class="c-sidebar-nav-item"><a class="c-sidebar-nav-link" href="/mye-usahawan/sec/teachers">
                         <span class="c-sidebar-nav-icon"></span> Teacher</a>
                     </li>    
@@ -158,7 +160,7 @@ if(!function_exists('renderDropdown')){
                     <li class="c-sidebar-nav-item"><a class="c-sidebar-nav-link" href="/mye-usahawan/sec/apprasers">
                         <span class="c-sidebar-nav-icon"></span> Appraiser</a>
                     </li>
-                    @endcan
+                    @endcan --}}
                 </ul>
             </li>
             @endcan

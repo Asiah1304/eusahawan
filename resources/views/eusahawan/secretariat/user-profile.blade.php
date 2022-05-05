@@ -83,9 +83,15 @@
                                                 Category
                                                 <span class="text-danger">*</span>
                                                 </label>
-                                                <div class="form-group">
-                                                   <input type="text" class="form-control" name="name" value="{{$user_->role->name}}" >
-                                                </div>
+                                                <select class="form-control custom-select" id="category" name="roles_id" >
+                                                   <option value={{$user_->role->name}}></option>
+                                                   @if(count($roles) > 0)
+                                                      @foreach ($roles as $role)
+                                                         <option value="{{ $role->id }}" {{($role->id == $user->get('roles_id') ? 'selected' :'' )}}>{{ ucfirst($role->name)}}</option>
+                                                      @endforeach
+                                                   @endif
+                                                </select>
+                                                
                                              </div>
                                        </div>
                                        <!-- End Input -->
@@ -230,7 +236,7 @@
                              
                               <div class="border rounded bg-white mb-3 mt-0">
                                  <div class="box-title border-bottom p-3">
-                                    <h6 class="m-0">Education</h6>
+                                    <h6 class="m-0">Institution</h6>
                                  </div>
                                  <div class="box-body p-3">
                                    

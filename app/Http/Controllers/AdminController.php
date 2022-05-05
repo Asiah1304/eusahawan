@@ -109,6 +109,9 @@ class AdminController extends Controller
 
         return view('eusahawan.user.'.$role.'-active')->with('roles',$role_name);
     }
+
+
+
     public function listUsers($role){
 
         $users = User::whereHas('role', function ($q) use ($role){
