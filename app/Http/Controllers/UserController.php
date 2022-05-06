@@ -138,11 +138,14 @@ class UserController extends Controller
        // $roles_id = Roles::where('name', '=', 'secretariat')->first();
         $user_now = User::where('_id', '=', $id)->first();
 
-        if( $user_now->role->name == "teacher" ||Auth::user()->role->name == "admin")
+        if (Auth::user()->role->name == "admin")
         {
-             $data_institution = $request->validate([
-            'institution_id' => 'required',
-            ]);
+            if ($user_now->role->name == "teacher" && Auth::user()->role->name == "secretariat") {
+                $data_institution = $request->validate([
+                    'institution_id' => 'required',
+                    ]);
+            }
+        
         }
        
 
@@ -156,8 +159,10 @@ class UserController extends Controller
 
         if(($user->registerComplete == 1) AND ($user->isApproved == 1)){
             Notify::success("Successfully update user profile.", "Success",["closeButton" => true]);
-            if($user_now->role->name == "teacher" || Auth::user()->role->name == "admin"){
-                $user->update(["institution_id" =>$data_institution["institution_id"]]);
+            if(Auth::user()->role->name == "admin"){
+                if ($user_now->role->name == "teacher" && Auth::user()->role->name == "secretariat") {
+                    $user->update(["institution_id" =>$data_institution["institution_id"]]);
+                }
             }
             $results = User::updateUser($request,$id);
             return redirect()->back();    
