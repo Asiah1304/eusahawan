@@ -9,7 +9,7 @@
                 <br><br><br>
                 <h2 class="text-center"> Alert!</h2>
                 <br>
-                @if(Auth::user()->registerComplete && (!Auth::user()->isApproved))
+                @if(Auth::user()->registerComplete || (!Auth::user()->isApproved))
                 <h2 class="text-center"> Your account still pending from admin approval.</h2>
                 @elseif ((!Auth::user()->registerComplete) && (!Auth::user()->isApproved))
                 <h2 class="text-center"> Your account need to be completed for futher action.</h2>
