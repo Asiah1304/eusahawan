@@ -271,8 +271,11 @@
                                  </div>
                               </div>
                            </div>
+
                            <div class=" rounded  col-sm-4" id="education">
                               <div class="border rounded bg-white mb-3 mt-0">
+
+                              @if ($user_->role->name != "secretariat")
                                  <div class="box-title border-bottom p-3">
                                     <h6 class="m-0">Education</h6>
                                  </div>
@@ -289,7 +292,7 @@
                                           </div>
                                        </div>
                                        @else
-                                       @if(Auth::user()->role->name == "admin")
+                                       @if(Auth::user()->role->name == "admin" )
 
                                           <div class="form-group">
                                              <label id="name" class="form-label">
@@ -314,18 +317,19 @@
                                           Institution Name
                                           </label>
                                           @can('isTutor')
-                                          <select class="form-control custom-select" id="institution" name="institution_id" >
-                                                   <option value=""></option>
-                                                   @if(count($institutions) > 0)
-                                                      @foreach ($institutions as $institution)
-                                                         <option value="{{ $institution->institution->_id }}" {{($institution->institution->_id == $user->get('institution_id') ? 'selected' :'' )}}>{{ ucfirst($institution->institution->name)}}</option>
-                                                      @endforeach
-                                                   @endif
-                                          </select>
-                                          @if(!$user->get('institution_id'))
-                                             <input type="text" class="form-control" value="" >
-                                          @endif
-
+                                      
+                                             <select class="form-control custom-select" id="institution" name="institution_id" >
+                                             <option value=""></option>
+                                             @if(count($institutions) > 0)
+                                                @foreach ($institutions as $institution)
+                                                   <option value="{{ $institution->institution->_id }}" {{($institution->institution->_id == $user->get('institution_id') ? 'selected' :'' )}}>{{ ucfirst($institution->institution->name)}}</option>
+                                                @endforeach
+                                             @endif
+                                             </select>
+                                             @if(!$user->get('institution_id'))
+                                                <input type="text" class="form-control" value="" >
+                                             @endif 
+                                                                       
                                           @endcan
                                        </div> 
                                     </form>
@@ -333,12 +337,10 @@
                                        @endif
                                                                          
                                        @endif
-
-
                                     </div>
-
                                  </div>
                               </div>
+                              @endif
 
                               @if(in_array($user->get('role'),['student','entrepreneur']))
                               <div class="border rounded bg-white mb-3 mt-0">
@@ -450,6 +452,9 @@
                            </div>
                            </div>
                            
+
+
+
                            @if(in_array($user->get('role'),['student','entrepreneur']))
                            
                            <div class="border rounded bg-white col-sm-8" id="company">

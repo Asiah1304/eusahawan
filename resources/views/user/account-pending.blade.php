@@ -11,7 +11,7 @@
                 <br>
                 @if(Auth::user()->registerComplete || (!Auth::user()->isApproved))
                 <h2 class="text-center"> Your account still pending from admin approval.</h2>
-                @elseif ((!Auth::user()->registerComplete) && (!Auth::user()->isApproved))
+                @elseif ((!Auth::user()->registerComplete) || (!Auth::user()->isApproved))
                 <h2 class="text-center"> Your account need to be completed for futher action.</h2>
                 @else
                 <h2 class="text-center"> Your account was rejected by admin. Please update your profile for futher action.</h2>
