@@ -275,7 +275,7 @@
                            <div class=" rounded  col-sm-4" id="education">
                               <div class="border rounded bg-white mb-3 mt-0">
 
-                              @if ($user_->role->name != "secretariat")
+                              @if ($user_->role->name != "secretariat" && $user_->role->name != "entrepreneur")
                                  <div class="box-title border-bottom p-3">
                                     <h6 class="m-0">Education</h6>
                                  </div>

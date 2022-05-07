@@ -42,6 +42,9 @@ Route::get('/', function () {
 Route::get('/login', [LoginController::class, 'index'])->name('login');
 Route::post('/login', [LoginController::class, 'Login'])->name('user-login');
 
+Route::get('/firstlogin', [LoginController::class, 'firstloginindex'])->name('firstlogin');
+Route::post('/firstlogin', [LoginController::class, 'firstLogin'])->name('user-firstlogin');
+
 Route::get('/buipa/login', [LoginController::class, 'adminLogin'])->name('adminLogin');
 Route::post('/login/admin', [LoginController::class, 'LoginAdmin'])->name('admin-login'); 
 

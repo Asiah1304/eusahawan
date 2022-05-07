@@ -27,11 +27,21 @@ class VerifyEmailController extends Controller
 
     public function verifyEmail($user_id){
         $user = User::find($user_id);
-        if($user){
+
+        if(Auth::user()->role->name == "secretariat"){
+            if($user){
+                $this->sendVerifyEmail($user->email,$user->roles_id);
+                Notify::success("Successfully create user. Email verification was sent.", "Success",["closeButton" => true]);
+                return redirect("/mye-usahawan/teachers");
+            }
+        } else {
+            if($user){
             $this->sendVerifyEmail($user->email,$user->roles_id);
             return view("auth.verifyEmail");
         }
-        return redirect('/login');
+            return redirect('/login');
+        }
+        
     }
 
     private function sendVerifyEmail($email,$roles_id){
@@ -100,7 +110,11 @@ class VerifyEmailController extends Controller
                 ->delete();
 
             Notify::success("Successfully Verify your Email.", "Success",["closeButton" => true]);
-            return redirect('/login');
+            if($role_id == Roles::where('name','=','secretariat')->get(['_id']) || $role_id == Roles::where('name','=','entrepreneur')->get(['_id'])){
+                return redirect('/login');
+            } else {
+                return redirect('/firstlogin');
+            }
         }
         else{
             Notify::error("Error in Verify Email. Please contact admin.", "Error",["closeButton" => true]);

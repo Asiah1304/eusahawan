@@ -108,43 +108,43 @@ class RegisterController extends Controller
 
     //secretariat
 
-    public function createTeacher(array $data)
-    {
-        $teacher =Roles::select('_id as id',)->where('name', 'teacher')->first();
+    // public function createTeacher(array $data)
+    // {
+    //     $teacher =Roles::select('_id as id',)->where('name', 'teacher')->first();
 
-        $user = User::where([
-            ['nric', '=', $data['nric']],
-            ['roles_id', '=', $data['roles']],
-         ])->first();
+    //     $user = User::where([
+    //         ['nric', '=', $data['nric']],
+    //         ['roles_id', '=', $data['roles']],
+    //      ])->first();
 
-        if ($user == null){
-            $user = User::create([
-                'nric' => $data['nric'],
-                'email' => $data['email'],
-                'phoneNumber' => $data['phoneNumber'],
-                'roles_id' => $teacher,
-                'institution_id' => $data['institution'],
-                'isActive' => 0,
-                'registerComplete' => 0,
-                'isApproved' => 1,
-                'lockout_time' => 0,
-               // 'password' => Hash::make($data['password'])
-            ]);
+    //     if ($user == null){
+    //         $user = User::create([
+    //             'nric' => $data['nric'],
+    //             'email' => $data['email'],
+    //             'phoneNumber' => $data['phoneNumber'],
+    //             'roles_id' => $teacher,
+    //             'institution_id' => $data['institution'],
+    //             'isActive' => 0,
+    //             'registerComplete' => 0,
+    //             'isApproved' => 1,
+    //             'lockout_time' => 0,
+    //            // 'password' => Hash::make($data['password'])
+    //         ]);
 
-            $user = UserDetail::create([
-                'user_id' => $user->_id,
-                'fullName' => $data['fullName'],
+    //         $user = UserDetail::create([
+    //             'user_id' => $user->_id,
+    //             'fullName' => $data['fullName'],
                 
-            ]);
+    //         ]);
 
-            Notify::success("Successfully create user. Waiting for email verification.", "Success",["closeButton" => true]);
-            return $user->_id;
-        }else{
-            Notify::error("User already exist!", "Error",["closeButton" => true]);
-            return false;
-        }
+    //         Notify::success("Successfully create user. Waiting for email verification.", "Success",["closeButton" => true]);
+    //         return $user->_id;
+    //     }else{
+    //         Notify::error("User already exist!", "Error",["closeButton" => true]);
+    //         return false;
+    //     }
      
-    } 
+    // } 
 
 
 
@@ -195,8 +195,9 @@ class RegisterController extends Controller
 
             ]);
 
-            Notify::success("Successfully create user. Email verification was sent.", "Success",["closeButton" => true]);
-            return redirect("/mye-usahawan/teachers");
+           // Notify::success("Successfully create user. Email verification was sent.", "Success",["closeButton" => true]);
+            return redirect("/verify-email/$user->_id");
+          //  return redirect("/mye-usahawan/teachers");
         }
 
         else {

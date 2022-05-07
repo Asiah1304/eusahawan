@@ -37,6 +37,8 @@ class LoginController extends Controller
 
     public function Login(Request $request)
     {
+        
+
         $request->validate([
             'nric' => 'required',
             'password' => 'required',
@@ -64,6 +66,60 @@ class LoginController extends Controller
     }
 
 
+
+
+    public function firstloginindex(){
+    
+        $roles = Roles::select('_id as id', 'name')->where([['name', '<>', 'admin'],['name', '<>', 'student'], ['name', '<>', 'secretariat'], ['name', '<>', 'entrepreneur']])->get();
+        return view('auth.firstLogin')->with('roles',$roles);;
+    }
+
+
+
+    public function firstLogin(Request $request)
+    {
+        
+        $request->validate([
+            'nric' => 'required',
+            'password' => 'required',
+            'roles' => 'required',
+        ]);
+
+        $roles = Roles::where('_id', '=', $request->roles)->get();
+        $user = User::where([['nric', '=', $request->nric], ['roles_id','=', $request->roles]])->first();
+
+
+        if(!$user->password){
+            $password = $user->update([
+                'password' => Hash::make($request->password)
+            ]);
+        
+   
+
+        $request->merge(['roles_id'=>$request->roles]);
+        $credentials = $request->only('nric','roles_id', 'password');
+
+        if(Auth::validate($credentials)){
+            $user = Auth::getLastAttempted();
+            if($user->isActive){
+                Auth::attempt($credentials);
+                Notify::success("Successfully login.", "Success",["closeButton" => true]);
+                return redirect('home');
+            }
+            else if(!($user->isActive)){
+                return redirect('/verify-email/'.$user->_id);
+            }
+        } else {
+              Notify::error("Credential is invalid.", "Error",["closeButton" => true]);
+            return redirect()->back();
+            }
+        } else {
+            Notify::error("You already have an account. Please Login!", "Error",["closeButton" => true]);
+            return redirect('/login');
+        }
+
+    
+}
     public function adminLogin()
     {
         return view('auth.loginAdmin');
