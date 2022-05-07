@@ -46,17 +46,23 @@ class UserController extends Controller
     }
 
     public function index(){
-     
 
-        
         if (Auth::check()){
             $user = Auth::user()->role->name;  
             $status = Auth::user()->registerComplete;
             $isApproved = Auth::user()->isApproved;
-            if (!$status || !$isApproved){
+            if(!Auth::user()->role->name=="teacher"){
+              if (!$status || !$isApproved){
                 Notify::error("Account currently pending at admin approval", "Alert",["closeButton" => true]);
                 return redirect('account-pending');
             }
+            } else {
+                if (!$status){
+                    Notify::error("Account details not complete. Please update your account", "Alert",["closeButton" => true]);
+                    return redirect('account-pending');
+                }
+            }
+            
             
             $entrepreneur = User::whereHas('role', function ($q){
                 $q->whereIn('name',['entrepreneur']);

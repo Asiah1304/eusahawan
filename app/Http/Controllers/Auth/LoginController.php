@@ -91,8 +91,9 @@ class LoginController extends Controller
 
         if(!$user->password){
             $password = $user->update([
-                'password' => Hash::make($request->password)
-            ]);
+                'password' => Hash::make($request->password),
+                'isApproved' => 1
+                ]);
         
    
 
