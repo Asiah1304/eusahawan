@@ -39,7 +39,7 @@
                 <h6 class="m-0">Teacher</h6>
             </div>
             <div class="box-body p-3">
-                <p class="text-center">Add new teacher</p>             
+                <p class="text-center font-weight-bold">Add new teacher</p>             
             <form id="register_valid_nric" class="form form-horizontal form-bordered login_validator" action="/mye-usahawan/register/teacher" method="POST">
                     @csrf
             <div class="form-body">
@@ -81,7 +81,7 @@
                     <div class="col-sm-9">
                         <div class="position-relative">
                             <select class="form-control" id="institution" name="institution_id" >
-                                <option value=""></option>
+                                <option value="" disabled selected>Select Institution</option>
                                 @if(count($institutions) > 0)
                                    @foreach ($institutions as $institution)
                                       <option value="{{ $institution->institution->_id }}" >{{ ucfirst($institution->institution->name)}}</option>

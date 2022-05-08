@@ -106,47 +106,6 @@ class RegisterController extends Controller
 
 
 
-    //secretariat
-
-    // public function createTeacher(array $data)
-    // {
-    //     $teacher =Roles::select('_id as id',)->where('name', 'teacher')->first();
-
-    //     $user = User::where([
-    //         ['nric', '=', $data['nric']],
-    //         ['roles_id', '=', $data['roles']],
-    //      ])->first();
-
-    //     if ($user == null){
-    //         $user = User::create([
-    //             'nric' => $data['nric'],
-    //             'email' => $data['email'],
-    //             'phoneNumber' => $data['phoneNumber'],
-    //             'roles_id' => $teacher,
-    //             'institution_id' => $data['institution'],
-    //             'isActive' => 0,
-    //             'registerComplete' => 0,
-    //             'isApproved' => 1,
-    //             'lockout_time' => 0,
-    //            // 'password' => Hash::make($data['password'])
-    //         ]);
-
-    //         $user = UserDetail::create([
-    //             'user_id' => $user->_id,
-    //             'fullName' => $data['fullName'],
-                
-    //         ]);
-
-    //         Notify::success("Successfully create user. Waiting for email verification.", "Success",["closeButton" => true]);
-    //         return $user->_id;
-    //     }else{
-    //         Notify::error("User already exist!", "Error",["closeButton" => true]);
-    //         return false;
-    //     }
-     
-    // } 
-
-
 
     public function registerTeacher(Request $request)
     {
@@ -207,11 +166,11 @@ class RegisterController extends Controller
         }
     }
 
-    public function registrationTeacher()
-    {
-        $role = Roles::select('_id as id', 'name')->where('name', '<>', 'teacher')->get();
-        return view('eusahawan.user.register-teacher')->with('role',$role);
-    }
+    // public function registrationTeacher()
+    // {
+    //     $role = Roles::select('_id as id', 'name')->where('name', '<>', 'teacher')->get();
+    //     return view('eusahawan.user.register-teacher')->with('role',$role);
+    // }
 
 
 }

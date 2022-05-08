@@ -16,6 +16,9 @@ use App\Models\Institution;
 use App\Models\Company;
 use App\Models\Document_upload;
 use App\Models\Supervision;
+use App\Models\Grade;
+
+
 
 
 
@@ -49,6 +52,7 @@ class User extends Authenticatable
         'nric',
         'password',
         'roles_id',
+        'grade_id',
         'institution_id',
         'email',
         'phoneNumber',
@@ -109,6 +113,9 @@ class User extends Authenticatable
         return $this->hasOne(Supervision::class,'mentee_id','_id');
     } 
 
+    public function grade(){
+        return $this->hasOne(Grade::class, 'grade_id', '_id');
+    }
 
 
     public static function deleteRecord($id){

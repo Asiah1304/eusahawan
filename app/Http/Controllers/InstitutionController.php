@@ -7,6 +7,7 @@ use  App\Models\State;
 use  App\Models\Region;
 use  App\Models\User;
 use  App\Models\Supervision;
+use  App\Models\Grade;
 use  App\Models\Institution;
 use  App\Models\Institution_status;
 use Illuminate\Support\Facades\Auth;
@@ -183,7 +184,9 @@ class InstitutionController extends Controller
             Notify::error("Unrecognize Action Method.", "Failed",["closeButton" => true]);
             return redirect('/home')->withErrors('Unrecognize Action Method.');
         }
-        return view('eusahawan.supervisor.'.$role);
+        $states = State::get();
+        $grades = Grade::get();
+        return view('eusahawan.supervisor.'.$role)->with('grades', $grades)->with('states', $states);
     }
     public function listSupervisor($role){
         if(!in_array($role,['student','entrepreneur'])){

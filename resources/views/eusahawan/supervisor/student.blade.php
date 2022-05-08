@@ -3,48 +3,124 @@
 @section('css')
 <link rel="stylesheet" type="text/css" href="{{asset('/app-assets/vendors/css/tables/datatable/datatables.min.css')}}">
 <link rel="stylesheet" type="text/css" href="{{asset('/css/filter-style.css')}}">
+<link rel="stylesheet" type="text/css" href="{{asset('/app-assets/vendors/css/forms/selects/select2.css')}}">
+
 
 @endsection
 
 @section('content')
 
 
-<div class="container-fluid">
+<div class="container-fluid ">
     <div class="fade-in">
-        <div class="py-4">
-            <div class="container">
-                <div class="col-md-12">
-                @if(Auth::user()->institution)
-                    <div class="border rounded bg-white mb-3" id="profile">
-                        <div class="box-title border-bottom p-3">
-                            <h6 class="m-0">{{ucwords(Auth::user()->institution->name)}}</h6>
-                        </div>
-                        <div class="box-body p-3">
-                            <div class="card mt-5 ">
-                                <div class="card-header">
-                                    <h4 class="card-title" ></i> 
-                                        List Students
-                                    </h4>
-                                </div>
-                            <div >
-                            <div class="card-body accordion-body">
-                                    <div class="row">
-                                        <div class="col s12" style="overflow: auto">
-                                            <table id="table2" class="table table-striped table-bordered dataTable no-footer" style="width: 100%;"></table>
-                                        </div>
-                                    </div>  
-                                </div>
-                            </div>
-                            </div>
-                            
+        @if (Auth::user()->role->name == "teacher")
+        <div class="border rounded bg-white mb-3" id="profile">
+            @if (Auth::user()->institution)
+            <div class="box-title border-bottom p-3">
+                <h6 class="m-0">{{ucwords(Auth::user()->institution->name)}}</h6>
+            </div>    
+            @endif
+            
+            <div class="box-body p-3">
+                <p class="text-center font-weight-bold">Add student</p>             
+            <form id="register_valid_nric" class="form form-horizontal form-bordered login_validator" action="/mye-usahawan/register/teacher" method="POST">
+                    @csrf
+            <div class="form-body">
+                <div class="form-group row mx-auto">
+                    <label class="col-sm-2 label-control" for="name">Name</label>
+                    <div class="col-sm-9">
+                        <div class="position-relative">
+                            <input type="text" id="name" name="fullName" placeholder="Full Name"  class = "form-control">
                         </div>
                     </div>
-                @endif
                 </div>
+                <div class="form-group row mx-auto">
+                    <label class="col-sm-2 label-control" for="grade">Grade</label>
+                    <div class="col-sm-9">
+                        <div class="position-relative">
+                            <select class="form-control" id="grade_id" name="grade_id" >
+                                <option value="" disabled selected>Select Grade</option>
+                                @if(count($grades) > 0)
+                                   @foreach ($grades as $grade)
+                                      <option value="{{ $grade->_id }}" >{{ ucfirst($grade->name)}}</option>
+                                   @endforeach
+                                @endif
+                       </select>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="form-group row mx-auto">
+                    <label class="col-sm-2 label-control" for="address">Address</label>
+                    <div class="col-sm-9">
+                        <div class="position-relative">
+                            <textarea type="text" placeholder="Address" rows=5 class="form-control"  name="address" ></textarea>
+                        </div>
+                    </div>
+                </div>
+
+                    <div class="form-group row mx-auto">
+                        <label class="col-sm-2 label-control" for="state1">State</label>
+                        <div class="col-sm-4">
+                            <div class="position-relative">
+                                <select class="form-control" id="state1" name="state_id" required>
+                                    <option value="" selected disabled>Select State</option>
+                                    @foreach ($states as $state)
+                                       <option value="{{ $state->_id }}">{{ ucfirst($state->name)}}</option>
+                                    @endforeach
+                                 </select>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-group row mx-auto">
+                        <label class="col-sm-2 label-control" for="email">Region</label>
+                        <div class="col-sm-4">
+                            <div class="position-relative">
+                                <select class="form-control" id="region1" name="region_id" required>
+                                    <option value="" selected disabled ></option>
+                                 </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-group row mx-auto">
+                        <label class="col-sm-2 label-control" for="postcode">Postcode</label>
+                        <div class="col-sm-4">
+                            <div class="position-relative">
+                                <input type="text" placeholder="Postcode"  name="postcode" id="postcode" class = "form-control">
+                            </div>
+                        </div>
+                    </div>
+                
+                   
+                <div class="row form-group">
+                    <div class="col-sm-10 mb-1">
+                        <button class="btn mt-1 btn-info float-right" type="submit" value="Submit">
+                            <i class="la la-filter"></i> Submit
+                    </button>
+                    </div>
+                </div>
+            </div>
+        </form>     
+            </div>
+        </div>
+        @endif
+       
+        <div class="card">
+            <div class="card-header">
+                <h4 class="card-title">List of Students</h4>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                <div class="col s12" style="overflow: auto">
+                    <table id="table2" class="table table-striped table-bordered dataTable no-footer"></table>
+                </div>
+                </div>  
             </div>
         </div>
     </div>
 </div>
+
 @endsection
 
 @section('javascript')
@@ -52,15 +128,38 @@
 <script type="text/javascript" src="{{asset('/js/admire/institution.js')}}"></script>
 <script type="text/javascript" src="{{asset('/vendor/admire/wow/js/wow.min.js')}}"></script>
 <script type="text/javascript" src="{{asset('/vendor/admire/bootstrapvalidator/js/bootstrapValidator.min.js')}}"></script>
+<script src="{{asset('/app-assets/vendors/js/forms/select/select2.full.min.js')}}"></script>
+
 
 <script src="{{asset('/app-assets/vendors/js/tables/datatable/datatables.min.js')}}"></script>
 
 <script>
-   
-   $(document).ready(function() {
+           $(".select2").select2({
+            closeOnSelect: false
+        });
+$(document).ready(function() {
     
-      
+    get_region();
 
+            $('#state1').change(function(){
+                get_region();
+            }); 
+
+            function get_region(){
+                    var state = $('#state1').val();
+                    var $select = $('#region1');
+                    var option;
+                    $select.empty();
+                    $.get( "/get-region", { state_id : state} )
+                       .done(function( data ) {
+                          for (var index in data) {
+                             $option = $("<option value='" + data[index]._id + "'>" + data[index].name + '</option>'); 
+                             $select.append($option);
+                            
+                          }
+                       });
+            }
+                
       var table = $('#table2').DataTable({
                 processing: true,
                 serverSide: true,
