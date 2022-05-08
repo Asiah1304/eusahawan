@@ -322,10 +322,10 @@ Route::middleware(['auth','auth.lock'])->group(function () {
 
             Route::middleware('can:isTutor')->group(function () {
 
-
+                #**********Register********#
                 Route::post('/register/student', [RegisterController::class, 'registerStudent'])->name('eusahawan.register.student');
 
-                
+
                 Route::get('/list-student-teacher/{id}', [InstitutionController::class, 'listStudentTeacher'])->name('myeusahawan.institution.students.list'); 
                 
                 #*********Supervisor***********#

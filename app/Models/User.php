@@ -54,6 +54,7 @@ class User extends Authenticatable
         'roles_id',
         'grade_id',
         'institution_id',
+        'mentor_id',
         'email',
         'phoneNumber',
         'lockout_time',
@@ -98,7 +99,7 @@ class User extends Authenticatable
     }
 
     public function institution(){
-        return $this->hasOne(institution::class, '_id','institution_id');
+        return $this->hasOne(Institution::class, '_id','institution_id');
     }
 
     public function company(){
@@ -114,7 +115,7 @@ class User extends Authenticatable
     } 
 
     public function grade(){
-        return $this->hasOne(Grade::class, 'grade_id', '_id');
+        return $this->hasOne(Grade::class, '_id', 'grade_id');
     }
 
 

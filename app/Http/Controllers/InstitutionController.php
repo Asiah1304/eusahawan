@@ -188,23 +188,59 @@ class InstitutionController extends Controller
         $grades = Grade::get();
         return view('eusahawan.supervisor.'.$role)->with('grades', $grades)->with('states', $states);
     }
+
+
+    // public function listSupervisor($role){
+    //     if(!in_array($role,['student','entrepreneur'])){
+    //         Notify::error("Unrecognize Action Method.", "Failed",["closeButton" => true]);
+    //         return redirect('/home')->withErrors('Unrecognize Action Method.');
+    //     }
+    //     $supervision = collect(Supervision::where('mentor_id', Auth::id())->get());
+
+    //     $usercollection = $supervision->map(function($user) use ($role){
+    //         if($user->mentee->role->name == $role)  
+    //             return [
+    //                 'id' => $user->mentee->_id,
+    //                 'name' => ucwords($user->mentee->details->fullName),
+    //                 'nric' => $user->mentee->nric,
+    //                 'phone' => $user->mentee->details->phoneNumber,
+    //                 'email' => $user->mentee->email,   
+    //                 'state' => $user->mentee->details->state->name,
+    //                 'region' => $user->mentee->details->region->name,
+    //             ];
+            
+    //     })->filter();
+
+    //     return DataTables::of($usercollection)
+    //     ->escapeColumns([])
+    //     ->addIndexColumn()
+    //     ->addColumn('action','
+    //     <a  class="btn btn-labeled btn-info" type="button" data-toggle="tooltip" data-placement="top" title="View" href="/mye-usahawan/supervision-'.$role.'/{{$id}}">
+    //         <i class="fa fa-eye"></i>
+    //     </a>
+    //     ')
+    //     ->make(true);
+        
+    // }
+
+    
     public function listSupervisor($role){
         if(!in_array($role,['student','entrepreneur'])){
             Notify::error("Unrecognize Action Method.", "Failed",["closeButton" => true]);
             return redirect('/home')->withErrors('Unrecognize Action Method.');
         }
-        $supervision = collect(Supervision::where('mentor_id', Auth::id())->get());
+        
+        $supervision = collect(User::where('mentor_id', Auth::id())->get());
 
         $usercollection = $supervision->map(function($user) use ($role){
-            if($user->mentee->role->name == $role)  
+            if($user->role->name == $role)  
                 return [
-                    'id' => $user->mentee->_id,
-                    'name' => ucwords($user->mentee->details->fullName),
-                    'nric' => $user->mentee->nric,
-                    'phone' => $user->mentee->details->phoneNumber,
-                    'email' => $user->mentee->email,   
-                    'state' => $user->mentee->details->state->name,
-                    'region' => $user->mentee->details->region->name,
+                    'id' => $user->_id,
+                    'name' => ucwords($user->details->fullName),
+                    'nric' => $user->nric,
+                    'grade' => $user->grade->name,
+                    'state' => $user->details->state->name,
+                    'region' => $user->details->region->name,
                 ];
             
         })->filter();
@@ -220,4 +256,5 @@ class InstitutionController extends Controller
         ->make(true);
         
     }
+    
 }

@@ -17,7 +17,7 @@
         <div class="border rounded bg-white mb-3" id="profile">
             @if (Auth::user()->institution)
             <div class="box-title border-bottom p-3">
-                <h6 class="m-0">{{ucwords(Auth::user()->institution->name)}}</h6>
+                <h4 class="m-0">{{ucwords(Auth::user()->institution->name)}}</h4>
             </div>    
             @endif
             
@@ -116,7 +116,7 @@
        
         <div class="card">
             <div class="card-header">
-                <h4 class="card-title">List of Students</h4>
+                <h5 class="card-title">List of Students</h5>
             </div>
             <div class="card-body">
                 <div class="row">
@@ -176,8 +176,7 @@ $(document).ready(function() {
                     {data: 'DT_RowIndex', name: 'DT_RowIndex', title: "#", searchable: false, orderable: false},
                     {data: 'name', name: 'fullName', title: "FullName"},
                     {data: 'nric', name: 'nric', title: "Identity Number"},
-                    {data: 'email', name: 'email', title: "Email"},
-                    {data: 'phone', name: 'phone', title: "Phone Number"},
+                    {data: 'grade', name: 'grade', title: "Grade"},
                     {data: 'state', name: 'state', title: "State"},
                     {data: 'region', name: 'region', title: "Region"},
                     {data: 'action', name: 'action', title: " Action"},

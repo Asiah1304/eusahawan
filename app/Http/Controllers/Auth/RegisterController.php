@@ -182,7 +182,7 @@ class RegisterController extends Controller
         $data = $request->all();
 
         $student = Roles::where('name', 'student')->first();
-        $institution = User::where('_id', '=', Auth::user()->_id)->first();
+        $user_auth = Auth::user();
 
         $user = User::where([
             ['nric', '=', $data['nric']],
@@ -194,7 +194,8 @@ class RegisterController extends Controller
                 'nric' => $data['nric'],
                 'roles_id' => $student->_id,
                 'grade_id' => $data['grade_id'],
-                'institution_id' => $institution->institution->_id,
+                'institution_id' => $user_auth->institution->_id,
+                'mentor_id' => $user_auth->_id,
                 'isActive' => 0,
                 'registerComplete' => 0,
                 'isApproved' => 0,

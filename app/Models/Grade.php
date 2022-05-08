@@ -1,11 +1,11 @@
 <?php
 
 namespace App\Models;
+use App\Models\User;
 
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Jenssegers\Mongodb\Eloquent\Model;
-use App\Models\User;
 
 
 class Grade extends Model
@@ -13,6 +13,8 @@ class Grade extends Model
     use HasFactory;
     
     protected $connection = 'mongodb';
+    protected $table = 'grades';
+
 
     protected $fillable = [
         'name',
@@ -25,9 +27,9 @@ class Grade extends Model
     ];
 
 
-    public function user()
-    {
-        return $this->belongsTo(User::class, '_id','grade_id');
-    }
+    // public function user()
+    // {
+    //     return $this->belongsTo(User::class, '_id','grade_id');
+    // }
 
 }
