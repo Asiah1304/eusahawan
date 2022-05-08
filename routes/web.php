@@ -278,8 +278,9 @@ Route::middleware(['auth','auth.lock'])->group(function () {
                 Route::get('/permitted/secretariat/{id}', [UserController::class, 'userPermitted'])->name('eusahawan.active.secretariat.permitted'); 
                 Route::get('/permitted/teacher/{id}', [UserController::class, 'userPermitted'])->name('eusahawan.active.teacher.permitted'); 
                            
-                Route::get('/registration/teacher', [RegisterController::class, 'registrationTeacher'])->name('eusahawan.registration.teacher');
+              //  Route::get('/registration/teacher', [RegisterController::class, 'registrationTeacher'])->name('eusahawan.registration.teacher');
                 Route::post('/register/teacher', [RegisterController::class, 'registerTeacher'])->name('eusahawan.register.teacher');
+
 
                 // Route::prefix('/sec')->group(function () {  
                 //     Route::get('/teachers', [SecretariatController::class, 'activeUsers'])->name('eusahawan.sec.active.teacher');
@@ -322,7 +323,9 @@ Route::middleware(['auth','auth.lock'])->group(function () {
             Route::middleware('can:isTutor')->group(function () {
 
 
-                            
+                Route::post('/register/student', [RegisterController::class, 'registerStudent'])->name('eusahawan.register.student');
+
+                
                 Route::get('/list-student-teacher/{id}', [InstitutionController::class, 'listStudentTeacher'])->name('myeusahawan.institution.students.list'); 
                 
                 #*********Supervisor***********#

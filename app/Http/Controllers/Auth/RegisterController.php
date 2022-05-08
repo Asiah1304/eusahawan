@@ -166,6 +166,64 @@ class RegisterController extends Controller
         }
     }
 
+    public function registerStudent(Request $request)
+    {
+        $request->validate([
+            'nric' => 'required|numeric|min:12',
+            'fullName' => 'required',
+            'grade_id' => 'required',
+            'address' => 'required',
+            'state_id' => 'required',
+            'region_id' => 'required',
+            'postcode' => 'required|numeric',
+                  
+        ]);
+           
+        $data = $request->all();
+
+        $student = Roles::where('name', 'student')->first();
+        $institution = User::where('_id', '=', Auth::user()->_id)->first();
+
+        $user = User::where([
+            ['nric', '=', $data['nric']],
+            ['roles_id', '=', $student->_id],
+         ])->first();
+
+        if ($user == null){
+            $user = User::create([
+                'nric' => $data['nric'],
+                'roles_id' => $student->_id,
+                'grade_id' => $data['grade_id'],
+                'institution_id' => $institution->institution->_id,
+                'isActive' => 0,
+                'registerComplete' => 0,
+                'isApproved' => 0,
+                'lockout_time' => 0,
+               // 'password' => Hash::make($data['password'])
+            ]);
+
+            UserDetail::create([
+                'fullName' => $data['fullName'],
+                'user_id' => $user->_id,
+                'address' => $data['address'],
+                'state_id' => $data['state_id'],
+                'region_id' => $data['region_id'],
+                'postcode' => $data['postcode'],
+            ]);
+
+            Notify::success("Successfully create user", "Success",["closeButton" => true]);
+            return redirect("/mye-usahawan/supervisor-user/student");
+
+
+        }
+
+        else {
+            Notify::error("User already exist!", "Error",["closeButton" => true]);
+            return redirect("/mye-usahawan/supervisor-user/student");
+
+        }
+    }
+
     // public function registrationTeacher()
     // {
     //     $role = Roles::select('_id as id', 'name')->where('name', '<>', 'teacher')->get();

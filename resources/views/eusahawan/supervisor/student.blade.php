@@ -23,9 +23,17 @@
             
             <div class="box-body p-3">
                 <p class="text-center font-weight-bold">Add student</p>             
-            <form id="register_valid_nric" class="form form-horizontal form-bordered login_validator" action="/mye-usahawan/register/teacher" method="POST">
+            <form id="register_valid_nric" class="form form-horizontal form-bordered login_validator" action="/mye-usahawan/register/student" method="POST">
                     @csrf
             <div class="form-body">
+                <div class="form-group row mx-auto">
+                    <label class="col-sm-2 label-control" for="nric">NRIC</label>
+                    <div class="col-sm-9">
+                        <div class="position-relative">
+                            <input type="text" id="nric" name="nric" placeholder="NRIC"  class = "form-control">
+                        </div>
+                    </div>
+                </div>
                 <div class="form-group row mx-auto">
                     <label class="col-sm-2 label-control" for="name">Name</label>
                     <div class="col-sm-9">
