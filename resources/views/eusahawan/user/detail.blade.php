@@ -259,24 +259,21 @@
                                     </div>
                                     <!-- End Input -->
                                     <!-- Input -->
+                                    @if (!in_array($user_->role->name, ["student"]))
                                     <div class="col-md-6 mb-3 mb-sm-6">
                                        <div class="form-group">
                                        <label id="uploadNRIC" class="form-label font-weight-bold">
                                           NRIC Document
                                           <span class="text-danger">*</span>
                                           </label>
-                                          @if ($user_->role->name="student")
-                                          <div class="form-group input-group mb-3">
-                                             <a disabled>Not available</a>
-                                          </div> 
-                                          @else 
                                           <div class="form-group input-group mb-3">
                                              <a href="/download/{{$nric_file->get('path')}}">{{$nric_file->get('name')}}</a>
                                           </div>
-                                          @endif
+                                        
                                          
                                        </div>
                                     </div>
+                                    @endif
                                     <!-- End Input -->
                                  </div>
                               </div>

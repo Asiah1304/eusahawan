@@ -154,13 +154,9 @@ class UserController extends Controller
             ]);
            }
            
-        
         }
        
        // $roles_id = Roles::where('name', '=', 'secretariat')->first();
-      
-
-
 
         if (($user_now->role->name == "teacher" && Auth::user()->role->name == "secretariat") || Auth::user()->role->name == "admin")
         {
@@ -169,8 +165,6 @@ class UserController extends Controller
                 ]);
         }
        
-
-
         $user = User::where('_id',$id)->firstOrFail();
         if(!$user->registerComplete){
             $results = User::updateUser($request,$id);

@@ -144,7 +144,7 @@ class RegisterController extends Controller
             ]);
 
             UserDetail::create([
-                'fullName' => $data['fullName'],
+                'fullName' => strtoupper($data['fullName']),
                 'user_id' => $user->_id,
                 'phoneNumber' => $data['phoneNumber'],
                 'address' => '',
@@ -204,9 +204,9 @@ class RegisterController extends Controller
             ]);
 
             UserDetail::create([
-                'fullName' => $data['fullName'],
+                'fullName' => strtoupper($data['fullName']),
                 'user_id' => $user->_id,
-                'address' => $data['address'],
+                'address' => strtoupper($data['address']),
                 'state_id' => $data['state_id'],
                 'region_id' => $data['region_id'],
                 'postcode' => $data['postcode'],
