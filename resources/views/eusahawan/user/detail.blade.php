@@ -145,6 +145,7 @@
                                  </div>
                                  <div class="row">
                                     <!-- Input -->
+                                    @if (!$user_->role->name == "student")
                                     <div class="col-sm-6 mb-2">
                                        <div class="form-group">
                                              <label id="email" class="form-label font-weight-bold">
@@ -169,7 +170,9 @@
                                           </div>
                                        </div>
                                     </div>
-                                    <!-- End Input -->
+                                    <!-- End Input -->   
+                                    @endif
+                                    
                                  
                                  </div>
                                  <div class="row">
@@ -181,7 +184,7 @@
                                           <span class="text-danger">*</span>
                                           </label>
                                           <div class="form-group">
-                                             <textarea rows=5 class="form-control"  name="address" value="" {{ (Auth::user()->role->name == "secretariat") ? 'required' : 'readonly' }}>{{$user->get('address')}}</textarea>
+                                             <textarea rows=5 class="form-control"  name="address" value="" {{ (Auth::user()->role->name == "secretariat"|| $user_->role->name == "student") ? 'required' : 'readonly' }}>{{$user->get('address')}}</textarea>
                                           </div>
                                        </div>
                                        
@@ -197,7 +200,7 @@
                                           State
                                           <span class="text-danger">*</span>
                                           </label>
-                                          @if (Auth::user()->role->name == "secretariat")
+                                          @if (Auth::user()->role->name == "secretariat"|| $user_->role->name == "student")
                                           <div class="form-group">
                                              <select class="form-control custom-select" id="state1" name="state_id" required>
                                                 <option value=""></option>
@@ -208,7 +211,7 @@
                                           </div>
                                           @else
                                           <div class="form-group">
-                                             <input type="text" class="form-control" name="state" id="state" value="{{$user->get('state_name')}}" disabled>
+                                             <input type="text" class="form-control" name="state" id="state1" value="{{$user->get('state_name')}}" disabled>
                                           </div>
                                           @endif
                                          
@@ -223,7 +226,7 @@
                                           Region
                                           <span class="text-danger">*</span>
                                           </label>
-                                          @if (Auth::user()->role->name == "secretariat")
+                                          @if (Auth::user()->role->name == "secretariat" || $user_->role->name == "student")
                                           <div class="form-group">
                                              <div class="form-group">
                                                 <select class="form-control custom-select" id="region1" name="region_id" required>
@@ -233,7 +236,7 @@
                                           </div>
                                           @else
                                           <div class="form-group">
-                                          <input type="text" class="form-control" name="region" id="region" value="{{$user->get('region_name')}}" {{ (Auth::user()->role->name == "secretariat") ? 'required' : 'readonly' }}>
+                                          <input type="text" class="form-control" name="region" id="region1" value="{{$user->get('region_name')}}">
                                           </div>
 
                                           @endif
@@ -250,7 +253,7 @@
                                           <span class="text-danger">*</span>
                                           </label>
                                           <div class="form-group">
-                                             <input type="text" class="form-control" name="postcode" id="postcode" value="{{$user->get('postcode')}}" {{ (Auth::user()->role->name == "secretariat") ? 'required' : 'readonly' }}>
+                                             <input type="text" class="form-control" name="postcode" id="postcode" value="{{$user->get('postcode')}}" {{ (Auth::user()->role->name == "secretariat"|| $user_->role->name == "student") ? 'required' : 'readonly' }}>
                                           </div>
                                        </div>
                                     </div>
@@ -262,9 +265,16 @@
                                           NRIC Document
                                           <span class="text-danger">*</span>
                                           </label>
+                                          @if ($user_->role->name="student")
+                                          <div class="form-group input-group mb-3">
+                                             <a disabled>Not available</a>
+                                          </div> 
+                                          @else 
                                           <div class="form-group input-group mb-3">
                                              <a href="/download/{{$nric_file->get('path')}}">{{$nric_file->get('name')}}</a>
                                           </div>
+                                          @endif
+                                         
                                        </div>
                                     </div>
                                     <!-- End Input -->
@@ -289,6 +299,14 @@
                                           </label>
                                           <div class="form-group">
                                              <input type="text" class="form-control" name="institution" id="institution" value="{{$user->get('institution')}}" disabled >
+                                          </div>
+                                       </div>
+                                       <div class="form-group">
+                                          <label id="name" class="form-label">
+                                          Grade
+                                          </label>
+                                          <div class="form-group">
+                                             <input type="text" class="form-control" name="grade_id" id="grade_id" value="{{$user_->grade->name}}" disabled >
                                           </div>
                                        </div>
                                        @else
@@ -354,7 +372,7 @@
                                           <label id="name" class="form-label">
                                           Name
                                           </label>
-                                          <input type="text" class="form-control" value="{{$mentor->get('fullName')}}" disabled>
+                                          <input type="text" class="form-control" value="{{$mentor->details->fullName}}" disabled>
                                        </div>
                                     </div>
                                  </div>

@@ -128,9 +128,13 @@ class UserController extends Controller
 
     public function updateProfile(Request $request, $id){
 
+        $user_now = User::where('_id', '=', $id)->first();
+
         if(!Auth::user()->role->name == "admin")
         {
-           $data =$request->validate([
+           if(!$user_now->role->name == "student") 
+           {
+               $data =$request->validate([
                 'fullName' => 'required',
                 'phoneNumber' => 'required',
                 'dateofbirth' => 'required',
@@ -138,11 +142,23 @@ class UserController extends Controller
                 'state_id' => 'required',
                 'region_id' => 'required',
                 'postcode' => 'required',
-        ]);
+               ]);
+           } else {
+            $data =$request->validate([
+            'fullName' => 'required',
+            'dateofbirth' => 'required',
+            'address' => 'required',
+            'state_id' => 'required',
+            'region_id' => 'required',
+            'postcode' => 'required',
+            ]);
+           }
+           
+        
         }
        
        // $roles_id = Roles::where('name', '=', 'secretariat')->first();
-        $user_now = User::where('_id', '=', $id)->first();
+      
 
 
 
@@ -197,11 +213,16 @@ class UserController extends Controller
             ['name', '<>', 'instructor'],
             ['name', '<>', 'secretariat']])->get();
         }
+        
 
         if(in_array($usercollection['role'],['student','entrepreneur'])){
+          //  $mentorcollection = ($user->mentee) ? collect($user->mentee->mentor->details) : collect();
             $mentorcollection = ($user->mentee) ? collect($user->mentee->mentor->details) : collect();
+            $mentor = User::where('_id', $user->mentor_id)->first();
+            $roles =  "";
         }
         else{
+            $mentor = collect();
             $mentorcollection = collect();
         }
         $institutions  = Institution_status::where('isApproved',1)->get();   
@@ -218,7 +239,7 @@ class UserController extends Controller
                                             ->with('user_', $user)
                                             ->with('regions', Region::get())
                                             ->with('states',State::get())
-                                            ->with('mentor', $mentorcollection)
+                                            ->with('mentor', $mentor)
                                             ->with('nric_file',collect($nric_pdf))
                                             ->with('institutions',$institutions);
                                             

@@ -197,8 +197,8 @@ class RegisterController extends Controller
                 'institution_id' => $user_auth->institution->_id,
                 'mentor_id' => $user_auth->_id,
                 'isActive' => 0,
-                'registerComplete' => 0,
-                'isApproved' => 0,
+                'registerComplete' => 1,
+                'isApproved' => 1,
                 'lockout_time' => 0,
                // 'password' => Hash::make($data['password'])
             ]);
