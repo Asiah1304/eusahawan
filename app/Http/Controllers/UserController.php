@@ -213,7 +213,7 @@ class UserController extends Controller
           //  $mentorcollection = ($user->mentee) ? collect($user->mentee->mentor->details) : collect();
             $mentorcollection = ($user->mentee) ? collect($user->mentee->mentor->details) : collect();
             $mentor = User::where('_id', $user->mentor_id)->first();
-            $roles =  "";
+            $roles =  Roles::select('_id as id', 'name')->where('_id', '=', $user->roles_id)->get();
         }
         else{
             $mentor = collect();

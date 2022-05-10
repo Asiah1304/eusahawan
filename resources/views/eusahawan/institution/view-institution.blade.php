@@ -5,6 +5,7 @@
 <link rel="stylesheet" type="text/css" href="{{asset('/css/filter-style.css')}}">
 <link type="text/css" rel="stylesheet" href="{{asset('/vendor/admire/bootstrapvalidator/css/bootstrapValidator.min.css')}}"/>
 <link type="text/css" rel="stylesheet" href="{{asset('/css/admire/login.css')}}"/>
+<link rel="stylesheet" type="text/css" href="{{asset('/app-assets/vendors/css/forms/selects/select2.css')}}">
 <link type="text/css" rel="stylesheet" href="{{asset('/vendor/admire/wow/css/animate.css')}}"/>
 @endsection
 
@@ -143,6 +144,7 @@
 <script type="text/javascript" src="{{asset('/vendor/admire/bootstrapvalidator/js/bootstrapValidator.min.js')}}"></script>
 <script type="text/javascript" src="{{asset('/vendor/admire/wow/js/wow.min.js')}}"></script>
 <script type="text/javascript" src="{{asset('/js/admire/institution.js')}}"></script>
+<script src="{{asset('/app-assets/vendors/js/forms/select/select2.full.min.js')}}"></script>
 <script src="{{asset('/app-assets/vendors/js/tables/datatable/datatables.min.js')}}"></script>
 
 
@@ -178,14 +180,13 @@
                 ajax: "{{ route('myeusahawan.institution.students.list',[($institution) ? $institution->_id : 0]) }}",
                 columns: [
                     {data: 'DT_RowIndex', name: 'DT_RowIndex', title: "#", searchable: false, orderable: false},
-                    {data: 'name', name: 'fullName', title: "FullName"},
+                    {data: 'name', name: 'fullName', title: "Full Name"},
                     {data: 'nric', name: 'nric', title: "Identity Number"},
                     {data: 'role', name: 'role', title: " Category"},
-                    {data: 'email', name: 'email', title: "Email"},
-                    {data: 'phone', name: 'phone', title: "Phone Number"},
                     {data: 'state', name: 'state', title: "State"},
                     {data: 'region', name: 'region', title: "Region"},
-
+                    {data: 'action', name: 'action', title: "Action"},
+                    
                 ]
                     });
 

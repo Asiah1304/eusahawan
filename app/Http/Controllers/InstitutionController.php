@@ -247,19 +247,23 @@ class InstitutionController extends Controller
         $usercollection = $institudeUser->map(function($user) use ($institudeUser){
 
             return [
+                'id' => $user->_id,
                 'name' => ucwords($user->details->fullName),
                 'nric' => $user->nric,
                 'role' => ucwords($user->role->name),
-                'phone' => ($user->details->phoneNumber) ? $user->details->phoneNumber : "N/A",
-                'email' => ($user->email) ? $user->email : "N/A",   
                 'state' => $user->details->state->name,
                 'region' => $user->details->region->name,
             ];
             
-        });
+        })->filter();
         return DataTables::of($usercollection)
         ->escapeColumns([])
         ->addIndexColumn()
+        ->addColumn('action','
+        <a  class="btn btn-labeled btn-info" type="button" data-toggle="tooltip" data-placement="top" title="View" href="/mye-usahawan/supervision-{{strtolower($role)}}/{{$id}}">
+            <i class="fa fa-eye"></i>
+        </a>
+        ')
        ->make(true);
 
     }
