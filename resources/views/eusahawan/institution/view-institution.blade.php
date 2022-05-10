@@ -19,7 +19,7 @@
                 <div class="col-md-12">
                     <div class="border rounded bg-white mb-3" id="profile">
                         <div class="box-title border-bottom p-3">
-                            <h6 class="m-0">Institution Details</h6>
+                            <h6 class="m-0">{{ Auth::user()->role->name == "teacher" ? "My Institution" : "Institution Details" }}</h6>
                             @if($institution->status->isApproved == 1)
                                 <a  class="btn btn-labeled btn-info pull-right text-white" type="button" data-toggle="tooltip" data-placement="top" title="Certificate">Download Certificates</a> 
                             @endif

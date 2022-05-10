@@ -91,7 +91,7 @@ if(!function_exists('renderDropdown')){
                 @endcan
                 @can('isTeacher')
                     <!-- Teacher/Instructor/Secratariat -->
-                    <li class="c-sidebar-nav-item"><a class="c-sidebar-nav-link" href="/mye-usahawan/my-institution/{{ Auth::user()->institution->name }}">
+                    <li class="c-sidebar-nav-item"><a class="c-sidebar-nav-link" href="/mye-usahawan/institution/{{ Auth::user()->institution->name }}">
                         <span class="c-sidebar-nav-icon"></span>My Institution</a>
                     </li>
                 @endcan
