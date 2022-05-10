@@ -28,12 +28,49 @@ class InstitutionController extends Controller
         return view('eusahawan.institution.institution-active');
     }
 
-    public function myInstitution(){
+    public function viewListInstitution(){
         $user = Auth::user()->_id;
 
         $institutions = Institution_status::where('isApproved',1)->get();
 
         $institution = Institution::where('_id',Auth::user()->institution_id)->first();
+
+        if($institution){
+            return view('eusahawan.institution.view-list-institution')
+            ->with('institution',$institution)
+            ->with('institutions',$institutions);
+        }
+
+        $institution = Institution::whereHas('status', function ($q) use ($user){
+            $q->where('created_by',$user);
+        })->first();
+
+        if($institution){
+            return view('eusahawan.institution.view-list-institution')
+            ->with('institution',$institution)
+            ->with('institutions',$institutions);
+        }
+
+        return view('eusahawan.institution.view-list-institution')
+        ->with('institution',[])
+        ->with('institutions',$institutions);        
+    }
+
+
+    public function myInstitution($institution_name){
+        $user = Auth::user()->_id;
+        $role = Auth::user()->role->name;
+        $institution = Institution::where('name', $institution_name)->first();
+
+        $institutions = Institution_status::where('isApproved',1)->get();
+
+        //so that teacher cannot cross-access other school
+        if($role == "teacher"){
+            $institution = Institution::where('_id', Auth::user()->institution_id)->first();
+        } 
+        if($role == "secretariat") {
+            $institution = Institution::where('_id', $institution->_id)->first();
+        }
 
         if($institution){
             return view('eusahawan.institution.my-institution')
@@ -51,10 +88,15 @@ class InstitutionController extends Controller
             ->with('institutions',$institutions);
         }
 
+        
+
         return view('eusahawan.institution.my-institution')
         ->with('institution',[])
-        ->with('institutions',$institutions);        
+        ->with('institutions',$institutions);
+
+        
     }
+
 
     public function registerInstitution(){
         return view('eusahawan.institution.register-institution')->with('states',State::get());
@@ -114,7 +156,7 @@ class InstitutionController extends Controller
             ]);
 
             Notify::success("Successfully register your institution.", "Success",["closeButton" => true]);
-            return redirect('/mye-usahawan/my-institution')->with('institution',$insert);
+            return redirect('/mye-usahawan/view-list-institution')->with('institution',$insert);
         }
 
     }

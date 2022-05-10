@@ -1,4 +1,4 @@
-
+{{-- 
 @extends('layouts.template.base')
 @section('css')
 <link type="text/css" rel="stylesheet" href="{{asset('/vendor/admire/bootstrapvalidator/css/bootstrapValidator.min.css')}}"/>
@@ -434,4 +434,4 @@
 
    });
 </script>
-@endsection
+@endsection --}}

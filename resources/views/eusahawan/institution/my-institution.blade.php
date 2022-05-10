@@ -11,46 +11,57 @@
         <div class="py-4">
             <div class="container">
                 <div class="col-md-12">
-         
-                <div class="border rounded bg-white mb-3" id="profile">
-                    <div class="box-title border-bottom p-3">
-                        <h6 class="m-0">Institution</h6>
-                    </div>
-                    <div class="box-body p-3">
-                        <p class="text-center">
-                            Add new institution
-                        </p>
-                        <p class="text-center">
-                            <a  class="btn btn-labeled btn-info " type="button" data-toggle="tooltip" data-placement="top" title="Register" href="/mye-usahawan/register-institution">Create</a>
-                        </p> 
-                    </div>
-                </div>
-                {{-- @endif --}}
+                @if(Auth::user()->institution || !empty($institution))
 
-                @if(!Auth::user()->institution)
-
-                <div class="container-fluid ">
-                    <div class="fade-in">        
-                        <div id="accordion-2" role="tablist" aria-multiselectable="true" class="o-accordion">
-                            <div class="card multi">
-                                <div class="card-header pull-left" >
-                                    <h4 class="card-title" > 
-                                            List of Institutions
+                <!-- Has school registered -->
+                
+             
+                    <div class="border rounded bg-white mb-3" id="profile">
+                        <div class="box-title border-bottom p-3">
+                            <h6 class="m-0">My Institution</h6>
+                            @if(Auth::user()->institution)
+                            <a  class="btn btn-labeled btn-info pull-right text-white" type="button" data-toggle="tooltip" data-placement="top" title="Certificate">Download Certificates</a> 
+                            @endif
+                        </div>
+                        <div class="box-body p-3">
+                            @if(!Auth::user()->institution)
+                                <p class="text-center">
+                                    You dont have any institution registered yet. Please contact your secretariat.
+                                </p>
+                            @else
+                            <div class="card mt-5 ">
+                                <div class="card-header">
+                                    <h4 class="card-title" ></i> 
+                                        List Teacher And  Students
                                     </h4>
                                 </div>
-                                <div class="card-body accordion-body">
+                            <div >
+                            <div class="card-body accordion-body">
                                     <div class="row">
                                         <div class="col s12" style="overflow: auto">
-                                            <table id="table" class="table table-striped table-bordered dataTable no-footer" style="width: 100%;"></table>
+                                            <table id="table2" class="table table-striped table-bordered dataTable no-footer" style="width: 100%;"></table>
                                         </div>
                                     </div>  
                                 </div>
                             </div>
+                            </div>
+                            @endif
+                            
                         </div>
                     </div>
+                                
+                @else
+                <!-- Dont have school registered -->
+                <div class="border rounded bg-white mb-3" id="profile">
+                    <div class="box-title border-bottom p-3">
+                        <h6 class="m-0">My Institution</h6>
+                    </div>
+                    <div class="box-body p-3">
+                        <p class="text-center">
+                            You dont have any institution registered yet. Please contact your secretariat.
+                        </p>
+                    </div>
                 </div>
-
-
                 @endif
             </div>
         </div>
@@ -59,7 +70,7 @@
 @endsection
 
 @section('javascript')
-<script type="text/javascript" src="{{asset('/js/admire/jquery.min.js')}}"></script>
+<script type="text/javascript" src="{{asset('/js/admire/jquery.min.js')}}"></script>\
 <script src="{{asset('/app-assets/vendors/js/tables/datatable/datatables.min.js')}}"></script>
 
 <script>
@@ -105,24 +116,6 @@
                     });
 
    });
-
-
-   $(function () {
-                var table = $('#table').DataTable({
-                processing: true,
-                serverSide: true,
-                ajax: "{{ route('myeusahawan.institution.list-institution') }}",
-                columns: [
-                    {data: 'DT_RowIndex', name: 'DT_RowIndex', title: "#", searchable: false, orderable: false},
-                    {data: 'name', name: 'name', title: "Name"},
-                    {data: 'type', name: 'type', title: "Type"},
-                    {data: 'state', name: 'state', title: "State"},
-                    {data: 'region', name: 'region', title: "Region"},
-                    {data: 'action', name: 'action', title: "Action"}
-                ]
-                    });
-        });    
-
 </script>
 
 @endsection

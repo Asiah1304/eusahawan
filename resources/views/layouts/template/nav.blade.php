@@ -85,8 +85,14 @@ if(!function_exists('renderDropdown')){
                 <ul class="c-sidebar-nav-dropdown-items">
                 @can('isSecretariat')
                     <!-- Teacher/Instructor/Secratariat -->
-                    <li class="c-sidebar-nav-item"><a class="c-sidebar-nav-link" href="/mye-usahawan/my-institution">
+                    <li class="c-sidebar-nav-item"><a class="c-sidebar-nav-link" href="/mye-usahawan/view-list-institution">
                         <span class="c-sidebar-nav-icon"></span>List of Institution</a>
+                    </li>
+                @endcan
+                @can('isTeacher')
+                    <!-- Teacher/Instructor/Secratariat -->
+                    <li class="c-sidebar-nav-item"><a class="c-sidebar-nav-link" href="/mye-usahawan/my-institution/{{ Auth::user()->institution->name }}">
+                        <span class="c-sidebar-nav-icon"></span>My Institution</a>
                     </li>
                 @endcan
                 @can('isAdmin')

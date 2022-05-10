@@ -276,7 +276,7 @@ class UserController extends Controller
         else{
             
             Notify::success("Successfully update your institution.", "Success",["closeButton" => true]);
-            return redirect('mye-usahawan/my-institution');
+            return redirect('mye-usahawan/view-list-institution');
         }
     }
 

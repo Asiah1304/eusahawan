@@ -17,7 +17,7 @@
         <div class="border rounded bg-white mb-3" id="profile">
             @if (Auth::user()->institution)
             <div class="box-title border-bottom p-3">
-                <h4 class="m-0">{{ucwords(Auth::user()->institution->name)}}</h4>
+                <h6 class="m-0">{{strtoupper(Auth::user()->institution->name)}}</h6>
             </div>    
             @endif
             
