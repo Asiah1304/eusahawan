@@ -1,6 +1,8 @@
 
 @extends('layouts.template.base')
 @section('css')
+<link rel="stylesheet" type="text/css" href="{{asset('/app-assets/vendors/css/tables/datatable/datatables.min.css')}}">
+<link rel="stylesheet" type="text/css" href="{{asset('/css/filter-style.css')}}">
 <link type="text/css" rel="stylesheet" href="{{asset('/vendor/admire/bootstrapvalidator/css/bootstrapValidator.min.css')}}"/>
 <link type="text/css" rel="stylesheet" href="{{asset('/css/admire/login.css')}}"/>
 <link type="text/css" rel="stylesheet" href="{{asset('/vendor/admire/wow/css/animate.css')}}"/>
@@ -17,9 +19,7 @@
                 <div class="col-md-12">
                     <div class="border rounded bg-white mb-3" id="profile">
                         <div class="box-title border-bottom p-3">
-                            <h6 class="m-0">Institution Registration Form</h6>
-                            <p class="mb-0 mt-0 small">This information will be used to register your school/institution.
-                            </p>
+                            <h6 class="m-0">Institution Details</h6>
                             @if($institution->status->isApproved == 1)
                                 <a  class="btn btn-labeled btn-info pull-right text-white" type="button" data-toggle="tooltip" data-placement="top" title="Certificate">Download Certificates</a> 
                             @endif
@@ -115,9 +115,25 @@
                             </div>
                         </div>
                     </div>
+                            <div class="card mt-5 ">
+                                <div class="card-header">
+                                    <h4 class="card-title" ></i> 
+                                        List Teacher And  Students
+                                    </h4>
+                                </div>
+                            <div >
+                            <div class="card-body accordion-body">
+                                    <div class="row">
+                                        <div class="col s12" style="overflow: auto">
+                                            <table id="table2" class="table table-striped table-bordered dataTable no-footer" style="width: 100%;"></table>
+                                        </div>
+                                    </div>  
+                                </div>
+                            </div>
+                            </div>                           
                 </div>
             </div>
-        </dv>
+        </div>
     </div>
 </div>
 @endsection
@@ -127,6 +143,8 @@
 <script type="text/javascript" src="{{asset('/vendor/admire/bootstrapvalidator/js/bootstrapValidator.min.js')}}"></script>
 <script type="text/javascript" src="{{asset('/vendor/admire/wow/js/wow.min.js')}}"></script>
 <script type="text/javascript" src="{{asset('/js/admire/institution.js')}}"></script>
+<script src="{{asset('/app-assets/vendors/js/tables/datatable/datatables.min.js')}}"></script>
+
 
 <script>
    
@@ -153,7 +171,28 @@
                });
       }
 
+
+      var table = $('#table2').DataTable({
+                processing: true,
+                serverSide: true,
+                ajax: "{{ route('myeusahawan.institution.students.list',[($institution) ? $institution->_id : 0]) }}",
+                columns: [
+                    {data: 'DT_RowIndex', name: 'DT_RowIndex', title: "#", searchable: false, orderable: false},
+                    {data: 'name', name: 'fullName', title: "FullName"},
+                    {data: 'nric', name: 'nric', title: "Identity Number"},
+                    {data: 'role', name: 'role', title: " Category"},
+                    {data: 'email', name: 'email', title: "Email"},
+                    {data: 'phone', name: 'phone', title: "Phone Number"},
+                    {data: 'state', name: 'state', title: "State"},
+                    {data: 'region', name: 'region', title: "Region"},
+
+                ]
+                    });
+
    });
+
+
+
 </script>
 
 @endsection

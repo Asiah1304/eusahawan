@@ -245,7 +245,7 @@ Route::middleware(['auth','auth.lock'])->group(function () {
                 Route::post('/register-institution', [InstitutionController::class, 'createInstitution'])->name('myeusahawan.institution.post.register-institution');
                 Route::get('/list-institution', [InstitutionController::class, 'listInstitution'])->name('myeusahawan.institution.list-institution');
                 Route::get('/view-list-institution', [InstitutionController::class, 'viewListInstitution'])->name('myeusahawan.institution.view-list-institution');
-                Route::get('/institution/{id}', [InstitutionController::class, 'viewInstitution'])->name('myeusahawan.institution.view-institution');
+                Route::get('/institution/{institution:name}', [InstitutionController::class, 'viewInstitution'])->name('myeusahawan.institution.view-institution');
                 Route::get('/update-institution/{id}', [InstitutionController::class, 'updateInstitution'])->name('myeusahawan.institution.update-institution');
                 Route::post('/update-institution/{id}', [InstitutionController::class, 'updateInstitution'])->name('myeusahawan.institution.update-post-institution');
 
@@ -282,43 +282,11 @@ Route::middleware(['auth','auth.lock'])->group(function () {
                 Route::post('/register/teacher', [RegisterController::class, 'registerTeacher'])->name('eusahawan.register.teacher');
 
 
-                // Route::prefix('/sec')->group(function () {  
-                //     Route::get('/teachers', [SecretariatController::class, 'activeUsers'])->name('eusahawan.sec.active.teacher');
-                //     Route::get('/students', [SecretariatController::class, 'activeUsers'])->name('eusahawan.sec.active.student');
-                //     Route::get('/entrepreneurs', [SecretariatController::class, 'activeUsers'])->name('eusahawan.sec.active.entrepreneur');
-                //     Route::get('/instructors', [SecretariatController::class, 'activeUsers'])->name('eusahawan.sec.active.instructor'); 
-                //     Route::get('/secretariats', [SecretariatController::class, 'activeUsers'])->name('eusahawan.sec.active.secretariat'); 
-                //     Route::get('/student/{id}', [SecretariatController::class, 'userDetail'])->name('eusahawan.sec.active.student.detail');
-                //     Route::get('/entrepreneur/{id}', [SecretariatController::class, 'userDetail'])->name('eusahawan.sec.active.entrepreneur.detail');
-                //     Route::get('/instructor/{id}', [SecretariatController::class, 'userDetail'])->name('eusahawan.sec.active.instructor.detail'); 
-                //     Route::get('/secretariat/{id}', [SecretariatController::class, 'userDetail'])->name('eusahawan.sec.active.secretariat.detail'); 
-                //    // Route::get('/teacher/{id}', [SecretariatController::class, 'userDetail'])->name('eusahawan.sec.active.teacher.detail');
-
-                //     Route::get('/teacher/profile/{id}', [TeacherController::class, 'profile'])->name('sec.teacher.profile');
-                //     Route::post('/teacher/update-profile/{id}', [TeacherController::class, 'updateProfile'])->name('sec.teacher.update.profile'); 
-
-
-                       
-                //     Route::get('/list-active-institution', [SecretariatController::class, 'listActiveInstitution'])->name('myeusahawan.sec.institution.active.list'); 
-                //     Route::get('/list-active-user/{category}', [SecretariatController::class, 'listUsersUser'])->name('myeusahawan.sec.user.list-users');
-                //     Route::get('/user/{id}', [SecretariatController::class, 'userDetail'])->name('view.sec.user.detail'); 
-
-                //     Route::get('/banned/student/{id}', [UserController::class, 'userBanned'])->name('eusahawan.sec.active.student.banned');
-                //     Route::get('/banned/entrepreneur/{id}', [UserController::class, 'userBanned'])->name('eusahawan.sec.active.entrepreneur.banned');
-                //     Route::get('/banned/instructor/{id}', [UserController::class, 'userBanned'])->name('eusahawan.sec.active.instructor.banned'); 
-                //     Route::get('/banned/secretariat/{id}', [UserController::class, 'userBanned'])->name('eusahawan.sec.active.secretariat.banned'); 
-                //     Route::get('/banned/teacher/{id}', [UserController::class, 'userBanned'])->name('eusahawan.sec.active.teacher.banned'); 
-
-                //     Route::get('/permitted/student/{id}', [UserController::class, 'userPermitted'])->name('eusahawan.sec.active.student.permitted');
-                //     Route::get('/permitted/entrepreneur/{id}', [UserController::class, 'userPermitted'])->name('eusahawan.sec.active.entrepreneur.permitted');
-                //     Route::get('/permitted/instructor/{id}', [UserController::class, 'userPermitted'])->name('eusahawan.sec.active.instructor.permitted'); 
-                //     Route::get('/permitted/secretariat/{id}', [UserController::class, 'userPermitted'])->name('eusahawan.sec.active.secretariat.permitted'); 
-                //     Route::get('/permitted/teacher/{id}', [UserController::class, 'userPermitted'])->name('eusahawan.sec.active.teacher.permitted');
-                // });
-
                 Route::get('/list-penaziran-report/{auditor_id}', [PenaziranController::class, 'listPenaziranByPenazir'])->name('myeusahawan.penaziran.report.list'); 
                 Route::get('/penaziran-details/{id}', [PenaziranController::class, 'viewPenaziranDetails'])->name('myeusahawan.epenaziran.details.view');
             });
+
+                Route::get('/list-student-teacher/{id}', [InstitutionController::class, 'listStudentTeacher'])->name('myeusahawan.institution.students.list'); 
 
             Route::middleware('can:isTutor')->group(function () {
 
@@ -326,7 +294,6 @@ Route::middleware(['auth','auth.lock'])->group(function () {
                 Route::post('/register/student', [RegisterController::class, 'registerStudent'])->name('eusahawan.register.student');
 
                 Route::get('/my-institution/{institution:name}', [InstitutionController::class, 'myInstitution'])->name('myeusahawan.institution.my-institution');
-                Route::get('/list-student-teacher/{id}', [InstitutionController::class, 'listStudentTeacher'])->name('myeusahawan.institution.students.list'); 
                 
                 #*********Supervisor***********#
                 Route::get('/supervisor-user/{category}', [InstitutionController::class, 'viewSupervisor'])->name('myeusahawan.institution.supervisor.view'); 

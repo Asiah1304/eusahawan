@@ -69,7 +69,8 @@ class InstitutionController extends Controller
             $institution = Institution::where('_id', Auth::user()->institution_id)->first();
         } 
         if($role == "secretariat") {
-            $institution = Institution::where('_id', $institution->_id)->first();
+            $institution = Institution::where('name', $institution_name)->first();
+
         }
 
         if($institution){
@@ -102,12 +103,49 @@ class InstitutionController extends Controller
         return view('eusahawan.institution.register-institution')->with('states',State::get());
     }
 
-    public function viewInstitution($id){
-        $institution = Institution::where('_id',$id)->first();
+
+
+
+
+    public function viewInstitution($institution_name){
+        $user = Auth::user()->_id;
+        $role = Auth::user()->role->name;
+
+        $institutions = Institution_status::where('isApproved',1)->get();
+
+        //so that teacher cannot cross-access other school
+        if($role == "teacher"){
+            $institution = Institution::where('_id', Auth::user()->institution_id)->first();
+        } 
+        if($role == "secretariat") {
+            $institution = Institution::where('name', $institution_name)->first();
+        }
+
+
+        if($institution){
+            return view('eusahawan.institution.view-institution')->with('states',State::get())
+            ->with('institution',$institution)
+            ->with('institutions',$institutions);
+        }
+
+        $institution = Institution::whereHas('status', function ($q) use ($user){
+            $q->where('created_by',$user);
+        })->first();
 
         if(empty($institution)) abort(404);
 
-        return view('eusahawan.institution.view-institution')->with('states',State::get())->with('institution', $institution);
+        if($institution){
+            return view('eusahawan.institution.view-institution')
+            ->with('institution',$institution)
+            ->with('institutions',$institutions)
+            ->with('states',State::get());
+        }
+
+        if(empty($institution)) abort(404);
+
+        return view('eusahawan.institution.view-institution')->with('states',State::get())
+        ->with('institution', [])
+        ->with('institutions', $institutions);
     }
 
     public function updateInstitution(Request $request, $id){
@@ -185,7 +223,7 @@ class InstitutionController extends Controller
         ->addIndexColumn()
         ->addColumn('action','
         <div>
-        <a  class="btn btn-labeled btn-info" type="button" data-toggle="tooltip" data-placement="top" title="View" href="/mye-usahawan/institution/{{$id}}">
+        <a  class="btn btn-labeled btn-info" type="button" data-toggle="tooltip" data-placement="top" title="View" href="/mye-usahawan/institution/{{$name}}">
             <i class="fa fa-eye"></i>
         </a>
         <a  class="btn btn-labeled btn-info" type="button" data-toggle="tooltip" data-placement="top" title="Edit" href="/mye-usahawan/update-institution/{{$id}}">
@@ -198,7 +236,13 @@ class InstitutionController extends Controller
     
 
     public function listStudentTeacher($institution_id){
-        $institudeUser = collect(User::where(['isApproved'=>1, 'registerComplete'=>1,'institution_id' => $institution_id])->get());
+
+        if(in_array(Auth::user()->role->name, ["teacher"])) {
+            $institudeUser = collect(User::where(['isApproved'=>1, 'registerComplete'=>1,'institution_id' => $institution_id])->get()); 
+        }
+        if(in_array(Auth::user()->role->name, ["secretariat"])) {
+            $institudeUser = collect(User::where(['isApproved'=>1, 'registerComplete'=>1,'institution_id' => $institution_id])->get()); 
+        }
        
         $usercollection = $institudeUser->map(function($user) use ($institudeUser){
 
@@ -206,8 +250,8 @@ class InstitutionController extends Controller
                 'name' => ucwords($user->details->fullName),
                 'nric' => $user->nric,
                 'role' => ucwords($user->role->name),
-                'phone' => $user->details->phoneNumber,
-                'email' => $user->email,   
+                'phone' => ($user->details->phoneNumber) ? $user->details->phoneNumber : "N/A",
+                'email' => ($user->email) ? $user->email : "N/A",   
                 'state' => $user->details->state->name,
                 'region' => $user->details->region->name,
             ];

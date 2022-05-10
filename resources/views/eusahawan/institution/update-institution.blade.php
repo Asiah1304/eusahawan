@@ -18,8 +18,8 @@
                     @csrf
                     <div class="border rounded bg-white mb-3" id="profile">
                         <div class="box-title border-bottom p-3">
-                            <h6 class="m-0">Institution Registration Form</h6>
-                            <p class="mb-0 mt-0 small">This information will be used to register your school/institution.
+                            <h6 class="m-0">Institution Update Form</h6>
+                            <p class="mb-0 mt-0 small">This information will be used to update the school/institution.
                                  </p>
                         </div>
                         <div class="box-body p-3">

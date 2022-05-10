@@ -11,11 +11,9 @@
         <div class="py-4">
             <div class="container">
                 <div class="col-md-12">
-                @if(Auth::user()->institution || !empty($institution))
+                @if(Auth::user()->institution || !empty($institutionz) || in_array(Auth::user()->role->name, array("secretariat")))
 
                 <!-- Has school registered -->
-                
-             
                     <div class="border rounded bg-white mb-3" id="profile">
                         <div class="box-title border-bottom p-3">
                             <h6 class="m-0">My Institution</h6>
@@ -24,11 +22,6 @@
                             @endif
                         </div>
                         <div class="box-body p-3">
-                            @if(!Auth::user()->institution)
-                                <p class="text-center">
-                                    You dont have any institution registered yet. Please contact your secretariat.
-                                </p>
-                            @else
                             <div class="card mt-5 ">
                                 <div class="card-header">
                                     <h4 class="card-title" ></i> 
@@ -45,8 +38,6 @@
                                 </div>
                             </div>
                             </div>
-                            @endif
-                            
                         </div>
                     </div>
                                 
@@ -70,7 +61,7 @@
 @endsection
 
 @section('javascript')
-<script type="text/javascript" src="{{asset('/js/admire/jquery.min.js')}}"></script>\
+<script type="text/javascript" src="{{asset('/js/admire/jquery.min.js')}}"></script>
 <script src="{{asset('/app-assets/vendors/js/tables/datatable/datatables.min.js')}}"></script>
 
 <script>
