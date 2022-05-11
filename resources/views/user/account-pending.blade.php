@@ -10,7 +10,11 @@
                 <h2 class="text-center"> Alert!</h2>
                 <br>
                 @if(Auth::user()->registerComplete || (!Auth::user()->isApproved))
+                @if (in_array(Auth::user()->role->name, ["teacher"]))
+                <h2 class="text-center"> Your account still pending from secretariat approval.</h2>
+                @else
                 <h2 class="text-center"> Your account still pending from admin approval.</h2>
+                @endif
                 @elseif ((!Auth::user()->registerComplete) || (!Auth::user()->isApproved))
                     @if ((!Auth::user()->registerComplete) && Auth::user()->isApproved)
                         <h2 class="text-center"> Your account need to be completed for activation.</h2>     

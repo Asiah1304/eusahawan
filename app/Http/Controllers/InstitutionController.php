@@ -262,11 +262,7 @@ class InstitutionController extends Controller
             if(in_array(Auth::user()->role->name,['teacher']) && $user->role->name=="student"){
                 $data['link'] = "/mye-usahawan/supervision-student/$user->_id";
             }
-           
-          
             return $data;
-
-
         })->filter();
     
             return DataTables::of($usercollection)

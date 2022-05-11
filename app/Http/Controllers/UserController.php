@@ -61,6 +61,10 @@ class UserController extends Controller
                     Notify::error("Account details not complete. Please update your account", "Alert",["closeButton" => true]);
                     return redirect('account-pending');
                 }
+                if (!$isApproved){
+                    Notify::error("Account currently pending at secretariat approval", "Alert",["closeButton" => true]);
+                    return redirect('account-pending');
+                }
             }
             
             
@@ -257,6 +261,15 @@ class UserController extends Controller
         return redirect()->back();
                                             
     }
+
+    public function userApproved($id){
+        
+        $user = User::findOrFail($id);
+        $user->update(["isApproved" =>1]);
+        Notify::success("Successfully approve user account.", "Success",["closeButton" => true]);
+        return redirect()->back();
+                                            
+    }
     
 
     public function updateInstitutionIstutor(Request $request,$id){
@@ -282,12 +295,21 @@ class UserController extends Controller
 
     public function listUsers($role){
 
-        $users = User::whereHas('role', function ($q) use ($role){
-            $q->where('name',$role);
-        })
-        ->where(['isApproved' =>1,
-                 'registerComplete'=>1])
-        ->get();
+        if(in_array($role, ["teacher"])) {
+            $users = User::whereHas('role', function ($q) use ($role){
+                $q->where('name',$role);
+            })->get();
+
+        } else {
+            $users = User::whereHas('role', function ($q) use ($role){
+                $q->where('name',$role);
+            })
+            ->where(['isApproved' =>1,
+                     'registerComplete'=>1])
+            ->get();
+        }
+
+        
 
         $usercollection = collect($users);
         $users= $usercollection->map(function($user) use ($usercollection){
@@ -315,8 +337,12 @@ class UserController extends Controller
                             'role' => $user->role->name,
                             'isBanned' => $user->isBanned,
                             'mentor_id' => ($user->mentee) ? $user->mentee->mentor_id : '',
-                            'mentor_name' => ($user->mentee) ? $user->mentee->mentor->details->fullName : ''
+                            'mentor_name' => ($user->mentee) ? $user->mentee->mentor->details->fullName : '',
+                            'isApproved' => $user->isApproved,
+                            'isActive' => $user->isActive,
+                            'registerComplete' => $user->registerComplete
                      ]);
+
                     return $data;
                             
         });
@@ -326,21 +352,39 @@ class UserController extends Controller
         ->escapeColumns([])
         ->addIndexColumn()
         ->addColumn('action','
-        @can("isSecretariat")
-        <a  class="btn btn-labeled btn-info" type="button" data-toggle="tooltip" data-placement="top" title="View" href="/mye-usahawan/{{$role}}/{{$id}}">
-            <i class="fa fa-pencil-square-o"></i>
+        @can("isSecretariatAndAdmin")
+        @if($registerComplete==0)
+        <a  class="btn btn-labeled btn-info" type="button" data-toggle="tooltip" data-placement="top" title="In Progress" href="/mye-usahawan/{{$role}}/{{$id}}">
+        <i class="fa fa-spinner"></i>
         </a>
-        @endcan
-        @can("isAdmin")
-        <a  class="btn btn-labeled btn-info" type="button" data-toggle="tooltip" data-placement="top" title="View" href="/mye-usahawan/{{$role}}/{{$id}}">
-            <i class="fa fa-eye"></i>
+        @else
+        <a  class="btn btn-labeled btn-info" type="button" data-toggle="tooltip" data-placement="top" title="View/Edit" href="/mye-usahawan/{{$role}}/{{$id}}">
+        <i class="fa fa-pencil-square-o"></i>
         </a>
+        @if($isBanned == 0 && $isActive==1 && !$isApproved==0)
+        <a  class="btn btn-labeled btn-success" type="button" data-toggle="tooltip" data-placement="top" title="Ban" href="/mye-usahawan/banned/{{$role}}/{{$id}}">
+            <i class="fa fa-unlock"></i>
+        </a>
+        @endif
+        @if($isBanned == 0 && $isApproved == 0)
+        <a  class="btn btn-labeled btn-warning" type="button" data-toggle="tooltip" data-placement="top" title="Approve" href="/mye-usahawan/approved/{{$role}}/{{$id}}">
+            <i class="fa fa-check"></i>
+        </a>
+        @endif
+        @if($isBanned == 1)
+        <a  class="btn btn-labeled btn-danger" type="button" data-toggle="tooltip" data-placement="top" title="Remove ban" href="/mye-usahawan/permitted/{{$role}}/{{$id}}">
+            <i class="fa fa-lock"></i>
+        </a>
+        @endif
+        @endif
+      
         @endcan
         @if(in_array($role,["student","entrepreneur"]))
         <a  class="btn btn-labeled btn-success text-white" type="button"  data-placement="top" data-title="Assign" data-toggle="modal" data-target="#assign-mentor" data-value="{{$fullName}}" data-id="{{$mentor_id}}" data-mentor="{{$mentor_name}}" data-href="/mye-usahawan/assign-supervision/{{$id}}">
             <i class="fa fa-user"></i>
         </a>  
         @endif
+        @cannot("isSecretariatAndAdmin")
         @if($isBanned == 0)
         <a  class="btn btn-labeled btn-success" type="button" data-toggle="tooltip" data-placement="top" title="Ban" href="/mye-usahawan/banned/{{$role}}/{{$id}}">
             <i class="fa fa-unlock"></i>
@@ -351,6 +395,8 @@ class UserController extends Controller
             <i class="fa fa-lock"></i>
         </a>
         @endif
+        @endcannot
+       
         ')
         ->make(true);
 

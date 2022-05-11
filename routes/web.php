@@ -208,20 +208,7 @@ Route::middleware(['auth','auth.lock'])->group(function () {
                 Route::get('/pending-user', [AdminController::class, 'pendingUser'])->name('eusahawan.user.pending'); 
                 Route::get('/list-pending-user', [AdminController::class, 'listPendingUser'])->name('myeusahawan.user-pending'); 
                 Route::get('/admin-action/{action}/{id}', [AdminController::class, 'AdminActionUser'])->name('myeusahawan.admin-action'); 
-                Route::get('/admin-action/institute/{action}/{id}', [AdminController::class, 'AdminActionInstitute'])->name('myeusahawan.admin-action.Institute'); 
-
-                
-                Route::get('/banned/student/{id}', [UserController::class, 'userBanned'])->name('eusahawan.active.student.banned');
-                Route::get('/banned/entrepreneur/{id}', [UserController::class, 'userBanned'])->name('eusahawan.active.entrepreneur.banned');
-                Route::get('/banned/instructor/{id}', [UserController::class, 'userBanned'])->name('eusahawan.active.instructor.banned'); 
-                Route::get('/banned/secretariat/{id}', [UserController::class, 'userBanned'])->name('eusahawan.active.secretariat.banned'); 
-                Route::get('/banned/teacher/{id}', [UserController::class, 'userBanned'])->name('eusahawan.active.teacher.banned'); 
-
-                Route::get('/permitted/student/{id}', [UserController::class, 'userPermitted'])->name('eusahawan.active.student.permitted');
-                Route::get('/permitted/entrepreneur/{id}', [UserController::class, 'userPermitted'])->name('eusahawan.active.entrepreneur.permitted');
-                Route::get('/permitted/instructor/{id}', [UserController::class, 'userPermitted'])->name('eusahawan.active.instructor.permitted'); 
-                Route::get('/permitted/secretariat/{id}', [UserController::class, 'userPermitted'])->name('eusahawan.active.secretariat.permitted'); 
-                Route::get('/permitted/teacher/{id}', [UserController::class, 'userPermitted'])->name('eusahawan.active.teacher.permitted'); 
+                Route::get('/admin-action/institute/{action}/{id}', [AdminController::class, 'AdminActionInstitute'])->name('myeusahawan.admin-action.Institute');
 
                 Route::post('/assign-supervision/{id}', [AdminController::class, 'assignSupervision'])->name('eusahawan.assign.supervision'); 
                 Route::get('/list-pending-institution', [AdminController::class, 'listPendingInstitution'])->name('myeusahawan.institution.pending.list'); 
@@ -276,6 +263,9 @@ Route::middleware(['auth','auth.lock'])->group(function () {
                 Route::get('/permitted/instructor/{id}', [UserController::class, 'userPermitted'])->name('eusahawan.active.instructor.permitted'); 
                 Route::get('/permitted/secretariat/{id}', [UserController::class, 'userPermitted'])->name('eusahawan.active.secretariat.permitted'); 
                 Route::get('/permitted/teacher/{id}', [UserController::class, 'userPermitted'])->name('eusahawan.active.teacher.permitted'); 
+
+                Route::get('/approved/teacher/{id}', [UserController::class, 'userApproved'])->name('eusahawan.active.teacher.approved'); 
+
                            
               //  Route::get('/registration/teacher', [RegisterController::class, 'registrationTeacher'])->name('eusahawan.registration.teacher');
                 Route::post('/register/teacher', [RegisterController::class, 'registerTeacher'])->name('eusahawan.register.teacher');

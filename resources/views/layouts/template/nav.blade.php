@@ -144,11 +144,6 @@ if(!function_exists('renderDropdown')){
                         <span class="c-sidebar-nav-icon"></span> Secretariat</a>
                     </li>
                     @endcan
-                    @can('isSecretariat')
-                    <li class="c-sidebar-nav-item"><a class="c-sidebar-nav-link" href="/mye-usahawan/inactive-user">
-                        <span class="c-sidebar-nav-icon"></span> Inactive User</a>
-                    </li>    
-                    @endcan
                     @can('isSecretariatAndAdmin')
                     <li class="c-sidebar-nav-item"><a class="c-sidebar-nav-link" href="/mye-usahawan/teachers">
                         <span class="c-sidebar-nav-icon"></span> Teacher</a>
