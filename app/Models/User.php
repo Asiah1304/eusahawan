@@ -41,8 +41,7 @@ class User extends Authenticatable
          * cancel       -- delete user from db
          * 
          */
-
-   
+        //student account will have isActive 0, registerComplete 1, isApproved 1
     /**
      * The attributes that are mass assignable.
      *
