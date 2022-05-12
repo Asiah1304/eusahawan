@@ -275,7 +275,7 @@ Route::middleware(['auth','auth.lock'])->group(function () {
                 Route::get('/penaziran-details/{id}', [PenaziranController::class, 'viewPenaziranDetails'])->name('myeusahawan.epenaziran.details.view');
             });
 
-            Route::middleware('can:isSecretariatAndTeacher')->group(function () {
+            Route::middleware('can:isAdminSecTeacher')->group(function () {
                 Route::get('/institution/{institution:name}', [InstitutionController::class, 'viewInstitution'])->name('myeusahawan.institution.view-institution');
                 Route::get('/list-student-teacher/{id}', [InstitutionController::class, 'listStudentTeacher'])->name('myeusahawan.institution.students.list'); 
             });

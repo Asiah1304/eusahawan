@@ -8,7 +8,7 @@ use Jenssegers\Mongodb\Eloquent\Model;
 use App\Models\State;
 use App\Models\Region;
 use App\Models\Institution_status;
-
+use App\Models\Company;
 
 
 
@@ -19,6 +19,7 @@ class Institution extends Model
 
     protected $fillable = [
         'name',
+        'company_id',
         'state_id',
         'region_id',
         'type',
@@ -41,6 +42,10 @@ class Institution extends Model
     public function region()
     {
         return $this->hasOne(Region::class, '_id','region_id');
+    }
+
+    public function company(){
+        return $this->hasOne(Company::class,'_id', 'company_id');
     }
 
     public function status(){

@@ -97,7 +97,7 @@ if(!function_exists('renderDropdown')){
                 @endcan
                 @can('isAdmin')
                     <!-- Admin -->
-                    <li class="c-sidebar-nav-item"><a class="c-sidebar-nav-link" href="/mye-usahawan/institutions">
+                    <li class="c-sidebar-nav-item"><a class="c-sidebar-nav-link" href="/mye-usahawan/view-list-institution">
                         <span class="c-sidebar-nav-icon"></span> Active Institution</a>
                     </li>
                     <li class="c-sidebar-nav-item"><a class="c-sidebar-nav-link" href="/mye-usahawan/pending-institution">
@@ -123,7 +123,6 @@ if(!function_exists('renderDropdown')){
                     </li>
                 @endif
             @endcan
-           
             @can('isSecretariatAndAdmin')
             <!-- Admin and Secretariat-->
             <li class="c-sidebar-nav-item c-sidebar-nav-dropdown"><a class="c-sidebar-nav-link c-sidebar-nav-dropdown-toggle" href="#">
@@ -171,7 +170,27 @@ if(!function_exists('renderDropdown')){
                 </ul>
             </li>
             @endcan
-
+            @can('isAdminSecTeacher')
+            <li class="c-sidebar-nav-item c-sidebar-nav-dropdown"><a class="c-sidebar-nav-link c-sidebar-nav-dropdown-toggle" href="#">
+                <i class=" c-sidebar-nav-icon fa fa-industry"></i>
+                    Company</a>
+                <ul class="c-sidebar-nav-dropdown-items">
+                    @can('isSecretariatAndAdmin')
+                    <li class="c-sidebar-nav-item"><a class="c-sidebar-nav-link" href="/mye-usahawan/pending-user">
+                        <span class="c-sidebar-nav-icon"></span> Company List</a>
+                    </li>
+                    <li class="c-sidebar-nav-item"><a class="c-sidebar-nav-link" href="/mye-usahawan/students">
+                        <span class="c-sidebar-nav-icon"></span> New Company</a>
+                    </li>  
+                    @endcan
+                    @can('isTeacher')
+                    <li class="c-sidebar-nav-item"><a class="c-sidebar-nav-link" href="/company">
+                        <span class="c-sidebar-nav-icon"></span> My Company</a>
+                    </li>    
+                    @endcan
+                </ul>
+            </li>    
+            @endcan
         @endcanany
             <li class="c-sidebar-nav-title">My Reports</li>
             <!-- Student/Entrepreneur -->

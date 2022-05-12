@@ -8,6 +8,18 @@ use App\Models\State;
 use App\Models\Region;
 use App\Models\System_settings;
 
+
+/**
+ * During registration
+ *  isSchool == 1, isActive == 0, 
+ *  isSchool == 0, isActive == 1
+ * 
+ *  Secretariat approval is isActive == 1
+ * 
+ * 
+ * 
+ */
+
 class Company extends Model
 {
     use HasFactory;
@@ -25,7 +37,10 @@ class Company extends Model
         'postcode',
         'address',
         'dateEstablished',
-        'SSMNo'
+        'SSMNo',
+        'institution_id',
+        'isActive',
+        'isSchool'
     ];
 
 

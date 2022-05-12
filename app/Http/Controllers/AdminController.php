@@ -10,6 +10,7 @@ use  App\Models\User;
 use  App\Models\State;
 use  App\Models\Region;
 use  App\Models\User_roles as Roles;
+use  App\Models\Company_positions as Positions;
 use  App\Models\User_details as Details;
 use App\Models\Institution as Institutions;
 use  App\Models\Institution_status;
@@ -295,7 +296,8 @@ class AdminController extends Controller
 
     public function systemSettings(){
         $states=State::get();
-        return view('admin.system_settings')->with('states',$states);
+        $positions=Positions::get();
+        return view('admin.system_settings')->with('states',$states)->with('positions', $positions);
     }
 
     public function createSystemSettings(Request $request){
@@ -310,6 +312,7 @@ class AdminController extends Controller
                 'name' => $request->name
             ]);
         }
+        else if($request->tableName == 'Position') Positions::create(['name' => $request->name]);
         else System_settings::create($data);
 
         Notify::success("Successfully create item in " . strtolower($request->tableName) . ".", "Success",["closeButton" => true]);
@@ -323,6 +326,7 @@ class AdminController extends Controller
        else if ($tableName =='region') {
            $data = Region::get();
        }
+       else if($tableName == 'position') $data = Positions::orderBy('created_at','DESC')->get();
        else $data = System_settings::where('tableName',$tableName)->orderBy('created_at','DESC')->get();
        $datacollection = collect($data);
        $data = $datacollection->map(function($datum) use ($datacollection,$tableName){
@@ -352,6 +356,7 @@ class AdminController extends Controller
     public function deleteSystemSettings($category,$id){
         if($category == 'state') State::find($id)->delete();
         else if ($category == 'region') Region::find($id)->delete();
+        else if ($category == 'position') Positions::find($id)->delete();
         else System_settings::find($id)->delete(); 
 
         Notify::error("Delete item in " . strtolower($category) . ".", "Delete",["closeButton" => true]);

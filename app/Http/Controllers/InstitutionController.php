@@ -117,7 +117,7 @@ class InstitutionController extends Controller
         if($role == "teacher"){
             $institution = Institution::where('_id', Auth::user()->institution_id)->first();
         } 
-        if($role == "secretariat") {
+        if(in_array($role, ["secretariat", "admin"])) {
             $institution = Institution::where('name', $institution_name)->first();
         }
 
@@ -240,7 +240,7 @@ class InstitutionController extends Controller
         if(in_array(Auth::user()->role->name, ["teacher"])) {
             $institudeUser = collect(User::where(['isApproved'=>1, 'registerComplete'=>1,'institution_id' => $institution_id])->get()); 
         }
-        if(in_array(Auth::user()->role->name, ["secretariat"])) {
+        if(in_array(Auth::user()->role->name, ["secretariat", "admin"])) {
             $institudeUser = collect(User::where(['isApproved'=>1, 'registerComplete'=>1,'institution_id' => $institution_id])->get()); 
         }
        

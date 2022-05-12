@@ -9,6 +9,7 @@ use Jenssegers\Mongodb\Eloquent\Model;
 use Illuminate\Http\Request;
 use Jenssegers\Mongodb\Auth\User as Authenticatable;
 use App\Models\User_roles as Roles;
+use App\Models\Company_positions as Positions;
 use App\Models\User_details as Details;
 use App\Models\User_occupation as Occupation;
 
@@ -51,6 +52,7 @@ class User extends Authenticatable
         'nric',
         'password',
         'roles_id',
+        'positions_id',
         'grade_id',
         'institution_id',
         'mentor_id',
@@ -87,6 +89,11 @@ class User extends Authenticatable
     public function role()
     {
         return $this->hasOne(Roles::class, '_id','roles_id');
+    }
+
+    public function position()
+    {
+        return $this->hasOne(Positions::class, '_id','positions_id');
     }
 
     public function details(){

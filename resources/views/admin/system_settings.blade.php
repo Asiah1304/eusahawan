@@ -80,6 +80,23 @@
                     </div>
                 </div>
         </div>
+        <div class="col-lg-6 mb-4">
+            <div class="card">
+                <div class="card-header">
+                    <h4 class="card-title">Company Position
+                    <a  class="btn btn-labeled btn-success pull-right text-white" type="button"  data-placement="top" data-title="Position" data-category="Company Position"   data-toggle="modal" data-target="#confirm-add"  data-href="#">Add</a>  
+
+                    </h4>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col s12" style="overflow: auto">
+                            <table id="table-position" class="table table-striped table-bordered dataTable no-footer"></table>
+                        </div>
+                    </div>  
+                </div>
+            </div>
+    </div>
     </div>
     <div class="modal fade" id="confirm-add" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true">
         <div class="modal-dialog" role="document">   
@@ -223,6 +240,19 @@
                             {data: 'DT_RowIndex', name: 'DT_RowIndex', title: "#", searchable: false, orderable: false},
                             {data: 'state', name: 'state', title: "State Name"},
                             {data: 'name', name: 'name', title: "Region Name"},
+                            {data: 'action', name: 'action', title: "Action"}
+                        ]
+                });
+
+                var table5 = $('#table-position').DataTable({
+                pageLength: 3,
+                processing: true,
+                serverSide: true,
+                ajax: "{{ route('admin.settings.system.list',['position']) }}",
+                columns: [
+                            {data: 'DT_RowIndex', name: 'DT_RowIndex', title: "#", searchable: false, orderable: false},
+                            {data: 'name', name: 'name', title: "Name"},
+                            {data: 'created_at', name: 'created_at', title: "Created On"},
                             {data: 'action', name: 'action', title: "Action"}
                         ]
                 });

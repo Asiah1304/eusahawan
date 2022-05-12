@@ -35,7 +35,25 @@ class CompanyController extends Controller
 
     public function create(Request $request){
 
-        $company = $request->validate([
+
+        if(in_array(Auth::role()->name,["teacher"])){
+           $company = $request->validate([
+               'name' => 'required',
+               'phoneNumber' => 'required',
+               'system_settings_id'  => 'required',
+               'email' => 'required',
+               'state_id' => 'required',
+               'region_id' => 'required',
+               'postcode' => 'required',
+                'address' => 'required',
+               'dateEstablished' => 'required',
+               'SSMNo' => "",
+               'isActive',
+               'isSchool'
+           ]); 
+        } 
+        else {
+           $company = $request->validate([
             'name' => 'required',
             'phoneNumber' => 'required',
             'system_settings_id'  => 'required',
@@ -46,7 +64,11 @@ class CompanyController extends Controller
              'address' => 'required',
             'dateEstablished' => 'required',
             'SSMNo' => 'required',
-        ]);
+            'isActive',
+            'isSchool'
+        ]); 
+        }
+        
         if(Company::where(['user_id'=>Auth::id()])->first()){
             $companydetails= Company::where(['user_id'=>Auth::id()])->update($company);
             Notify::success("Successfully update company details.", "Success",["closeButton" => true]);
