@@ -7,12 +7,16 @@ use Jenssegers\Mongodb\Eloquent\Model;
 use App\Models\State;
 use App\Models\Region;
 use App\Models\System_settings;
+use App\Models\Company_product;
+use App\Models\Institution;
+
+
 
 
 /**
  * During registration
- *  isSchool == 1, isActive == 0, 
- *  isSchool == 0, isActive == 1
+ *  institution_id, isActive == 0, 
+ *  !institution_id, isActive == 1
  * 
  *  Secretariat approval is isActive == 1
  * 
@@ -34,13 +38,13 @@ class Company extends Model
         'phoneNumber',
         'state_id',
         'region_id',
+        'institution_id',
         'postcode',
         'address',
         'dateEstablished',
         'SSMNo',
-        'institution_id',
         'isActive',
-        'isSchool'
+        'isRegistered'
     ];
 
 
@@ -68,5 +72,10 @@ class Company extends Model
     public function product()
     {
         return $this->hasMany(Company_product::class, '_id','company_id');
+    }
+
+    public function institution(){
+        return $this->hasOne(Institution::class, '_id', 'institution_id');
+
     }
 }

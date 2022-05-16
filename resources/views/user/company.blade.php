@@ -55,7 +55,7 @@
                                         </div>
                                         <!-- End Input -->
                                     </div>
-                                        
+        
                                     <div class="row">
                                         <!-- Input -->
                                         <div class="col-md-6 mb-3 mb-sm-6">
@@ -65,7 +65,15 @@
                                                 <span class="text-danger">*</span>
                                             </label>
                                                 <div class="form-group">
+                                                    @if (Auth::user()->role->name == "teacher" )
+                                                    @if (!Auth::user()->institution->company || !Auth::user()->institution->company->isActive)
+                                                    <input type="text" class="form-control" name="SSMNo" placeholder="202101XXXXXX" readonly>
+                                                    @else
                                                     <input type="text" class="form-control" name="SSMNo" value="{{$company->get('SSMNo')}}" placeholder="202101XXXXXX" >
+                                                    @endif
+                                                    @else
+                                                    <input type="text" class="form-control" name="SSMNo" value="{{$company->get('SSMNo')}}" placeholder="202101XXXXXX" >
+                                                    @endif    
                                                 </div>
                                             </div>
                                         </div>

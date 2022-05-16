@@ -7,6 +7,8 @@ use  App\Models\State;
 use  App\Models\System_settings;
 use  App\Models\Document_upload as Upload;
 use App\Models\Company;
+use App\Models\User;
+use App\Models\Institution;
 use App\Models\Company_product as Product;
 use Illuminate\Support\Facades\Auth;
 use Yajra\DataTables\Facades\DataTables;
@@ -17,6 +19,7 @@ use Illuminate\Support\Facades\Validator;
 use LengthException;
 use \Illuminate\Auth\Access\Response;
 
+
 class CompanyController extends Controller
 {
     public function __construct(){
@@ -25,18 +28,71 @@ class CompanyController extends Controller
     }
 
     public function index(){
-        $companydetails = collect(Auth::user()->company);
-        return view('user.company')
-        ->with('status', (!empty($companydetails)) ? 'readonly' : '')
-        ->with('company',$companydetails)
-        ->with('states',State::get())
-        ->with('sectors',System_settings::where('tableName','Service Sector')->get());       
+        $user =  Auth::user();
+
+        if(in_array($user->role->name,["teacher"])){
+
+
+                if($user->institution->company->isActive) {
+                    return redirect('/institution-company');
+                }
+                $company = collect($user->institution->company);
+                return view('user.company')
+                ->with('status', (!empty($company)) ? 'readonly' : '')
+                ->with('company',$company)
+                ->with('institution', $user->institution)
+                ->with('states',State::get())
+                ->with('sectors',System_settings::where('tableName','Service Sector')->get()); 
+           
+                
+            } else {
+    
+            $companydetails = collect($user->company);
+            return view('user.company')
+            ->with('status', (!empty($companydetails)) ? 'readonly' : '')
+            ->with('company',$companydetails)
+            ->with('states',State::get())
+            ->with('sectors',System_settings::where('tableName','Service Sector')->get());       
+        }
+}
+
+    public function companyInstitution() {
+
+        $user =  Auth::user();
+        if(in_array($user->role->name,["teacher"])){
+           
+            if(!$user->institution->company) {
+                Notify::error("Your institution doesn't have company yet.", "Alert",["closeButton" => true]);
+                return redirect('/company-pending');
+            } else {
+
+            if(!$user->institution->company->isActive){
+                Notify::error("Company currently pending at secretariat approval", "Alert",["closeButton" => true]);
+                return redirect('/company-pending');
+            } else {
+                $company = collect($user->institution->company);
+                return view('user.company-institution')
+                ->with('status', (!empty($company)) ? 'readonly' : '')
+                ->with('company',$company)
+                ->with('institution', $user->institution)
+                ->with('states',State::get())
+                ->with('sectors',System_settings::where('tableName','Service Sector')->get()); 
+
+            }
+            }
+            
+        } else {
+
+        return redirect()->back();  
+    }
+       
     }
 
     public function create(Request $request){
 
+        $user = Auth::user();
 
-        if(in_array(Auth::role()->name,["teacher"])){
+        if(in_array($user->role->name, ["teacher"])){
            $company = $request->validate([
                'name' => 'required',
                'phoneNumber' => 'required',
@@ -45,12 +101,26 @@ class CompanyController extends Controller
                'state_id' => 'required',
                'region_id' => 'required',
                'postcode' => 'required',
-                'address' => 'required',
+               'address' => 'required',
                'dateEstablished' => 'required',
-               'SSMNo' => "",
-               'isActive',
-               'isSchool'
            ]); 
+           $data = array(
+               'institution_id' => $user->institution->_id,
+               'isActive' => 0,
+               'isRegistered' => 1,
+               'SSMNo' => ''
+           );
+
+        if($user->institution->company){
+            $companydetails= Company::where(['institution_id'=>$user->institution->_id])->update($company);
+            Notify::success("Successfully update company details.", "Success",["closeButton" => true]);
+        } 
+        else{
+            $companydetails = Company::create(array_merge($company, $data));
+            $user->institution->update(['company_id' => $companydetails->_id]);
+            Notify::success("Successfully create company details.", "Success",["closeButton" => true]);
+            return redirect('/company-pending')->with("company", $companydetails);
+        } 
         } 
         else {
            $company = $request->validate([
@@ -61,23 +131,28 @@ class CompanyController extends Controller
             'state_id' => 'required',
             'region_id' => 'required',
             'postcode' => 'required',
-             'address' => 'required',
+            'address' => 'required',
             'dateEstablished' => 'required',
             'SSMNo' => 'required',
-            'isActive',
-            'isSchool'
+     
         ]); 
-        }
-        
+
+        $data = array(
+            'user_id' => $user->_id,
+            'isActive' => 1,
+            'isRegistered' => 1,
+        );
+            
         if(Company::where(['user_id'=>Auth::id()])->first()){
             $companydetails= Company::where(['user_id'=>Auth::id()])->update($company);
             Notify::success("Successfully update company details.", "Success",["closeButton" => true]);
         } 
         else{
-            $companydetails=Company::create(array_merge(['user_id'=>Auth::id()],$company));
+            $companydetails=Company::create(array_merge($data, $company));
             Notify::success("Successfully create company details.", "Success",["closeButton" => true]);
-
         } 
+        }
+    
         return back()->with('company',$companydetails);
     }
 

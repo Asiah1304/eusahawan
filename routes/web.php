@@ -179,12 +179,15 @@ Route::middleware(['auth','auth.lock'])->group(function () {
 
         Route::middleware('can:isUser')->group(function () {
             Route::get('/company', [CompanyController::class, 'index'])->name('company.details.get');
+            Route::get('/institution-company', [CompanyController::class, 'companyInstitution'])->name('company.details.institution');
             Route::post('/company', [CompanyController::class, 'create'])->name('company.details.post');
             Route::post('/company-uploads', [CompanyController::class, 'uploadFile'])->name('upload.post.file.company'); 
             Route::post('/company/create-product', [CompanyController::class, 'createProduct'])->name('company.product.create');
             Route::get('/company/list-product/{company_id}', [CompanyController::class, 'listProducts'])->name('company.product.list');
             Route::get('/company/delete-product/{id}', [CompanyController::class, 'deleteProducts'])->name('company.product.delete');
             Route::get('/company/download-sijil', [CompanyController::class, 'downloadSijil'])->name('company.sijil.download');
+
+            Route::get('/company-pending', function () { return view('user.company-pending');})->name('company.pending');
 
 
 

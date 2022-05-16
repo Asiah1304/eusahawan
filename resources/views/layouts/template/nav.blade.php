@@ -184,7 +184,7 @@ if(!function_exists('renderDropdown')){
                     </li>  
                     @endcan
                     @can('isTeacher')
-                    <li class="c-sidebar-nav-item"><a class="c-sidebar-nav-link" href="/company">
+                    <li class="c-sidebar-nav-item"><a class="c-sidebar-nav-link" href="/institution-company">
                         <span class="c-sidebar-nav-icon"></span> My Company</a>
                     </li>    
                     @endcan

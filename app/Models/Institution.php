@@ -9,6 +9,9 @@ use App\Models\State;
 use App\Models\Region;
 use App\Models\Institution_status;
 use App\Models\Company;
+use App\Models\User;
+
+
 
 
 
@@ -19,9 +22,9 @@ class Institution extends Model
 
     protected $fillable = [
         'name',
-        'company_id',
         'state_id',
         'region_id',
+        'company_id',
         'type',
         'postcode',
         'address'
@@ -44,11 +47,15 @@ class Institution extends Model
         return $this->hasOne(Region::class, '_id','region_id');
     }
 
+    public function status(){
+        return $this->hasOne(Institution_status::class,'institution_id','_id');
+    }
+
     public function company(){
         return $this->hasOne(Company::class,'_id', 'company_id');
     }
 
-    public function status(){
-        return $this->hasOne(Institution_status::class,'institution_id','_id');
+    public function users(){
+        return $this->hasMany(User::class,'institution_id', '_id');
     }
 }
