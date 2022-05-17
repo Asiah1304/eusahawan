@@ -238,10 +238,10 @@ class InstitutionController extends Controller
     public function listStudentTeacher($institution_id){
 
         if(in_array(Auth::user()->role->name, ["teacher"])) {
-            $institudeUser = collect(User::where(['isApproved'=>1, 'registerComplete'=>1,'institution_id' => $institution_id])->get()); 
+            $institudeUser = collect(User::where(['isApproved'=>1, 'registerComplete'=>1,'institution_id' => $institution_id, 'isBanned'=>0])->get()); 
         }
         if(in_array(Auth::user()->role->name, ["secretariat", "admin"])) {
-            $institudeUser = collect(User::where(['isApproved'=>1, 'registerComplete'=>1,'institution_id' => $institution_id])->get()); 
+            $institudeUser = collect(User::where(['isApproved'=>1, 'registerComplete'=>1,'institution_id' => $institution_id, 'isBanned'=>0])->get()); 
         }
        
         $usercollection = $institudeUser->map(function($user) use ($institudeUser){
