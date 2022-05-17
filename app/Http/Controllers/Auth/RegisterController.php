@@ -95,6 +95,7 @@ class RegisterController extends Controller
                 'registerComplete' => 1,
                 'isApproved' => 1,
                 'lockout_time' => 1,
+                'isBanned' => 0,
                 'password' => Hash::make($request->password)
             ]);
             return back()->withSucess('New Admin is Added!!');
@@ -139,6 +140,7 @@ class RegisterController extends Controller
                 'isActive' => 0,
                 'registerComplete' => 0,
                 'isApproved' => 0,
+                'isBanned' => 0,
                 'lockout_time' => 0,
                // 'password' => Hash::make($data['password'])
             ]);
@@ -196,9 +198,10 @@ class RegisterController extends Controller
                 'grade_id' => $data['grade_id'],
                 'institution_id' => $user_auth->institution->_id,
                 'mentor_id' => $user_auth->_id,
-                'isActive' => 0,
+                'isActive' => 1,
                 'registerComplete' => 1,
                 'isApproved' => 1,
+                'isBanned' => 0,
                 'lockout_time' => 0,
                // 'password' => Hash::make($data['password'])
             ]);
