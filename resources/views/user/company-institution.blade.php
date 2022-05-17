@@ -21,7 +21,7 @@
                     <button class="btn btn-ghost-primary" id="buttonCompany" onclick="showData(1)">
                     Company
                     </button>
-                    @if(Auth::user()->company||Auth::user()->institution->company)
+                    @if($company->get('isActive'))
                         <button class="btn btn-ghost-primary" id="buttonFile" onclick="showData(2)">
                         File
                         </button>
@@ -30,7 +30,7 @@
                         </button>
                     @endif
                 </div>
-                <form action="/company" method="POST" class="company_validator"  id="company_validator" enctype="multipart/form-data">
+                <form action="/company/update/{{ $company->get('_id') }}" method="POST" class="company_validator"  id="company_validator" enctype="multipart/form-data">
                     <div class="row">
                         <!-- Main Content -->
                             <div class="col-12">
@@ -49,13 +49,29 @@
                                                 <span class="text-danger">*</span>
                                                 </label>
                                                 <div class="form-group">
-                                                    <input type="text" class="form-control" name="name" id="name" value="{{$company->get('name')}}" placeholder="Company Name"  readonly>            
+                                                    <input type="text" class="form-control" name="name" id="name" value="{{$company->get('name')}}" placeholder="Company Name" {{ $status }} >            
                                                 </div>
                                             </div>
                                         </div>
                                         <!-- End Input -->
                                     </div>
-        
+                                    @if ($institution)
+                                    <div class="row">
+                                        <!-- Input -->
+                                        <div class="col-sm-12 mb-2">
+                                            <div class="form-group">
+                                                <label id="institution_id" class="form-label font-weight-bold">
+                                                Institution
+                                                <span class="text-danger">*</span>
+                                                </label>
+                                                <div class="form-group">
+                                                    <input type="text" class="form-control" name="institution" id="institution" value="{{$institution->name}}" placeholder="Institution Name" disabled >   
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <!-- End Input -->
+                                    </div>
+                                    @endif
                                     <div class="row">
                                         <!-- Input -->
                                         <div class="col-md-6 mb-3 mb-sm-6">
@@ -67,12 +83,12 @@
                                                 <div class="form-group">
                                                     @if (Auth::user()->role->name == "teacher" )
                                                     @if (!Auth::user()->institution->company || !Auth::user()->institution->company->isActive)
-                                                    <input type="text" class="form-control" name="SSMNo" placeholder="202101XXXXXX" readonly>
+                                                    <input type="text" class="form-control" name="SSMNo" placeholder="202101XXXXXX"  {{ $status }}>
                                                     @else
-                                                    <input type="text" class="form-control" name="SSMNo" value="{{$company->get('SSMNo')}}" placeholder="202101XXXXXX" readonly>
+                                                    <input type="text" class="form-control" name="SSMNo" value="{{$company->get('SSMNo')}}" placeholder="202101XXXXXX"  {{ $status }}>
                                                     @endif
                                                     @else
-                                                    <input type="text" class="form-control" name="SSMNo" value="{{$company->get('SSMNo')}}" placeholder="202101XXXXXX" readonly>
+                                                    <input type="text" class="form-control" name="SSMNo" value="{{$company->get('SSMNo')}}" placeholder="202101XXXXXX"  {{ $status }}>
                                                     @endif    
                                                 </div>
                                             </div>
@@ -86,7 +102,7 @@
                                             <span class="text-danger">*</span>
                                             </label>
                                             <div class="form-group">
-                                                <input type="text" class="form-control" name="dateEstablished" id="established" value="{{$company->get('dateEstablished')}}" placeholder="01/01/2020" readonly>
+                                                <input type="text" class="form-control" name="dateEstablished" id="established" value="{{$company->get('dateEstablished')}}" placeholder="01/01/2020"  {{ $status }}>
                                             </div>
                                             </div>
                             
@@ -103,7 +119,7 @@
                                                 <span class="text-danger">*</span>
                                                 </label>
                                                 <div class="form-group">
-                                                <textarea class="form-control" rows=5  name="address" value="{{$company->get('address')}}" required readonly>{{$company->get('address')}}</textarea>
+                                                <textarea class="form-control" rows=5  name="address" value="{{$company->get('address')}}" required  {{ $status }}>{{$company->get('address')}}</textarea>
                                                 </div>
                                             </div>
                                             
@@ -120,10 +136,10 @@
                                                 <span class="text-danger">*</span>
                                                 </label>
                                                 <div class="form-group">
-                                                    <select class="form-control custom-select" id="state" name="state_id" required readonly>
+                                                    <select class="form-control " id="state" name="state_id" required  {{ $status }}>
                                                         <option value=""></option>
                                                         @foreach ($states as $state)
-                                                            <option value="{{ $state->_id }}" {{($state->_id == $company->get('state_id') ? 'selected' :'' )}}>{{ ucfirst($state->name)}}</option>
+                                                            <option  value="{{ $state->_id }}" {{($state->_id == $company->get('state_id') ? 'selected' :'' )}}>{{ ucfirst($state->name)}}</option>
                                                         @endforeach
                                                     </select>
                                                 </div>
@@ -138,7 +154,7 @@
                                                 <span class="text-danger">*</span>
                                                 </label>
                                                 <div class="form-group">
-                                                <select class="form-control custom-select" id="region" name="region_id" required readonly>
+                                                <select class="form-control " id="region" name="region_id" required  {{ $status }}>
                                                         <option></option>
                                                     </select>
                                                 </div>
@@ -155,7 +171,7 @@
                                                 <span class="text-danger">*</span>
                                                 </label>
                                                 <div class="form-group">
-                                                <input type="text" class="form-control" name="postcode" id="postcode" value="{{$company->get('postcode')}}" readonly>
+                                                <input type="text" class="form-control" name="postcode" id="postcode" value="{{$company->get('postcode')}}"  {{ $status }}>
                                                 </div>
                                             </div>
                                         </div>
@@ -168,9 +184,12 @@
                                                 <span class="text-danger">*</span>
                                                 </label>
                                                 <div class="form-group">
+                                                    <select class="form-control " id="sector" name="system_settings_id" required {{ $status }}>
+                                                        <option value=""></option>
                                                         @foreach ($sectors as $sector)
-                                                            <input class="form-control" value="{{ ucfirst($sector->name) }}"  readonly>
+                                                            <option value="{{ $sector->_id }}" {{( $sector->_id == $company->get('system_settings_id') ? 'selected' :'' )}}>{{ ucfirst($sector->name)}}</option>
                                                         @endforeach
+                                                    </select>
                                                 </div>
                                             </div>
                                         </div>
@@ -185,7 +204,7 @@
                                                 <span class="text-danger">*</span>
                                                 </label>
                                                 <div class="form-group">
-                                                    <input type="text" class="form-control" name="email" value="{{$company->get('email')}}" readonly>
+                                                    <input type="text" class="form-control" name="email" value="{{$company->get('email')}}"  {{ $status }}>
                                                 </div>
                                                 </div>
                                         </div>
@@ -198,7 +217,7 @@
                                             <span class="text-danger">*</span>
                                             </label>
                                             <div class="form-group">
-                                                <input type="text" class="form-control" name="phoneNumber" id="phoneNumber" value="{{$company->get('phoneNumber')}}" readonly>
+                                                <input type="text" class="form-control" name="phoneNumber" id="phoneNumber" value="{{$company->get('phoneNumber')}}"  {{ $status }}>
                                             </div>
                                             </div>
                             
@@ -207,7 +226,21 @@
                                     </div>
                                     </div>
                                 </div>
-
+                                @if (in_array(Auth::user()->role->name, ["secretariat", "admin"]))
+                                @if($company->get('isActive'))
+                                <div class="mb-3 mt-3 ml-3">
+                                    <button class="font-weight-bold btn btn-success rounded p-3 pull-right" form="company_validator" type="submit" value="Submit">
+                                    &nbsp;&nbsp;&nbsp;&nbsp;   Update &nbsp;&nbsp;&nbsp;&nbsp;
+                                    </button>
+                                </div>
+                                @else
+                                <div class="mb-3 mt-3 ml-3">
+                                    <button class="font-weight-bold btn btn-success rounded p-3 pull-right" form="company_validator" type="submit" value="Submit">
+                                    &nbsp;&nbsp;&nbsp;&nbsp;   Approve &nbsp;&nbsp;&nbsp;&nbsp;
+                                    </button>
+                                </div>
+                                @endif
+                                @endif
                             </div>               
                     </div>
                 </form>  

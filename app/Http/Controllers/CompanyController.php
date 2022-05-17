@@ -38,6 +38,7 @@ class CompanyController extends Controller
             }
             $company = collect($user->institution->company);
             return view('user.company')
+            ->with('url', "/company")
             ->with('status', (!empty($company)) ? 'readonly' : '')
             ->with('company',$company)
             ->with('institution', $user->institution)
@@ -48,6 +49,7 @@ class CompanyController extends Controller
     
             $companydetails = collect($user->company);
             return view('user.company')
+            ->with('url', "/company")
             ->with('status', (!empty($companydetails)) ? 'readonly' : '')
             ->with('company',$companydetails)
             ->with('states',State::get())
@@ -71,7 +73,7 @@ class CompanyController extends Controller
             } else {
                 $company = collect($user->institution->company);
                 return view('user.company-institution')
-                ->with('status', (!empty($company)) ? 'readonly' : '')
+                ->with('status', 'disabled')
                 ->with('company',$company)
                 ->with('institution', $user->institution)
                 ->with('states',State::get())
@@ -155,8 +157,6 @@ class CompanyController extends Controller
     }
 
 
-
-
     public function createUpdate(Request $request, $company_id){
 
 
@@ -179,7 +179,6 @@ class CompanyController extends Controller
             $data = array(
             'isActive' => 1,
             'isRegistered' => 1,
-            'institution_id' => $request->institution_id
         );
 
             $companydetails = $com->update(array_merge($company, $data));
@@ -196,14 +195,26 @@ class CompanyController extends Controller
 
 
     public function companyDetail($company_id){
-        $company =  collect(Company::findOrFail($company_id));
-      
-            return view('user.company-detail')
+        $com = Company::findOrFail($company_id);
+        $company = collect($com);
+        if(!$com->institution) {
+           return view('user.company')
+            ->with('url', "/company/update/$company_id")
             ->with('status', '')
             ->with('institution', ($company->get('institution_id')) ? Institution::findOrFail($company->get('institution_id')) : null)
             ->with('company',$company)
             ->with('states',State::get())
-            ->with('sectors',System_settings::where('tableName','Service Sector')->get());       
+            ->with('sectors',System_settings::where('tableName','Service Sector')->get());   
+        } else {
+            return view('user.company-institution')
+                ->with('status', '')
+                ->with('company',$company)
+                ->with('institution', ($company->get('institution_id')) ? Institution::findOrFail($company->get('institution_id')) : null)
+                ->with('states',State::get())
+                ->with('sectors',System_settings::where('tableName','Service Sector')->get());  
+        }
+      
+                 
         
 }
 
@@ -256,17 +267,6 @@ class CompanyController extends Controller
 
     
 
-    public function approvedCompany(Request $request, $id){
-        
-        $company = Company::findOrFail($id);
-        $user->update([
-            "isActive" =>1,
-            "SSMNo" => $request->SSMNo
-        ]);
-        Notify::success("Successfully approve company account.", "Success",["closeButton" => true]);
-        return redirect()->back();
-                                            
-    }
 
 
     public function uploadFile(Request $request){

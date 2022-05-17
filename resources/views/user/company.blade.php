@@ -21,7 +21,17 @@
                     <button class="btn btn-ghost-primary" id="buttonCompany" onclick="showData(1)">
                     Company
                     </button>
-                    @if(Auth::user()->company && !in_array(Auth::user()->role->name, ["teacher"]))
+                    @if (in_array(Auth::user()->role->name, ["secretariat", "admin"]))
+                    @if($company->get('isActive'))
+                        <button class="btn btn-ghost-primary" id="buttonFile" onclick="showData(2)">
+                        File
+                        </button>
+                        <button class="btn btn-ghost-primary" id="buttonProduct" onclick="showData(3)">
+                        Product
+                        </button>
+                    @endif
+                        
+                    @elseif(Auth::user()->company && !in_array(Auth::user()->role->name, ["teacher"]))
                         <button class="btn btn-ghost-primary" id="buttonFile" onclick="showData(2)">
                         File
                         </button>
@@ -30,7 +40,7 @@
                         </button>
                     @endif
                 </div>
-                <form action="/company" method="POST" class="company_validator"  id="company_validator" enctype="multipart/form-data">
+                <form action={{ $url }} method="POST" class="company_validator"  id="company_validator" enctype="multipart/form-data">
                     <div class="row">
                         <!-- Main Content -->
                             <div class="col-12">
@@ -120,7 +130,7 @@
                                                 <span class="text-danger">*</span>
                                                 </label>
                                                 <div class="form-group">
-                                                    <select class="form-control custom-select" id="state" name="state_id" required>
+                                                    <select class="form-control " id="state" name="state_id" required>
                                                         <option value=""></option>
                                                         @foreach ($states as $state)
                                                             <option value="{{ $state->_id }}" {{($state->_id == $company->get('state_id') ? 'selected' :'' )}}>{{ ucfirst($state->name)}}</option>
@@ -138,7 +148,7 @@
                                                 <span class="text-danger">*</span>
                                                 </label>
                                                 <div class="form-group">
-                                                <select class="form-control custom-select" id="region" name="region_id" required>
+                                                <select class="form-control " id="region" name="region_id" required>
                                                         <option></option>
                                                     </select>
                                                 </div>
@@ -168,7 +178,7 @@
                                                 <span class="text-danger">*</span>
                                                 </label>
                                                 <div class="form-group">
-                                                    <select class="form-control custom-select" id="sector" name="system_settings_id" required>
+                                                    <select class="form-control " id="sector" name="system_settings_id" required>
                                                         <option value=""></option>
                                                         @foreach ($sectors as $sector)
                                                             <option value="{{ $sector->_id }}" {{( $sector->_id == $company->get('system_settings_id') ? 'selected' :'' )}}>{{ ucfirst($sector->name)}}</option>

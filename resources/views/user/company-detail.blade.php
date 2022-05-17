@@ -65,7 +65,7 @@
                                                 <span class="text-danger">*</span>
                                                 </label>
                                                 <div class="form-group">
-                                                    <input type="text" class="form-control" name="institution" id="institution" value="{{$institution->name}}" placeholder="Institution Name" readonly >   
+                                                    <input type="text" class="form-control" name="institution" id="institution" value="{{$institution->name}}" placeholder="Institution Name"  >   
                                                 </div>
                                             </div>
                                         </div>

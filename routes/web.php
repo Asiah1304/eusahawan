@@ -192,7 +192,6 @@ Route::middleware(['auth','auth.lock'])->group(function () {
             Route::get('/company-list', [CompanyController::class, 'companyList'])->name('company.list');
             Route::get('/companies', [CompanyController::class, 'companies'])->name('company.view');
             Route::get('/company-detail/{company_id}', [CompanyController::class, 'companyDetail'])->name('company.details');
-            Route::post('/approved/company/{id}', [CompanyController::class, 'approvedCompany'])->name('company.approved');
 
 
 
