@@ -179,8 +179,9 @@ Route::middleware(['auth','auth.lock'])->group(function () {
 
         Route::middleware('can:isUser')->group(function () {
             Route::get('/company', [CompanyController::class, 'index'])->name('company.details.get');
-            Route::get('/institution-company', [CompanyController::class, 'companyInstitution'])->name('company.details.institution');
             Route::post('/company', [CompanyController::class, 'create'])->name('company.details.post');
+            Route::get('/institution-company', [CompanyController::class, 'companyInstitution'])->name('company.details.institution');
+            Route::post('/company/update/{id}', [CompanyController::class, 'createUpdate'])->name('company.update.post');
             Route::post('/company-uploads', [CompanyController::class, 'uploadFile'])->name('upload.post.file.company'); 
             Route::post('/company/create-product', [CompanyController::class, 'createProduct'])->name('company.product.create');
             Route::get('/company/list-product/{company_id}', [CompanyController::class, 'listProducts'])->name('company.product.list');
@@ -188,6 +189,10 @@ Route::middleware(['auth','auth.lock'])->group(function () {
             Route::get('/company/download-sijil', [CompanyController::class, 'downloadSijil'])->name('company.sijil.download');
 
             Route::get('/company-pending', function () { return view('user.company-pending');})->name('company.pending');
+            Route::get('/company-list', [CompanyController::class, 'companyList'])->name('company.list');
+            Route::get('/companies', [CompanyController::class, 'companies'])->name('company.view');
+            Route::get('/company-detail/{company_id}', [CompanyController::class, 'companyDetail'])->name('company.details');
+            Route::post('/approved/company/{id}', [CompanyController::class, 'approvedCompany'])->name('company.approved');
 
 
 
@@ -293,7 +298,7 @@ Route::middleware(['auth','auth.lock'])->group(function () {
                 #*********Supervisor***********#
                 Route::get('/supervisor-user/{category}', [InstitutionController::class, 'viewSupervisor'])->name('myeusahawan.institution.supervisor.view'); 
                 Route::get('/list-supervisor-user/{category}', [InstitutionController::class, 'listSupervisor'])->name('myeusahawan.institution.supervisor.list'); 
-                Route::get('/supervision-student/{id}', [UserController::class, 'userDetail'])->name('eusahawan.supervisor.student.detail');
+                Route::get('/supervision-student/{id}', [UserController::class, 'userDetail'])->middleware('can:isTeacher')->name('eusahawan.supervisor.student.detail');
                 Route::get('/supervision-entrepreneur/{id}', [UserController::class, 'userDetail'])->name('eusahawan.supervisor.entrepreneur.detail');
 
 

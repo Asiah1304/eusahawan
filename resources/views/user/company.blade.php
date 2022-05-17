@@ -21,7 +21,7 @@
                     <button class="btn btn-ghost-primary" id="buttonCompany" onclick="showData(1)">
                     Company
                     </button>
-                    @if(Auth::user()->company)
+                    @if(Auth::user()->company && !in_array(Auth::user()->role->name, ["teacher"]))
                         <button class="btn btn-ghost-primary" id="buttonFile" onclick="showData(2)">
                         File
                         </button>

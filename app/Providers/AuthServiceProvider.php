@@ -46,7 +46,7 @@ class AuthServiceProvider extends ServiceProvider
         });
 
         Gate::define('isUser', function($user) {
-            return in_array($user->role->name, array('student','entrepreneur', 'teacher'),true);
+            return in_array($user->role->name, array('student','entrepreneur', 'teacher', 'secretariat'),true);
         }); //changed
 
         Gate::define('isTutor', function($user) {

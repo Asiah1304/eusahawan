@@ -176,7 +176,7 @@ if(!function_exists('renderDropdown')){
                     Company</a>
                 <ul class="c-sidebar-nav-dropdown-items">
                     @can('isSecretariatAndAdmin')
-                    <li class="c-sidebar-nav-item"><a class="c-sidebar-nav-link" href="/mye-usahawan/pending-user">
+                    <li class="c-sidebar-nav-item"><a class="c-sidebar-nav-link" href="/companies">
                         <span class="c-sidebar-nav-icon"></span> Company List</a>
                     </li>
                     <li class="c-sidebar-nav-item"><a class="c-sidebar-nav-link" href="/mye-usahawan/students">

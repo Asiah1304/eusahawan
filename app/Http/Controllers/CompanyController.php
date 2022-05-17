@@ -8,6 +8,7 @@ use  App\Models\System_settings;
 use  App\Models\Document_upload as Upload;
 use App\Models\Company;
 use App\Models\User;
+use App\Models\User_details as UserDetails;
 use App\Models\Institution;
 use App\Models\Company_product as Product;
 use Illuminate\Support\Facades\Auth;
@@ -32,18 +33,16 @@ class CompanyController extends Controller
 
         if(in_array($user->role->name,["teacher"])){
 
-
-                if($user->institution->company->isActive) {
-                    return redirect('/institution-company');
-                }
-                $company = collect($user->institution->company);
-                return view('user.company')
-                ->with('status', (!empty($company)) ? 'readonly' : '')
-                ->with('company',$company)
-                ->with('institution', $user->institution)
-                ->with('states',State::get())
-                ->with('sectors',System_settings::where('tableName','Service Sector')->get()); 
-           
+            if($user->institution->company->isActive) {
+                return redirect('/institution-company');
+            }
+            $company = collect($user->institution->company);
+            return view('user.company')
+            ->with('status', (!empty($company)) ? 'readonly' : '')
+            ->with('company',$company)
+            ->with('institution', $user->institution)
+            ->with('states',State::get())
+            ->with('sectors',System_settings::where('tableName','Service Sector')->get()); 
                 
             } else {
     
@@ -85,7 +84,6 @@ class CompanyController extends Controller
 
         return redirect()->back();  
     }
-       
     }
 
     public function create(Request $request){
@@ -155,6 +153,121 @@ class CompanyController extends Controller
     
         return back()->with('company',$companydetails);
     }
+
+
+
+
+    public function createUpdate(Request $request, $company_id){
+
+
+        $com = Company::where('_id', $company_id)->first();
+
+        $company = $request->validate([
+            'name' => 'required',
+            'phoneNumber' => 'required',
+            'system_settings_id'  => 'required',
+            'email' => 'required',
+            'state_id' => 'required',
+            'region_id' => 'required',
+            'postcode' => 'required',
+            'address' => 'required',
+            'dateEstablished' => 'required',
+            'SSMNo' => 'required'
+        ]); 
+
+        if($com->institution){
+            $data = array(
+            'isActive' => 1,
+            'isRegistered' => 1,
+            'institution_id' => $request->institution_id
+        );
+
+            $companydetails = $com->update(array_merge($company, $data));
+            Notify::success("Successfully update company details.", "Success",["closeButton" => true]);
+            return redirect()->back()->with("company", $companydetails);
+        } else {
+            $companydetails = $com->update($company);
+            Notify::success("Successfully update company details.", "Success",["closeButton" => true]);
+            return redirect()->back()->with("company", $companydetails);   
+        }
+        
+        
+    }
+
+
+    public function companyDetail($company_id){
+        $company =  collect(Company::findOrFail($company_id));
+      
+            return view('user.company-detail')
+            ->with('status', '')
+            ->with('institution', ($company->get('institution_id')) ? Institution::findOrFail($company->get('institution_id')) : null)
+            ->with('company',$company)
+            ->with('states',State::get())
+            ->with('sectors',System_settings::where('tableName','Service Sector')->get());       
+        
+}
+
+
+
+    public function companyList() {
+        $companycollection = collect(Company::get());
+
+        $companies = $companycollection->map(function($company) use ($companycollection){
+         
+            $data = [
+                'id' => $company->_id,
+                'company' => ($company) ? $company->name :'No Company Name' ,
+                'sector' => ($company) ? $company->sector->name :'No Sector' ,
+                'state_company' => ($company) ? $company->state->name :'No State' ,
+                'region_company' => ($company) ? $company->region->name :'No Region' ,
+                'created_at' => ($company) ? $company->dateEstablished : 0000,
+                'isActive' => ($company) ? $company->isActive : 0,
+                'institution' => ($company->institution) ? $company->institution->name :  UserDetails::where('user_id', $company->user_id)->first()->fullName,
+                'ssmno' => ($company->SSMNo) ? $company->SSMNo : "" 
+            ];
+
+            return $data;
+        });
+
+        return DataTables::of($companies)
+        ->escapeColumns([])
+        ->addIndexColumn()
+        ->addColumn('action','
+        @if($isActive == 0)
+        @if(strlen($ssmno)<1)
+        <a  class="btn btn-labeled btn-warning" type="button" data-toggle="tooltip" data-placement="top" title="Approve" href="/company-detail/{{$id}}">
+        <i class="fa fa-check"></i>
+        </a>
+        @endif
+        @else
+        <a  class="btn btn-labeled btn-info" type="button" data-toggle="tooltip" data-placement="top" title="View/Edit" href="/company-detail/{{$id}}">
+        <i class="fa fa-pencil-square-o"></i>
+        </a>
+        @endif
+        
+        ')
+        ->make(true);
+    }
+
+    public function companies() {
+        return view('user.company-list');
+    }
+
+
+    
+
+    public function approvedCompany(Request $request, $id){
+        
+        $company = Company::findOrFail($id);
+        $user->update([
+            "isActive" =>1,
+            "SSMNo" => $request->SSMNo
+        ]);
+        Notify::success("Successfully approve company account.", "Success",["closeButton" => true]);
+        return redirect()->back();
+                                            
+    }
+
 
     public function uploadFile(Request $request){
 
