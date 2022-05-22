@@ -53,17 +53,26 @@ class UserController extends Controller
             $isApproved = Auth::user()->isApproved;
             if(!Auth::user()->role->name=="teacher"){
               if (!$status || !$isApproved){
+                $timeline = Carbon::now()->diffForHumans(Auth::user()->updated_at);
                 Notify::error("Account currently pending at admin approval", "Alert",["closeButton" => true]);
-                return redirect('account-pending');
+                $timeline1 = "dfd";
+                return redirect('account-pending')->with('timeline', $timeline1);
             }
             } else {
                 if (!$status){
+                    $timeline = Carbon::now()->diffForHumans(Auth::user()->updated_at);
+                $timeline1 = "dfd";
+
                     Notify::error("Account details not complete. Please update your account", "Alert",["closeButton" => true]);
-                    return redirect('account-pending');
+                    return redirect('account-pending')->with('timeline', $timeline1);
                 }
                 if (!$isApproved){
+                    $timeline = Carbon::now()->diffForHumans(Auth::user()->updated_at);
+                $timeline1 = "dfd";
+
                     Notify::error("Account currently pending at secretariat approval", "Alert",["closeButton" => true]);
-                    return redirect('account-pending');
+                    return redirect('account-pending')->with('timeline', $timeline1);
+
                 }
             }
             
@@ -93,7 +102,6 @@ class UserController extends Controller
                         ->with('events',$events)                        
                         ->with('expenses',$total)
                         ->with('user',$user)
-
                         ->withSuccess('Signed in');
          
         }        
@@ -284,7 +292,6 @@ class UserController extends Controller
 
         if(Auth::user()->role->name == 'admin' || Auth::user()->role->name == 'secretariat'){
             Notify::success("Successfully update institution.", "Success",["closeButton" => true]);
-            // return redirect('mye-usahawan/' . $user->role->name .'/' . $id);
             return redirect()->back();
         }
         else{

@@ -39,7 +39,7 @@ class EventController extends Controller
     }
 
     public function index(){
-        if(Auth::user()->role->name == 'admin')
+        if(in_array(Auth::user()->role->name, ['admin', 'secretariat']))
             return view('event.index');
 
         $string_todayDate = Carbon::now()->toDateString();
@@ -77,7 +77,7 @@ class EventController extends Controller
     }
 
     public function create(){
-      
+     
         return view('event.create')
         ->with('event',collect([]))
         ->with('programs',System_settings::where('tableName','Program Category')->get())

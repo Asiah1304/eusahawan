@@ -344,9 +344,13 @@ class CompanyController extends Controller
     }
     
 
+
+
     public function listProducts($company_id){
 
         $productlist= Product::where('company_id',$company_id)->get();
+        
+
         
         return DataTables::of($productlist)
 
@@ -363,8 +367,9 @@ class CompanyController extends Controller
         })->editColumn('productImg', function ($user) {
             // return $user->productImg?'<img src="{{asset(storage/. $user->productImg)}}" class="img" width="50" height="30">':'';
             return $user->productImg?'<img src="/storage/'.$user->productImg.'" class="img" width="50" height="30">':'no';
-        })->editColumn('productSijil', function ($user) {
-            return 'hi';
+        })
+        ->editColumn('productSijil', function ($user) {
+            return $user->productSijil ? $user->productSijil: "";
             // return $user->productImg?'<img src="/storage/'.$user->productImg.'" class="img" width="50" height="30">':'no';
         })
         ->escapeColumns([])

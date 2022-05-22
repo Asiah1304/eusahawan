@@ -28,12 +28,15 @@ class VerifyEmailController extends Controller
     public function verifyEmail($user_id){
         $user = User::find($user_id);
 
-        if(Auth::user()->role->name == "secretariat"){
-            if($user){
+        if(Auth::check()){
+            if(Auth::user()->role->name == "secretariat"){
+              if($user){
                 $this->sendVerifyEmail($user->email,$user->roles_id);
                 Notify::success("Successfully create user. Email verification was sent.", "Success",["closeButton" => true]);
                 return redirect("/mye-usahawan/teachers");
+            }  
             }
+            
         } else {
             if($user){
             $this->sendVerifyEmail($user->email,$user->roles_id);

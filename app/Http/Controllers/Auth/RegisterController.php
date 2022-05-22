@@ -48,21 +48,28 @@ class RegisterController extends Controller
             ['roles_id', '=', $data['roles']],
          ])->first();
 
-        if ($user ==null){
-            $user = User::create([
+        $role = Roles::where('_id', $data['roles'])->first();
+        if ($user == null){
+            if(in_array($role->name,["entrepreneur", "secretariat"])){
+               $user = User::create([
                 'nric' => $data['nric'],
                 'email' => $data['email'],
                 'phoneNumber' => $data['phoneNumber'],
                 'roles_id' => $data['roles'],
                 'isActive' => 0,
                 'registerComplete' => 0,
-                'isApproved' => 1,
+                'isApproved' => 0,
+                'isBanned' => 0,
                 'lockout_time' => 0,
                 'password' => Hash::make($data['password'])
             ]);
             Notify::success("Successfully create user. Please verify your email.", "Success",["closeButton" => true]);
-
-            return $user->_id;
+            return $user->_id; 
+            } else {
+            Notify::error("The registration is unsuccessful!", "Error",["closeButton" => true]);
+            return false;
+            }
+            
         }else{
             Notify::error("User already exist!", "Error",["closeButton" => true]);
             return false;

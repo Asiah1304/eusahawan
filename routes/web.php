@@ -106,7 +106,7 @@ Route::middleware(['auth','auth.lock'])->group(function () {
         
 
 
-        Route::middleware('can:isAdmin')->group(function(){
+        Route::middleware('can:isSecretariatAndAdmin')->group(function(){
             Route::post('general-uploads', [DocumentController::class, 'uploadFile'])->name('upload.post.file.general'); 
             Route::post('general-uploads-event', [DocumentController::class, 'uploadFileEvent'])->name('upload.post.file.general.event'); 
             Route::get('/create-events', [EventController::class, 'create'])->name('create.events');
