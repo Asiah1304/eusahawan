@@ -27,6 +27,7 @@ if(!function_exists('renderDropdown')){
 }
 ?>
 
+
 <div class="c-sidebar-brand"><img class="c-sidebar-brand-full" src="{{asset('/img/logo-BUIPA-pkink.png')}}" width="250" height="46" alt="BUIPA Logo">
     <img class="c-sidebar-brand-minimized" src="{{asset('/img/logo-pkink.png')}}" width="118" height="46" alt="BUIPA Logo"></div>
     <ul class="c-sidebar-nav ps">
@@ -39,12 +40,14 @@ if(!function_exists('renderDropdown')){
 
         <li class="c-sidebar-nav-title">Events</li>
         @can('isNotAdmin')
-
-            <li class="c-sidebar-nav-item">
-                <a class="c-sidebar-nav-link" href="/events">
-                    <i class=" c-sidebar-nav-icon fa fa-joomla"></i>
+ 
+        
+            <li class="c-sidebar-nav-item ">
+                <a class="c-sidebar-nav-link " href="/events">
+                    <i class="c-sidebar-nav-icon fa fa-joomla"></i>
                     Events
-            </a>
+                <span class="badge badge-pill badge-warning" id="eventIcon" style="float:right;margin-top:-10px;" >2</span> 
+                </a>
             </li>
         @endcan
         @can('isAdmin')
@@ -271,3 +274,45 @@ if(!function_exists('renderDropdown')){
         </ul>
     <button class="c-sidebar-minimizer c-class-toggler" type="button" data-target="_parent" data-class="c-sidebar-minimized"></button>
 </div>
+@section('javascript')
+<script src=”https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.12.0/js/all.min.js”></script> 
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.4.1/jquery.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.16.0/umd/popper.min.js"></script>
+<script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.4.1/js/bootstrap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.12.0/js/all.min.js"></script>
+
+<script>
+
+
+
+$(document).ready(function() { 
+    
+   
+
+$('#eventIcon span').text("data");
+    
+
+
+$.ajax({
+                type: 'GET', //THIS NEEDS TO BE GET
+                url: '/eventsCount',
+                success: function (data) {
+                    if(data) {
+                    $('#eventIcon').text("data");
+                    }
+                    
+                },
+                error: function() { 
+                    $('#eventIcon').text("data");
+
+                }
+            });
+
+
+
+        });
+
+</script>
+
+
+@endsection

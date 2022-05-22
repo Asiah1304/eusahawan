@@ -61,14 +61,12 @@ class UserController extends Controller
             } else {
                 if (!$status){
                     $timeline = Carbon::now()->diffForHumans(Auth::user()->updated_at);
-                $timeline1 = "dfd";
 
                     Notify::error("Account details not complete. Please update your account", "Alert",["closeButton" => true]);
                     return redirect('account-pending')->with('timeline', $timeline1);
                 }
                 if (!$isApproved){
                     $timeline = Carbon::now()->diffForHumans(Auth::user()->updated_at);
-                $timeline1 = "dfd";
 
                     Notify::error("Account currently pending at secretariat approval", "Alert",["closeButton" => true]);
                     return redirect('account-pending')->with('timeline', $timeline1);

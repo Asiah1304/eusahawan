@@ -927,7 +927,16 @@ class EventController extends Controller
 
 
 
-    
+    public function eventsCount()
+    {
+
+        $events = Event::with(['participants' => function ($query) {
+            $query->where('roles_id','=', Auth::user()->role->_id);
+        }])->get();
+
+        $count = $events->count();
+        return $count;
+    }
 
     
   

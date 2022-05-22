@@ -69,6 +69,10 @@ Route::post('/events/attendance/check-in', [EventAttendanceController::class, 'c
 Route::get('/certificate/{event_id}', [EventController::class, 'certificate'])->name('certificate');
 
 
+//Count Notification
+Route::get('/eventsCount', [EventController::class, 'eventsCount'])->name('events.count');
+
+
 
 
 Route::middleware(['auth','auth.lock'])->group(function () {
