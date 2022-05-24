@@ -8,7 +8,7 @@
 @section('content')
 <div class="container-fluid ">
     <div class="fade-in">
-
+{{-- 
         <div class="border rounded bg-white mb-3" id="profile">
             <div class="box-title border-bottom p-3">
                 <h6 class="m-0">Teacher</h6>
@@ -17,12 +17,12 @@
                 <p class="text-center font-weight-bold">Add new teacher</p>             
              
             </div>
-        </div>
+        </div> --}}
 
        
         <div class="card">
             <div class="card-header">
-                <h4 class="card-title">List of Teachers</h4>
+                <h4 class="card-title">List of Companies</h4>
             </div>
             <div class="card-body">
                 <div class="row">
