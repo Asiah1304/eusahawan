@@ -27,6 +27,9 @@ class Event_attendees extends Model
         'created_at'
     ];
 
+
+   
+
     public function event(){
         return $this->belongsTo(Event::class, 'event_id', '_id');
     }

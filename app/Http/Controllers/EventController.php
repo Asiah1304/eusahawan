@@ -49,6 +49,11 @@ class EventController extends Controller
             return $q->where('register_before','>=', $todayDate);
         })->orderBy('created_at','DESC')->get());
 
+        if(in_array(Auth::user()->role->name, ["teacher"])){
+            $students = Auth::user()->institution->users;
+        } else {
+            $students = [];
+        }
         $roles_user = Auth::user()->roles_id;
         $events = $statuscollection->map(function($status) use ($roles_user){
                $total_attendees = Event_attendees::where(['event_id' => $status->event_id,
@@ -67,12 +72,12 @@ class EventController extends Controller
                         'banner'  => $status->event->bannerImg,              
                         'logo'  => $status->event->logo,              
                         'fee'  => $status->event->fee,    
-                        'seats'  => ($status->event->seats == -1) ? "Unlimited" : (int) $status->event->seats - $total_attendees,              
+                        'seats'  => ($status->event->seats == -1) ? "Unlimited" : (int) $status->event->seats - $total_attendees,         
                     ];
             
         })->filter();
             return view('event.all-events')
-            ->with('events',$events);
+            ->with('events',$events)->with('students', $students);
 
     }
 
@@ -492,7 +497,8 @@ class EventController extends Controller
     }
 
     public function registerEvent($event_id,$user_id){
-        
+    
+       
        $participated=Event_attendees::where(['user_id'=>$user_id,'event_id'=>$event_id])->first();
        if($participated) Notify::error("User already on List Registered", "Registered",["closeButton" => true]);
        else {
@@ -505,6 +511,24 @@ class EventController extends Controller
 
     }
 
+    public function registerEventUsers($event_id ,Request $request){
+    
+        $user_id = $request->input('user_id');
+
+        foreach($user_id as $user){
+           $participated=Event_attendees::where(['user_id'=>$user,'event_id'=>$event_id])->first();
+            if($participated) Notify::error("User already on List Registered", "Registered",["closeButton" => true]);
+            else {
+             $registered= Event_attendees::create(['event_id' => $event_id, "user_id"=>$user, 'isPresent' => 0, 'status'=> 'pending']);
+             if($registered) Notify::success("Event Successfully Registered!", "Register",["closeButton" => true]);
+                 else  Notify::error("Failed to Registered! Please Contact Admin.", "Register",["closeButton" => true]);
+        } 
+        }
+        
+        
+         return back();
+ 
+     }
    
     /*********************Registering Event Approval **********************/
 

@@ -21,4 +21,6 @@ class Company_positions extends Model
         'created_at',
     ];
 
+    
+
 }

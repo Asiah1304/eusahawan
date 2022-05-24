@@ -39,9 +39,8 @@ if(!function_exists('renderDropdown')){
         </li>
 
         <li class="c-sidebar-nav-title">Events</li>
-        @can('isNotAdmin')
+        @cannot('isSecretariatAndAdmin')
  
-        
             <li class="c-sidebar-nav-item ">
                 <a class="c-sidebar-nav-link " href="/events">
                     <i class="c-sidebar-nav-icon fa fa-joomla"></i>
@@ -49,8 +48,8 @@ if(!function_exists('renderDropdown')){
                 <span class="badge badge-pill badge-warning" id="eventIcon" style="float:right;margin-top:-10px;" >2</span> 
                 </a>
             </li>
-        @endcan
-        @can('isAdmin')
+        @endcannot
+        @can('isSecretariatAndAdmin')
             <li class="c-sidebar-nav-item c-sidebar-nav-dropdown"><a class="c-sidebar-nav-link c-sidebar-nav-dropdown-toggle" >
             <i class=" c-sidebar-nav-icon fa fa-joomla"></i>
                  Events</a>
@@ -71,14 +70,15 @@ if(!function_exists('renderDropdown')){
                 </svg> Registrations</a>
             </li>
         @endcan
-        @can('isNotAdmin')
+ 
+        @cannot('isSecretariatAndAdmin')
             <li class="c-sidebar-nav-item">
                 <a class="c-sidebar-nav-link" href="/events/my-events">
                     <i class=" c-sidebar-nav-icon fa fa-star"></i>
                     My Events
                 </a>
             </li>
-        @endcan
+        @endcannot
         @canany(['isAdmin','isTutor'])
         <li class="c-sidebar-nav-title">My E-Usahawan</li>
        

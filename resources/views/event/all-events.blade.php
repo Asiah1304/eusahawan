@@ -2,8 +2,6 @@
 
 @section('css')
 <link rel="stylesheet" type="text/css" href="{{asset('/css/event-card.css')}}">
-
-
 @endsection
 
 @section('content')
@@ -94,9 +92,40 @@
                             </div>
                         </div>
 
-                        <a id='confirmReg' class="btn btn-danger m-t-50 pull-right" href="#">CONFIRM</a>
-
                     </div>
+                    
+                    @if (Auth::user()->role->name == "teacher")
+                        <form id="form" method="POST"  enctype="multipart/form-data" class="col-xl-12">
+                            @csrf
+                            <label class="m-t-20 mt-4" for="exampleFormControlTextarea">STUDENTS</label>
+                            <table id="example" class="display select" cellspacing="0" width="100%">
+                                <thead>
+                                   <tr>
+                                      <th>Name</th>
+                                      <th>Grade</th>
+                                      <th>Postition</th>
+                                      <th>Email</th>
+                                      <th><input id="select_all" value="1" type="checkbox"></th>
+                                   </tr>
+                                </thead>
+                                <tfoot>
+                                    @foreach ($students as $st)
+                                   <tr>
+                                    <td>{{ $st->details->fullName }}</td>
+                                    {{-- <td>{{ (json_decode($st->grade)->name) }}</td> --}}
+                                    <td>{{ ($st->grade) ? $st->grade->name : "N/A"}}</td>
+                                    <td>Jawatan</td>
+                                    <td>{{ ($st->email) ? $st->email : "N/A" }}</td>
+                                    <td><input type="checkbox" name="user_id[]" value={{ $st->_id }}></td> 
+                                   </tr>
+                                   @endforeach
+                                </tfoot>
+                             </table>
+                        <button  type="submit" class="btn btn-danger m-t-50 pull-right" href="#">CONFIRM</button>
+                    </form>
+                       @else
+                       <a id='confirmReg' class="btn btn-danger m-t-50 pull-right" href="#">CONFIRM</a>
+                    @endif
                 </div>
 
             </div>
@@ -165,7 +194,7 @@
                                 </ul>
                                 <div class="pull-right">
                                     <a class="btn btn-labeled btn-danger text-white {{is_numeric($event['seats']) ?  ($event['seats']  <= 0 ) ? 'disabled' : '' : '' }}"  data-href="/event/register/{{$event['id']}}/{{Auth::id()}}" 
-                                        data-title="{{$event['name']}}" data-location="{{$event['location']}}" data-start="{{$event['start_date']}}"
+                                        data-title="{{$event['name']}}" data-location="{{$event['location']}}" data-start="{{$event['start_date']}}" data-id="/event/register/{{ $event['id'] }}"
                                         data-end="{{$event['end_date']}}" data-fee="RM {{number_format($event['fee'], 2) }}"
                                         data-toggle="modal" data-target="#create-event" >
                                         <i class="text-white fa fa-calendar-check-o" ></i>Register</a>
@@ -200,10 +229,20 @@
 <script type="text/javascript" src="{{asset('/js/admire/popper.min.js')}}"></script>
 
 
+
+
+
 <script>
     var btn = $('#button');
 
+    $("#select_all").click(function(){
+    $('input:checkbox').not(this).prop('checked', this.checked);
+});
+
     $( document ).ready(function() {
+
+
+
       $('.modal').on('show.bs.modal', function(e) { 
         var href = $(e.relatedTarget).data('href');
         var startDate = $(e.relatedTarget).data('start').toString().split("/");
@@ -211,6 +250,7 @@
         var start_date = new Date(+startDate[2], startDate[1] - 1, +startDate[0]);
         var end_date = new Date(+endDate[2], endDate[1] - 1, +endDate[0]);
         var durationDay = ((end_date.getTime() - start_date.getTime()) / (1000 * 3600 * 24)) + 1;
+        var action = $(e.relatedTarget).data('id');
         var date = start_date.toLocaleDateString('en-GB', {
                   day: 'numeric', month: 'short', year: 'numeric'
                 }).replace(/ /g, ' '); 
@@ -224,6 +264,7 @@
         $('.fee').attr('value', fee);
         $('.location').attr('value', location);
         $('#confirmReg').attr('href', href);
+        $('#form').attr('action', action);
 
       });
     });
