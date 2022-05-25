@@ -226,8 +226,10 @@
                                  </div>
                               </div>
                               @if(url()->current() == Route('account-setting'))
+                           
                               <div class=" rounded  col-sm-4">
-                             
+                              @if (!in_array(Auth::user()->role->name, ["entrepreneur", "secretariat", "admin"]))
+                              
                               <div class="border rounded bg-white mb-3 mt-0">
                                  <div class="box-title border-bottom p-3">
                                     <h6 class="m-0">Education</h6>
@@ -240,6 +242,7 @@
                                           Institution Name
                                           </label>
                                           @can('isUser')
+                                          @if (!in_array(Auth::user()->role->name, ["teacher"]))
                                           <select class="form-control custom-select" id="institution" name="institution_id" >
                                                    <option value=""></option>
                                                    @if(count($institutions) > 0)
@@ -248,6 +251,7 @@
                                                       @endforeach
                                                    @endif
                                           </select>
+                                          @endif
                                           @endcan
                                           @can('isTutor')
                                           @if(count($institutions) > 0)
@@ -287,7 +291,7 @@
                                  </div>
                               </div>
                               @endcan
-
+                              @endif
                                  
                                  <div class="border rounded bg-white">
                                     <div class="box-title border-bottom p-3">
