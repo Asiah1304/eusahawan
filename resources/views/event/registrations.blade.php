@@ -18,13 +18,34 @@
                     </h4>
                 </div>
                 <div class="collapse multi-collapse show" id="multiCollapseExample2">
+                    <form method="POST" action="/events/register-action/approve">
+                        @csrf
                 <div class="card-body accordion-body">
+                    
                         <div class="row">
                             <div class="col s12" style="overflow: auto">
+                                
                                 <table id="table" class="table table-striped table-bordered dataTable no-footer" style="width: 100%;"></table>
                             </div>
                         </div>  
                      </div>
+                     <div class="text-right col-md-12">
+                     <div class="form-check">
+                        <input class="form-check-input" id="tick" type="checkbox" value="">
+                          Tick All
+                        </label>
+                      </div>
+                  
+                    <button class="btn btn-success  text-white mb-4 mr-0" type="submit">
+                        Approve
+                     </button>   
+                     <button class="btn btn-danger  text-white mb-4 mr-0" type="submit">
+                        Reject
+                     </button> 
+                    </form>
+                     
+                     </div>
+                      
                 </div>
             </div>
 
@@ -90,18 +111,24 @@
             }).on('hide.bs.collapse', function(){
                 $(this).prev(".card-header").find(".fa").removeClass("fa-angle-up").addClass("fa-angle-down");
             });
+
+            
         });
 
-  
+        $("#tick").click(function(){
+            $('input:checkbox').not(this).prop('checked', this.checked);
+        });
+           
         $(function () {
-       
-            
+
+
                 var table = $('#table').DataTable({
+                select: true,
                 processing: true,
                 serverSide: true,
                 ajax: "{{ route('events.register.attendees.approval',['pending']) }}",
                 columns: [
-                    {data: 'DT_RowIndex', name: 'DT_RowIndex', title: "#", searchable: false, orderable: false},
+                    {data: 'select', name: 'select', title: "#", searchable: false, orderable: false},
                     {data: 'event', name: 'event', title: "Event Name"},
                     {data: 'name', name: 'fullName', title: "Participant Name"},
                     {data: 'nric', name: 'nric', title: "Identity Number"},
@@ -111,7 +138,7 @@
                     {data: 'email', name: 'email', title: "Email"},
                     {data: 'phone', name: 'phone', title: "Phone Number"},
                     {data: 'action', name: 'action', title: "Action"}
-                ]
+                ],
                     });
                 
                 var table = $('#table2').DataTable({
@@ -123,7 +150,7 @@
                     {data: 'event', name: 'event', title: "Event Name"},
                     {data: 'name', name: 'fullName', title: "Participant Name"},
                     {data: 'nric', name: 'nric', title: "Identity Number"},
-                    // {data: 'institution', name: 'institution', title: "Institution"},
+                    {data: 'institution', name: 'institution', title: "Institution"},
                     {data: 'role', name: 'role', title: " Category"},
                     {data: 'email', name: 'email', title: "Email"},
                     {data: 'phone', name: 'phone', title: "Phone Number"},

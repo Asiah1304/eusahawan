@@ -50,35 +50,60 @@ class EventController extends Controller
         })->orderBy('created_at','DESC')->get());
 
         if(in_array(Auth::user()->role->name, ["teacher"])){
-            $students = Auth::user()->institution->users;
-        } else {
-            $students = [];
-        }
-        $roles_user = Auth::user()->roles_id;
-        $events = $statuscollection->map(function($status) use ($roles_user){
-               $total_attendees = Event_attendees::where(['event_id' => $status->event_id,
-                                         'status' => 'approve'])->count();
-               $participants_roles = collect(Event_participant::where('event_id',$status->event_id)->get())->map(function($role_participant){ return $role_participant->roles_id;})->toArray();
-               if(in_array($roles_user,$participants_roles))
-                    return [
-                        'id' => $status->event_id,
-                        'name' => ucwords($status->event->name),
-                        'create_by' => ucwords($status->pendingBy->details->fullName),
-                        'start_date' => $status->event->date_start->format('d/m/Y'),
-                        'end_date' => $status->event->date_end->format('d/m/Y'),                
-                        'category' => ($status->event->category) ? $status->event->category->name : 'No Category',
-                        'type' => ($status->event->event_mode) ? ucwords($status->event->event_mode) : 'No Type',
-                        'location'  => $status->event->location,              
-                        'banner'  => $status->event->bannerImg,              
-                        'logo'  => $status->event->logo,              
-                        'fee'  => $status->event->fee,    
-                        'seats'  => ($status->event->seats == -1) ? "Unlimited" : (int) $status->event->seats - $total_attendees,         
-                    ];
-            
-        })->filter();
-            return view('event.all-events')
-            ->with('events',$events)->with('students', $students);
+            $roles_user = Auth::user()->roles_id;
+            $users = Auth::user()->institution->users;
+            $events = $statuscollection->map(function($status) use ($roles_user){
+                   $total_attendees = Event_attendees::where(['event_id' => $status->event_id,
+                                             'status' => 'approve'])->count();
+                   $participants_roles = collect(Event_participant::where('event_id',$status->event_id)->get())->map(function($role_participant){ return $role_participant->roles_id;})->toArray();
+                   $users = Auth::user()->institution->users->whereIn('roles_id', $participants_roles);
+                   $student = Roles::where('name', "student")->first()->_id;
+                   if(in_array($roles_user, $participants_roles) || in_array($student, $participants_roles))
+                        return [
+                            'id' => $status->event_id,
+                            'name' => ucwords($status->event->name),
+                            'create_by' => ucwords($status->pendingBy->details->fullName),
+                            'start_date' => $status->event->date_start->format('d/m/Y'),
+                            'end_date' => $status->event->date_end->format('d/m/Y'),                
+                            'category' => ($status->event->category) ? $status->event->category->name : 'No Category',
+                            'type' => ($status->event->event_mode) ? ucwords($status->event->event_mode) : 'No Type',
+                            'location'  => $status->event->location,              
+                            'banner'  => $status->event->bannerImg,              
+                            'logo'  => $status->event->logo,              
+                            'fee'  => $status->event->fee,    
+                            'seats'  => ($status->event->seats == -1) ? "Unlimited" : (int) $status->event->seats - $total_attendees,    
+                            'users' => ($users) ? $users : []
+                        ];
+            })->filter();
 
+        } else {
+            $users = [];
+            $roles_user = Auth::user()->roles_id;
+            $events = $statuscollection->map(function($status) use ($roles_user){
+                   $total_attendees = Event_attendees::where(['event_id' => $status->event_id,
+                                             'status' => 'approve'])->count();
+                   $users = [];
+                   $participants_roles = collect(Event_participant::where('event_id',$status->event_id)->get())->map(function($role_participant){ return $role_participant->roles_id;})->toArray();
+                   if(in_array($roles_user,$participants_roles))
+                        return [
+                            'id' => $status->event_id,
+                            'name' => ucwords($status->event->name),
+                            'create_by' => ucwords($status->pendingBy->details->fullName),
+                            'start_date' => $status->event->date_start->format('d/m/Y'),
+                            'end_date' => $status->event->date_end->format('d/m/Y'),                
+                            'category' => ($status->event->category) ? $status->event->category->name : 'No Category',
+                            'type' => ($status->event->event_mode) ? ucwords($status->event->event_mode) : 'No Type',
+                            'location'  => $status->event->location,              
+                            'banner'  => $status->event->bannerImg,              
+                            'logo'  => $status->event->logo,              
+                            'fee'  => $status->event->fee,    
+                            'seats'  => ($status->event->seats == -1) ? "Unlimited" : (int) $status->event->seats - $total_attendees, 
+                            'users' => ($users) ? $users : []
+                        ];
+            })->filter();
+        }
+            return view('event.all-events')
+            ->with('events',$events)->with('users', $users);
     }
 
     public function create(){
@@ -543,7 +568,11 @@ class EventController extends Controller
             $data=array();
             if (in_array($attendees->participant->role->name, array('student','teacher','instructor','entrepreneur','secretariat'),true)) {
                 $data['institution'] = ($attendees->participant->institution ) ? $attendees->participant->institution->name :'Not Assigned' ;
-                $data['company'] = ($attendees->participant->company) ? $attendees->participant->company->name :'No Company Name' ;
+                if (in_array($attendees->participant->role->name, array('student','teacher'),true)) {
+                    $data['company'] = ($attendees->participant->institution->company) ? $attendees->participant->institution->company->name :'N/A' ;
+                } else {
+                    $data['company'] = ($attendees->participant->company) ? $attendees->participant->company->name :'N/A' ;
+                }
             }
             // else if (in_array($attendees->participant->role->name, array('student','teacher','instructor','entrepreneur','secretariat'),true)){
             //     $data['company'] = ($attendees->participant->company) ? $attendees->participant->company->name :'No Company Name' ;
@@ -557,8 +586,8 @@ class EventController extends Controller
                 'name' => ucwords($attendees->participant->details->fullName),
                 'nric' => $attendees->participant->nric,
                 'role' => ucwords($attendees->participant->role->name),
-                'phone' => $attendees->participant->details->phoneNumber,
-                'email' => $attendees->participant->email,   
+                'phone' => ($attendees->participant->details->phoneNumber) ? $attendees->participant->details->phoneNumber : "N/A",
+                'email' => ($attendees->participant->email) ? $attendees->participant->email : "N/A",   
             ]);
             return $data;
      
@@ -576,6 +605,11 @@ class EventController extends Controller
         <a  class="btn btn-labeled btn-warning" type="button"  data-placement="top" title="Reject" href="/events/register-action/reject/{{$id}}">
             <i class="fa fa-close"></i>
         </a>
+        @endif
+        ')
+        ->addColumn('select','
+        @if($status == "pending")
+        <input type="checkbox" name="user_id[]" value={{ $id }}>
         @endif
         ')->make(true);
 
@@ -603,6 +637,43 @@ class EventController extends Controller
         Notify::success("Attendees Successfully Updated!", ucwords($action),["closeButton" => true]);
         return back();
     }
+
+
+
+    public function registerActionPost($action, Request $request){
+        if(!in_array($action,['approve','reject'])){
+            Notify::error("Unrecognize Action Method.", "Failed",["closeButton" => true]);
+            return back()->withErrors('Unrecognize Action Method.');
+        }
+
+        $attendees_ids = $request->input('user_id');
+
+        if($attendees_ids) {
+        foreach($attendees_ids as $attendees_id) {
+        if($action == 'approve'){
+            $event_id = Event_attendees::find($attendees_id)->event_id;
+            $seats = Event::find($event_id)->seats;
+            $taken = Event_attendees::where(['event_id' => $event_id,
+                                             'status' => 'approve'])->count();
+            $left = $seats - $taken;
+            if($left <= 0){
+                Notify::error("No Seats Left for this Event.", "Failed",["closeButton" => true]);
+                return back()->withErrors('No Seats Left.');
+            } 
+        }
+
+        Event_attendees::find($attendees_id)->update(['status'=> $action]);
+        }   
+        Notify::success("Attendees Successfully Updated!", ucwords($action),["closeButton" => true]);    
+        return back(); 
+        } else {
+        Notify::error("Please Select the Attendees", "Error",["closeButton" => true]);    
+        return back(); 
+        }
+        
+        
+    }
+
 
     /************************Event Attendance ************************* */
 

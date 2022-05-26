@@ -71,14 +71,22 @@
                     </div>
 
                     <div class="col-xl-5">
+                        @if (Auth::user()->role->name == "teacher")
+                        <label class="m-t-20">REGISTRANT NAME</label>
+                        <form class="search-area" action="#" method="post">
+                            <input type="text" class="form-control text-body username" placeholder="participant Name" readonly>
+                            <i class="fa fa-user"></i>
+                        </form>
+                        @else
                         <label class="m-t-20">PARTICIPANT NAME</label>
                         <form class="search-area" action="#" method="post">
                             <input type="text" class="form-control text-body username" placeholder="participant Name" readonly>
                             <i class="fa fa-user"></i>
                         </form>
+                        @endif
+                       
 
                         <div class="row">
-
                             <div class="col-md-12">
                                 <label class="m-t-20 mt-4" for="exampleFormControlTextarea">ADMISSION FEE</label>
                                 <div class="input-group clockpicker">
@@ -98,7 +106,7 @@
                         <form id="form" method="POST"  enctype="multipart/form-data" class="col-xl-12">
                             @csrf
                             <label class="m-t-20 mt-4" for="exampleFormControlTextarea">STUDENTS</label>
-                            <table id="example" class="display select" cellspacing="0" width="100%">
+                            <table id="example" class="display select table" cellspacing="0" width="100%">
                                 <thead>
                                    <tr>
                                       <th>Name</th>
@@ -109,20 +117,44 @@
                                    </tr>
                                 </thead>
                                 <tfoot>
-                                    @foreach ($students as $st)
+                                    @foreach ($users as $user)
                                    <tr>
-                                    <td>{{ $st->details->fullName }}</td>
-                                    {{-- <td>{{ (json_decode($st->grade)->name) }}</td> --}}
-                                    <td>{{ ($st->grade) ? $st->grade->name : "N/A"}}</td>
+                                    <td>{{ $user->details->fullName }}</td>
+                                    <td>{{ ($user->grade) ? $user->grade->name : "N/A"}}</td>
                                     <td>Jawatan</td>
-                                    <td>{{ ($st->email) ? $st->email : "N/A" }}</td>
-                                    <td><input type="checkbox" name="user_id[]" value={{ $st->_id }}></td> 
+                                    <td>{{ ($user->email) ? $user->email : "N/A" }}</td>
+                                    <td><input type="checkbox" name="user_id[]" value={{ $user->_id }}></td> 
                                    </tr>
                                    @endforeach
                                 </tfoot>
                              </table>
-                        <button  type="submit" class="btn btn-danger m-t-50 pull-right" href="#">CONFIRM</button>
-                    </form>
+                         <button  type="submit" class="btn btn-danger m-t-50 pull-right" href="#">CONFIRM</button>
+                        </form>
+                        {{-- <form id="form" method="POST"  enctype="multipart/form-data" class="col-xl-12">
+                            @csrf
+                            <label class="m-t-20 mt-4" for="exampleFormControlTextarea">STUDENTS</label>
+                            <table id="example" class="display select table" cellspacing="0" width="100%">
+                                <thead>
+                                   <tr>
+                                      <th>Name</th>
+                                      <th>Grade</th>
+                                      <th>Postition</th>
+                                      <th>Email</th>
+                                      <th><input id="select_all" value="1" type="checkbox"></th>
+                                   </tr>
+                                </thead>
+                                <tfoot>
+                                   <tr class="item">
+                                    <td class="name"></td>
+                                    <td class="grade"></td>
+                                    <td class="position">Jawatan</td>
+                                    <td class="email"></td>
+                                    <td><input class="user_id" type="checkbox" name="user_id[]" value=></td> 
+                                   </tr>
+                                 </tfoot>
+                             </table>
+                         <button  type="submit" class="btn btn-danger m-t-50 pull-right" href="#">CONFIRM</button>
+                        </form> --}}
                        @else
                        <a id='confirmReg' class="btn btn-danger m-t-50 pull-right" href="#">CONFIRM</a>
                     @endif
@@ -148,7 +180,6 @@
                 <div class="row">
                    
                     @foreach($events as $event)
-                        
                         
                     <div class="col-xl-4">
                         <div class="card event-card">
@@ -195,7 +226,7 @@
                                 <div class="pull-right">
                                     <a class="btn btn-labeled btn-danger text-white {{is_numeric($event['seats']) ?  ($event['seats']  <= 0 ) ? 'disabled' : '' : '' }}"  data-href="/event/register/{{$event['id']}}/{{Auth::id()}}" 
                                         data-title="{{$event['name']}}" data-location="{{$event['location']}}" data-start="{{$event['start_date']}}" data-id="/event/register/{{ $event['id'] }}"
-                                        data-end="{{$event['end_date']}}" data-fee="RM {{number_format($event['fee'], 2) }}"
+                                        data-end="{{$event['end_date']}}" data-fee="RM {{number_format($event['fee'], 2) }}" 
                                         data-toggle="modal" data-target="#create-event" >
                                         <i class="text-white fa fa-calendar-check-o" ></i>Register</a>
                                 </div>
@@ -245,6 +276,7 @@
 
       $('.modal').on('show.bs.modal', function(e) { 
         var href = $(e.relatedTarget).data('href');
+        // var users = $(e.relatedTarget).data('users');
         var startDate = $(e.relatedTarget).data('start').toString().split("/");
         var endDate = $(e.relatedTarget).data('end').toString().split("/");
         var start_date = new Date(+startDate[2], startDate[1] - 1, +startDate[0]);
@@ -266,7 +298,21 @@
         $('#confirmReg').attr('href', href);
         $('#form').attr('action', action);
 
+        // $.each(users, function(index, value){
+
+        // $("tr.item").each(function() {
+        //     $(this).find("th.name").val(value['_id']),
+        //     $(this).find("th.grade").val(value['']),
+        //     $(this).find("th.position").val(value['']),
+        //     $(this).find("th.email").val(value['']),
+        //     $(this).find("input.user_id").val(value['']),
+
+        // });
+        // });
+       
+
       });
+
     });
 
 

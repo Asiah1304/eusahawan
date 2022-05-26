@@ -9,20 +9,21 @@
                 <br><br><br>
                 <h2 class="text-center"> Alert!</h2>
                 <br>
-                @if(Auth::user()->registerComplete || (!Auth::user()->isApproved))
+                @if(Auth::user()->registerComplete && (!Auth::user()->isApproved))
                 @if (in_array(Auth::user()->role->name, ["teacher", "entrepreneur"]))
                 <h2 class="text-center"> Your account still pending from secretariat approval.</h2>
-                @if (in_array(Auth::user()->role->name, ["entrepreneur"]))
-                <h4 class="text-center"> Please update your profile account and upload identification card picture in {{ $timeline }} days.</h4>
-                @endif
+               
                 @else
                 <h2 class="text-center"> Your account still pending from admin approval.</h2>
                 @endif
-                @elseif ((!Auth::user()->registerComplete) || (!Auth::user()->isApproved))
+                @elseif ((!Auth::user()->registerComplete) && (!Auth::user()->isApproved))
                     @if ((!Auth::user()->registerComplete) && Auth::user()->isApproved)
                         <h2 class="text-center"> Your account need to be completed for activation.</h2>     
                     @else                  
                         <h2 class="text-center"> Your account need to be completed for futher action.</h2>
+                        @if (in_array(Auth::user()->role->name, ["entrepreneur"]))
+                        <h4 class="text-center"> Please update your profile account and upload identification card picture in 3 days.</h4>
+                        @endif
                     @endif
                 @else
                 <h2 class="text-center"> Your account was rejected by admin. Please update your profile for futher action.</h2>

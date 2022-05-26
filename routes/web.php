@@ -155,6 +155,7 @@ Route::middleware(['auth','auth.lock'])->group(function () {
                 Route::get('/registrations',[EventController::class, 'registrations'])->name('events.registrations');
                 Route::get('/attendees-approval/{action}',[EventController::class, 'approvalAttendees'])->name('events.register.attendees.approval');
                 Route::get('/register-action/{action}/{id}',[EventController::class, 'registerAction'])->name('events.registrations.action');
+                Route::post('/register-action/{action}',[EventController::class, 'registerActionPost'])->name('events.registrations.action.post');
 
                 /*****Certificate*****/
                 Route::get('/certificate-links/{event_id}', [EventController::class, 'certificateLink'])->name('event.certificate.link');
