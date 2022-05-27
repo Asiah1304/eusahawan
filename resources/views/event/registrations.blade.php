@@ -125,10 +125,8 @@
                     "fa-angle-down");
             });
 
-            
 
-            table1Function();
-       
+
         });
 
 
@@ -137,24 +135,7 @@
         });
      
 
-        // function table1Function() {
-        //   var table1 = document.getElementById("table1").rows.length;
-        //   alert(table1);
-        //   if(table1 > 0){
-        //         $('#pendinglist').hide();
-
-        //     } else {
-        //         $('#pendinglist').show();
-
-        //     }
-        // }
-
-
-
-
         $(function() {
-
-            
 
             var table = $('#table1').DataTable({
                 select: true,
@@ -195,6 +176,13 @@
                     }
                 ],
             });
+
+            // Hide button if no data
+            if(!table.data().count()){
+                $('#pendinglist').show();
+            } else {
+                $('#pendinglist').hide();
+            }
 
             
 
