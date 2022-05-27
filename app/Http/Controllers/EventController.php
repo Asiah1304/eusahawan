@@ -599,17 +599,18 @@ class EventController extends Controller
         ->addIndexColumn()
         ->addColumn('action', '
         @if($status == "pending")
-        <a  class="btn btn-labeled btn-success" type="button" data-toggle="tooltip" data-placement="top" title="Approve" href="/events/register-action/approve/{{$id}}">
-            <i class="fa fa-check"></i>
+        <a  class="btn btn-labeled btn-success btn-group-sm" type="button" data-toggle="tooltip" data-placement="top" title="Approve" href="/events/register-action/approve/{{$id}}">
+            <i class="fa fa-xs fa-check" style="color:white"></i>
         </a>  
-        <a  class="btn btn-labeled btn-warning" type="button"  data-placement="top" title="Reject" href="/events/register-action/reject/{{$id}}">
-            <i class="fa fa-close"></i>
+
+        <a  class="btn btn-labeled btn-warning btn-group-sm" type="button"  data-placement="top" title="Reject" href="/events/register-action/reject/{{$id}}">
+            <i class="fa fa-xs fa-close" style="color:white"></i>
         </a>
         @endif
         ')
         ->addColumn('select','
         @if($status == "pending")
-        <input type="checkbox" name="user_id[]" value={{ $id }}>
+        <input type="checkbox" class="input1" name="user_id[]" value={{ $id }}>
         @endif
         ')->make(true);
 
@@ -714,12 +715,11 @@ class EventController extends Controller
         ->escapeColumns([])
         ->addIndexColumn()
         ->addColumn('action', '
-    
             <a  class="btn btn-labeled btn-success " type="button" data-toggle="tooltip" data-placement="top" title="Close Event"  href="/events/event-action/forceClose/{{$id}}">
                 <i class="fa fa-check-square-o"></i>
             </a> 
             </br>
-            <a  class="btn btn-labeled btn-info mt-1" type="button" data-toggle="tooltip" data-placement="top" title="Create Attendance"  href="/events/attendance-links/{{$id}}">
+            <a  class="btn btn-labeled btn-info mt-1 " type="button" data-toggle="tooltip" data-placement="top" title="Create Attendance"  href="/events/attendance-links/{{$id}}">
                 <i class="fa fa-qrcode"></i>
             </a> 
             </br>
