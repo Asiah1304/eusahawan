@@ -177,12 +177,23 @@
                 ],
             });
 
-            // Hide button if no data
-            if(!table.data().count()){
+
+
+            
+                if(table.rows().data().length>0){
                 $('#pendinglist').show();
-            } else {
-                $('#pendinglist').hide();
-            }
+                } else if(table.rows().data().length<1){
+                $('#pendinglist').show();
+                }
+                
+            
+            
+            // // Hide button if no data
+            // if(table.data().count()>0){
+            //     $('#pendinglist').show();
+            // } else if(table.data().count()<1){
+            //     $('#pendinglist').hide();
+            // }
 
             
 

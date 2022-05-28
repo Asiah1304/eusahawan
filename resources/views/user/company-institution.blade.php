@@ -28,6 +28,9 @@
                         <button class="btn btn-ghost-primary" id="buttonProduct" onclick="showData(3)">
                         Product
                         </button>
+                        <button class="btn btn-ghost-primary" id="buttonProfile" onclick="showData(4)">
+                            Profile
+                        </button>
                     @endif
                 </div>
                 <form action="/company/update/{{ $company->get('_id') }}" method="POST" class="company_validator"  id="company_validator" enctype="multipart/form-data">
@@ -244,6 +247,73 @@
                             </div>               
                     </div>
                 </form>  
+
+
+                <div class="row" id="company_profile">
+                    <div class="col-12 ">
+                        <div class="border rounded bg-white col-md-auto">
+                            <div class="box-title border-bottom p-3">
+                                <h6 class="m-0">Company Profile</h6>
+                            </div>
+                            <div class="box-body p-3">
+                                <form action="/company/update/positions/{{ $company->get('_id') }}" method="post" enctype="multipart/form-data"  class="company_positions"  id="company_positions">   
+                                    @csrf
+                                <div class="row">
+                                    <!-- Input -->
+                                    <div class="col-sm-12 mb-2">
+                                        @foreach ($positions as $pos)
+                                            <div class="form-group">
+                                                <label id="lblpositions" class="form-label font-weight-bold">
+                                                {{ $pos->name }}
+                                                <span class="text-danger">*</span>
+                                                </label>
+                                                <div class="form-group">
+                                                        <input value="{{ $pos->_id }}" name="position_id[]" hidden>
+                                                    <select class="form-control " id="user_id" name="user_id[]" required>
+                                                        <option value="" selected="true" disabled="disabled"></option>
+                                                        @foreach ($users as $user)
+                                                            <option value="{{ $user->_id }}" {{( $user->positions_id == $pos->_id ? 'selected' :'' )}}>{{ ucfirst($user->details->fullName)}}</option>
+                                                        @endforeach
+                                                    </select>
+                                                </div>
+                                            </div>
+                                        @endforeach
+                                        <button class="btn btn-info pull-right mt-4" form="company_positions" type="submit">Update</button>
+                                    </div>
+                                    <!-- End Input -->
+                                </div>
+                                </form> 
+                                @if ($errors->any())
+                                    <div class="alert alert-danger">
+                                        <ul>
+                                            @foreach ($errors->all() as $error)
+                                                <li>{{ $error }}</li>
+                                            @endforeach
+                                        </ul>
+                                    </div>
+                                @endif
+                            </div>
+                        </div>
+                    </div> 
+                    <div class="col-12 mt-3">
+                        <div class="border rounded bg-white col-md-auto">
+                            <div class="box-title border-bottom p-3">
+                                <h6 class="m-0">Members List</h6>
+                            </div>
+                           
+                            <div class="card-body">
+                                <div class="row">
+                                    <div class="col s12" style="overflow: auto">
+                                        <table id="table" class="table table-striped table-bordered dataTable no-footer" style="width: 100% !important;"></table>
+                                    </div>
+                                </div>  
+                            </div>
+                        </div>
+
+                        
+                    </div> 
+                                
+                </div>
 
                 <div class="row" id="file_upload">
                     <div class="col-12 ">
@@ -579,8 +649,10 @@
            $("#company_validator").show();
            $("#file_upload").hide();
            $("#product").hide();
+           $("#company_profile").hide();
            $("#buttonCompany").addClass("active");
            $("#buttonFile").removeClass("active");
+           $("#buttonProfile").removeClass("active");
            $("#buttonProduct").removeClass("active");
   
         }
@@ -588,16 +660,29 @@
            $("#company_validator").hide();
            $("#file_upload").show();
            $("#product").hide();
+           $("#company_profile").hide();
            $("#buttonCompany").removeClass("active");
            $("#buttonFile").addClass("active");
+           $("#buttonProfile").removeClass("active");
            $("#buttonProduct").removeClass("active");
-        }else{
+        }else if($selected == 3){
            $("#company_validator").hide();
            $("#file_upload").hide();
            $("#product").show();
+           $("#company_profile").hide();
            $("#buttonCompany").removeClass("active");
            $("#buttonFile").removeClass("active");
+           $("#buttonProfile").removeClass("active");
            $("#buttonProduct").addClass("active");
+        } else if($selected == 4) {
+            $("#company_validator").hide();
+           $("#file_upload").hide();
+           $("#product").hide();
+           $("#company_profile").show();
+           $("#buttonCompany").removeClass("active");
+           $("#buttonFile").removeClass("active");
+           $("#buttonProduct").removeClass("active");
+           $("#buttonProfile").addClass("active");
         }
      }
    

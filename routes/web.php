@@ -188,6 +188,7 @@ Route::middleware(['auth','auth.lock'])->group(function () {
             Route::post('/company', [CompanyController::class, 'create'])->name('company.details.post');
             Route::get('/institution-company', [CompanyController::class, 'companyInstitution'])->name('company.details.institution');
             Route::post('/company/update/{id}', [CompanyController::class, 'createUpdate'])->name('company.update.post');
+            Route::post('/company/update/positions/{id}', [CompanyController::class, 'createUpdatePositions'])->name('company.update.positions.post');
             Route::post('/company-uploads', [CompanyController::class, 'uploadFile'])->name('upload.post.file.company'); 
             Route::post('/company/create-product', [CompanyController::class, 'createProduct'])->name('company.product.create');
             Route::get('/company/list-product/{company_id}', [CompanyController::class, 'listProducts'])->name('company.product.list');

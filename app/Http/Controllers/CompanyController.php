@@ -8,9 +8,11 @@ use  App\Models\System_settings;
 use  App\Models\Document_upload as Upload;
 use App\Models\Company;
 use App\Models\User;
+use App\Models\User_roles as Roles;
 use App\Models\User_details as UserDetails;
 use App\Models\Institution;
 use App\Models\Company_product as Product;
+use App\Models\Company_positions as Positions;
 use Illuminate\Support\Facades\Auth;
 use Yajra\DataTables\Facades\DataTables;
 use Carbon\Carbon;
@@ -77,7 +79,9 @@ class CompanyController extends Controller
                 ->with('company',$company)
                 ->with('institution', $user->institution)
                 ->with('states',State::get())
-                ->with('sectors',System_settings::where('tableName','Service Sector')->get()); 
+                ->with('sectors',System_settings::where('tableName','Service Sector')->get())
+                ->with('positions', Positions::get())
+                ->with('users', $user->institution->users->whereNotIn('roles_id', Roles::where('name','=','teacher')->first()->_id)); 
 
             }
             }
@@ -193,6 +197,29 @@ class CompanyController extends Controller
         
     }
 
+    public function createUpdatePositions(Request $request, $company_id){
+        $com = Company::where('_id', $company_id)->first();
+        $company = $request->validate([
+            'user_id' => 'required',
+            'position_id' => 'required',
+        ]); 
+
+        if($company){
+            $user_id = $request->input('user_id');
+            $position_id = $request->input('position_id');
+            foreach($user_id as $key=>$id){
+            User::where('_id', $id)->update(['positions_id'=>$position_id[$key]]);
+            }
+            Notify::success("Successfully update company profile.", "Success",["closeButton" => true]);
+            return redirect()->back(); 
+        }
+            Notify::error("Error in updating company profile", "Error",["closeButton" => true]);
+            return redirect()->back();   
+        
+        
+        
+    }
+
 
     public function companyDetail($company_id){
         $com = Company::findOrFail($company_id);
@@ -211,7 +238,10 @@ class CompanyController extends Controller
                 ->with('company',$company)
                 ->with('institution', ($company->get('institution_id')) ? Institution::findOrFail($company->get('institution_id')) : null)
                 ->with('states',State::get())
-                ->with('sectors',System_settings::where('tableName','Service Sector')->get());  
+                ->with('sectors',System_settings::where('tableName','Service Sector')->get())
+                ->with('positions', Positions::get())
+                ->with('users', $com->institution->users->whereNotIn('roles_id', Roles::where('name','=','teacher')->first()->_id));  
+            
         }
       
                  
