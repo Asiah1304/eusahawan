@@ -207,11 +207,19 @@ class CompanyController extends Controller
         if($company){
             $user_id = $request->input('user_id');
             $position_id = $request->input('position_id');
+            if(!array_count_values($user_id)) {
             foreach($user_id as $key=>$id){
-            User::where('_id', $id)->update(['positions_id'=>$position_id[$key]]);
-            }
+            $user = User::where('_id', $id)->first();
+            $user->update(['positions_id'=>$position_id[$key]]);
+            }  
             Notify::success("Successfully update company profile.", "Success",["closeButton" => true]);
             return redirect()->back(); 
+            } else {
+            Notify::error("One", "Error",["closeButton" => true]);
+            return redirect()->back(); 
+            }
+            
+            
         }
             Notify::error("Error in updating company profile", "Error",["closeButton" => true]);
             return redirect()->back();   

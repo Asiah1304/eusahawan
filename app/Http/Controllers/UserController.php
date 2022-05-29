@@ -167,10 +167,15 @@ class UserController extends Controller
        
        // $roles_id = Roles::where('name', '=', 'secretariat')->first();
 
-        if (($user_now->role->name == "teacher" && Auth::user()->role->name == "secretariat") || Auth::user()->role->name == "admin")
-        {
+        if ($user_now->role->name == "teacher" && in_array(Auth::user()->role->name, ["secretariat", "admin"])) {
             $data_institution = $request->validate([
                 'institution_id' => 'required',
+                ]);
+        } 
+
+        if ($user_now->role->name == "student" && in_array(Auth::user()->role->name, ["secretariat", "admin", "teacher"])) {
+            $data_mentor = $request->validate([
+                'mentor_id' => 'required',
                 ]);
         }
        
@@ -182,11 +187,14 @@ class UserController extends Controller
         }
 
         if(($user->registerComplete == 1) AND ($user->isApproved == 1)){
-            Notify::success("Successfully update user profile.", "Success",["closeButton" => true]);
-            if(($user_now->role->name == "teacher" && Auth::user()->role->name == "secretariat") || Auth::user()->role->name == "admin"){
+            if ($user_now->role->name == "teacher" && in_array(Auth::user()->role->name, ["secretariat", "admin"])) {
                     $user->update(["institution_id" =>$data_institution["institution_id"]]);           
             }
+            if ($user_now->role->name == "student" && in_array(Auth::user()->role->name, ["secretariat", "admin", "teacher"])) {
+                $user->update(["mentor_id" =>$data_mentor["mentor_id"]]);           
+            }
             $results = User::updateUser($request,$id);
+            Notify::success("Successfully update user profile.", "Success",["closeButton" => true]);
             return redirect()->back();    
         }
 
@@ -220,8 +228,7 @@ class UserController extends Controller
 
         if(in_array($usercollection['role'],['student','entrepreneur'])){
           //  $mentorcollection = ($user->mentee) ? collect($user->mentee->mentor->details) : collect();
-       
-            $mentorcollection = ($user->mentee) ? collect($user->mentee->mentor->details) : collect();
+            $mentorcollection = $user->institution->users->where('roles_id','=', Roles::where('name', "teacher")->first()->_id);
             $mentor = User::where('_id', $user->mentor_id)->first();
             $roles =  Roles::select('_id as id', 'name')->where('_id', '=', $user->roles_id)->get();
         }
@@ -238,6 +245,7 @@ class UserController extends Controller
 
 
         return view('eusahawan.user.detail')->with('user',$usercollection)
+                                            ->with('mentorcollection', $mentorcollection)
                                             ->with('roles', $roles)
                                             ->with('user_id', $user->_id)
                                             ->with('user_', $user)

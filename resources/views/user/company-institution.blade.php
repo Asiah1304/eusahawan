@@ -269,7 +269,7 @@
                                                 </label>
                                                 <div class="form-group">
                                                         <input value="{{ $pos->_id }}" name="position_id[]" hidden>
-                                                    <select class="form-control " id="user_id" name="user_id[]" required>
+                                                    <select class="form-control " id="selectUser_id" name="user_id[]" required>
                                                         <option value="" selected="true" disabled="disabled"></option>
                                                         @foreach ($users as $user)
                                                             <option value="{{ $user->_id }}" {{( $user->positions_id == $pos->_id ? 'selected' :'' )}}>{{ ucfirst($user->details->fullName)}}</option>
@@ -596,6 +596,11 @@
     }
     });
 
+
+    $(function(){
+        var select = $('#sele').find(":selected").text();
+    });
+    
 
     showData(1);
     function readProductImg(input){

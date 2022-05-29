@@ -357,7 +357,7 @@
                               </div>
                               @endif
 
-                              @if(in_array($user->get('role'),['student','entrepreneur']))
+                              @if(in_array($user->get('role'),['student']))
                               <div class="border rounded bg-white mb-3 mt-0">
                                  <div class="box-title border-bottom p-3">
                                     <h6 class="m-0">Supervisor</h6>
@@ -369,7 +369,14 @@
                                           <label id="name" class="form-label">
                                           Name
                                           </label>
-                                          <input type="text" class="form-control" value="{{$mentor->details->fullName}}" disabled>
+                                          <select class="form-control" id="mentor" name="mentor_id" >
+                                             @if(count($mentorcollection) > 0)
+                                                @foreach ($mentorcollection as $mentors)
+                                                   <option value="{{ $mentors->_id }}" {{($mentors->_id == $user->get('mentor_id') ? 'selected' :'' )}}>{{ ucfirst($mentors->details->fullName)}}</option>
+                                                @endforeach
+                                             @endif
+                                    </select>
+                                          {{-- <input type="text" class="form-control" value="{{$mentor->details->fullName}}" disabled> --}}
                                        </div>
                                     </div>
                                  </div>
@@ -388,12 +395,12 @@
                                           </label>
                                           @if (Auth::user()->role->name == "admin")
                                             <div class="form-group">
-                                             <input type="text" class="form-control" name="eduLevel" id="eduLevel" value="{{$user->get('eduLevel')}}" {{ (Auth::user()->role->name == "secretariat") ? '' : 'readonly' }}>
+                                             <input type="text" class="form-control" name="eduLevel" id="eduLevel" value="{{$user->get('eduLevel')}}">
                                           </div>
                                           @else
                                              <div class="form-group">
                                              <!-- <input type="text" class="form-control" name="eduLevel" id="eduLevel" value="{{$user->get('eduLevel')}}" placeholder="Ex. Diploma" > -->
-                                             <select class="form-control custom-select" id="eduLevel" name="eduLevel" >
+                                             <select class="form-control" id="eduLevel" name="eduLevel" {{ (Auth::user()->role->name == "secretariat") ? '' : 'disabled' }}>
                                                 <option value=""></option>
                                                 <option value="SPM" {{($user->get('eduLevel') == "SPM" ? 'selected' :'' )}}>SPM</option>
                                                 <option value="Diploma" {{($user->get('eduLevel') == "Diploma" ? 'selected' :'' )}}>Diploma</option>
