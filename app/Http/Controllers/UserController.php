@@ -253,7 +253,8 @@ class UserController extends Controller
                                             ->with('states',State::get())
                                             ->with('mentor', $mentor)
                                             ->with('nric_file',collect($nric_pdf))
-                                            ->with('institutions',$institutions);
+                                            ->with('institutions',$institutions)
+                                            ->with('isStudent', (in_array($roles->get('name'), ["student"])) ? 1 : 0);
                                             
     }
     
