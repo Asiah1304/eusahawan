@@ -183,7 +183,7 @@ if(!function_exists('renderDropdown')){
                     <li class="c-sidebar-nav-item"><a class="c-sidebar-nav-link" href="/companies">
                         <span class="c-sidebar-nav-icon"></span> Company List</a>
                     </li>
-                    <li class="c-sidebar-nav-item"><a class="c-sidebar-nav-link" href="/mye-usahawan/students">
+                    <li class="c-sidebar-nav-item"><a class="c-sidebar-nav-link" href="#">
                         <span class="c-sidebar-nav-icon"></span> New Company</a>
                     </li>  
                     @endcan

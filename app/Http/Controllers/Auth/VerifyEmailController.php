@@ -108,14 +108,21 @@ class VerifyEmailController extends Controller
         ->update(['isActive' => 1]);
         
         if($user){
-            DB::table('verify_emails')->where(['email'=> $updateUser['email'] , 
-                                                'role_id' => $updateUser['role_id']])
-                ->delete();
-
-            Notify::success("Successfully Verify your Email.", "Success",["closeButton" => true]);
-            if($role_id == Roles::where('name','=','secretariat')->get(['_id']) || $role_id == Roles::where('name','=','entrepreneur')->get(['_id'])){
+            if($updateUser['role_id'] == Roles::where('name','=','secretariat')->first()->_id || $updateUser['role_id'] == Roles::where('name','=','entrepreneur')->first()->_id ){
+                DB::table('verify_emails')->where([
+                    'email'=> $updateUser['email'] , 
+                    'role_id' => $updateUser['role_id']
+                    ])->delete();
+    
+                Notify::success("Successfully Verify your Email.", "Success",["closeButton" => true]);
                 return redirect('/login');
             } else {
+                DB::table('verify_emails')->where([
+                    'email'=> $updateUser['email'] , 
+                    'role_id' => $updateUser['role_id']
+                    ])->delete();
+    
+                Notify::success("Successfully Verify your Email.", "Success",["closeButton" => true]);
                 return redirect('/firstlogin');
             }
         }
