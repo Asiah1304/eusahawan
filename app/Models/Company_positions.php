@@ -13,6 +13,7 @@ class Company_positions extends Model
 
     protected $fillable = [
         'name',
+        'remaining'
        
     ];
 
@@ -21,6 +22,6 @@ class Company_positions extends Model
         'created_at',
     ];
 
-    
+
 
 }

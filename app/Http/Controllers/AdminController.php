@@ -297,7 +297,8 @@ class AdminController extends Controller
     public function systemSettings(){
         $states=State::get();
         $positions=Positions::get();
-        return view('admin.system_settings')->with('states',$states)->with('positions', $positions);
+        $hasRemaining = $positions->where('remaining')->first();
+        return view('admin.system_settings')->with('states',$states)->with('positions', $positions)->with('hasRemaining', $hasRemaining);
     }
 
     public function createSystemSettings(Request $request){
@@ -312,7 +313,15 @@ class AdminController extends Controller
                 'name' => $request->name
             ]);
         }
-        else if($request->tableName == 'Position') Positions::create(['name' => $request->name]);
+        else if($request->tableName == 'Position') {
+              $rem = $request->input('remaining');
+              if($request->remaining){
+                Positions::create(['name' => $request->name,'remaining'=> 1]);
+              } else {
+                Positions::create(['name' => $request->name]);
+              }   
+            
+        }
         else System_settings::create($data);
 
         Notify::success("Successfully create item in " . strtolower($request->tableName) . ".", "Success",["closeButton" => true]);
@@ -330,15 +339,16 @@ class AdminController extends Controller
        else $data = System_settings::where('tableName',$tableName)->orderBy('created_at','DESC')->get();
        $datacollection = collect($data);
        $data = $datacollection->map(function($datum) use ($datacollection,$tableName){
-           
-                    $data=
-                    [
-                            'id' => $datum->_id,
-                            'name' => ucwords($datum->name),
-                            'created_at' => $datum->created_at->format('d/m/Y H:i:s A'),
-                     ];
-                     if($tableName =='region') $data['state'] = $datum->state->name;
-                    return $data;
+            $data=
+             [
+                 'id' => $datum->_id,
+                 'name' => ucwords($datum->name),
+                 'created_at' => $datum->created_at->format('d/m/Y H:i:s A'),
+              ];
+              
+            if($tableName =='region') $data['state'] = $datum->state->name;  
+            if($tableName == "position") $data['remaining'] = ($datum->remaining) ? "Yes" : "No";      
+            return $data;
                             
         });
        return DataTables::of($data)

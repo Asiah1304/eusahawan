@@ -84,7 +84,7 @@
             <div class="card">
                 <div class="card-header">
                     <h4 class="card-title">Company Position
-                    <a  class="btn btn-labeled btn-success pull-right text-white" type="button"  data-placement="top" data-title="Position" data-category="Company Position"   data-toggle="modal" data-target="#confirm-add"  data-href="#">Add</a>  
+                    <a  class="btn btn-labeled btn-success pull-right text-white" type="button"  data-placement="top" data-title="Position" data-category="Company Position"   data-toggle="modal" data-target="#confirm-add-position"  data-href="#">Add</a>  
 
                     </h4>
                 </div>
@@ -161,6 +161,41 @@
         </form>
         </div>
     </div>
+    <div class="modal fade" id="confirm-add-position" tabindex="-1" role="dialog" aria-labelledby="myModalLabel2" aria-hidden="true">
+        <div class="modal-dialog" role="document">   
+        <form action="system-settings" method="POST" class="modal_form3"  id="modal_form3">
+            @csrf
+            <div class="modal-content">
+            
+                <div class="modal-header">
+                <h4 class="modal-title" id="myModalLabel2">Company Position</h4>
+                    <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+                </div>
+            
+                <div class="modal-body">
+                    <div class="form-group">
+                        <label class="debug-url2" data-error="wrong" data-success="right" for="defaultForm-email"></label>
+                        <input type="text" name="name" class="form-control validate" required>
+                        @if ($hasRemaining==null)
+                        <label  data-success="right" for="defaultForm-email">Remaining</label>
+                        <input type="checkbox" name="remaining" class="validate" value="1">
+                        @endif
+                        <input type="text" name="tableName" id='InputCategory2' class="form-control validate" hidden>
+                    </div>     
+                      
+                                 
+                </div>
+                
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-default" data-dismiss="modal">Cancel</button>
+                    <button type="submit" form="modal_form3" class="btn btn-success btn-ok text-white">Confirm</button>
+                </div>
+            </div>
+        </form>
+        </div>
+    </div>
+ 
+    
 </div>
 
 
@@ -189,6 +224,16 @@
                $('#InputCategory').val(tableName);
              $('.debug-url').html(category);
     });
+
+    $('#confirm-add-position').on('show.bs.modal', function(e) {
+                $(this).find('.btn-ok').attr('value', $(e.relatedTarget).data('category'));
+               var category= $(this).find('.btn-ok').attr('value');
+               var tableName =$(e.relatedTarget).data('title');
+               $("#myModalLabel2").html(tableName);
+               $('#InputCategory2').val(tableName);
+             $('.debug-url2').html(category);
+    });
+
         });
          
         $(function () {
@@ -252,6 +297,7 @@
                 columns: [
                             {data: 'DT_RowIndex', name: 'DT_RowIndex', title: "#", searchable: false, orderable: false},
                             {data: 'name', name: 'name', title: "Name"},
+                            {data: 'remaining', name: 'remaining', title: "Remaining"},
                             {data: 'created_at', name: 'created_at', title: "Created On"},
                             {data: 'action', name: 'action', title: "Action"}
                         ]
