@@ -366,6 +366,8 @@ class CompanyController extends Controller
             'sijil' => $sijil
         ]);
 
+    
+
         $extension = $request->file('productimg')->extension();
         $filename ='productImg_'.md5(time().rand()).'.'.$extension;
         $path='public/company_'.$request->id;
@@ -410,6 +412,10 @@ class CompanyController extends Controller
         return DataTables::of($productlist)
 
         ->editColumn('created_at', function ($user) {
+
+        $productSijilRaR = Upload::retrieve_file('company_products',$user->_id)->first();
+
+
             return [
                 'display' => Carbon::parse($user->created_at)->format('d/m/Y H:i:s A'),
             ];
@@ -418,21 +424,23 @@ class CompanyController extends Controller
         })->editColumn('description', function ($user) {
             return  $user->description?$user->description:'';
         })->editColumn('sijil', function ($user) {
-            return $user->sijil?$user->sijil:'';
+            return $user->sijil?$user->sijil:'N/A';
         })->editColumn('productImg', function ($user) {
             // return $user->productImg?'<img src="{{asset(storage/. $user->productImg)}}" class="img" width="50" height="30">':'';
             return $user->productImg?'<img src="/storage/'.$user->productImg.'" class="img" width="50" height="30">':'no';
         })
-        ->editColumn('productSijil', function ($user) {
-            return $user->productSijil ? $user->productSijil: "";
-            // return $user->productImg?'<img src="/storage/'.$user->productImg.'" class="img" width="50" height="30">':'no';
-        })
+        // ->editColumn('productSijil', function ($user) {
+        //     // return $productSijilRaR ? '<a href="/download/{{$productSijilRaR->get("productSijil")}}">{{$productSijilRaR->get("productSijil")}}</a>': "";
+        //     return $user->productImg?'<img src="/storage/'.$user->productImg.'" class="img" width="50" height="30">':'no';
+        // })
         ->escapeColumns([])
         ->addIndexColumn()
         ->addColumn('action','
-            <a  class="btn btn-labeled btn-success" type="button" data-toggle="tooltip" data-placement="top" title="View Proof" href="/company/download-sijil?path={{$productSijil}}" >
+            @if($productSijil)
+            <a  class="btn btn-labeled btn-success" type="button" data-toggle="tooltip" data-placement="top" title="View Proof of Certificates" href="/company/download-sijil?path={{$productSijil}}" >
             <i class="fa fa-download"></i>
             </a>
+            @endif
             <a  class="btn btn-labeled btn-danger text-white" type="button"  data-placement="top" data-toggle="tooltip" href="/company/delete-product/{{$_id}}">
                 <i class="fa fa-trash"></i>
             </a>  

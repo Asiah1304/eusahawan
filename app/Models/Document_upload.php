@@ -62,7 +62,7 @@ class Document_upload extends Model
         $extension = $file->extension();
         $path =  join('/', array($type,$folder));
         $filename= (in_array($folder,array('nric'))) ? explode("/",$path)[1].'_'.$refer_id.'.'.$extension 
-                :  explode("/",$path)[1].'_'.Carbon::now()->format("m-d-Y H:i:s.u").'.'.$extension;
+                :  explode("/",$path)[1].'_'.Carbon::now()->format("m-d-Y H:i:s:u").'.'.$extension;
         
         $storage = Storage::disk('local')->putFileAs(
             $path,
