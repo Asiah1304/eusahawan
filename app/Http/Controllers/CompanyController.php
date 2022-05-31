@@ -18,6 +18,7 @@ use Yajra\DataTables\Facades\DataTables;
 use Carbon\Carbon;
 use Helmesvs\Notify\Facades\Notify;
 use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\Validator;
 use LengthException;
 use \Illuminate\Auth\Access\Response;
@@ -264,7 +265,7 @@ class CompanyController extends Controller
                 ->with('institution', ($company->get('institution_id')) ? Institution::findOrFail($company->get('institution_id')) : null)
                 ->with('states',State::get())
                 ->with('sectors',System_settings::where('tableName','Service Sector')->get())
-                ->with('positions', Positions::whereNotIn('remaining')->get())
+                ->with('positions', Positions::whereNotIn('remaining',[1])->get())
                 ->with('users', $com->institution->users->whereNotIn('roles_id', Roles::where('name','=','teacher')->first()->_id));  
             
         }
@@ -330,8 +331,8 @@ class CompanyController extends Controller
             "fields"    => "required|array",
             "fields.*"  => "required|file|max:5120",
         );
+       
         $validator = Validator::make($request->all(), $validationRules);
-
         if ($validator->fails())
         {
             Notify::error("Failed upload files.", "Failed",["closeButton" => true]);
@@ -390,6 +391,8 @@ class CompanyController extends Controller
                 );
 
                 Product::find($result->id)->update(['productSijil' => 'sijil_' . $request->id . '/' . $filename]);  
+        } else {
+            Product::find($result->id)->update(['productSijil' => null]);  
         }
        
          
@@ -429,10 +432,6 @@ class CompanyController extends Controller
             // return $user->productImg?'<img src="{{asset(storage/. $user->productImg)}}" class="img" width="50" height="30">':'';
             return $user->productImg?'<img src="/storage/'.$user->productImg.'" class="img" width="50" height="30">':'no';
         })
-        // ->editColumn('productSijil', function ($user) {
-        //     // return $productSijilRaR ? '<a href="/download/{{$productSijilRaR->get("productSijil")}}">{{$productSijilRaR->get("productSijil")}}</a>': "";
-        //     return $user->productImg?'<img src="/storage/'.$user->productImg.'" class="img" width="50" height="30">':'no';
-        // })
         ->escapeColumns([])
         ->addIndexColumn()
         ->addColumn('action','
@@ -453,18 +452,27 @@ class CompanyController extends Controller
     }
 
     public function deleteProducts($id){
-        Product::find($id)->delete();
+        $product = Product::find($id);
+        $product_path = "public/".$product->productImg;
+        $sijil_path = "public/".$product->productSijil;
+        if(Storage::exists($product_path)) Storage::delete($product_path);
+        if(Storage::exists($sijil_path)) Storage::delete($sijil_path);
+        $product->delete();
         Notify::error("Successfully delete item in products.", "Delete",["closeButton" => true]);
-
         return back();
     }
 
     public function downloadSijil(Request $request){
         $download_path = 'public/'.$request->path;
-        $file = Storage::disk('local')->get($download_path);
-         
-        return Response($file)
-                ->header('Content-Type', 'application/octet-stream');
+        if(Storage::exists($download_path)) {
+            $file = Storage::disk('local')->get($download_path);
+            return Response($file)
+                    ->header('Content-Type', 'application/zip');
+        } else {
+            Notify::error("File not available", "Error",["closeButton" => true]);
+            return back();
+        }
+        
         
     }
  

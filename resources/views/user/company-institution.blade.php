@@ -562,7 +562,6 @@
                     {data: 'brand', name: 'brand', title: "Brand"},
                     {data: 'description', name: 'DocumentDescription', title: "Description"},
                     {data: 'sijil', name: 'DocumentSijil', title: "Certificate"},
-                    // {data: 'productSijil', name: 'productSijil', title: "Proof Certificate"},
                     {data: 'productImg', name: 'Product', title: "Product"},
                     {data: 'created_at.display', name: 'created_at', title: "Created On"},
                     {data: 'action', name: 'action', title: "Action"}
