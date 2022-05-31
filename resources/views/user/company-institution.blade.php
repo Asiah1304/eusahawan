@@ -28,8 +28,8 @@
                         <button class="btn btn-ghost-primary" id="buttonProduct" onclick="showData(3)">
                         Product
                         </button>
-                        <button class="btn btn-ghost-primary" id="buttonProfile" onclick="showData(4)">
-                            Profile
+                        <button class="btn btn-ghost-primary" id="buttonRole" onclick="showData(4)">
+                        Role
                         </button>
                     @endif
                 </div>
@@ -244,16 +244,31 @@
                                 </div>
                                 @endif
                                 @endif
-                            </div>               
+                            </div>       
+                            <div class="col-12 mt-3">
+                                <div class="border rounded bg-white col-md-auto">
+                                    <div class="box-title border-bottom p-3">
+                                        <h6 class="m-0">Members List</h6>
+                                    </div>
+                                   
+                                    <div class="card-body">
+                                        <div class="row">
+                                            <div class="col s12" style="overflow: auto">
+                                                <table id="table3" class="table table-striped table-bordered dataTable no-footer" style="width: 100% !important;"></table>
+                                            </div>
+                                        </div>  
+                                    </div>
+                                </div>
+                            </div>        
                     </div>
                 </form>  
 
 
-                <div class="row" id="company_profile">
+                <div class="row" id="company_roles">
                     <div class="col-12 ">
                         <div class="border rounded bg-white col-md-auto">
                             <div class="box-title border-bottom p-3">
-                                <h6 class="m-0">Company Profile</h6>
+                                <h6 class="m-0">Roles</h6>
                             </div>
                             <div class="box-body p-3">
                                 <form action="/company/update/positions/{{ $company->get('_id') }}" method="post" enctype="multipart/form-data"  class="company_positions"  id="company_positions">   
@@ -295,24 +310,7 @@
                             </div>
                         </div>
                     </div> 
-                    <div class="col-12 mt-3">
-                        <div class="border rounded bg-white col-md-auto">
-                            <div class="box-title border-bottom p-3">
-                                <h6 class="m-0">Members List</h6>
-                            </div>
-                           
-                            <div class="card-body">
-                                <div class="row">
-                                    <div class="col s12" style="overflow: auto">
-                                        <table id="table" class="table table-striped table-bordered dataTable no-footer" style="width: 100% !important;"></table>
-                                    </div>
-                                </div>  
-                            </div>
-                        </div>
-
-                        
-                    </div> 
-                                
+                    
                 </div>
 
                 <div class="row" id="file_upload">
@@ -551,7 +549,7 @@
                 ]
         });
 
-        var table = $('#table2').DataTable({
+        var table2 = $('#table2').DataTable({
                 
                 processing: true,
                 serverSide: true,
@@ -567,6 +565,24 @@
                     {data: 'action', name: 'action', title: "Action"}
                 ]
         });
+
+
+        var table3 = $('#table3').DataTable({
+                processing: true,
+                serverSide: true,
+                ajax: "{{ route('company.members.list',[($institution) ? $institution->_id : 0]) }}",
+                columns: [
+                    {data: 'DT_RowIndex', name: 'DT_RowIndex', title: "#", searchable: false, orderable: false},
+                    {data: 'name', name: 'fullName', title: "Full Name"},
+                    {data: 'nric', name: 'nric', title: "Identity Number"},
+                    {data: 'role', name: 'role', title: "Position"},
+                    {data: 'state', name: 'state', title: "State"},
+                    {data: 'region', name: 'region', title: "Region"},
+                    {data: 'action', name: 'action', title: "Action"},
+                    
+                ]
+                    });
+
        
        
         get_region();
@@ -653,10 +669,10 @@
            $("#company_validator").show();
            $("#file_upload").hide();
            $("#product").hide();
-           $("#company_profile").hide();
+           $("#company_roles").hide();
            $("#buttonCompany").addClass("active");
            $("#buttonFile").removeClass("active");
-           $("#buttonProfile").removeClass("active");
+           $("#buttonRole").removeClass("active");
            $("#buttonProduct").removeClass("active");
   
         }
@@ -664,29 +680,29 @@
            $("#company_validator").hide();
            $("#file_upload").show();
            $("#product").hide();
-           $("#company_profile").hide();
+           $("#company_roles").hide();
            $("#buttonCompany").removeClass("active");
            $("#buttonFile").addClass("active");
-           $("#buttonProfile").removeClass("active");
+           $("#buttonRole").removeClass("active");
            $("#buttonProduct").removeClass("active");
         }else if($selected == 3){
            $("#company_validator").hide();
            $("#file_upload").hide();
            $("#product").show();
-           $("#company_profile").hide();
+           $("#company_roles").hide();
            $("#buttonCompany").removeClass("active");
            $("#buttonFile").removeClass("active");
-           $("#buttonProfile").removeClass("active");
+           $("#buttonRole").removeClass("active");
            $("#buttonProduct").addClass("active");
         } else if($selected == 4) {
             $("#company_validator").hide();
            $("#file_upload").hide();
            $("#product").hide();
-           $("#company_profile").show();
+           $("#company_roles").show();
            $("#buttonCompany").removeClass("active");
            $("#buttonFile").removeClass("active");
            $("#buttonProduct").removeClass("active");
-           $("#buttonProfile").addClass("active");
+           $("#buttonRole").addClass("active");
         }
      }
    

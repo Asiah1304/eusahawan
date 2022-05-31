@@ -161,11 +161,6 @@ Route::middleware(['auth','auth.lock'])->group(function () {
                 Route::get('/certificate-links/{event_id}', [EventController::class, 'certificateLink'])->name('event.certificate.link');
                 Route::get('/create-certificate/{event_id}',[EventController::class, 'createCertificate'])->name('event.certificate.create');
 
-
-
-
-
-
             });        
           
         });
@@ -177,10 +172,6 @@ Route::middleware(['auth','auth.lock'])->group(function () {
             Route::get('/certificate-user', [EventController::class, 'certificateUser'])->name('certificate.user');
             Route::get('/list-certificate-user', [EventController::class, 'listCertificateUser'])->name('list.user.certificate.');
             // Route::resource('users','UserController');
-
-
-
-
         });
 
         Route::middleware('can:isUser')->group(function () {
@@ -203,6 +194,10 @@ Route::middleware(['auth','auth.lock'])->group(function () {
             Route::get('/company-detail/{company_id}', [CompanyController::class, 'companyDetail'])->name('company.details');
         });
 
+        Route::middleware('can:isAdminSecTeacher')->group(function () {
+            Route::get('/list-company-members/{id}', [CompanyController::class, 'listCompanyMembers'])->name('company.members.list'); 
+        });
+        
         Route::prefix('/penazirans')->middleware('can:isNotUser')->group(function () {
             Route::get('/', [PenaziranController::class, 'index'])->name('penaziran.index');
             Route::get('list-participants/{event_id}', [PenaziranController::class, 'penaziranProcess'])->name('penaziran.event.index');
@@ -226,10 +221,6 @@ Route::middleware(['auth','auth.lock'])->group(function () {
                 Route::post('/assign-supervision/{id}', [AdminController::class, 'assignSupervision'])->name('eusahawan.assign.supervision'); 
                 Route::get('/list-pending-institution', [AdminController::class, 'listPendingInstitution'])->name('myeusahawan.institution.pending.list'); 
                 Route::get('/pending-institution', [AdminController::class, 'pendingInstitution'])->name('myeusahawan.institution.pending'); 
-
-      
-
-
 
             });
 

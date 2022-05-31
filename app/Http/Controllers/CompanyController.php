@@ -477,7 +477,44 @@ class CompanyController extends Controller
     }
  
 
+    public function listCompanyMembers($institution_id){
+
+        if(in_array(Auth::user()->role->name, ["teacher", "secretariat", "admin"])) {
+            $companyUser = collect(User::where(['isApproved'=>1, 'registerComplete'=>1,'institution_id' => $institution_id, 'isBanned'=>0])->get()); 
+        }
+       
+        $usercollection = $companyUser->map(function($user) use ($companyUser){
+
+            $data = [
+                'id' => $user->_id,
+                'name' => ucwords($user->details->fullName),
+                'nric' => $user->nric,
+                'role' => (in_array($user->role->name, ["teacher"])) ? ucwords("Supervisor") : ucwords($user->position->name),
+                'state' => $user->details->state->name,
+                'region' => $user->details->region->name,
+                'link' => (in_array($user->role->name, ["teacher"])) ? "/mye-usahawan/teacher/$user->_id" : "/mye-usahawan/student/$user->_id"
+            ];
+            
+            if(Auth::user()->_id==$user->_id){
+                $data['link'] = "/account-setting";
+            }
+            if(in_array(Auth::user()->role->name,['teacher']) && $user->role->name=="student"){
+                $data['link'] = "/mye-usahawan/supervision-student/$user->_id";
+            }
+            return $data;
+        })->filter();
     
+            return DataTables::of($usercollection)
+            ->escapeColumns([])
+            ->addIndexColumn()
+            ->addColumn('action','
+            <a  class="btn btn-labeled btn-info" type="button" data-toggle="tooltip" data-placement="top" title="View" href={{$link}}>
+                <i class="fa fa-eye"></i>
+            </a>
+            ')
+           ->make(true);  
+
+    }
 
   
 
