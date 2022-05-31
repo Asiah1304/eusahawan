@@ -272,7 +272,7 @@
                                                     <select class="form-control " id="selectUser_id" name="user_id[]" required>
                                                         <option value="" selected="true" disabled="disabled"></option>
                                                         @foreach ($users as $user)
-                                                            <option value="{{ $user->_id }}" {{( $user->positions_id == $pos->_id ? 'selected' :'' )}}>{{ ucfirst($user->details->fullName)}}</option>
+                                                            <option value='{{ $user->_id }}|{{ $pos->_id }}' {{( $user->positions_id == $pos->_id ? 'selected' :'' )}}>{{ ucfirst($user->details->fullName)}}</option>
                                                         @endforeach
                                                     </select>
                                                 </div>

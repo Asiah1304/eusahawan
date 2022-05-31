@@ -79,7 +79,7 @@ class CompanyController extends Controller
                 ->with('institution', $user->institution)
                 ->with('states',State::get())
                 ->with('sectors',System_settings::where('tableName','Service Sector')->get())
-                ->with('positions', Positions::get())
+                ->with('positions', Positions::whereNotIn('remaining',[1])->get())
                 ->with('users', $user->institution->users->whereNotIn('roles_id', Roles::where('name','=','teacher')->first()->_id)); 
 
             }
@@ -203,18 +203,36 @@ class CompanyController extends Controller
             'position_id' => 'required',
         ]); 
 
+
+        $ar = $request->input('user_id');
+        $data = [];
+        foreach($ar as $key=>$a){
+        $result = explode('|', $a);
+        array_push($data,array($result[0]=>$result[1]));
+        }
+        
+        
+        
+        dd($data);
         if($company){
             $user_id = $request->input('user_id');
             $position_id = $request->input('position_id');
-            if(!array_count_values($user_id)) {
+            if(array_unique($user_id)==$user_id) {
             foreach($user_id as $key=>$id){
-            $user = User::where('_id', $id)->first();
+            $user = User::where('_id', $id);
             $user->update(['positions_id'=>$position_id[$key]]);
-            }  
+            } 
+            $userRemain = $com->institution->users->where('roles_id', Roles::where('name', "student")->first()->_id)
+            ->whereNotIn('_id', $user_id);
+        
+            foreach($userRemain as $us) {
+                $us->update(['positions_id'=>Positions::whereNotIn('remaining',$request->input('position_id'))->first()->_id]);
+            }
+
             Notify::success("Successfully update company profile.", "Success",["closeButton" => true]);
             return redirect()->back(); 
             } else {
-            Notify::error("One", "Error",["closeButton" => true]);
+            Notify::error("One student can only have one position", "Error",["closeButton" => true]);
             return redirect()->back(); 
             }
             
@@ -246,7 +264,7 @@ class CompanyController extends Controller
                 ->with('institution', ($company->get('institution_id')) ? Institution::findOrFail($company->get('institution_id')) : null)
                 ->with('states',State::get())
                 ->with('sectors',System_settings::where('tableName','Service Sector')->get())
-                ->with('positions', Positions::get())
+                ->with('positions', Positions::whereNotIn('remaining')->get())
                 ->with('users', $com->institution->users->whereNotIn('roles_id', Roles::where('name','=','teacher')->first()->_id));  
             
         }
