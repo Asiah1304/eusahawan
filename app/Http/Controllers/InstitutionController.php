@@ -329,7 +329,7 @@ class InstitutionController extends Controller
             return redirect('/home')->withErrors('Unrecognize Action Method.');
         }
         
-        $supervision = collect(User::where('mentor_id', Auth::id())->get());
+        $supervision = collect(User::where('mentor_id', Auth::id())->whereNotIn('isBanned', [1])->get());
 
         $usercollection = $supervision->map(function($user) use ($role){
             if($user->role->name == $role)  
