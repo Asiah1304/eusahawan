@@ -174,7 +174,7 @@ Route::middleware(['auth','auth.lock'])->group(function () {
             // Route::resource('users','UserController');
         });
 
-        Route::middleware('can:isUser')->group(function () {
+
             Route::get('/company', [CompanyController::class, 'index'])->name('company.details.get');
             Route::post('/company', [CompanyController::class, 'create'])->name('company.details.post');
             Route::get('/institution-company', [CompanyController::class, 'companyInstitution'])->name('company.details.institution');
@@ -186,7 +186,6 @@ Route::middleware(['auth','auth.lock'])->group(function () {
             Route::get('/company/delete-product/{id}', [CompanyController::class, 'deleteProducts'])->name('company.product.delete');
             Route::get('/company/download-sijil', [CompanyController::class, 'downloadSijil'])->name('company.sijil.download');
 
-        });
         Route::middleware('can:isSecretariatAndAdmin')->group(function () {
             Route::get('/company-pending', function () { return view('user.company-pending');})->name('company.pending');
             Route::get('/company-list', [CompanyController::class, 'companyList'])->name('company.list');

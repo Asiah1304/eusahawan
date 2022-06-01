@@ -11,9 +11,9 @@
     <ul class="c-header-nav ml-auto mr-4">
         <li class="c-header-nav-item dropdown"><a class="c-header-nav-link" data-toggle="dropdown" href="#" role="button" aria-haspopup="true" aria-expanded="false">
         @if(!empty(Auth()->user()->details->profileImg))
-            @if (!empty(Auth()->user()->details->fullName))
+            {{-- @if (!empty(Auth()->user()->details->fullName))
             {{ Auth()->user()->details->fullName }} 
-            @endif
+            @endif --}}
         <div class="c-avatar"><img class="c-avatar-img" src="{{ asset('storage/'.Auth()->user()->details->profileImg) }}" alt="{{Auth()->user()->nric}}">   
         @else
         @if (!empty(Auth()->user()->details->fullName))

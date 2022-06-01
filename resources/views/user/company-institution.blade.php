@@ -287,12 +287,21 @@
                                                     <select class="form-control " id="selectUser_id" name="user_id[]" required>
                                                         <option value="" selected="true" disabled="disabled"></option>
                                                         @foreach ($users as $user)
-                                                            <option value='{{ $user->_id }}|{{ $pos->_id }}' {{( $user->positions_id == $pos->_id ? 'selected' :'' )}}>{{ ucfirst($user->details->fullName)}}</option>
+                                                            <option value='{{ $user->_id }}' {{( $user->positions_id == $pos->_id ? 'selected' :'' )}}>{{ ucfirst($user->details->fullName)}}</option>
                                                         @endforeach
                                                     </select>
                                                 </div>
                                             </div>
                                         @endforeach
+                                        <div class="form-group">
+                                            <label id="lblpositions" class="form-label font-weight-bold">
+                                            {{ $position->name }}
+                                            <span class="text-danger">*</span>
+                                            </label>
+                                            <div class="form-group">
+                                            <input value="Auto assign to remaining students" class="form-control" disabled>
+                                            </div>
+                                        </div>    
                                         <button class="btn btn-info pull-right mt-4" form="company_positions" type="submit">Update</button>
                                     </div>
                                     <!-- End Input -->
@@ -579,7 +588,7 @@
                     {data: 'state', name: 'state', title: "State"},
                     {data: 'region', name: 'region', title: "Region"},
                     {data: 'action', name: 'action', title: "Action"},
-                    
+                    {data: 'edit', name: 'edit', title: "Action"},
                 ]
                     });
 

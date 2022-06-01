@@ -74,13 +74,15 @@ class CompanyController extends Controller
                 return redirect('/company-pending');
             } else {
                 $company = collect($user->institution->company);
+                $positions = Positions::get();
                 return view('user.company-institution')
                 ->with('status', 'disabled')
                 ->with('company',$company)
                 ->with('institution', $user->institution)
                 ->with('states',State::get())
                 ->with('sectors',System_settings::where('tableName','Service Sector')->get())
-                ->with('positions', Positions::whereNotIn('remaining',[1])->get())
+                ->with('position', $positions->where('remaining',1)->first())
+                ->with('positions', $positions->whereNotIn('remaining',[1]))
                 ->with('users', $user->institution->users->whereNotIn('roles_id', Roles::where('name','=','teacher')->first()->_id)); 
 
             }
@@ -205,16 +207,13 @@ class CompanyController extends Controller
         ]); 
 
 
-        $ar = $request->input('user_id');
-        $data = [];
-        foreach($ar as $key=>$a){
-        $result = explode('|', $a);
-        array_push($data,array($result[0]=>$result[1]));
-        }
-        
-        
-        
-        dd($data);
+        // $ar = $request->input('user_id');
+        // $data = [];
+        // foreach($ar as $key=>$a){
+        // $result = explode('|', $a);
+        // array_push($data,array($result[0]=>$result[1]));
+        // }
+        // dd($company);
         if($company){
             $user_id = $request->input('user_id');
             $position_id = $request->input('position_id');
@@ -227,13 +226,13 @@ class CompanyController extends Controller
             ->whereNotIn('_id', $user_id);
         
             foreach($userRemain as $us) {
-                $us->update(['positions_id'=>Positions::whereNotIn('remaining',$request->input('position_id'))->first()->_id]);
+                $us->update(['positions_id'=>Positions::where('remaining', 1)->first()->_id]);
             }
 
             Notify::success("Successfully update company profile.", "Success",["closeButton" => true]);
             return redirect()->back(); 
             } else {
-            Notify::error("One student can only have one position", "Error",["closeButton" => true]);
+            Notify::error("A student can only have a position", "Error",["closeButton" => true]);
             return redirect()->back(); 
             }
             
@@ -259,13 +258,15 @@ class CompanyController extends Controller
             ->with('states',State::get())
             ->with('sectors',System_settings::where('tableName','Service Sector')->get());   
         } else {
+            $positions = Positions::get();
             return view('user.company-institution')
                 ->with('status', '')
                 ->with('company',$company)
                 ->with('institution', ($company->get('institution_id')) ? Institution::findOrFail($company->get('institution_id')) : null)
                 ->with('states',State::get())
                 ->with('sectors',System_settings::where('tableName','Service Sector')->get())
-                ->with('positions', Positions::whereNotIn('remaining',[1])->get())
+                ->with('position', $positions->where('remaining', 1)->first())
+                ->with('positions', $positions->whereNotIn('remaining',[1]))
                 ->with('users', $com->institution->users->whereNotIn('roles_id', Roles::where('name','=','teacher')->first()->_id));  
             
         }
@@ -508,6 +509,10 @@ class CompanyController extends Controller
             ->escapeColumns([])
             ->addIndexColumn()
             ->addColumn('action','
+            <a  class="btn btn-labeled btn-info" type="button" data-toggle="tooltip" data-placement="top" title="View" href={{$link}}>
+                <i class="fa fa-eye"></i>
+            </a>
+            ')->addColumn('edit','
             <a  class="btn btn-labeled btn-info" type="button" data-toggle="tooltip" data-placement="top" title="View" href={{$link}}>
                 <i class="fa fa-eye"></i>
             </a>
