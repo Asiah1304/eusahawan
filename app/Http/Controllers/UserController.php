@@ -116,7 +116,7 @@ class UserController extends Controller
             // return Auth::user()->mentee->mentor;
 
 
-            if(in_array(Auth::user()->role->name,['student','entrepreneur'])){
+            if(in_array(Auth::user()->role->name,['student'])){
                 $mentorcollection = (Auth::user()->mentee) ? collect(Auth::user()->mentee->mentor->details) : collect();
             }
             else{
@@ -236,14 +236,10 @@ class UserController extends Controller
             $mentor = collect();
             $mentorcollection = collect();
         }
+        if(in_array(Auth::user()->role->name, ['secretariat', 'admin']) && $user->isActive == 0 && $user->registerComplete == 0){
+            $notActive = 1;
+        } else {$notActive = 0;}
         $institutions  = Institution_status::where('isApproved',1)->get();   
-       
-        
-
-        // dd ($usercollection); 
-             
-
-
         return view('eusahawan.user.detail')->with('user',$usercollection)
                                             ->with('mentorcollection', $mentorcollection)
                                             ->with('roles', $roles)
@@ -254,7 +250,8 @@ class UserController extends Controller
                                             ->with('mentor', $mentor)
                                             ->with('nric_file',collect($nric_pdf))
                                             ->with('institutions',$institutions)
-                                            ->with('isStudent', (in_array($roles->get('name'), ["student"])) ? 1 : 0);
+                                            ->with('notActive', $notActive)
+                                            ->with('isStudent', in_array($usercollection['role'],['student'])? 1 : 0);
                                             
     }
     
@@ -275,6 +272,14 @@ class UserController extends Controller
         Notify::success("Successfully permitted user account.", "Success",["closeButton" => true]);
         return redirect()->back();
                                             
+    }
+
+
+    public function userActivated($id){
+        $user = User::findOrFail($id);
+        $user->update(["isActive" =>1]);
+        Notify::success("Successfully approve user account.", "Success",["closeButton" => true]);
+        return redirect()->back();
     }
 
     public function userApproved($id){
@@ -331,6 +336,9 @@ class UserController extends Controller
                     if (in_array($user->role->name, array('student','teacher','instructor'),true)) {
                         $data['institution'] = ($user->institution ) ? $user->institution->name :'Not Assigned' ;
                     }
+                    else if (in_array($user->role->name, array('student'),true)) {
+                        $data['institution'] = ($user->institution ) ? $user->institution->name :'Not Assigned' ;
+                    }
                     else if ($user->role->name == 'entrepreneur'){
                         $data['company'] = ($user->company) ? $user->company->name :'No Company Name' ;
                         $data['sector'] = ($user->company) ? $user->company->sector->name :'No Sector' ;
@@ -350,8 +358,8 @@ class UserController extends Controller
                             'region'=>($user->details->region) ? collect($user->details->region)->get('name') : "N/A",
                             'role' => $user->role->name,
                             'isBanned' => $user->isBanned,
-                            'mentor_id' => ($user->mentee) ? $user->mentee->mentor_id : '',
-                            'mentor_name' => ($user->mentee) ? $user->mentee->mentor->details->fullName : '',
+                            'mentor_id' => ($user->mentor_id) ? $user->mentor_id : '',
+                            'mentor_name' => ($user->mentor_id) ? $user->mentor->details->fullName : '',
                             'isApproved' => $user->isApproved,
                             'isActive' => $user->isActive,
                             'registerComplete' => $user->registerComplete
@@ -362,13 +370,16 @@ class UserController extends Controller
         });
 
 
+        // <a  class="btn btn-labeled btn-info" type="button" data-toggle="tooltip" data-placement="top" title="In Progress" href="/mye-usahawan/{{$role}}/{{$id}}">
+        // <i class="fa fa-spinner"></i>
+        // </a>
         return DataTables::of($users)
         ->escapeColumns([])
         ->addIndexColumn()
         ->addColumn('action','
         @can("isSecretariatAndAdmin")
         @if($registerComplete==0)
-        <a  class="btn btn-labeled btn-info" type="button" data-toggle="tooltip" data-placement="top" title="In Progress" href="/mye-usahawan/{{$role}}/{{$id}}">
+        <a  class="btn btn-labeled btn-info" type="button" data-toggle="tooltip" data-placement="top" title="In Progress" >
         <i class="fa fa-spinner"></i>
         </a>
         @else
@@ -393,7 +404,7 @@ class UserController extends Controller
         @endif
       
         @endcan
-        @if(in_array($role,["student","entrepreneur"]))
+        @if(in_array($role,["student"]))
         <a  class="btn btn-labeled btn-success text-white" type="button"  data-placement="top" data-title="Assign" data-toggle="modal" data-target="#assign-mentor" data-value="{{$fullName}}" data-id="{{$mentor_id}}" data-mentor="{{$mentor_name}}" data-href="/mye-usahawan/assign-supervision/{{$id}}">
             <i class="fa fa-user"></i>
         </a>  

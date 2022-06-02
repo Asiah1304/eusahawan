@@ -588,7 +588,7 @@
                     {data: 'state', name: 'state', title: "State"},
                     {data: 'region', name: 'region', title: "Region"},
                     {data: 'action', name: 'action', title: "Action"},
-                    {data: 'edit', name: 'edit', title: "Action"},
+                    // {data: 'edit', name: 'edit', title: "Action"},
                 ]
                     });
 

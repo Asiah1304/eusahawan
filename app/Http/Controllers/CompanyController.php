@@ -35,9 +35,12 @@ class CompanyController extends Controller
 
         if(in_array($user->role->name,["teacher"])){
 
-            if($user->institution->company->isActive) {
+            if($user->institution->company){
+              if($user->institution->company->isActive) {
                 return redirect('/institution-company');
+                }  
             }
+            
             $company = collect($user->institution->company);
             return view('user.company')
             ->with('url', "/company")
@@ -240,9 +243,6 @@ class CompanyController extends Controller
         }
             Notify::error("Error in updating company profile", "Error",["closeButton" => true]);
             return redirect()->back();   
-        
-        
-        
     }
 
 
@@ -486,11 +486,16 @@ class CompanyController extends Controller
        
         $usercollection = $companyUser->map(function($user) use ($companyUser){
 
+            if(in_array($user->role->name, ["teacher"])) $rol = ucwords("Supervisor");
+            if(in_array($user->role->name, ["student"])){
+                ($user->position) ? $rol = ucwords($user->position->name) : $rol = "N/A"; 
+            }  
+
             $data = [
                 'id' => $user->_id,
                 'name' => ucwords($user->details->fullName),
                 'nric' => $user->nric,
-                'role' => (in_array($user->role->name, ["teacher"])) ? ucwords("Supervisor") : ucwords($user->position->name),
+                'role' => $rol,
                 'state' => $user->details->state->name,
                 'region' => $user->details->region->name,
                 'link' => (in_array($user->role->name, ["teacher"])) ? "/mye-usahawan/teacher/$user->_id" : "/mye-usahawan/student/$user->_id"
@@ -519,6 +524,19 @@ class CompanyController extends Controller
             ')
            ->make(true);  
 
+    }
+
+
+    
+    public function certificate(Request $request,$company_id){
+        set_time_limit(6000);
+        $user =Auth::User();
+        $usercollection = User::getUser($user);
+        $event = Event::where('_id',$event_id)->firstOrFail();
+        $pdf = PDF::loadView('event.attendance.certificate',compact('usercollection','event'));
+        return $pdf->download('certificate.pdf');
+        
+        // return view('event.attendance.certificate',compact('usercollection','event'));
     }
 
   

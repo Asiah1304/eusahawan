@@ -136,15 +136,15 @@ if(!function_exists('renderDropdown')){
                     <li class="c-sidebar-nav-item"><a class="c-sidebar-nav-link" href="/mye-usahawan/pending-user">
                         <span class="c-sidebar-nav-icon"><i></i></span> Pending User</a>
                     </li>
-                    <li class="c-sidebar-nav-item"><a class="c-sidebar-nav-link" href="/mye-usahawan/students">
-                        <span class="c-sidebar-nav-icon"></span> Student</a>
-                    </li>  
-                    
+                  
                     <li class="c-sidebar-nav-item"><a class="c-sidebar-nav-link" href="/mye-usahawan/secretariats">
                         <span class="c-sidebar-nav-icon"></span> Secretariat</a>
                     </li>
                     @endcan
                     @can('isSecretariatAndAdmin')
+                    <li class="c-sidebar-nav-item"><a class="c-sidebar-nav-link" href="/mye-usahawan/students">
+                        <span class="c-sidebar-nav-icon"></span> Student</a>
+                    </li> 
                     <li class="c-sidebar-nav-item"><a class="c-sidebar-nav-link" href="/mye-usahawan/teachers">
                         <span class="c-sidebar-nav-icon"></span> Teacher</a>
                     </li>    
@@ -299,12 +299,12 @@ $.ajax({
                 url: '/eventsCount',
                 success: function (data) {
                     if(data) {
-                    $('#eventIcon').text("data");
+                    $('#eventIcon').value("data");
                     }
                     
                 },
                 error: function() { 
-                    $('#eventIcon').text("data");
+                    $('#eventIcon').value("data");
 
                 }
             });

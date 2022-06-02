@@ -106,9 +106,10 @@ class AdminController extends Controller
         $role_name = Roles::select('_id as id', 'name')->where('name', '<>', 'teacher')->get();
         // return $role;
         if(in_array($role, array('student','entrepreneur')))
-            return view('eusahawan.user.'.$role.'-active')->with('mentors',User::whereHas('role', function ($q){
-                $q->whereIn('name',['teacher','instructor','secretariat']);
-            })->where('registerComplete',1)->where('isApproved',1)->where('isActive',1)->get());
+            return view('eusahawan.user.'.$role.'-active');
+            // ->with('mentors',User::whereHas('role', function ($q){
+            //     $q->whereIn('name',['teacher','instructor','secretariat']);
+            // })->where('registerComplete',1)->where('isApproved',1)->where('isActive',1)->get());
 
         return view('eusahawan.user.'.$role.'-active')->with('roles',$role_name)->with('institutions', $institutions);
     }
@@ -149,8 +150,8 @@ class AdminController extends Controller
                             'region'=> collect($user->details->region)->get('name'),
                             'role' => $user->role->name,
                             'isBanned' => $user->isBanned,
-                            'mentor_id' => ($user->mentee) ? $user->mentee->mentor_id : '',
-                            'mentor_name' => ($user->mentee) ? $user->mentee->mentor->details->fullName : ''
+                            'mentor_id' => ($user->mentor_id) ? $user->mentor_id : '',
+                            'mentor_name' => ($user->mentor_id) ? $user->mentor->details->fullName : ''
                      ]);
                     return $data;
                             

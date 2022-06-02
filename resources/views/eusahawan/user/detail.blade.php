@@ -403,7 +403,7 @@
                                           @else
                                              <div class="form-group">
                                              <!-- <input type="text" class="form-control" name="eduLevel" id="eduLevel" value="{{$user->get('eduLevel')}}" placeholder="Ex. Diploma" > -->
-                                             <select class="form-control" id="eduLevel" name="eduLevel" {{ $isStudent  ? '' : 'disabled' }}>
+                                             <select class="form-control" id="eduLevel" name="eduLevel" {{ $isStudent ? 'disabled'  : ''  }}>
                                                 <option value=""></option>
                                                 <option value="SPM" {{($user->get('eduLevel') == "SPM" ? 'selected' :'' )}}>SPM</option>
                                                 <option value="Diploma" {{($user->get('eduLevel') == "Diploma" ? 'selected' :'' )}}>Diploma</option>
@@ -422,7 +422,7 @@
                                           Occupation
                                           </label>
                                           <div class="form-group">
-                                             <input type="text" class="form-control" name="occupation" id="occupation" value=""  {{ $isStudent ? '' : 'readonly'  }}>
+                                             <input type="text" class="form-control" name="occupation" id="occupation" value=""  {{ $isStudent ? 'readonly'  : ''  }}>
                                           </div>
                                        </div>
                                     </div>
@@ -432,7 +432,7 @@
                                           Position
                                           </label>
                                           <div class="form-group">
-                                             <input type="text" class="form-control" name="position" id="position" value="{{$user->get('position')}}" {{ $isStudent  ? '' : 'readonly' }} >
+                                             <input type="text" class="form-control" name="position" id="position" value="{{$user->get('position')}}" {{ $isStudent ? 'readonly'  : ''  }} >
                                           </div>
                                        </div>
                                     </div>
@@ -442,7 +442,7 @@
                                           Expertise
                                           </label>
                                           <div class="form-group">
-                                             <input type="text" class="form-control" name="expertise" id="expertise" value="{{$user->get('expertise')}}" {{ $isStudent  ? '' : 'readonly' }} >
+                                             <input type="text" class="form-control" name="expertise" id="expertise" value="{{$user->get('expertise')}}" {{ $isStudent ? 'readonly'  : ''  }} >
                                           </div>
                                        </div>
                                     </div>
@@ -452,7 +452,7 @@
                                           Start Year
                                           </label>
                                           <div class="form-group">
-                                             <input type="text" class="form-control" name="start_year" id="start_year" value="{{$user->get('start_year')}}" {{ $isStudent ? '' : 'readonly' }} >
+                                             <input type="text" class="form-control" name="start_year" id="start_year" value="{{$user->get('start_year')}}" {{ $isStudent ? 'readonly'  : ''  }} >
                                           </div>
                                        </div>
                                     </div>
@@ -462,7 +462,7 @@
                                           End Year
                                           </label>
                                           <div class="form-group">
-                                             <input type="text" class="form-control" name="end_year" id="end_year" value="{{$user->get('end_year')}}" {{ $isStudent  ? '' : 'readonly' }} >
+                                             <input type="text" class="form-control" name="end_year" id="end_year" value="{{$user->get('end_year')}}" {{ $isStudent ? 'readonly'  : ''  }} >
                                           </div>
                                        </div>
                                     </div>

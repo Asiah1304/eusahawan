@@ -112,12 +112,21 @@ class User extends Authenticatable
         return $this->hasOne(Company::class,'user_id','_id');
     }
 
+    // public function mentor(){
+    //     return $this->hasMany(Supervision::class,'mentor_id','_id');
+    // }
+    
+    // public function mentee(){
+    //     return $this->hasOne(Supervision::class,'mentee_id','_id');
+    // } 
+    
+
     public function mentor(){
-        return $this->hasMany(Supervision::class,'mentor_id','_id');
+        return $this->belongsTo(self::class,'mentor_id');
     }
     
     public function mentee(){
-        return $this->hasOne(Supervision::class,'mentee_id','_id');
+        return $this->hasMany(self::class,'_id', 'mentor_id');
     } 
 
     public function grade(){

@@ -14,10 +14,18 @@
                 <form id="form-filters" class="form form-horizontal form-bordered">
                     <div class="form-body">
                         <div class="form-group row mx-auto">
-                            <label class="col-sm-3 label-control" for="roles">School / Institution</label>
+                            <label class="col-sm-2 label-control" for="roles">School / Institution</label>
                             <div class="col-sm-9">
                                 <div class="position-relative">
                                     <input type="text" id="school_filter" class = "form-control">
+                                </div>
+                            </div>
+                        </div>
+                        <div class="form-group row mx-auto">
+                            <label class="col-sm-2 label-control" for="roles">Student</label>
+                            <div class="col-sm-9">
+                                <div class="position-relative">
+                                    <input type="text" id="student_filter" class = "form-control">
                                 </div>
                             </div>
                         </div>
@@ -64,7 +72,7 @@
                             <label class="debug-url" data-error="wrong" data-success="right" for="defaultForm-email">Student Name</label>
                             <input type="text" name="name" class="form-control name" disabled >
                         </div> 
-                        <div class="form-group">
+                        {{-- <div class="form-group">
                         <label  data-success="right" for="defaultForm-email">Mentor</label>
                             <select class="form-control custom-select" name="mentor_id" id="mentor" required>
                                 <option value=""></option>
@@ -74,11 +82,11 @@
                             </select>
                     </div>                  
                     </div>
-                    
-                    <div class="modal-footer">
+                     --}}
+                    {{-- <div class="modal-footer">
                         <button type="button" class="btn btn-default" data-dismiss="modal">Cancel</button>
                         <button type="submit" form="modal_form" class="btn btn-success btn-ok text-white">Confirm</button>
-                    </div>
+                    </div> --}}
                 </div>
             </form>
             </div>
@@ -107,21 +115,26 @@
                 var name = $(e.relatedTarget).data('value');
                 var mentor_name = $(e.relatedTarget).data('mentor');
                 $('.name').val(name);
-                $('.mentor_name').val(mentor_name);
+                if(mentor_name.length==0){
+                    $('.mentor_name').val("N/A");
+                } else {
+                    $('.mentor_name').val(mentor_name);
+                } 
                 
                 $(this).find('#modal_form').attr('action', $(e.relatedTarget).data('href'));
             });
 
-            $('#filterbtn').click(function(){
-                var roles = $('#school_filter').val();
-                var table = $('.table').DataTable();
-                table.column(2).search(roles);
-                table.draw();
+        //     $('#filterbtn').click(function(){
+        //         var roles = $('#school_filter').val();
+        //         var table = $('.table').DataTable();
+        //         table.column(2).search(roles);
+        //         table.draw();
  
-        });
-        });
-         
-      
+        // });
+
+        // var table = $('.table').DataTable();
+        
+     
         $(function () {
             var table = $('.table').DataTable({
                 processing: true,
@@ -136,9 +149,28 @@
                     {data: 'region', name: 'region', title: "Region"},
                     {data: 'state', name: 'state', title: "State"},
                     {data: 'action', name: 'action', title: "Action"}
-                ]
+                ],
+                
                     });
-        });        
+
+                    
+                    $("#school_filter").on("keyup", function(){
+                        // alert($("#school_filter").value.length);
+                        var table_1 = table.column(2).search(this.value).draw();
+                        $("#student_filter").on("keyup", function(){
+                        table_1.column(1).search(this.value).draw();
+                        });  
+                        
+                     });
+
+                     
+
+        });  
+        
+        
+    });
+         
+         
     </script>
 
 @endsection

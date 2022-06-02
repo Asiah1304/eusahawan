@@ -184,10 +184,11 @@ Route::middleware(['auth','auth.lock'])->group(function () {
             Route::post('/company/create-product', [CompanyController::class, 'createProduct'])->name('company.product.create');
             Route::get('/company/list-product/{company_id}', [CompanyController::class, 'listProducts'])->name('company.product.list');
             Route::get('/company/delete-product/{id}', [CompanyController::class, 'deleteProducts'])->name('company.product.delete');
+            Route::get('/company-certificate/{company_id}', [CompanyController::class, 'certificate'])->name('company.certificate');
             Route::get('/company/download-sijil', [CompanyController::class, 'downloadSijil'])->name('company.sijil.download');
+            Route::get('/company-pending', function () { return view('user.company-pending');})->name('company.pending');
 
         Route::middleware('can:isSecretariatAndAdmin')->group(function () {
-            Route::get('/company-pending', function () { return view('user.company-pending');})->name('company.pending');
             Route::get('/company-list', [CompanyController::class, 'companyList'])->name('company.list');
             Route::get('/companies', [CompanyController::class, 'companies'])->name('company.view');
             Route::get('/company-detail/{company_id}', [CompanyController::class, 'companyDetail'])->name('company.details');

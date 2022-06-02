@@ -131,7 +131,7 @@ class EventController extends Controller
         ->with('participants',Roles::whereNotIn('name',['admin'])->get())
         ->with('penazirs',User::where(['isActive' => 1, 'isApproved' => 1, 'registerComplete' => 1])
         ->whereHas('role', function ($q){
-            $q->whereIn('name',['teacher','instructor','secretariat','admin']);
+            $q->whereIn('name',['teacher','instructor','secretariat']);
         })->get())
         ->with('expenses',System_settings::where('tableName','Budget Expenses Type')->get())
         ->with('reasons',System_settings::where('tableName','Payment Reason')->get());
@@ -212,7 +212,7 @@ class EventController extends Controller
         ->escapeColumns([])
         ->addIndexColumn()
         ->editColumn('name',
-        '<a href="/events/view-events/{{$id}}">{{$name}}</a>  '
+        '<a href="/events/update-events/{{$id}}">{{$name}}</a>  '
         )
         ->addColumn('action', '
         <a  class="btn btn-labeled btn-success" type="button" data-toggle="tooltip" data-placement="top" title="Approve" href="/events/event-action/approve/{{$id}}">
@@ -245,7 +245,7 @@ class EventController extends Controller
         ->escapeColumns([])
         ->addIndexColumn()
         ->editColumn('name',
-        '<a href="/events/view-events/{{$id}}">{{$name}}</a>  '
+        '<a href="/events/update-events/{{$id}}">{{$name}}</a>  '
         )
         ->addColumn('action', '
         <a  class="btn btn-labeled btn-warning" type="button" data-toggle="tooltip" data-placement="top" title="Cancel"  href="/events/event-action/cancel/{{$id}}">
@@ -975,12 +975,9 @@ class EventController extends Controller
 
     public function certificate(Request $request,$event_id){
         set_time_limit(6000);
-
         $user =Auth::User();
         $usercollection = User::getUser($user);
         $event = Event::where('_id',$event_id)->firstOrFail();
-  
-      
         $pdf = PDF::loadView('event.attendance.certificate',compact('usercollection','event'));
         return $pdf->download('certificate.pdf');
         
@@ -989,8 +986,6 @@ class EventController extends Controller
 
 
     public function certificateUser(){
-
-    
         return view('event.attendance.certificate-user');
     }
 
@@ -998,8 +993,6 @@ class EventController extends Controller
 
     public function listCertificateUser(){
         set_time_limit(6000);
-
-
         $eventcollection= collect(Event_attendees::where(['user_id'=> Auth::id(),'status'=>'approve'])->orderBy('created_at','DESC')->get());
         $events = $eventcollection->map(function($attendees) use ($eventcollection){
             return [
