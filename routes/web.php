@@ -73,8 +73,6 @@ Route::get('/certificate/{event_id}', [EventController::class, 'certificate'])->
 Route::get('/eventsCount', [EventController::class, 'eventsCount'])->name('events.count');
 
 
-
-
 Route::middleware(['auth','auth.lock'])->group(function () {
 
     Route::get('/user-profile', [UserController::class, 'profile'])->name('profile'); 
