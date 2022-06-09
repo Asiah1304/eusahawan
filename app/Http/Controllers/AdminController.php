@@ -311,7 +311,7 @@ class AdminController extends Controller
         else if($request->tableName == 'Region'){ 
             Region::create([
                 'state_id' => $request->state_id,
-                'name' => $request->name
+                'name' => ucwords($request->name)
             ]);
         }
         else if($request->tableName == 'Position') {

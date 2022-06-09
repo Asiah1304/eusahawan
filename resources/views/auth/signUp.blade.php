@@ -150,75 +150,7 @@ z-index: 999999">
                                     </form>
                                     
                                 </div>
-                                <!-- <div class="tab-pane fade" id="nav-passport" role="tabpanel" aria-labelledby="nav-passport-tab">
-                                    <form class="form-horizontal login_validator m-b-20" id="register_valid_passport"
-                                        action="/register" method="post">
-                                        @csrf
-                                        <div class="form-group row" >
-                                            <div class="col-sm-12" id="identity-form">
-                                                <label for="passport" class="col-form-label">Passport Number *</label>
-                                                <div class="input-group input-group-prepend">
-                                                    <span class="input-group-text border-right-0 rounded-left">
-                                                        <i class="fa fa-credit-card text-danger"></i></span>
-                                                    <input type="text" class="form-control" id="passport" name="passport" placeholder="Passport Number">
-                                                </div>
-                                            </div>
-                                            
-                                            <div class="col-sm-12">
-                                                <label for="email" class="col-form-label">Email *</label>
-                                                <div class="input-group input-group-prepend">
-                                                    <span class="input-group-text border-right-0 rounded-left">
-                                                        <i class="fa fa-envelope text-danger"></i>
-                                                    </span>
-                                                    <input type="text" placeholder="Email Address"  name="email" id="email" class="form-control"/>
-                                                </div>
-                                            </div>
-                                            <div class="col-sm-12">
-                                                <label for="roles" class="col-form-label">Category *</label>
-                                                <div class="input-group input-group-prepend">
-                                                    <span class="input-group-text border-right-0 rounded-left">
-                                                        <i class="fa fa-universal-access text-danger"></i>
-                                                    </span>
-                                                    <select class="form-control" id="roles" name="roles">
-                                                        <option ></option>
-                                                        @foreach ($roles as $role)
-                                                            <option value="{{ $role->_id }}">{{ ucfirst($role->name)}}</option>
-                                                        @endforeach
-                                                    </select>
-                                                </div>
-                                            </div>
-                                            <div class="col-sm-12">
-                                                <label for="password" class="col-form-label text-sm-right">Password *</label>
-                                                <div class="input-group input-group-prepend">
-                                                    <span class="input-group-text border-right-0 rounded-left">
-                                                        <i class="fa fa-key text-danger"></i>
-                                                    </span>
-                                                    <input type="password" placeholder="Password"  id="password" name="password" class="form-control"/>
-                                                </div>
-                                            </div>
-                                        </div>
-                                        <div class="form-group row">
-                                            <div class="col-sm-12">
-                                                <label for="confirmpassword" class="col-form-label">Confirm Password *</label>
-                                                <div class="input-group input-group-prepend">
-                                                <span class="input-group-text border-right-0 rounded-left">
-                                                    <i class="fa fa-key text-danger"></i>
-                                                </span>
-                                                    <input type="password" placeholder="Confirm Password" name="confirmpassword" id="confirmpassword" class="form-control" />
-                                                </div>
-                                            </div>
-                                        </div>
-                                        <div class="form-group">
-                                            <div class="row">
-                                                <div class="col-lg-12">
-                                                    <input type="submit" value="Submit" class="btn bg-pkink text-white"/>
-                                                    <button type="reset" class="btn btn-warning">Reset</button>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </form>                                     
-
-                                </div> -->
+                                
                             </div>
                             
                         </div>

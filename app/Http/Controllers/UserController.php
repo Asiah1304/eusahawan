@@ -317,7 +317,8 @@ class UserController extends Controller
         if(in_array($role, ["teacher"])) {
             $users = User::whereHas('role', function ($q) use ($role){
                 $q->where('name',$role);
-            })->get();
+            })->where(['isApproved' =>1,
+            'registerComplete'=>1])->get();
 
         } else {
             $users = User::whereHas('role', function ($q) use ($role){
@@ -358,8 +359,6 @@ class UserController extends Controller
                             'region'=>($user->details->region) ? collect($user->details->region)->get('name') : "N/A",
                             'role' => $user->role->name,
                             'isBanned' => $user->isBanned,
-                            'mentor_id' => ($user->mentor_id) ? $user->mentor_id : '',
-                            'mentor_name' => ($user->mentor_id) ? $user->mentor->details->fullName : '',
                             'isApproved' => $user->isApproved,
                             'isActive' => $user->isActive,
                             'registerComplete' => $user->registerComplete
@@ -426,6 +425,137 @@ class UserController extends Controller
         ->make(true);
 
     }
+
+
+    public function accountPending() {
+     if(!Auth::user()->isApproved==1){
+        return view('user.account-pending');
+     } else {
+        return redirect('/home');
+     }
+    }
+
+
+
+    public function listPendingUsers($role){
+
+        if(in_array($role, ["teacher"])) {
+            $users = User::whereHas('role', function ($q) use ($role){
+                $q->where('name',$role);
+            })->where(['isApproved'=>0])->get();
+
+        } else {
+            $users = User::whereHas('role', function ($q) use ($role){
+                $q->where('name',$role);
+            })
+            ->where(['isActive'=>1,'isApproved' =>0,
+                     'registerComplete'=>1])
+            ->get();
+        }
+
+        
+
+        $usercollection = collect($users);
+        $users= $usercollection->map(function($user) use ($usercollection){
+                   $data = array();
+                    if (in_array($user->role->name, array('student','teacher','instructor'),true)) {
+                        $data['institution'] = ($user->institution ) ? $user->institution->name :'Not Assigned' ;
+                    }
+                    else if (in_array($user->role->name, array('student'),true)) {
+                        $data['institution'] = ($user->institution ) ? $user->institution->name :'Not Assigned' ;
+                    }
+                    else if ($user->role->name == 'entrepreneur'){
+                        $data['company'] = ($user->company) ? $user->company->name :'No Company Name' ;
+                        $data['sector'] = ($user->company) ? $user->company->sector->name :'No Sector' ;
+                        $data['state_company'] = ($user->company) ? $user->company->state->name :'No State' ;
+                        $data['region_company'] = ($user->company) ? $user->company->region->name :'No Region' ;
+                        $data['created_at'] = ($user->company) ? $user->company->dateEstablished : 0000;
+
+                    }
+
+                    $data=array_merge($data,
+                    [
+                            'id' => $user->_id,
+                            'fullName' => ucwords($user->details->fullName),
+                            'nric'=> $user->nric,
+                            'email' => $user->email,
+                            'state' => ($user->details->state) ? collect($user->details->state)->get('name') : "N/A",
+                            'region'=>($user->details->region) ? collect($user->details->region)->get('name') : "N/A",
+                            'role' => $user->role->name,
+                            'isBanned' => $user->isBanned,
+                            'isApproved' => $user->isApproved,
+                            'isActive' => $user->isActive,
+                            'registerComplete' => $user->registerComplete
+                     ]);
+
+                    return $data;
+                            
+        });
+
+
+        // <a  class="btn btn-labeled btn-info" type="button" data-toggle="tooltip" data-placement="top" title="In Progress" href="/mye-usahawan/{{$role}}/{{$id}}">
+        // <i class="fa fa-spinner"></i>
+        // </a>
+        return DataTables::of($users)
+        ->escapeColumns([])
+        ->addIndexColumn()
+        ->addColumn('action','
+        @can("isSecretariatAndAdmin")
+        @if($registerComplete==0)
+        <a  class="btn btn-labeled btn-info" type="button" data-toggle="tooltip" data-placement="top" title="In Progress" >
+        <i class="fa fa-spinner"></i>
+        </a>
+        @else
+        <a  class="btn btn-labeled btn-info" type="button" data-toggle="tooltip" data-placement="top" title="View/Edit" href="/mye-usahawan/{{$role}}/{{$id}}">
+        <i class="fa fa-pencil-square-o"></i>
+        </a>
+        @if($isBanned == 0 && $isActive==1 && !$isApproved==0)
+        <a  class="btn btn-labeled btn-success" type="button" data-toggle="tooltip" data-placement="top" title="Ban" href="/mye-usahawan/banned/{{$role}}/{{$id}}">
+            <i class="fa fa-unlock"></i>
+        </a>
+        @endif
+        @if($isBanned == 0 && $isApproved == 0)
+        <a  class="btn btn-labeled btn-warning" type="button" data-toggle="tooltip" data-placement="top" title="Approve" href="/mye-usahawan/approved/{{$role}}/{{$id}}">
+            <i class="fa fa-check"></i>
+        </a>
+        @endif
+        @if($isBanned == 1)
+        <a  class="btn btn-labeled btn-danger" type="button" data-toggle="tooltip" data-placement="top" title="Remove ban" href="/mye-usahawan/permitted/{{$role}}/{{$id}}">
+            <i class="fa fa-lock"></i>
+        </a>
+        @endif
+        @endif
+      
+        @endcan
+        @if(in_array($role,["student"]))
+        <a  class="btn btn-labeled btn-success text-white" type="button"  data-placement="top" data-title="Assign" data-toggle="modal" data-target="#assign-mentor" data-value="{{$fullName}}" data-id="{{$mentor_id}}" data-mentor="{{$mentor_name}}" data-href="/mye-usahawan/assign-supervision/{{$id}}">
+            <i class="fa fa-user"></i>
+        </a>  
+        @endif
+        @cannot("isSecretariatAndAdmin")
+        @if($isBanned == 0)
+        <a  class="btn btn-labeled btn-success" type="button" data-toggle="tooltip" data-placement="top" title="Ban" href="/mye-usahawan/banned/{{$role}}/{{$id}}">
+            <i class="fa fa-unlock"></i>
+        </a>
+        @endif
+        @if($isBanned == 1)
+        <a  class="btn btn-labeled btn-danger" type="button" data-toggle="tooltip" data-placement="top" title="Remove ban" href="/mye-usahawan/permitted/{{$role}}/{{$id}}">
+            <i class="fa fa-lock"></i>
+        </a>
+        @endif
+        @endcannot
+       
+        ')
+        ->make(true);
+
+    }
+
+
+
+
+
+
+
 
 
 

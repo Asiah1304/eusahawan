@@ -33,6 +33,7 @@ class Company extends Model
     protected $fillable = [
         'user_id',
         'name',
+        'year',
         'system_settings_id',
         'email',
         'phoneNumber',

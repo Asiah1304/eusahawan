@@ -41,6 +41,8 @@ Route::get('/', function () {
 
 Route::get('/login', [LoginController::class, 'index'])->name('login');
 Route::post('/login', [LoginController::class, 'Login'])->name('user-login');
+Route::post('/choose-account', [LoginController::class, 'chooseAccountPost'])->name('choose-account-post');
+
 
 Route::get('/firstlogin', [LoginController::class, 'firstloginindex'])->name('firstlogin');
 Route::post('/firstlogin', [LoginController::class, 'firstLogin'])->name('user-firstlogin');
@@ -76,7 +78,7 @@ Route::get('/eventsCount', [EventController::class, 'eventsCount'])->name('event
 Route::middleware(['auth','auth.lock'])->group(function () {
 
     Route::get('/user-profile', [UserController::class, 'profile'])->name('profile'); 
-    Route::get('/account-pending', function () { return view('user.account-pending');})->name('account-pending');
+    Route::get('/account-pending', [UserController::class, 'accountPending'])->name('account-pending');
     Route::get('/download/{folder}/{path}', [DocumentController::class, 'downloadFile'])->name('file.download.get');
     Route::get('/deleteFileUpload/{id}',[DocumentController::class, 'deleteDocumentById'])->name('file.download.delete');
 
@@ -228,6 +230,8 @@ Route::middleware(['auth','auth.lock'])->group(function () {
 
                 Route::get('/list-active-institution', [AdminController::class, 'listActiveInstitution'])->name('myeusahawan.institution.active.list'); 
                 Route::get('/list-active-user/{category}', [UserController::class, 'listUsers'])->name('myeusahawan.user.list-users');
+                Route::get('/list-pending-user/{category}', [UserController::class, 'listPendingUsers'])->name('myeusahawan.user.list-pending-users');
+                Route::get('/list-banned-user/{category}', [UserController::class, 'listBannedUsers'])->name('myeusahawan.user.list-banned-users');
                 Route::get('/user/{id}', [UserController::class, 'userDetail'])->name('view.user.detail'); 
 
                 Route::get('/register-institution', [InstitutionController::class, 'registerInstitution'])->name('myeusahawan.institution.register-institution');

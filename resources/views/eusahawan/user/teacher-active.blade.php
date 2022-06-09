@@ -104,19 +104,44 @@
             </div>
         </div>
         @endif
-       
-        <div class="card">
-            <div class="card-header">
-                <h4 class="card-title">List of Teachers</h4>
+        <div class="card multi">
+            <div class="card-header" data-bs-toggle="collapse" data-bs-target="#collapseApprove" aria-expanded="false"
+                aria-controls="collapseApprove">
+                <h4 class="card-title"> <i class="fa fa-angle-down"></i>
+                    List Teachers
+                </h4>
             </div>
-            <div class="card-body">
-                <div class="row">
-                <div class="col s12" style="overflow: auto">
-                    <table id="table" class="table table-striped table-bordered dataTable no-footer"></table>
+            <div id="collapseApprove" class="collapse multi-collapse">
+                <div class="card-body accordion-body">
+                    <div class="row">
+                        <div class="col s12" style="overflow: auto">
+                            <table id="table1" class="table table-striped table-bordered dataTable no-footer"
+                                style="width: 100%;"></table>
+                        </div>
+                    </div>
                 </div>
-                </div>  
             </div>
         </div>
+        <div class="card multi">
+            <div class="card-header" data-bs-toggle="collapse" data-bs-target="#collapsePending" aria-expanded="false"
+                aria-controls="collapsePending">
+                <h4 class="card-title"> <i class="fa fa-angle-down"></i>
+                    List Pending Teacher
+                </h4>
+            </div>
+            <div id="collapsePending" class="collapse multi-collapse">
+                <div class="card-body accordion-body">
+                    <div class="row">
+                        <div class="col s12" style="overflow: auto">
+                            <table id="table2" class="table table-striped table-bordered dataTable no-footer"
+                                style="width: 100%;"></table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    
+
     </div>
 </div>
 
@@ -128,23 +153,53 @@
     <script src="{{asset('/app-assets/vendors/js/extensions/dropzone.min.js')}}"></script>
     <script src="{{asset('/app-assets/vendors/js/jquery-toast/jquery.toast.min.js')}}"></script>
     <script src="{{asset('/app-assets/vendors/js/forms/select/select2.full.min.js')}}"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.1/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-/bQdsTh/da6pkI1MST/rWKFNjaCP5gBSY4sEBT38Q/9RBh9AH40zEOg7Hlq2THRZ" crossorigin="anonymous">
+    </script>
+    <script type="text/javascript" src="{{ asset('/js/admire/popper.min.js') }}"></script>
 
     
     <script>
+
+
+          $(document).ready(function() {
+
+ 
+            // Add minus icon for collapse element which is open by default
+            $(".collapse.show").each(function() {
+                $(this).prev(".card-header").find(".fa").addClass("fa-angle-up").removeClass(
+                    "fa-angle-down");
+            });
+
+            // Toggle plus minus icon on show hide of collapse element
+            $(".collapse").on('show.bs.collapse', function() {
+                $(this).prev(".card-header").find(".fa").removeClass("fa-angle-down").addClass(
+                    "fa-angle-up");
+            }).on('hide.bs.collapse', function() {
+                $(this).prev(".card-header").find(".fa").removeClass("fa-angle-up").addClass(
+                    "fa-angle-down");
+            });
+
+
+
+        });
+
+
+
         $(".select2").select2({
             closeOnSelect: false
         });
 
         $('#filterbtn').click(function(){
                 var roles = $('#school_filter').val();
-                var table = $('.table').DataTable();
+                var table = $('#table1').DataTable();
                 table.column(2).search(roles);
                 table.draw();
  
         });
          
         $(function () {
-            var table = $('.table').DataTable({
+            var table = $('#table1').DataTable({
                 processing: true,
                 serverSide: true,
                 ajax: "{{ route('myeusahawan.user.list-users',['teacher']) }}",
@@ -159,6 +214,24 @@
                     {data: 'action', name: 'action', title: "Action"}
                 ]
                     });
+
+
+
+            var table = $('#table2').DataTable({
+                processing: true,
+                serverSide: true,
+                ajax: "{{ route('myeusahawan.user.list-pending-users',['teacher']) }}",
+                columns: [
+                    {data: 'DT_RowIndex', name: 'DT_RowIndex', title: "#", searchable: false, orderable: false},
+                    {data: 'fullName', name: 'fullName', title: "Name"},
+                    {data: 'institution', name: 'institution', title: "Institution"},
+                    {data: 'nric', name: 'nric', title: "NRIC"},
+                    {data: 'email', name: 'email', title: "Email"},
+                    {data: 'region', name: 'region', title: "Region"},
+                    {data: 'state', name: 'state', title: "State"},
+                    {data: 'action', name: 'action', title: "Action"}
+                ]
+                    });         
         });        
     </script>
 

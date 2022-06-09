@@ -58,16 +58,11 @@ z-index: 999999">
                         
 
                         <div class="bg-white login_content login_border_radius">
-                             <!-- <nav>
-                                <div class="nav nav-tabs" id="nav-tab" role="tablist">
-                                    <button class="nav-link active" id="nav-nric-tab" data-bs-toggle="tab" data-bs-target="#nav-nric" type="button" role="tab" aria-controls="nav-nric" aria-selected="true">NRIC</button>
-                                    <button class="nav-link" id="nav-passport-tab" data-bs-toggle="tab" data-bs-target="#nav-passport" type="button" role="tab" aria-controls="nav-passport" aria-selected="false">Passport Number</button>
-                                </div>
-                            </nav> -->
+                            
                             <div class="tab-content" id="nav-tabContent">
                                 <div class="tab-pane fade show active" id="nav-nric" role="tabpanel" aria-labelledby="nav-nric-tab">
                                     
-                                    <form class="form-horizontal login_validator m-b-20" id="login_valid_nric"
+                                    <form class="form-horizontal login_validator m-b-20" id="register_valid_nric"
                                         action="/firstlogin" method="post">
                                         @csrf
                                         <div class="form-group row" >
@@ -80,26 +75,12 @@ z-index: 999999">
                                                 </div>
                                             </div>
                                             <div class="col-sm-12">
-                                                <label for="roles" class="col-form-label">Category *</label>
-                                                <div class="input-group input-group-prepend">
-                                                    <span class="input-group-text border-right-0 rounded-left">
-                                                        <i class="fa fa-universal-access text-danger"></i>
-                                                    </span>
-                                                    <select class="form-control" id="roles" name="roles">
-                                                        <option ></option>
-                                                        @foreach ($roles as $role)
-                                                            <option value="{{ $role->_id }}">{{ ucfirst($role->name)}}</option>
-                                                        @endforeach
-                                                    </select>
-                                                </div>
-                                            </div>
-                                            <div class="col-sm-12">
                                                 <label for="password" class="col-form-label text-sm-right">Password *</label>
                                                 <div class="input-group input-group-prepend">
                                                     <span class="input-group-text border-right-0 rounded-left">
                                                         <i class="fa fa-key text-danger"></i>
                                                     </span>
-                                                    <input type="password" placeholder="Password"  id="password" name="password" class="form-control"/>
+                                                    <input type="password" placeholder="Password"  id="password1" name="password" class="form-control"/>
                                                 </div>
                                             </div>
                                         </div>
@@ -110,7 +91,7 @@ z-index: 999999">
                                                 <span class="input-group-text border-right-0 rounded-left">
                                                     <i class="fa fa-key text-danger"></i>
                                                 </span>
-                                                    <input type="password" placeholder="Confirm Password" name="confirmpassword" id="confirmpassword" class="form-control" />
+                                                    <input type="password" placeholder="Confirm Password" name="confirmpassword" id="confirmpassword1" class="form-control" />
                                                 </div>
                                             </div>
                                         </div>

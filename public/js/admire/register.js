@@ -37,6 +37,24 @@ $(document).ready(function() {
                     }
                 }
             },
+            password1: {
+                validators: {
+                    notEmpty: {
+                        message: 'Please provide a password'
+                    }
+                }
+            },
+            confirmpassword1: {
+                validators: {
+                    notEmpty: {
+                        message: 'The confirm password is required and can\'t be empty'
+                    },
+                    identical: {
+                        field: 'password',
+                        message: 'Please enter the same password as above'
+                    }
+                }
+            },
             nric: {
                 validators: {
                     notEmpty: {

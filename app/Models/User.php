@@ -12,6 +12,8 @@ use App\Models\User_roles as Roles;
 use App\Models\Company_positions as Positions;
 use App\Models\User_details as Details;
 use App\Models\User_occupation as Occupation;
+use App\Models\User_archive as UserArchives;
+
 
 use App\Models\Institution;
 use App\Models\Company;
@@ -52,6 +54,7 @@ class User extends Authenticatable
         'nric',
         'password',
         'roles_id',
+        'year',
         'positions_id',
         'grade_id',
         'institution_id',
@@ -112,6 +115,9 @@ class User extends Authenticatable
         return $this->hasOne(Company::class,'user_id','_id');
     }
 
+    public function userarchives(){
+        return $this->hasMany(UserArchives::class,'user_id','_id');
+    }
     // public function mentor(){
     //     return $this->hasMany(Supervision::class,'mentor_id','_id');
     // }

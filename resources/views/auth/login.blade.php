@@ -65,20 +65,7 @@ z-index: 999999">
                                         <input type="text" class="form-control form-control-md" id="nric" name="nric" placeholder="NRIC">
                                     </div>
                                 </div>
-                                <div class="form-group">
-                                    <label for="roles" class="col-form-label">Category *</label>
-                                    <div class="input-group input-group-prepend">
-                                    <span class="input-group-text border-right-0 rounded-left">
-                                        <i class="fa fa-universal-access text-danger"></i>
-                                    </span>
-                                        <select class="form-control" id="roles" name="roles">
-                                            <option ></option>
-                                            @foreach ($roles as $role)
-                                                <option value="{{ $role->_id }}">{{ ucfirst($role->name)}}</option>
-                                            @endforeach
-                                        </select>
-                                    </div>
-                                </div>
+                               
                                 <div class="form-group">
                                     <label for="password" class="col-form-label">Password</label>
                                     <div class="input-group input-group-prepend">

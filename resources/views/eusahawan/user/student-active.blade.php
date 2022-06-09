@@ -52,45 +52,7 @@
                 </div>  
             </div>
         </div>
-        <div class="modal fade" id="assign-mentor" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true">
-            <div class="modal-dialog" role="document">   
-            <form  method="POST" class="modal_form"  id="modal_form">
-                @csrf
-                <div class="modal-content">
-                
-                    <div class="modal-header">
-                    <h4 class="modal-title" id="myModalLabel">Assign Mentor Supervision</h4>
-                        <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
-                    </div>
-                
-                    <div class="modal-body">
-                        <div class="form-group">
-                            <label class="debug-url" data-error="wrong" data-success="right" for="defaultForm-email">Mentor Name</label>
-                            <input type="text" name="mentor_name" class="form-control mentor_name" disabled >
-                        </div> 
-                        <div class="form-group">
-                            <label class="debug-url" data-error="wrong" data-success="right" for="defaultForm-email">Student Name</label>
-                            <input type="text" name="name" class="form-control name" disabled >
-                        </div> 
-                        {{-- <div class="form-group">
-                        <label  data-success="right" for="defaultForm-email">Mentor</label>
-                            <select class="form-control custom-select" name="mentor_id" id="mentor" required>
-                                <option value=""></option>
-                                @foreach ($mentors as $mentor)
-                                    <option value="{{ $mentor->_id }}">{{ ucfirst($mentor->details->fullName)}}</option>
-                                @endforeach                       
-                            </select>
-                    </div>                  
-                    </div>
-                     --}}
-                    {{-- <div class="modal-footer">
-                        <button type="button" class="btn btn-default" data-dismiss="modal">Cancel</button>
-                        <button type="submit" form="modal_form" class="btn btn-success btn-ok text-white">Confirm</button>
-                    </div> --}}
-                </div>
-            </form>
-            </div>
-        </div>
+
     </div>
 </div>
 
@@ -111,18 +73,7 @@
         const uppercaseWords = str => str.replace(/^(.)|\s+(.)/g, c => c.toUpperCase());
 
         $(document).ready(function() {
-            $('#assign-mentor').on('show.bs.modal', function(e) {
-                var name = $(e.relatedTarget).data('value');
-                var mentor_name = $(e.relatedTarget).data('mentor');
-                $('.name').val(name);
-                if(mentor_name.length==0){
-                    $('.mentor_name').val("N/A");
-                } else {
-                    $('.mentor_name').val(mentor_name);
-                } 
-                
-                $(this).find('#modal_form').attr('action', $(e.relatedTarget).data('href'));
-            });
+    
 
         //     $('#filterbtn').click(function(){
         //         var roles = $('#school_filter').val();

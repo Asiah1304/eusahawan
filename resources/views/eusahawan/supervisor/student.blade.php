@@ -3,7 +3,20 @@
 @section('css')
 <link rel="stylesheet" type="text/css" href="{{asset('/app-assets/vendors/css/tables/datatable/datatables.min.css')}}">
 <link rel="stylesheet" type="text/css" href="{{asset('/css/filter-style.css')}}">
+<link type="text/css" rel="stylesheet" href="{{asset('/vendor/admire/bootstrapvalidator/css/bootstrapValidator.min.css')}}"/>
 <link rel="stylesheet" type="text/css" href="{{asset('/app-assets/vendors/css/forms/selects/select2.css')}}">
+<link rel="stylesheet" type="text/css" href="{{asset('/app-assets/css/plugins/ui/jqueryui.css')}}">
+<link type="text/css" rel="stylesheet" href="{{asset('/vendor/admire/wow/css/animate.css')}}"/>
+<link type="text/css" rel="stylesheet" href="{{asset('/css/admire/login.css')}}"/>
+
+
+
+{{-- <link rel="stylesheet" type="text/css" href="{{asset('/app-assets/css/bootstrap.min.css')}}">
+<link rel="stylesheet" type="text/css" href="{{asset('/vendor/admire/datepicker/css/bootstrap-datepicker.min.css')}}"> --}}
+{{-- <link rel="stylesheet" type="text/css" href="/app-assets/vendors/css/pickers/daterange/daterangepicker.css"> --}}
+
+
+
 
 
 
@@ -24,7 +37,7 @@
             
             <div class="box-body p-3">
                 <p class="text-center font-weight-bold">Add student</p>             
-            <form id="register_valid_nric" class="form form-horizontal form-bordered login_validator" action="/mye-usahawan/register/student" method="POST">
+            <form id="register_valid_student" class="form form-horizontal form-bordered login_validator" action="/mye-usahawan/register/student" method="POST">
                     @csrf
             <div class="form-body">
                 <div class="form-group row mx-auto">
@@ -35,6 +48,7 @@
                         </div>
                     </div>
                 </div>
+                
                 <div class="form-group row mx-auto">
                     <label class="col-sm-2 label-control" for="name">Name</label>
                     <div class="col-sm-9">
@@ -58,6 +72,31 @@
                         </div>
                     </div>
                 </div>
+
+                <div class="form-group row mx-auto">
+                    <label class="col-sm-2 label-control" for="year">Year</label>
+                    <div class="col-sm-9">
+                        <div class="position-relative">
+                            <input class="form-control year" name="year"  type="number" id="yearpicker" value="{{ now()->year }}" min="1900" max="2300">
+                        </div>
+                    </div>
+                </div>
+                <div class="form-group row mx-auto">
+                    <label class="col-sm-2 label-control" for="email">Email</label>
+                    <div class="col-sm-9">
+                        <div class="position-relative">
+                            <input type="text" id="email" name="email" placeholder="Email"  class = "form-control">
+                        </div>
+                    </div>
+                </div>
+                <div class="form-group row mx-auto">
+                    <label class="col-sm-2 label-control" for="Phone Number">Phone Number</label>
+                    <div class="col-sm-9">
+                        <div class="position-relative">
+                            <input type="text" id="phoneNumber" name="phoneNumber" placeholder="Phone Number"  class = "form-control">
+                        </div>
+                    </div>
+                </div>
                 
                 <div class="form-group row mx-auto">
                     <label class="col-sm-2 label-control" for="address">Address</label>
@@ -67,6 +106,8 @@
                         </div>
                     </div>
                 </div>
+
+                
 
                     <div class="form-group row mx-auto">
                         <label class="col-sm-2 label-control" for="state1">State</label>
@@ -137,17 +178,24 @@
 <script type="text/javascript" src="{{asset('/js/admire/institution.js')}}"></script>
 <script type="text/javascript" src="{{asset('/vendor/admire/wow/js/wow.min.js')}}"></script>
 <script type="text/javascript" src="{{asset('/vendor/admire/bootstrapvalidator/js/bootstrapValidator.min.js')}}"></script>
+<script type="text/javascript" src="{{asset('/app-assets/js/core/libraries/jquery-ui/jquery-ui.min.js')}}"></script>
+
 <script src="{{asset('/app-assets/vendors/js/forms/select/select2.full.min.js')}}"></script>
-
-
 <script src="{{asset('/app-assets/vendors/js/tables/datatable/datatables.min.js')}}"></script>
+<script type="text/javascript" src="js/admire/register.js"></script>
+
 
 <script>
            $(".select2").select2({
             closeOnSelect: false
         });
+
+        $(function() { 
+    $("#datepicker1").datepicker({ dateFormat: 'yy' });
+});
 $(document).ready(function() {
-    
+    new WOW().init();
+
     get_region();
 
             $('#state1').change(function(){
@@ -186,6 +234,86 @@ $(document).ready(function() {
                 ]
                     });
 
+
+
+   $('#register_valid_student').bootstrapValidator({
+        fields: {
+            email: {
+                validators: {
+                    notEmpty: {
+                        message: 'The email address is required'
+                    },
+                    regexp: {
+                        regexp: /^\S+@\S{1,}\.\S{1,}$/,
+                        message: 'The input is not a valid email address'
+                    }
+                }
+            },
+            nric: {
+                validators: {
+                    notEmpty: {
+                        message: 'The ic number is required'
+                    },
+                    regexp: {
+                        regexp: /^\d{12}$/,
+                        message: 'The input is not a valid ic number. Insert ic number without -'
+                    }
+                }
+            },
+            check: {
+                validators: {
+                    notEmpty: {
+                        message: 'Check on the field'
+                    }
+                }
+            },
+            phoneNumber: {
+                validators: {
+                    notEmpty: {
+                        message: 'The phone number is required'
+                    },
+                    regexp: {
+                        regexp: /^\d{10,12}$/,
+                        message: 'The input is not a valid phone number. Please put phone number without -'
+                    }
+                }
+            },
+            address: {
+                validators: {
+                    notEmpty: {
+                        message: 'The addresss is required'
+                    }
+                }
+            },
+            state_id: {
+                validators: {
+                    notEmpty: {
+                        message: 'Please select at least one state'
+                    }
+                }
+            },
+            region_id: {
+                validators: {
+                    notEmpty: {
+                        message: 'Please select at least one region'
+                    }
+                }
+            },
+            postcode: {
+                validators: {
+                    notEmpty: {
+                        message: 'The postcode is required'
+                    },
+                    regexp: {
+                        regexp: /^\d{5}$/,
+                        message: 'The input is not a valid postcode'
+                    }
+                }
+            },
+        }
+    });
+
+    
    });
 </script>
 

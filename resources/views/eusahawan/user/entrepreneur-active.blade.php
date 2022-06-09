@@ -68,7 +68,7 @@
                 </div>  
             </div>
         </div>
-        <div class="modal fade" id="assign-mentor" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true">
+        {{-- <div class="modal fade" id="assign-mentor" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true">
             <div class="modal-dialog" role="document">   
             <form  method="POST" class="modal_form"  id="modal_form">
                 @csrf
@@ -106,7 +106,7 @@
                 </div>
             </form>
             </div>
-        </div>
+        </div> --}}
     </div>
 </div>
 
@@ -126,14 +126,14 @@
         });
 
         $(document).ready(function() {
-            $('#assign-mentor').on('show.bs.modal', function(e) {
-                var name = $(e.relatedTarget).data('value');
-                var mentor_name = $(e.relatedTarget).data('mentor');
-                $('.name').val(name);
-                $('.mentor_name').val(mentor_name);
+            // $('#assign-mentor').on('show.bs.modal', function(e) {
+            //     var name = $(e.relatedTarget).data('value');
+            //     var mentor_name = $(e.relatedTarget).data('mentor');
+            //     $('.name').val(name);
+            //     $('.mentor_name').val(mentor_name);
                 
-                $(this).find('#modal_form').attr('action', $(e.relatedTarget).data('href'));
-            });
+            //     $(this).find('#modal_form').attr('action', $(e.relatedTarget).data('href'));
+            // });
 
             $('#filterbtn').click(function(){
                 const filter = [
