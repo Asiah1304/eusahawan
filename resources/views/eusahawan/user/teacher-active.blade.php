@@ -4,6 +4,9 @@
     <link rel="stylesheet" type="text/css" href="{{asset('/app-assets/vendors/css/tables/datatable/datatables.min.css')}}">
     <link rel="stylesheet" type="text/css" href="{{asset('/app-assets/vendors/css/forms/selects/select2.css')}}">
     <link rel="stylesheet" type="text/css" href="{{asset('/css/filter-style.css')}}">
+    <link type="text/css" rel="stylesheet" href="{{asset('/vendor/admire/bootstrapvalidator/css/bootstrapValidator.min.css')}}"/>
+    <link type="text/css" rel="stylesheet" href="{{asset('/vendor/admire/wow/css/animate.css')}}"/>
+    <link type="text/css" rel="stylesheet" href="{{asset('/css/admire/login.css')}}"/>
 @endsection
 
 @section('content')
@@ -40,7 +43,7 @@
             </div>
             <div class="box-body p-3">
                 <p class="text-center font-weight-bold">Add new teacher</p>             
-            <form id="register_valid_nric" class="form form-horizontal form-bordered login_validator" action="/mye-usahawan/register/teacher" method="POST">
+            <form id="register_valid_teacher" class="form form-horizontal form-bordered login_validator" action="/mye-usahawan/register/teacher" method="POST">
                     @csrf
             <div class="form-body">
                 <div class="form-group row mx-auto">
@@ -152,6 +155,8 @@
     <script src="{{asset('/app-assets/vendors/js/tables/datatable/datatables.min.js')}}"></script>
     <script src="{{asset('/app-assets/vendors/js/extensions/dropzone.min.js')}}"></script>
     <script src="{{asset('/app-assets/vendors/js/jquery-toast/jquery.toast.min.js')}}"></script>
+    <script type="text/javascript" src="{{asset('/vendor/admire/wow/js/wow.min.js')}}"></script>
+<script type="text/javascript" src="{{asset('/vendor/admire/bootstrapvalidator/js/bootstrapValidator.min.js')}}"></script>
     <script src="{{asset('/app-assets/vendors/js/forms/select/select2.full.min.js')}}"></script>
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.1/dist/js/bootstrap.bundle.min.js"
         integrity="sha384-/bQdsTh/da6pkI1MST/rWKFNjaCP5gBSY4sEBT38Q/9RBh9AH40zEOg7Hlq2THRZ" crossorigin="anonymous">
@@ -179,6 +184,63 @@
                 $(this).prev(".card-header").find(".fa").removeClass("fa-angle-up").addClass(
                     "fa-angle-down");
             });
+
+
+
+
+
+            $('#register_valid_teacher').bootstrapValidator({
+    fields: {
+        email: {
+            validators: {
+                notEmpty: {
+                    message: 'The email address is required'
+                },
+                regexp: {
+                    regexp: /^\S+@\S{1,}\.\S{1,}$/,
+                    message: 'The input is not a valid email address'
+                }
+            }
+        },
+        nric: {
+            validators: {
+                notEmpty: {
+                    message: 'The ic number is required'
+                },
+                regexp: {
+                    regexp: /^\d{12}$/,
+                    message: 'The input is not a valid ic number. Insert ic number without -'
+                }
+            }
+        },
+        check: {
+            validators: {
+                notEmpty: {
+                    message: 'Check on the field'
+                }
+            }
+        },
+        phoneNumber: {
+            validators: {
+                notEmpty: {
+                    message: 'The phone number is required'
+                },
+                regexp: {
+                    regexp: /^\d{10,12}$/,
+                    message: 'The input is not a valid phone number. Please put phone number without -'
+                }
+            }
+        },
+        institution_id: {
+            validators: {
+                notEmpty: {
+                    message: 'The institution is required'
+                }
+            }
+        },
+       
+    }
+});
 
 
 

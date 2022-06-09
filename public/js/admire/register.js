@@ -6,6 +6,9 @@
 $(document).ready(function() {
     new WOW().init();
 
+
+ 
+
     $('#register_valid_nric').bootstrapValidator({
         fields: {
             email: {

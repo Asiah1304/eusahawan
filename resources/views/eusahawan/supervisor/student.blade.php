@@ -182,7 +182,6 @@
 
 <script src="{{asset('/app-assets/vendors/js/forms/select/select2.full.min.js')}}"></script>
 <script src="{{asset('/app-assets/vendors/js/tables/datatable/datatables.min.js')}}"></script>
-<script type="text/javascript" src="js/admire/register.js"></script>
 
 
 <script>
@@ -194,7 +193,6 @@
     $("#datepicker1").datepicker({ dateFormat: 'yy' });
 });
 $(document).ready(function() {
-    new WOW().init();
 
     get_region();
 
