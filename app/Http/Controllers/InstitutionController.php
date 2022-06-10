@@ -251,6 +251,7 @@ class InstitutionController extends Controller
                 'name' => ucwords($user->details->fullName),
                 'nric' => $user->nric,
                 'role' => ucwords($user->role->name),
+                'year' => ($user->year) ? $user->year : "N/A",
                 'state' => $user->details->state->name,
                 'region' => $user->details->region->name,
                 'link' => (in_array($user->role->name, ["teacher"])) ? "/mye-usahawan/teacher/$user->_id" : "/mye-usahawan/student/$user->_id"

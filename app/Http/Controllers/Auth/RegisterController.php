@@ -8,6 +8,7 @@ use Hash;
 use Illuminate\Support\Facades\Auth;
 use App\Models\User;
 use App\Models\User_details as UserDetail;
+use App\Models\User_archive as UserArchive;
 use App\Models\User_roles as Roles;
 use Helmesvs\Notify\Facades\Notify;
 
@@ -144,6 +145,8 @@ class RegisterController extends Controller
                 'email' => $data['email'],
                 'roles_id' => $teacher->_id,
                 'institution_id' => $data['institution_id'],
+                'year' => $data['year'],
+                'phoneNumber' => $data['phoneNumber'],
                 'isActive' => 0,
                 'registerComplete' => 0,
                 'isApproved' => 0,
@@ -155,11 +158,18 @@ class RegisterController extends Controller
             UserDetail::create([
                 'fullName' => strtoupper($data['fullName']),
                 'user_id' => $user->_id,
-                'phoneNumber' => $data['phoneNumber'],
                 'address' => '',
                 'state_id' => '',
                 'region_id' => '',
                 'postcode' => '',
+
+            ]);
+
+            UserArchive::create([
+                'institution_id' => $data['institution_id'],
+                'user_id' => $user->_id,
+                'year' => $data['year'],
+                'roles_id' => $teacher->_id,
 
             ]);
 
@@ -182,6 +192,9 @@ class RegisterController extends Controller
             'fullName' => 'required',
             'grade_id' => 'required',
             'address' => 'required',
+            'email' => 'required',
+            'year' => 'required',
+            'phoneNumber' => 'required',
             'state_id' => 'required',
             'region_id' => 'required',
             'postcode' => 'required|numeric',
@@ -204,8 +217,9 @@ class RegisterController extends Controller
                 'roles_id' => $student->_id,
                 'grade_id' => $data['grade_id'],
                 'institution_id' => $user_auth->institution->_id,
-                'mentor_id' => $user_auth->_id,
                 'isActive' => 1,
+                'phoneNumber' => $data['phoneNumber'],
+                'email' => $data['email'],
                 'registerComplete' => 1,
                 'isApproved' => 1,
                 'isBanned' => 0,
@@ -220,6 +234,14 @@ class RegisterController extends Controller
                 'state_id' => $data['state_id'],
                 'region_id' => $data['region_id'],
                 'postcode' => $data['postcode'],
+            ]);
+
+            UserArchive::create([
+                'institution_id' => $data['institution_id'],
+                'user_id' => $user->_id,
+                'year' => $data['year'],
+                'roles_id' => $student->_id,
+                'grade_id' => $data['grade_id'],
             ]);
 
             Notify::success("Successfully create user", "Success",["closeButton" => true]);

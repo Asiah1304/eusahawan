@@ -77,7 +77,7 @@
                     <label class="col-sm-2 label-control" for="year">Year</label>
                     <div class="col-sm-9">
                         <div class="position-relative">
-                            <input class="form-control year" name="year"  type="number" id="yearpicker" value="{{ now()->year }}" min="1900" max="2300">
+                            <input class="form-control year" name="year"  type="number" id="year" value="{{ now()->year }}" min="1900" max="2300">
                         </div>
                     </div>
                 </div>
@@ -280,6 +280,13 @@ $(document).ready(function() {
                 validators: {
                     notEmpty: {
                         message: 'The addresss is required'
+                    }
+                }
+            },
+            year: {
+                validators: {
+                    notEmpty: {
+                        message: 'The year is required'
                     }
                 }
             },

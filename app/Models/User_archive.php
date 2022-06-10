@@ -9,6 +9,8 @@ use App\Models\User;
 
 use App\Models\User_roles as Roles;
 use App\Models\Company_positions as Positions;
+use App\Models\Company as Company;
+
 
 
 use App\Models\Institution;
@@ -26,7 +28,8 @@ class User_archive extends Model
         'year',
         'grade',
         'positions_id',
-        'company_id'
+        'company_id',
+        'roles_id'
        
     ];
 
@@ -56,7 +59,7 @@ class User_archive extends Model
     }
 
     public function company(){
-        return $this->hasOne(Company::class,'user_id','_id');
+        return $this->hasOne(Company::class,'_id', 'company_id');
     }
 
     public function grade(){

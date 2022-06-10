@@ -147,7 +147,6 @@
                                  </div>
                                  <div class="row">
                                     <!-- Input -->
-                                    @if (!$user_->role->name == "student")
                                     <div class="col-sm-6 mb-2">
                                        <div class="form-group">
                                              <label id="email" class="form-label font-weight-bold">
@@ -173,7 +172,7 @@
                                        </div>
                                     </div>
                                     <!-- End Input -->   
-                                    @endif
+                                  
                                     
                                  
                                  </div>

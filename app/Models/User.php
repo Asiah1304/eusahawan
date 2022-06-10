@@ -58,8 +58,8 @@ class User extends Authenticatable
         'positions_id',
         'grade_id',
         'institution_id',
-        'mentor_id',
         'email',
+        'year',
         'phoneNumber',
         'lockout_time',
         'registerComplete',
@@ -118,22 +118,15 @@ class User extends Authenticatable
     public function userarchives(){
         return $this->hasMany(UserArchives::class,'user_id','_id');
     }
+
+
     // public function mentor(){
-    //     return $this->hasMany(Supervision::class,'mentor_id','_id');
+    //     return $this->belongsTo(self::class,'mentor_id');
     // }
     
     // public function mentee(){
-    //     return $this->hasOne(Supervision::class,'mentee_id','_id');
+    //     return $this->hasMany(self::class,'_id', 'mentor_id');
     // } 
-    
-
-    public function mentor(){
-        return $this->belongsTo(self::class,'mentor_id');
-    }
-    
-    public function mentee(){
-        return $this->hasMany(self::class,'_id', 'mentor_id');
-    } 
 
     public function grade(){
         return $this->hasOne(Grade::class, '_id', 'grade_id');

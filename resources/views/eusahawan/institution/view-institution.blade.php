@@ -116,7 +116,19 @@
                             </div>
                         </div>
                     </div>
-                            <div class="card mt-5 ">
+                    <div class="row justify-content-center">
+                        <div class="card col-sm-10">
+                        <div class="card-header" >
+                        <div class="form-group row justify-content-center">
+                            <label for="year" class="col-form-label">Filter by Year</label>
+                            <div class="col-sm-4">
+                                <input type="number" id="teacher_year_filter" class = "form-control" value="{{ now()->year }}" min="1900" max="2300">   
+                            </div>
+                        </div>
+                        </div>
+                        </div>
+                        </div>
+                            <div class="card">
                                 <div class="card-header">
                                     <h4 class="card-title" ></i> 
                                         List Teacher And  Students
@@ -174,7 +186,7 @@
       }
 
 
-      var table = $('#table2').DataTable({
+      var table1 = $('#table2').DataTable({
                 processing: true,
                 serverSide: true,
                 ajax: "{{ route('myeusahawan.institution.students.list',[($institution) ? $institution->_id : 0]) }}",
@@ -182,6 +194,7 @@
                     {data: 'DT_RowIndex', name: 'DT_RowIndex', title: "#", searchable: false, orderable: false},
                     {data: 'name', name: 'fullName', title: "Full Name"},
                     {data: 'nric', name: 'nric', title: "Identity Number"},
+                    {data: 'year', name: 'year', title: "Year"},
                     {data: 'role', name: 'role', title: " Category"},
                     {data: 'state', name: 'state', title: "State"},
                     {data: 'region', name: 'region', title: "Region"},
@@ -189,6 +202,24 @@
                     
                 ]
                     });
+
+
+                    var search = $("#teacher_year_filter").val();
+                    $("#teacher_year_filter").on("keyup change", function(){
+                        if (!isNaN(this.value) && this.value.length != 0) {
+                            search = this.value
+                            var table_1 = table1.column(3).search(search).draw();
+                            var table_2 = table2.column(3).search(search).draw();
+                        }
+                        else {
+                            search = ""
+                            var table_1 = table1.column(3).search(search).draw();
+                            var table_2 = table2.column(3).search(search).draw();
+                        }
+                     });
+                     var table_11 = table1.column(3).search(search).draw();
+                     var table_22 = table2.column(3).search(search).draw();
+
 
    });
 

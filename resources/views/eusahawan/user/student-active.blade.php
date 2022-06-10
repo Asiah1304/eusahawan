@@ -22,18 +22,11 @@
                             </div>
                         </div>
                         <div class="form-group row mx-auto">
-                            <label class="col-sm-2 label-control" for="roles">Student</label>
+                            <label class="col-sm-2 label-control" for="roles">Name</label>
                             <div class="col-sm-9">
                                 <div class="position-relative">
                                     <input type="text" id="student_filter" class = "form-control">
                                 </div>
-                            </div>
-                        </div>
-                        <div class="row">
-                            <div class="col-sm-12 mb-1">
-                                <button class="btn mt-1 btn-info float-right" id="filterbtn"
-                                        type="button"><i class="la la-filter"></i> Apply
-                                </button>
                             </div>
                         </div>
                     </div>
@@ -42,7 +35,7 @@
         </div>
         <div class="card">
             <div class="card-header">
-                <h4 class="card-title">List</h4>
+                <h4 class="card-title">List of Students</h4>
             </div>
             <div class="card-body">
                 <div class="row">
@@ -97,6 +90,7 @@
                     {data: 'institution', name: 'institution', title: "Institution"},
                     {data: 'nric', name: 'nric', title: "NRIC"},
                     {data: 'email', name: 'email', title: "Email"},
+                    {data: 'phoneNumber', name: 'phoneNumber', title: "Phone Number"},
                     {data: 'region', name: 'region', title: "Region"},
                     {data: 'state', name: 'state', title: "State"},
                     {data: 'action', name: 'action', title: "Action"}

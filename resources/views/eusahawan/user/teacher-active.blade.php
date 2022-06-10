@@ -78,7 +78,14 @@
                         </div>
                     </div>
                 </div>
-
+                <div class="form-group row mx-auto">
+                    <label class="col-sm-2 label-control" for="year">Year</label>
+                    <div class="col-sm-9">
+                        <div class="position-relative">
+                            <input class="form-control year" name="year"  type="number" id="yearpicker" value="{{ now()->year }}" min="1900" max="2300">
+                        </div>
+                    </div>
+                </div>
                 <div class="form-group row mx-auto">
                     <label class="col-sm-2 label-control" for="institution">Institution</label>
                     <div class="col-sm-9">
@@ -107,12 +114,24 @@
             </div>
         </div>
         @endif
+        <div class="row justify-content-center">
+        <div class="card col-sm-10">
+        <div class="card-header" >
+        <div class="form-group row justify-content-center">
+            <label for="year" class="col-form-label">Filter by Year</label>
+            <div class="col-sm-4">
+                <input type="number" id="teacher_year_filter" class = "form-control" value="{{ now()->year }}" min="1900" max="2300">   
+            </div>
+        </div>
+        </div>
+        </div>
+        </div>
         <div class="card multi">
             <div class="card-header" data-bs-toggle="collapse" data-bs-target="#collapseApprove" aria-expanded="false"
                 aria-controls="collapseApprove">
                 <h4 class="card-title"> <i class="fa fa-angle-down"></i>
                     List Teachers
-                </h4>
+                </h4>               
             </div>
             <div id="collapseApprove" class="collapse multi-collapse">
                 <div class="card-body accordion-body">
@@ -220,6 +239,13 @@
                 }
             }
         },
+        year: {
+                validators: {
+                    notEmpty: {
+                        message: 'The year is required'
+                    }
+                }
+            },
         phoneNumber: {
             validators: {
                 notEmpty: {
@@ -261,7 +287,7 @@
         });
          
         $(function () {
-            var table = $('#table1').DataTable({
+            var table1 = $('#table1').DataTable({
                 processing: true,
                 serverSide: true,
                 ajax: "{{ route('myeusahawan.user.list-users',['teacher']) }}",
@@ -271,6 +297,8 @@
                     {data: 'institution', name: 'institution', title: "Institution"},
                     {data: 'nric', name: 'nric', title: "NRIC"},
                     {data: 'email', name: 'email', title: "Email"},
+                    {data: 'phoneNumber', name: 'phoneNumber', title: "Phone Number"},
+                    {data: 'year', name: 'year', title: "Year"},
                     {data: 'region', name: 'region', title: "Region"},
                     {data: 'state', name: 'state', title: "State"},
                     {data: 'action', name: 'action', title: "Action"}
@@ -279,7 +307,7 @@
 
 
 
-            var table = $('#table2').DataTable({
+            var table2 = $('#table2').DataTable({
                 processing: true,
                 serverSide: true,
                 ajax: "{{ route('myeusahawan.user.list-pending-users',['teacher']) }}",
@@ -289,11 +317,36 @@
                     {data: 'institution', name: 'institution', title: "Institution"},
                     {data: 'nric', name: 'nric', title: "NRIC"},
                     {data: 'email', name: 'email', title: "Email"},
+                    {data: 'phoneNumber', name: 'phoneNumber', title: "Phone Number"},
+                    {data: 'year', name: 'year', title: "Year"},
                     {data: 'region', name: 'region', title: "Region"},
                     {data: 'state', name: 'state', title: "State"},
                     {data: 'action', name: 'action', title: "Action"}
                 ]
-                    });         
+                    });     
+                    
+                    
+
+                    
+                    var search = $("#teacher_year_filter").val();
+                    $("#teacher_year_filter").on("keyup change", function(){
+                        if (!isNaN(this.value) && this.value.length != 0) {
+                            search = this.value
+                            var table_1 = table1.column(6).search(search).draw();
+                            var table_2 = table2.column(6).search(search).draw();
+                        }
+                        else {
+                            search = ""
+                            var table_1 = table1.column(6).search(search).draw();
+                            var table_2 = table2.column(6).search(search).draw();
+                        }
+                       
+
+                     });
+                     var table_11 = table1.column(6).search(search).draw();
+                     var table_22 = table2.column(6).search(search).draw();
+
+
         });        
     </script>
 
