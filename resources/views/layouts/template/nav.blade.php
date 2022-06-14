@@ -191,6 +191,9 @@ if(!function_exists('renderDropdown')){
                     <li class="c-sidebar-nav-item"><a class="c-sidebar-nav-link" href="/institution-company">
                         <span class="c-sidebar-nav-icon"></span> My Company</a>
                     </li>    
+                    <li class="c-sidebar-nav-item"><a class="c-sidebar-nav-link" href="/company">
+                        <span class="c-sidebar-nav-icon"></span>Archive Company</a>
+                    </li> 
                     @endcan
                 </ul>
             </li>    

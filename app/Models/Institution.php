@@ -51,8 +51,8 @@ class Institution extends Model
         return $this->hasOne(Institution_status::class,'institution_id','_id');
     }
 
-    public function company(){
-        return $this->hasOne(Company::class,'_id', 'company_id');
+    public function companies(){
+        return $this->hasMany(Company::class,'_id', 'company_id');
     }
 
     public function users(){

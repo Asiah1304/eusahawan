@@ -19,6 +19,23 @@
             </div>
         </div> --}}
 
+        <div class="row justify-content-center">
+         <div class="card col-sm-10">
+          <div class="card-header" >
+            <div class="form-group row justify-content-center">
+                <label for="year" class="col-form-label">From Year</label>
+                <div class="col-sm-4">
+                    <input type="number" id="from_year" class = "form-control" value="{{ now()->year-1 }}" min="1900" max="2300">   
+                </div>
+                <label for="year" class="col-form-label">To Year</label>
+                <div class="col-sm-4">
+                    <input type="number" id="to_year" class = "form-control" value="{{ now()->year }}" min="1900" max="2300">   
+                </div>
+                <button type="button" name="filter" id="filter" class="btn btn-primary">Filter</button>
+            </div>
+          </div>
+         </div>
+        </div>
        
         <div class="card">
             <div class="card-header">
@@ -27,7 +44,7 @@
             <div class="card-body">
                 <div class="row">
                 <div class="col s12" style="overflow: auto">
-                    <table id="table" class="table table-striped table-bordered dataTable no-footer"></table>
+                    <table id="table-list-company" class="table table-striped table-bordered dataTable no-footer"></table>
                 </div>
                 </div>  
             </div>
@@ -39,6 +56,10 @@
 
 @section('javascript')
     <script type="text/javascript" src="{{asset('js/admire/components.js')}}"></script>
+    <script src="http://code.jquery.com/jquery-3.3.1.min.js"
+    integrity="sha256-FgpCb/KJQlLNfOu91ta32o/NMZxltwRo8QtmkMRdAu8="
+    crossorigin="anonymous">
+    </script>
     <script src="{{asset('/app-assets/vendors/js/tables/datatable/datatables.min.js')}}"></script>
     <script src="{{asset('/app-assets/vendors/js/extensions/dropzone.min.js')}}"></script>
     <script src="{{asset('/app-assets/vendors/js/jquery-toast/jquery.toast.min.js')}}"></script>
@@ -46,11 +67,19 @@
     
     <script>
          
-        $(function () {
-            var table = $('.table').DataTable({
+         
+         $(document).ready(function(){
+         load_data();   
+         var table1;
+        function load_data(from_year = '', to_year = '') {
+             table1 =  $('#table-list-company').DataTable({
                 processing: true,
                 serverSide: true,
-                ajax: "{{ route('company.list') }}",
+                ajax: {
+                    headers: {'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')},
+                    url: '{{ route("company.list") }}',
+                    data: {from_year: from_year, to_year: to_year}
+                },
                 columns: [
                     {data: 'DT_RowIndex', name: 'DT_RowIndex', title: "#", searchable: false, orderable: false},
                     {data: 'company', name: 'company', title: "Name"},
@@ -61,8 +90,24 @@
                     {data: 'state_company', name: 'state_company', title: "State"},
                     {data: 'action', name: 'action', title: "Action"}
                 ]
+                });
+            };       
+            $("#filter").on("click",function(){
+
+                    var from_year = parseInt($('#from_year').val());
+                    var to_year = parseInt($('#to_year').val());
+                    if(from_year != '' &&  to_year != '')
+                    {
+                     table1.destroy();
+                     load_data(from_year, to_year);
+                    }
+                    else
+                    {
+                     alert('Both Date is required');
+                    }
                     });
-        });       
+
+    });
     </script>
 
 @endsection

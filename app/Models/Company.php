@@ -45,6 +45,7 @@ class Company extends Model
         'dateEstablished',
         'SSMNo',
         'isActive',
+        'isApproved',
         'isRegistered'
     ];
 

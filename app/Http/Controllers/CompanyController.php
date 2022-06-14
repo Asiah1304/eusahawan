@@ -67,12 +67,12 @@ class CompanyController extends Controller
         $user =  Auth::user();
         if(in_array($user->role->name,["teacher"])){
            
-            if(!$user->institution->company) {
+            if(!$user->institution->companies) {
                 Notify::error("Your institution doesn't have company yet.", "Alert",["closeButton" => true]);
                 return redirect('/company-pending');
             } else {
 
-            if(!$user->institution->company->isActive){
+            if(!$user->institution->companies->where()->isActive){
                 Notify::error("Company currently pending at secretariat approval", "Alert",["closeButton" => true]);
                 return redirect('/company-pending');
             } else {
@@ -277,8 +277,31 @@ class CompanyController extends Controller
 
 
 
-    public function companyList() {
-        $companycollection = collect(Company::get());
+    public function companyList(Request $request) {
+
+        // $year = $request->validate([
+        //     'from_year' => 'required|numeric|min:1900|max:4000',
+        //     'to_year' => 'required|numeric|min:1900|max:4000',
+        // ]);
+
+
+        // if(count($year['from_year']) && count($year['to_year'])) {
+        //     $companycollection = collect(Company::whereBetween('year', 
+        //         ["%".$year['from_year']."%", "%".$year['to_year']."%"])->get());
+        // } else {
+        //     $companycollection = collect(Company::get());
+        // }
+
+        if(request()->ajax()){
+            if(!empty($request->from_year)){
+                $companycollection = collect(Company::whereBetween('year', 
+                [(int)$request->from_year, (int)$request->to_year])->get());
+            } else {
+                $companycollection = collect(Company::get());
+            }
+        } else {
+                $companycollection = collect(Company::get());
+        }
 
         $companies = $companycollection->map(function($company) use ($companycollection){
          
@@ -321,6 +344,55 @@ class CompanyController extends Controller
         return view('user.company-list');
     }
 
+
+    public function listCompanyInstitution (Request $request) {
+        if(request()->ajax()){
+            if(!empty($request->from_year)){
+                $companycollection = collect(Company::whereBetween('year', 
+                [(int)$request->from_year, (int)$request->to_year])->get());
+            } else {
+                $companycollection = collect(Company::get());
+            }
+            $companies = $companycollection->map(function($company) use ($companycollection){
+         
+            $data = [
+                'id' => $company->_id,
+                'company' => ($company) ? $company->name :'No Company Name' ,
+                'sector' => ($company) ? $company->sector->name :'No Sector' ,
+                'state_company' => ($company) ? $company->state->name :'No State' ,
+                'region_company' => ($company) ? $company->region->name :'No Region' ,
+                'created_at' => ($company) ? $company->dateEstablished : 0000,
+                'isActive' => ($company) ? $company->isActive : 0,
+                'institution' => ($company->institution) ? $company->institution->name :  UserDetails::where('user_id', $company->user_id)->first()->fullName,
+                'ssmno' => ($company->SSMNo) ? $company->SSMNo : "" 
+            ];
+
+            return $data;
+        });
+
+        return DataTables::of($companies)
+        ->escapeColumns([])
+        ->addIndexColumn()
+        ->addColumn('action','
+        @if($isActive == 0)
+        @if(strlen($ssmno)<1)
+        <a  class="btn btn-labeled btn-warning" type="button" data-toggle="tooltip" data-placement="top" title="Approve" href="/company-detail/{{$id}}">
+        <i class="fa fa-check"></i>
+        </a>
+        @endif
+        @else
+        <a  class="btn btn-labeled btn-info" type="button" data-toggle="tooltip" data-placement="top" title="View/Edit" href="/company-detail/{{$id}}">
+        <i class="fa fa-pencil-square-o"></i>
+        </a>
+        @endif
+        
+        ')
+        ->make(true);
+    }
+
+        return view('user.list-company-institution');
+
+    }
 
     
 

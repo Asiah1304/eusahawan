@@ -178,6 +178,7 @@ Route::middleware(['auth','auth.lock'])->group(function () {
             Route::get('/company', [CompanyController::class, 'index'])->name('company.details.get');
             Route::post('/company', [CompanyController::class, 'create'])->name('company.details.post');
             Route::get('/institution-company', [CompanyController::class, 'companyInstitution'])->name('company.details.institution');
+            Route::get('/list-institution-company', [CompanyController::class, 'listCompanyInstitution'])->name('list.company.institution');
             Route::post('/company/update/{id}', [CompanyController::class, 'createUpdate'])->name('company.update.post');
             Route::post('/company/update/positions/{id}', [CompanyController::class, 'createUpdatePositions'])->name('company.update.positions.post');
             Route::post('/company-uploads', [CompanyController::class, 'uploadFile'])->name('upload.post.file.company'); 
@@ -195,7 +196,8 @@ Route::middleware(['auth','auth.lock'])->group(function () {
         });
 
         Route::middleware('can:isAdminSecTeacher')->group(function () {
-            Route::get('/list-company-members/{id}', [CompanyController::class, 'listCompanyMembers'])->name('company.members.list'); 
+            Route::get('/list-company-members/{id}', [CompanyController::class, 'listCompanyMembers'])->name('company.members.list');
+            Route::get('/company', [CompanyController::class, 'companies'])->name('company.view');
         });
         
         Route::prefix('/penazirans')->middleware('can:isNotUser')->group(function () {
