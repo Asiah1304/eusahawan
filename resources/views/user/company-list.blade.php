@@ -25,11 +25,11 @@
             <div class="form-group row justify-content-center">
                 <label for="year" class="col-form-label">From Year</label>
                 <div class="col-sm-4">
-                    <input type="number" id="from_year" class = "form-control" value="{{ now()->year-1 }}" min="1900" max="2300">   
+                    <input type="number" id="from_year" class = "form-control" value="{{ (int)now()->year-1 }}" min="1900" max="{{ (int)now()->year }}">   
                 </div>
                 <label for="year" class="col-form-label">To Year</label>
                 <div class="col-sm-4">
-                    <input type="number" id="to_year" class = "form-control" value="{{ now()->year }}" min="1900" max="2300">   
+                    <input type="number" id="to_year" class = "form-control" value="{{ (int)now()->year }}" min="1900" max="{{ (int)now()->year }}">   
                 </div>
                 <button type="button" name="filter" id="filter" class="btn btn-primary">Filter</button>
             </div>
@@ -69,6 +69,14 @@
          
          
          $(document).ready(function(){
+        
+        $("#to_year, #from_year").on("change",function(){
+            var fromyear = $("#from_year").val();
+            var toyear = $("#to_year").val();
+            $("#to_year").attr("min", parseInt(fromyear));
+            $("#from_year").attr("max", parseInt(toyear));
+        });
+
          load_data();   
          var table1;
         function load_data(from_year = '', to_year = '') {
@@ -103,7 +111,6 @@
                     }
                     else
                     {
-                     alert('Both Date is required');
                     }
                     });
 
