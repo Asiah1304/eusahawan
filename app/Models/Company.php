@@ -9,6 +9,8 @@ use App\Models\Region;
 use App\Models\System_settings;
 use App\Models\Company_product;
 use App\Models\Institution;
+use App\Models\User_archive;
+
 
 
 
@@ -79,5 +81,10 @@ class Company extends Model
     public function institution(){
         return $this->hasOne(Institution::class, '_id', 'institution_id');
 
+    }
+
+    public function userarchives()
+    {
+        return $this->hasMany(User_archive::class, '_id','company_id');
     }
 }

@@ -277,7 +277,7 @@ class CompanyController extends Controller
 
 
 
-    public function companyList(Request $request) {
+    public function companyListApproved(Request $request) {
 
         // $year = $request->validate([
         //     'from_year' => 'required|numeric|min:1900|max:4000',
@@ -294,14 +294,61 @@ class CompanyController extends Controller
 
         if(request()->ajax()){
             if(!empty($request->from_year)){
-                $companycollection = collect(Company::whereBetween('year', 
+                $companycollection = collect(Company::where('isApproved','=',1)->whereBetween('year', 
                 [(int)$request->from_year, (int)$request->to_year])->get());
             } else {
-                $companycollection = collect(Company::get());
+                $companycollection = collect(Company::where('isApproved','=',1)->get());
             }
-        } else {
-                $companycollection = collect(Company::get());
-        }
+        } 
+
+        $companies = $companycollection->map(function($company) use ($companycollection){
+         
+            $data = [
+                'id' => $company->_id,
+                'company' => ($company) ? $company->name :'No Company Name' ,
+                'sector' => ($company) ? $company->sector->name :'No Sector' ,
+                'state_company' => ($company) ? $company->state->name :'No State' ,
+                'region_company' => ($company) ? $company->region->name :'No Region' ,
+                'created_at' => ($company) ? $company->dateEstablished : 0000,
+                'isActive' => ($company) ? $company->isActive : 0,
+                'institution' => ($company->institution) ? $company->institution->name :  UserDetails::where('user_id', $company->user_id)->first()->fullName,
+                'ssmno' => ($company->SSMNo) ? $company->SSMNo : "" 
+            ];
+
+            return $data;
+        });
+
+        return DataTables::of($companies)
+        ->escapeColumns([])
+        ->addIndexColumn()
+        ->addColumn('action','
+        @if($isActive == 0)
+        @if(strlen($ssmno)<1)
+        <a  class="btn btn-labeled btn-warning" type="button" data-toggle="tooltip" data-placement="top" title="Approve" href="/company-detail/{{$id}}">
+        <i class="fa fa-check"></i>
+        </a>
+        @endif
+        @else
+        <a  class="btn btn-labeled btn-info" type="button" data-toggle="tooltip" data-placement="top" title="View/Edit" href="/company-detail/{{$id}}">
+        <i class="fa fa-pencil-square-o"></i>
+        </a>
+        @endif
+        
+        ')
+        ->make(true);
+    }
+
+
+    public function companyListPending(Request $request) {
+
+        if(request()->ajax()){
+            if(!empty($request->from_year)){
+                $companycollection = collect(Company::where('isApproved','=',0)->whereBetween('year', 
+                [(int)$request->from_year, (int)$request->to_year])->get());
+            } else {
+                $companycollection = collect(Company::where('isApproved','=',0)->get());
+            }
+        } 
 
         $companies = $companycollection->map(function($company) use ($companycollection){
          

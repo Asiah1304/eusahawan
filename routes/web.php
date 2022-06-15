@@ -190,7 +190,8 @@ Route::middleware(['auth','auth.lock'])->group(function () {
             Route::get('/company-pending', function () { return view('user.company-pending');})->name('company.pending');
 
         Route::middleware('can:isSecretariatAndAdmin')->group(function () {
-            Route::get('/company-list', [CompanyController::class, 'companyList'])->name('company.list');
+            Route::get('/company-list-approved', [CompanyController::class, 'companyListApproved'])->name('company.list.approved');
+            Route::get('/company-list-pending', [CompanyController::class, 'companyListPending'])->name('company.list.pending');
             Route::get('/companies', [CompanyController::class, 'companies'])->name('company.view');
             Route::get('/company-detail/{company_id}', [CompanyController::class, 'companyDetail'])->name('company.details');
         });
