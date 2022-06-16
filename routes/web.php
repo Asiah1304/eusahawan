@@ -187,7 +187,7 @@ Route::middleware(['auth','auth.lock'])->group(function () {
             Route::get('/company/delete-product/{id}', [CompanyController::class, 'deleteProducts'])->name('company.product.delete');
             Route::get('/company-certificate/{company_id}', [CompanyController::class, 'certificate'])->name('company.certificate');
             Route::get('/company/download-sijil', [CompanyController::class, 'downloadSijil'])->name('company.sijil.download');
-            Route::get('/company-pending', function () { return view('user.company-pending');})->name('company.pending');
+            Route::get('/company-pending', [CompanyController::class, 'companyPending'])->name('company.pending');
 
         Route::middleware('can:isSecretariatAndAdmin')->group(function () {
             Route::get('/company-list-approved', [CompanyController::class, 'companyListApproved'])->name('company.list.approved');

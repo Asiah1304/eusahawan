@@ -10,8 +10,10 @@
                 <h2 class="text-center"> Alert!</h2>
                 <br>
                 @if (in_array(Auth::user()->role->name, ["teacher"]))
-                @if (Auth::user()->institution->company)
-                @if (!Auth::user()->institution->company->isActive)
+                @if ($pro_stat == 0)
+                
+                @if (!Auth::user()->institution->companies->where('year', now()->year)->first->count() == null)
+                @if (!Auth::user()->institution->companies->where('year', now()->year)->first->isActive)
                 <h2 class="text-center"> Company currently pending at secretariat approval.</h2>
                 <br>
                 <p class="text-center">
@@ -44,11 +46,15 @@
                 </p>
                 <br> 
                 @endif
-                
-   
+                @else
+                <h2 class="text-center"> Protune for session {{ now()->year }} is closed</h2>
+                <br>
+                <p class="text-center">
+                    You can create a new company for session {{ now()->year }} once it's opened.
+                </p>
+                <br>
                 @endif
-
-                <br><br>
+                @endif
             </div>
         </div>
     </div>

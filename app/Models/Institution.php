@@ -24,7 +24,6 @@ class Institution extends Model
         'name',
         'state_id',
         'region_id',
-        'company_id',
         'type',
         'postcode',
         'address'
@@ -52,7 +51,7 @@ class Institution extends Model
     }
 
     public function companies(){
-        return $this->hasMany(Company::class,'_id', 'company_id');
+        return $this->hasMany(Company::class,'institution_id', '_id');
     }
 
     public function users(){

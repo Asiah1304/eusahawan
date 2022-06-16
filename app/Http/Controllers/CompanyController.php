@@ -8,6 +8,7 @@ use  App\Models\System_settings;
 use  App\Models\Document_upload as Upload;
 use App\Models\Company;
 use App\Models\User;
+use App\Models\Protune_status as Protune;
 use App\Models\User_roles as Roles;
 use App\Models\User_details as UserDetails;
 use App\Models\Institution;
@@ -67,16 +68,17 @@ class CompanyController extends Controller
         $user =  Auth::user();
         if(in_array($user->role->name,["teacher"])){
            
-            if(!$user->institution->companies) {
+            $currentCompany = $user->institution->companies->where('year', Carbon::now()->year)->first;
+            // dd(!$currentCompany->count());
+            if($currentCompany->count() == null) {
                 Notify::error("Your institution doesn't have company yet.", "Alert",["closeButton" => true]);
                 return redirect('/company-pending');
             } else {
-
-            if(!$user->institution->companies->where()->isActive){
+            if(!$currentCompany->isApproved){
                 Notify::error("Company currently pending at secretariat approval", "Alert",["closeButton" => true]);
                 return redirect('/company-pending');
             } else {
-                $company = collect($user->institution->company);
+                $company = collect($user->institution->companies);
                 $positions = Positions::get();
                 return view('user.company-institution')
                 ->with('status', 'disabled')
@@ -95,6 +97,11 @@ class CompanyController extends Controller
 
         return redirect()->back();  
     }
+    }
+
+    public function companyPending() {
+        $pro_stat = Protune::first()->isClosed;
+        return view('user.company-pending')->with('pro_stat', $pro_stat);
     }
 
     public function create(Request $request){
