@@ -19,7 +19,7 @@
                <div class="py-4">
                   <div class="container">
 
-                   <form action="/update-profile/{{$user->get('_id')}}" method="POST" class="account_setting_validator"  id="account_setting_validator" enctype="multipart/form-data">   
+                   <form  action="/update-profile/{{$user->get('_id')}}" method="POST" class="account_setting_validator"  id="account_setting_validator" enctype="multipart/form-data">   
                      @csrf
                      <div class="row">
                         <!-- Main Content -->
@@ -114,11 +114,11 @@
                                              Category
                                              <span class="text-danger">*</span>
                                              </label>
-                                             @if (in_array(Auth::user()->role->name, ["admin", "teacher", "entrepreneur"]) || $user_->role->name=="student")
+                                             @if (in_array(Auth::user()->role->name, ["admin", "teacher", "entrepreneur", "secretariat"]) || $user_->role->name=="student")
                                              <div class="form-group">
                                                 <input type="text" class="form-control" name="name" value="{{ ucwords($user->get('role')) }}" disabled>
                                              </div>
-                                             @elseif (Auth::user()->role->name == "secretariat")
+                                             {{-- @elseif (Auth::user()->role->name == "secretariat")
                                              <select class="form-group custom-select" id="category" name="roles_id" >
                                                 <option value={{ ucwords($user_->role->name) }}></option>
                                                 @if(count($roles) > 1)
@@ -127,7 +127,7 @@
                                                    @endforeach
                                        
                                                 @endif
-                                             </select>
+                                             </select> --}}
                                              @endif                                
                                           </div>
                                     </div>
@@ -281,7 +281,7 @@
                            <div class=" rounded  col-sm-4" id="education">
                               <div class="border rounded bg-white mb-3 mt-0">
 
-                              @if ($user_->role->name != "secretariat" || $user_->role->name != "entrepreneur")
+                              @if ($user_->role->name != "secretariat" && $user_->role->name != "entrepreneur")
                                  <div class="box-title border-bottom p-3">
                                     <h6 class="m-0">Education</h6>
                                  </div>
@@ -636,8 +636,6 @@
                                  </div>
                               </div>
                            </div>
-                       
-
                            @endif
                            <div class="border rounded bg-white" id="report">
                               <div class="box-title border-bottom p-3">

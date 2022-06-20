@@ -29,6 +29,7 @@ class CompanyController extends Controller
 {
     public function __construct(){
         $this->middleware('auth');
+        // $this->middleware("can:isUser");
     }
 
     public function index(){
@@ -36,13 +37,16 @@ class CompanyController extends Controller
 
         if(in_array($user->role->name,["teacher"])){
 
-            if($user->institution->company){
-              if($user->institution->company->isActive) {
+            $currentCompany = $user->institution->companies->where('year', Carbon::now()->year)->first;
+
+
+            if(!$currentCompany->count() == null){
+              if($currentCompany->isApproved) {
                 return redirect('/institution-company');
                 }  
             }
             
-            $company = collect($user->institution->company);
+            $company = collect($currentCompany);
             return view('user.company')
             ->with('url', "/company")
             ->with('status', (!empty($company)) ? 'readonly' : '')
@@ -78,7 +82,7 @@ class CompanyController extends Controller
                 Notify::error("Company currently pending at secretariat approval", "Alert",["closeButton" => true]);
                 return redirect('/company-pending');
             } else {
-                $company = collect($user->institution->companies);
+                $company = collect($currentCompany);
                 $positions = Positions::get();
                 return view('user.company-institution')
                 ->with('status', 'disabled')
@@ -120,9 +124,11 @@ class CompanyController extends Controller
                'address' => 'required',
                'dateEstablished' => 'required',
            ]); 
+           $year =  Carbon::createFromFormat('d/m/Y', $company['dateEstablished'])->format('Y');
            $data = array(
                'institution_id' => $user->institution->_id,
-               'isActive' => 0,
+               'isApproved' => 0,
+               'isActive' => 1,
                'isRegistered' => 1,
                'SSMNo' => ''
            );
@@ -132,7 +138,7 @@ class CompanyController extends Controller
             Notify::success("Successfully update company details.", "Success",["closeButton" => true]);
         } 
         else{
-            $companydetails = Company::create(array_merge($company, $data));
+            $companydetails = Company::create(array_merge($company, $data, ['year'=>$year]));
             $user->institution->update(['company_id' => $companydetails->_id]);
             Notify::success("Successfully create company details.", "Success",["closeButton" => true]);
             return redirect('/company-pending')->with("company", $companydetails);
@@ -148,13 +154,15 @@ class CompanyController extends Controller
             'region_id' => 'required',
             'postcode' => 'required',
             'address' => 'required',
-            'dateEstablished' => 'required',
             'SSMNo' => 'required',
-     
+            'dateEstablished' => 'required'
         ]); 
+
+        $year =  Carbon::createFromFormat('d/m/Y', $company['dateEstablished'])->format('Y');
 
         $data = array(
             'user_id' => $user->_id,
+            'isApproved' => 1,
             'isActive' => 1,
             'isRegistered' => 1,
         );
@@ -164,7 +172,7 @@ class CompanyController extends Controller
             Notify::success("Successfully update company details.", "Success",["closeButton" => true]);
         } 
         else{
-            $companydetails=Company::create(array_merge($data, $company));
+            $companydetails=Company::create(array_merge($data, $company, ['year'=>$year]));
             Notify::success("Successfully create company details.", "Success",["closeButton" => true]);
         } 
         }

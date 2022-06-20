@@ -319,6 +319,7 @@
                     {data: 'year', name: 'year', title: "Year"},
                     {data: 'region', name: 'region', title: "Region"},
                     {data: 'state', name: 'state', title: "State"},
+                    {data: 'icdoc', name: 'icdoc', title: "IC File"},
                     {data: 'action', name: 'action', title: "Action"}
                 ]
                     });     

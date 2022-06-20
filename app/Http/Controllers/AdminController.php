@@ -17,6 +17,7 @@ use  App\Models\Institution_status;
 use App\Models\Notice;
 use  App\Models\System_settings;
 use  App\Models\Supervision;
+use  App\Models\Document_upload as Upload;
 use Carbon\Carbon;
 use Illuminate\Support\Facades\Route;
 use Helmesvs\Notify\Facades\Notify;
@@ -36,7 +37,6 @@ class AdminController extends Controller
 
      //*************Pending User Action************************* */
     public function pendingUser(){
-        
         return view('eusahawan.user.pending')
         ->with('roles', Roles::where('name','<>','admin')->get());
     }
@@ -70,7 +70,7 @@ class AdminController extends Controller
         $usercollection = collect($users);
 
         $users= $usercollection->map(function($user) use ($usercollection){
-
+                $nricfile = collect(Upload::retrieve_file('users', $user->_id)->first());
             return [
                 'id' => $user->_id,
                 'fullName' => ucwords($user->details->fullName),
@@ -79,6 +79,7 @@ class AdminController extends Controller
                 'email' => $user->email,
                 'state' => collect($user->details->state)->get('name'),
                 'region'=> collect($user->details->region)->get('name'),
+                'icdoc' => $nricfile ? '<a href="/download/'.$nricfile->get("path").'">'.$nricfile->get("name").'</a>' : "N/A"
             ];
             
         }); 

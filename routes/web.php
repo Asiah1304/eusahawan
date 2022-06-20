@@ -198,7 +198,7 @@ Route::middleware(['auth','auth.lock'])->group(function () {
 
         Route::middleware('can:isAdminSecTeacher')->group(function () {
             Route::get('/list-company-members/{id}', [CompanyController::class, 'listCompanyMembers'])->name('company.members.list');
-            Route::get('/company', [CompanyController::class, 'companies'])->name('company.view');
+            // Route::get('/companies', [CompanyController::class, 'companies'])->name('company.view');
         });
         
         Route::prefix('/penazirans')->middleware('can:isNotUser')->group(function () {
@@ -214,7 +214,7 @@ Route::middleware(['auth','auth.lock'])->group(function () {
 
         Route::prefix('/mye-usahawan')->group(function () {   
 
-            Route::middleware('can:isAdmin')->group(function () {
+            Route::middleware('can:isSecretariatAndAdmin')->group(function () {
 
                 Route::get('/pending-user', [AdminController::class, 'pendingUser'])->name('eusahawan.user.pending'); 
                 Route::get('/list-pending-user', [AdminController::class, 'listPendingUser'])->name('myeusahawan.user-pending'); 

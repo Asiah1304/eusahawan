@@ -105,8 +105,9 @@
                     {data: 'nric', name: 'nric', title: "NRIC"},
                     {data: 'email', name: 'email', title: "Email"},
                     {data: 'roles', name: 'roles', title: "Category"},
-                    {data: 'region', name: 'region', title: "Region"},
                     {data: 'state', name: 'state', title: "State"},
+                    {data: 'region', name: 'region', title: "Region"},
+                    {data: 'icdoc', name: 'icdoc', title: "IC Doc"},
                     {data: 'action', name: 'action', title: "Action"}
                 ]
                     });

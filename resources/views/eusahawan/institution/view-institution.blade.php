@@ -122,7 +122,7 @@
                         <div class="form-group row justify-content-center">
                             <label for="year" class="col-form-label">Filter by Year</label>
                             <div class="col-sm-4">
-                                <input type="number" id="teacher_year_filter" class = "form-control" value="{{ now()->year }}" min="1900" max="2300">   
+                                <input type="number" id="teacher_year_filter" class = "form-control" value="{{ now()->year }}" min="1900" max="{{ now()->year }}">   
                             </div>
                         </div>
                         </div>

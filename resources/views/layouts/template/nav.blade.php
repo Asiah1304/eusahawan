@@ -132,16 +132,16 @@ if(!function_exists('renderDropdown')){
                 <i class=" c-sidebar-nav-icon fa fa-users"></i>
                     User</a>
                 <ul class="c-sidebar-nav-dropdown-items">
-                    @can('isAdmin')
+                   
+                    @can('isSecretariatAndAdmin')
                     <li class="c-sidebar-nav-item"><a class="c-sidebar-nav-link" href="/mye-usahawan/pending-user">
                         <span class="c-sidebar-nav-icon"><i></i></span> Pending User</a>
                     </li>
-                  
+                    @can('isAdmin')                  
                     <li class="c-sidebar-nav-item"><a class="c-sidebar-nav-link" href="/mye-usahawan/secretariats">
                         <span class="c-sidebar-nav-icon"></span> Secretariat</a>
                     </li>
                     @endcan
-                    @can('isSecretariatAndAdmin')
                     <li class="c-sidebar-nav-item"><a class="c-sidebar-nav-link" href="/mye-usahawan/students">
                         <span class="c-sidebar-nav-icon"></span> Student</a>
                     </li> 

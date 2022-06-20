@@ -227,8 +227,10 @@ class UserController extends Controller
 
         if(in_array($usercollection['role'],['student','entrepreneur'])){
           //  $mentorcollection = ($user->mentee) ? collect($user->mentee->mentor->details) : collect();
-            $mentorcollection = $user->institution->users->where('roles_id','=', Roles::where('name', "teacher")->first()->_id);
-            $mentor = User::where('_id', $user->mentor_id)->first();
+            // $mentorcollection = $user->institution->users->where('roles_id','=', Roles::where('name', "teacher")->first()->_id);
+            // $mentor = User::where('_id', $user->mentor_id)->first();
+            $mentor = collect();
+            $mentorcollection = collect();
             $roles =  Roles::select('_id as id', 'name')->where('_id', '=', $user->roles_id)->get();
         }
         else{
@@ -474,6 +476,8 @@ class UserController extends Controller
 
                     }
 
+                    $nricfile = collect(Upload::retrieve_file('users', $user->_id)->first());
+
                     $data=array_merge($data,
                     [
                             'id' => $user->_id,
@@ -488,7 +492,9 @@ class UserController extends Controller
                             'isBanned' => $user->isBanned,
                             'isApproved' => $user->isApproved,
                             'isActive' => $user->isActive,
-                            'registerComplete' => $user->registerComplete
+                            'registerComplete' => $user->registerComplete,
+                            'icdoc' => $nricfile ? '<a href="/download/'.$nricfile->get("path").'">'.$nricfile->get("name").'</a>' : "N/A"
+
                      ]);
 
                     return $data;
@@ -506,25 +512,22 @@ class UserController extends Controller
         @can("isSecretariatAndAdmin")
         @if($registerComplete==0)
         <a  class="btn btn-labeled btn-info" type="button" data-toggle="tooltip" data-placement="top" title="In Progress" >
-        <i class="fa fa-spinner"></i>
+        <i class="fa fa-spinner" style="color:white;"></i>
         </a>
         @else
-        <a  class="btn btn-labeled btn-info" type="button" data-toggle="tooltip" data-placement="top" title="View/Edit" href="/mye-usahawan/{{$role}}/{{$id}}">
-        <i class="fa fa-pencil-square-o"></i>
-        </a>
         @if($isBanned == 0 && $isActive==1 && !$isApproved==0)
         <a  class="btn btn-labeled btn-success" type="button" data-toggle="tooltip" data-placement="top" title="Ban" href="/mye-usahawan/banned/{{$role}}/{{$id}}">
-            <i class="fa fa-unlock"></i>
+            <i class="fa fa-unlock" style="color:white;"></i>
         </a>
         @endif
         @if($isBanned == 0 && $isApproved == 0)
         <a  class="btn btn-labeled btn-warning" type="button" data-toggle="tooltip" data-placement="top" title="Approve" href="/mye-usahawan/approved/{{$role}}/{{$id}}">
-            <i class="fa fa-check"></i>
+            <i class="fa fa-check" style="color:white;"></i>
         </a>
         @endif
         @if($isBanned == 1)
         <a  class="btn btn-labeled btn-danger" type="button" data-toggle="tooltip" data-placement="top" title="Remove ban" href="/mye-usahawan/permitted/{{$role}}/{{$id}}">
-            <i class="fa fa-lock"></i>
+            <i class="fa fa-lock" style="color:white;"></i>
         </a>
         @endif
         @endif
@@ -532,18 +535,18 @@ class UserController extends Controller
         @endcan
         @if(in_array($role,["student"]))
         <a  class="btn btn-labeled btn-success text-white" type="button"  data-placement="top" data-title="Assign" data-toggle="modal" data-target="#assign-mentor" data-value="{{$fullName}}" data-id="{{$mentor_id}}" data-mentor="{{$mentor_name}}" data-href="/mye-usahawan/assign-supervision/{{$id}}">
-            <i class="fa fa-user"></i>
+            <i class="fa fa-user" style="color:white;"></i>
         </a>  
         @endif
         @cannot("isSecretariatAndAdmin")
         @if($isBanned == 0)
         <a  class="btn btn-labeled btn-success" type="button" data-toggle="tooltip" data-placement="top" title="Ban" href="/mye-usahawan/banned/{{$role}}/{{$id}}">
-            <i class="fa fa-unlock"></i>
+            <i class="fa fa-unlock" style="color:white;"></i>
         </a>
         @endif
         @if($isBanned == 1)
         <a  class="btn btn-labeled btn-danger" type="button" data-toggle="tooltip" data-placement="top" title="Remove ban" href="/mye-usahawan/permitted/{{$role}}/{{$id}}">
-            <i class="fa fa-lock"></i>
+            <i class="fa fa-lock" style="color:white;"></i>
         </a>
         @endif
         @endcannot

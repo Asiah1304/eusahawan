@@ -189,13 +189,12 @@ class User extends Authenticatable
         $profile_img =  $request->file('profileImg');
         $fullName = $request->only('fullName');
 
-
         if(!empty($user)) User::where('_id',$id)->update($user);
 
         if(Details::where('user_id',$id)->exists()){
-            Details::where('user_id',$id)->update(array_merge(['fullName'=>strtoupper($fullName)] ,$user_details));
+            Details::where('user_id',$id)->update(array_merge(['fullName'=>strtoupper($fullName['fullName'])] ,$user_details));
         }
-        else if(!empty( $user_details) > 0)  Details::create(array_merge(['user_id'=>$id], ['fullName'=>strtoupper($fullName)], $user_details));
+        else if(!empty( $user_details) > 0)  Details::create(array_merge(['user_id'=>$id], ['fullName'=>strtoupper($fullName['fullName'])], $user_details));
 
         if(Occupation::where('user_id',$id)->exists()){
             Occupation::where('user_id',$id)->update($user_occupation);
