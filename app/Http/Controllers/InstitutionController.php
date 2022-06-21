@@ -6,6 +6,7 @@ use Illuminate\Http\Request;
 use  App\Models\State;
 use  App\Models\Region;
 use  App\Models\User;
+use  App\Models\User_archive;
 use  App\Models\Supervision;
 use  App\Models\Grade;
 use  App\Models\Institution;
@@ -116,6 +117,7 @@ class InstitutionController extends Controller
         //so that teacher cannot cross-access other school
         if($role == "teacher"){
             $institution = Institution::where('_id', Auth::user()->institution_id)->first();
+
         } 
         if(in_array($role, ["secretariat", "admin"])) {
             $institution = Institution::where('name', $institution_name)->first();
@@ -238,30 +240,36 @@ class InstitutionController extends Controller
     public function listStudentTeacher($institution_id){
 
         if(in_array(Auth::user()->role->name, ["teacher"])) {
-            $institudeUser = collect(User::where(['isApproved'=>1, 'registerComplete'=>1,'institution_id' => $institution_id, 'isBanned'=>0])->get()); 
+            // $institudeUser = collect(User::where(['isApproved'=>1, 'registerComplete'=>1,'institution_id' => $institution_id, 'isBanned'=>0])->get()); 
+            $institudeUser = User_archive::with('user')->where(['institution_id' => $institution_id])
+            ->whereHas('user', function($query) {
+                $query->where(['isApproved'=>1, 'registerComplete'=>1, 'isBanned'=>0]);
+            })
+            ->get(); 
         }
         if(in_array(Auth::user()->role->name, ["secretariat", "admin"])) {
             $institudeUser = collect(User::where(['isApproved'=>1, 'registerComplete'=>1,'institution_id' => $institution_id, 'isBanned'=>0])->get()); 
         }
        
-        $usercollection = $institudeUser->map(function($user) use ($institudeUser){
+        $usercollection = $institudeUser->map(function($userarchive) use ($institudeUser){
 
             $data = [
-                'id' => $user->_id,
-                'name' => ucwords($user->details->fullName),
-                'nric' => $user->nric,
-                'role' => ucwords($user->role->name),
-                'year' => ($user->year) ? $user->year : "N/A",
-                'state' => $user->details->state->name,
-                'region' => $user->details->region->name,
-                'link' => (in_array($user->role->name, ["teacher"])) ? "/mye-usahawan/teacher/$user->_id" : "/mye-usahawan/student/$user->_id"
+                'id' => $userarchive->_id,
+                'name' => ucwords($userarchive->user->details->fullName),
+                'nric' => $userarchive->user->nric,
+                'role' => ucwords($userarchive->user->role->name),
+                'year' => ($userarchive->year) ? $userarchive->year : "N/A",
+                'grade'=> ($userarchive->grade) ? $userarchive->grade->name : "N/A",
+                'state' => ($userarchive->user->details->state) ? $userarchive->user->details->state->name : "N/A",
+                'region' => ($userarchive->user->details->region) ? $userarchive->user->details->region->name : "N/A",
+                'link' => (in_array($userarchive->role->name, ["teacher"])) ? "/mye-usahawan/teacher/$userarchive->user_id" : "/mye-usahawan/student/$userarchive->user_id"
             ];
             
-            if(Auth::user()->_id==$user->_id){
+            if(Auth::user()->_id==$userarchive->user_id){
                 $data['link'] = "/account-setting";
             }
-            if(in_array(Auth::user()->role->name,['teacher']) && $user->role->name=="student"){
-                $data['link'] = "/mye-usahawan/supervision-student/$user->_id";
+            if(in_array(Auth::user()->role->name,['teacher']) && $userarchive->role->name=="student"){
+                $data['link'] = "/mye-usahawan/supervision-student/$userarchive->user_id";
             }
             return $data;
         })->filter();
@@ -330,7 +338,7 @@ class InstitutionController extends Controller
             return redirect('/home')->withErrors('Unrecognize Action Method.');
         }
         
-        $supervision = collect(User::where('mentor_id', Auth::id())->whereNotIn('isBanned', [1])->get());
+        $supervision = collect(User::where('institution_id', Auth::user()->institution->_id)->whereNotIn('isBanned', [1])->get());
 
         $usercollection = $supervision->map(function($user) use ($role){
             if($user->role->name == $role)  

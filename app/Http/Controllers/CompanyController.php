@@ -138,7 +138,7 @@ class CompanyController extends Controller
             Notify::success("Successfully update company details.", "Success",["closeButton" => true]);
         } 
         else{
-            $companydetails = Company::create(array_merge($company, $data, ['year'=>$year]));
+            $companydetails = Company::create(array_merge($company, $data, ['year'=>(int)$year]));
             $user->institution->update(['company_id' => $companydetails->_id]);
             Notify::success("Successfully create company details.", "Success",["closeButton" => true]);
             return redirect('/company-pending')->with("company", $companydetails);
@@ -172,7 +172,8 @@ class CompanyController extends Controller
             Notify::success("Successfully update company details.", "Success",["closeButton" => true]);
         } 
         else{
-            $companydetails=Company::create(array_merge($data, $company, ['year'=>$year]));
+            $companydetails=Company::create(array_merge($data, $company, ['year'=>(int)$year]));
+            $userUpdate=User::findOrFail(Auth::user()->_id)->update(['company_id'=>$companydetails->_id]);
             Notify::success("Successfully create company details.", "Success",["closeButton" => true]);
         } 
         }

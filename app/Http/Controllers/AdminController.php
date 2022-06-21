@@ -79,7 +79,7 @@ class AdminController extends Controller
                 'email' => $user->email,
                 'state' => collect($user->details->state)->get('name'),
                 'region'=> collect($user->details->region)->get('name'),
-                'icdoc' => $nricfile ? '<a href="/download/'.$nricfile->get("path").'">'.$nricfile->get("name").'</a>' : "N/A"
+                'icdoc' => (count($nricfile)!=0) ? '<a href="/download/'.$nricfile->get("path").'">'.$nricfile->get("name").'</a>' : "N/A"
             ];
             
         }); 
@@ -88,13 +88,13 @@ class AdminController extends Controller
         ->addIndexColumn()
         ->addColumn('action', '
         <a  class="btn btn-labeled btn-success" type="button" data-toggle="tooltip" data-placement="top" title="Approve" href="/mye-usahawan/admin-action/approve/{{$id}}">
-            <i class="fa fa-check"></i>
+            <i class="fa fa-check" style="color:white;"></i>
         </a>  
         <a  class="btn btn-labeled btn-warning" type="button"  data-placement="top" title="Reject"  data-title="Reject"   data-toggle="modal" data-target="#confirm-delete" data-value="{{$fullName}},{{$nric}}" data-href="/mye-usahawan/admin-action/reject/{{$id}}">
-            <i class="fa fa-remove"></i>
+            <i class="fa fa-remove" style="color:white;"></i>
         </a>  
         <a  class="btn btn-labeled btn-danger" type="button"  data-placement="top" title="Cancel" data-title="Cancel"  data-toggle="modal" data-target="#confirm-delete" data-value="{{$fullName}},{{$nric}}" data-href="/mye-usahawan/admin-action/cancel/{{$id}}">
-            <i class="fa fa-trash"></i>
+            <i class="fa fa-trash" style="color:white;"></i>
         </a>
         ')->make(true);
     }

@@ -356,7 +356,7 @@
                               </div>
                               @endif
 
-                              @if(in_array($user->get('role'),['student']))
+                              {{-- @if(in_array($user->get('role'),['student']))
                               <div class="border rounded bg-white mb-3 mt-0">
                                  <div class="box-title border-bottom p-3">
                                     <h6 class="m-0">Supervisor</h6>
@@ -368,19 +368,17 @@
                                           <label id="name" class="form-label">
                                           Name
                                           </label>
-                                          <select class="form-control" id="mentor" name="mentor_id" >
                                              @if(count($mentorcollection) > 0)
                                                 @foreach ($mentorcollection as $mentors)
-                                                   <option value="{{ $mentors->_id }}" {{($mentors->_id == $user->get('mentor_id') ? 'selected' :'' )}}>{{ ucfirst($mentors->details->fullName)}}</option>
+                                                   <input value="{{ $mentors->_id }}" {{($mentors->_id == $user->get('mentor_id') ? 'selected' :'' )}}>{{ ucfirst($mentors->details->fullName)}}</option>
                                                 @endforeach
                                              @endif
                                     </select>
-                                          {{-- <input type="text" class="form-control" value="{{$mentor->details->fullName}}" disabled> --}}
                                        </div>
                                     </div>
                                  </div>
                               </div>
-                              @endif
+                              @endif --}}
                               
                               @if (!in_array($user->get('role'),['student']))
                                   

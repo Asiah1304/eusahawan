@@ -26,7 +26,7 @@ class User_archive extends Model
         'user_id',
         'institution_id',
         'year',
-        'grade',
+        'grade_id',
         'positions_id',
         'company_id',
         'roles_id'
@@ -39,7 +39,7 @@ class User_archive extends Model
     ];
 
     public function user(){
-        return $this->belongsTo(User::class,'_id','user_id');
+        return $this->hasOne(User::class,'_id','user_id');
     }
 
 

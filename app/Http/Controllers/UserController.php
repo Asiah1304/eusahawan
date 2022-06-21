@@ -227,10 +227,12 @@ class UserController extends Controller
 
         if(in_array($usercollection['role'],['student','entrepreneur'])){
           //  $mentorcollection = ($user->mentee) ? collect($user->mentee->mentor->details) : collect();
-            // $mentorcollection = $user->institution->users->where('roles_id','=', Roles::where('name', "teacher")->first()->_id);
+            // $mentorcollection = collect($user->institution->users->where(['roles_id','=', Roles::where('name', "teacher"),'year', $user->year])->first()->_id);\
+
+            // dd(collect($user->userarchives->where(['roles_id' => Roles::where('name', "teacher"), 'year' => 2022])->first()->user));
             // $mentor = User::where('_id', $user->mentor_id)->first();
-            $mentor = collect();
-            $mentorcollection = collect();
+           $mentor = collect();
+           $mentorcollection = collect();
             $roles =  Roles::select('_id as id', 'name')->where('_id', '=', $user->roles_id)->get();
         }
         else{
@@ -406,11 +408,6 @@ class UserController extends Controller
         @endif
       
         @endcan
-        @if(in_array($role,["student"]))
-        <a  class="btn btn-labeled btn-success text-white" type="button"  data-placement="top" data-title="Assign" data-toggle="modal" data-target="#assign-mentor" data-value="{{$fullName}}" data-id="{{$mentor_id}}" data-mentor="{{$mentor_name}}" data-href="/mye-usahawan/assign-supervision/{{$id}}">
-            <i class="fa fa-user"></i>
-        </a>  
-        @endif
         @cannot("isSecretariatAndAdmin")
         @if($isBanned == 0)
         <a  class="btn btn-labeled btn-success" type="button" data-toggle="tooltip" data-placement="top" title="Ban" href="/mye-usahawan/banned/{{$role}}/{{$id}}">

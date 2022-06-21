@@ -198,7 +198,6 @@ class RegisterController extends Controller
             'state_id' => 'required',
             'region_id' => 'required',
             'postcode' => 'required|numeric',
-                  
         ]);
            
         $data = $request->all();
@@ -216,10 +215,11 @@ class RegisterController extends Controller
                 'nric' => $data['nric'],
                 'roles_id' => $student->_id,
                 'grade_id' => $data['grade_id'],
+                'year' => $data['year'],
                 'institution_id' => $user_auth->institution->_id,
-                'isActive' => 1,
                 'phoneNumber' => $data['phoneNumber'],
                 'email' => $data['email'],
+                'isActive' => 1,
                 'registerComplete' => 1,
                 'isApproved' => 1,
                 'isBanned' => 0,
@@ -237,7 +237,7 @@ class RegisterController extends Controller
             ]);
 
             UserArchive::create([
-                'institution_id' => $data['institution_id'],
+                'institution_id' => $user_auth->institution->_id,
                 'user_id' => $user->_id,
                 'year' => $data['year'],
                 'roles_id' => $student->_id,

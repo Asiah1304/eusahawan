@@ -85,6 +85,11 @@ class Company extends Model
 
     public function userarchives()
     {
-        return $this->hasMany(User_archive::class, '_id','company_id');
+        return $this->hasMany(User_archive::class, 'company_id', '_id');
+    }
+
+    public function users()
+    {
+        return $this->hasMany(User::class, 'company_id', '_id');
     }
 }

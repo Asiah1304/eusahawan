@@ -122,7 +122,7 @@
                         <div class="form-group row justify-content-center">
                             <label for="year" class="col-form-label">Filter by Year</label>
                             <div class="col-sm-4">
-                                <input type="number" id="teacher_year_filter" class = "form-control" value="{{ now()->year }}" min="1900" max="{{ now()->year }}">   
+                                <input type="number" id="teacher_year_filter" class = "form-control" value="{{ now()->year }}" min="1900" max="{{ now()->year }}" maxlength="4">   
                             </div>
                         </div>
                         </div>
@@ -187,6 +187,7 @@
 
 
       var table1 = $('#table2').DataTable({
+                order: [[ 5, "desc" ]],
                 processing: true,
                 serverSide: true,
                 ajax: "{{ route('myeusahawan.institution.students.list',[($institution) ? $institution->_id : 0]) }}",
@@ -195,6 +196,7 @@
                     {data: 'name', name: 'fullName', title: "Full Name"},
                     {data: 'nric', name: 'nric', title: "Identity Number"},
                     {data: 'year', name: 'year', title: "Year"},
+                    {data: 'grade', name: 'grade', title: "Grade"},
                     {data: 'role', name: 'role', title: " Category"},
                     {data: 'state', name: 'state', title: "State"},
                     {data: 'region', name: 'region', title: "Region"},

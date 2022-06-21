@@ -55,6 +55,7 @@ class User extends Authenticatable
         'password',
         'roles_id',
         'year',
+        'company_id',
         'positions_id',
         'grade_id',
         'institution_id',
@@ -112,7 +113,7 @@ class User extends Authenticatable
     }
 
     public function company(){
-        return $this->hasOne(Company::class,'user_id','_id');
+        return $this->hasOne(Company::class,'_id', 'company_id');
     }
 
     public function userarchives(){
