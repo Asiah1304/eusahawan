@@ -242,13 +242,17 @@ class InstitutionController extends Controller
         if(in_array(Auth::user()->role->name, ["teacher"])) {
             // $institudeUser = collect(User::where(['isApproved'=>1, 'registerComplete'=>1,'institution_id' => $institution_id, 'isBanned'=>0])->get()); 
             $institudeUser = User_archive::with('user')->where(['institution_id' => $institution_id])
-            ->whereHas('user', function($query) {
+            ->whereHas('user', function ($query) {
                 $query->where(['isApproved'=>1, 'registerComplete'=>1, 'isBanned'=>0]);
             })
             ->get(); 
         }
         if(in_array(Auth::user()->role->name, ["secretariat", "admin"])) {
-            $institudeUser = collect(User::where(['isApproved'=>1, 'registerComplete'=>1,'institution_id' => $institution_id, 'isBanned'=>0])->get()); 
+            $institudeUser = User_archive::with('user')->where(['institution_id' => $institution_id])
+            ->whereHas('user', function ($query) {
+                $query->where(['isApproved'=>1, 'registerComplete'=>1, 'isBanned'=>0]);
+            })
+            ->get(); 
         }
        
         $usercollection = $institudeUser->map(function($userarchive) use ($institudeUser){

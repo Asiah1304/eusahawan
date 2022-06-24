@@ -13,8 +13,6 @@ class Company_positions extends Model
 
     protected $fillable = [
         'name',
-        'remaining'
-       
     ];
 
     protected $hidden = [

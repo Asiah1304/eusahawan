@@ -316,13 +316,7 @@ class AdminController extends Controller
             ]);
         }
         else if($request->tableName == 'Position') {
-              $rem = $request->input('remaining');
-              if($request->remaining){
-                Positions::create(['name' => $request->name,'remaining'=> 1]);
-              } else {
-                Positions::create(['name' => $request->name]);
-              }   
-            
+            Positions::create(['name' => $request->name]);
         }
         else System_settings::create($data);
 
@@ -337,7 +331,7 @@ class AdminController extends Controller
        else if ($tableName =='region') {
            $data = Region::get();
        }
-       else if($tableName == 'position') $data = Positions::orderBy('created_at','DESC')->get();
+       else if($tableName == 'position') $data = Positions::orderBy('created_at','ASC')->get();
        else $data = System_settings::where('tableName',$tableName)->orderBy('created_at','DESC')->get();
        $datacollection = collect($data);
        $data = $datacollection->map(function($datum) use ($datacollection,$tableName){
@@ -345,11 +339,11 @@ class AdminController extends Controller
              [
                  'id' => $datum->_id,
                  'name' => ucwords($datum->name),
+                 'tableName' => $tableName,
                  'created_at' => $datum->created_at->format('d/m/Y H:i:s A'),
               ];
               
             if($tableName =='region') $data['state'] = $datum->state->name;  
-            if($tableName == "position") $data['remaining'] = ($datum->remaining) ? "Yes" : "No";      
             return $data;
                             
         });

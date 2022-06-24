@@ -13,7 +13,7 @@
                 @if ($pro_stat == 0)
                 
                 @if (!Auth::user()->institution->companies->where('year', now()->year)->first->count() == null)
-                @if (!Auth::user()->institution->companies->where('year', now()->year)->first->isActive)
+                @if (!Auth::user()->institution->companies->where('year', now()->year)->first->isApproved)
                 <h2 class="text-center"> Company currently pending at secretariat approval.</h2>
                 <br>
                 <p class="text-center">

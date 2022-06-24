@@ -37,15 +37,12 @@ class CompanyController extends Controller
 
         if(in_array($user->role->name,["teacher"])){
 
-            $currentCompany = $user->institution->companies->where('year', Carbon::now()->year)->first;
-
+            $currentCompany = $user->institution->companies->where('year', Carbon::now()->year)->first();
 
             if(!$currentCompany->count() == null){
               if($currentCompany->isApproved) {
                 return redirect('/institution-company');
                 }  
-            }
-            
             $company = collect($currentCompany);
             return view('user.company')
             ->with('url', "/company")
@@ -54,7 +51,7 @@ class CompanyController extends Controller
             ->with('institution', $user->institution)
             ->with('states',State::get())
             ->with('sectors',System_settings::where('tableName','Service Sector')->get()); 
-                
+            }   
             } else {
     
             $companydetails = collect($user->company);
@@ -72,8 +69,7 @@ class CompanyController extends Controller
         $user =  Auth::user();
         if(in_array($user->role->name,["teacher"])){
            
-            $currentCompany = $user->institution->companies->where('year', Carbon::now()->year)->first;
-            // dd(!$currentCompany->count());
+            $currentCompany = $user->institution->companies->where('year', Carbon::now()->year)->first();
             if($currentCompany->count() == null) {
                 Notify::error("Your institution doesn't have company yet.", "Alert",["closeButton" => true]);
                 return redirect('/company-pending');
@@ -90,8 +86,7 @@ class CompanyController extends Controller
                 ->with('institution', $user->institution)
                 ->with('states',State::get())
                 ->with('sectors',System_settings::where('tableName','Service Sector')->get())
-                ->with('position', $positions->where('remaining',1)->first())
-                ->with('positions', $positions->whereNotIn('remaining',[1]))
+                ->with('positions', $positions)
                 ->with('users', $user->institution->users->whereNotIn('roles_id', Roles::where('name','=','teacher')->first()->_id)); 
 
             }
@@ -133,7 +128,8 @@ class CompanyController extends Controller
                'SSMNo' => ''
            );
 
-        if($user->institution->company){
+        $currentCompany = $user->institution->companies->where('year', Carbon::now()->year)->first();
+        if($currentCompany){
             $companydetails= Company::where(['institution_id'=>$user->institution->_id])->update($company);
             Notify::success("Successfully update company details.", "Success",["closeButton" => true]);
         } 
@@ -186,7 +182,6 @@ class CompanyController extends Controller
 
 
         $com = Company::where('_id', $company_id)->first();
-
         $company = $request->validate([
             'name' => 'required',
             'phoneNumber' => 'required',
@@ -197,11 +192,12 @@ class CompanyController extends Controller
             'postcode' => 'required',
             'address' => 'required',
             'dateEstablished' => 'required',
-            'SSMNo' => 'required'
+            'SSMNo' => '',
         ]); 
 
         if($com->institution){
             $data = array(
+            'isApproved' => 1,
             'isActive' => 1,
             'isRegistered' => 1,
         );
@@ -254,8 +250,6 @@ class CompanyController extends Controller
             Notify::error("A student can only have a position", "Error",["closeButton" => true]);
             return redirect()->back(); 
             }
-            
-            
         }
             Notify::error("Error in updating company profile", "Error",["closeButton" => true]);
             return redirect()->back();   
@@ -264,6 +258,7 @@ class CompanyController extends Controller
 
     public function companyDetail($company_id){
         $com = Company::findOrFail($company_id);
+        $user = Auth::user();
         $company = collect($com);
         if(!$com->institution) {
            return view('user.company')
@@ -274,6 +269,10 @@ class CompanyController extends Controller
             ->with('states',State::get())
             ->with('sectors',System_settings::where('tableName','Service Sector')->get());   
         } else {
+            if(in_array($user->role->name, ["teacher"])){
+
+            } else {
+
             $positions = Positions::get();
             return view('user.company-institution')
                 ->with('status', '')
@@ -281,11 +280,10 @@ class CompanyController extends Controller
                 ->with('institution', ($company->get('institution_id')) ? Institution::findOrFail($company->get('institution_id')) : null)
                 ->with('states',State::get())
                 ->with('sectors',System_settings::where('tableName','Service Sector')->get())
-                ->with('position', $positions->where('remaining', 1)->first())
-                ->with('positions', $positions->whereNotIn('remaining',[1]))
+                ->with('positions', $positions)
                 ->with('users', $com->institution->users->whereNotIn('roles_id', Roles::where('name','=','teacher')->first()->_id));  
-            
         }
+    }
       
                  
         
@@ -295,18 +293,20 @@ class CompanyController extends Controller
 
     public function companyListApproved(Request $request) {
 
-        // $year = $request->validate([
-        //     'from_year' => 'required|numeric|min:1900|max:4000',
-        //     'to_year' => 'required|numeric|min:1900|max:4000',
-        // ]);
+        $user = Auth::user();
+        
+        if(in_array($user->role->name, ["teacher"])) {
 
+            if(request()->ajax()){
+                if(!empty($request->from_year)){
+                    $companycollection = collect(Company::where(['isApproved' => 1, 'institution_id' => $user->institution_id])->whereBetween('year', 
+                    [(int)$request->from_year, (int)$request->to_year])->get());
+                } else {
+                    $companycollection = collect(Company::where(['isApproved' => 1, 'institution_id' => $user->institution_id])->get());
+                }
+            } 
 
-        // if(count($year['from_year']) && count($year['to_year'])) {
-        //     $companycollection = collect(Company::whereBetween('year', 
-        //         ["%".$year['from_year']."%", "%".$year['to_year']."%"])->get());
-        // } else {
-        //     $companycollection = collect(Company::get());
-        // }
+        } else {
 
         if(request()->ajax()){
             if(!empty($request->from_year)){
@@ -317,6 +317,8 @@ class CompanyController extends Controller
             }
         } 
 
+        }
+
         $companies = $companycollection->map(function($company) use ($companycollection){
          
             $data = [
@@ -326,7 +328,7 @@ class CompanyController extends Controller
                 'state_company' => ($company) ? $company->state->name :'No State' ,
                 'region_company' => ($company) ? $company->region->name :'No Region' ,
                 'created_at' => ($company) ? $company->dateEstablished : 0000,
-                'isActive' => ($company) ? $company->isActive : 0,
+                'isApproved' => ($company) ? $company->isApproved : 0,
                 'institution' => ($company->institution) ? $company->institution->name :  UserDetails::where('user_id', $company->user_id)->first()->fullName,
                 'ssmno' => ($company->SSMNo) ? $company->SSMNo : "" 
             ];
@@ -338,7 +340,7 @@ class CompanyController extends Controller
         ->escapeColumns([])
         ->addIndexColumn()
         ->addColumn('action','
-        @if($isActive == 0)
+        @if($isApproved == 0)
         @if(strlen($ssmno)<1)
         <a  class="btn btn-labeled btn-warning" type="button" data-toggle="tooltip" data-placement="top" title="Approve" href="/company-detail/{{$id}}">
         <i class="fa fa-check"></i>
@@ -357,6 +359,22 @@ class CompanyController extends Controller
 
     public function companyListPending(Request $request) {
 
+
+        $user = Auth::user();
+        
+        if(in_array($user->role->name, ["teacher"])) {
+
+            if(request()->ajax()){
+                if(!empty($request->from_year)){
+                    $companycollection = collect(Company::where(['isApproved' => 0, 'institution_id' => $user->institution_id])->whereBetween('year', 
+                    [(int)$request->from_year, (int)$request->to_year])->whereNotIn('year', [(int)Carbon::now()->year])->get());
+                } else {
+                    $companycollection = collect(Company::where(['isApproved' => 0, 'institution_id' => $user->institution_id])->get());
+                }
+            } 
+
+        } else {
+
         if(request()->ajax()){
             if(!empty($request->from_year)){
                 $companycollection = collect(Company::where('isApproved','=',0)->whereBetween('year', 
@@ -365,6 +383,7 @@ class CompanyController extends Controller
                 $companycollection = collect(Company::where('isApproved','=',0)->get());
             }
         } 
+    }
 
         $companies = $companycollection->map(function($company) use ($companycollection){
          
@@ -375,7 +394,7 @@ class CompanyController extends Controller
                 'state_company' => ($company) ? $company->state->name :'No State' ,
                 'region_company' => ($company) ? $company->region->name :'No Region' ,
                 'created_at' => ($company) ? $company->dateEstablished : 0000,
-                'isActive' => ($company) ? $company->isActive : 0,
+                'isApproved' => ($company) ? $company->isApproved : 0,
                 'institution' => ($company->institution) ? $company->institution->name :  UserDetails::where('user_id', $company->user_id)->first()->fullName,
                 'ssmno' => ($company->SSMNo) ? $company->SSMNo : "" 
             ];
@@ -387,7 +406,7 @@ class CompanyController extends Controller
         ->escapeColumns([])
         ->addIndexColumn()
         ->addColumn('action','
-        @if($isActive == 0)
+        @if($isApproved == 0)
         @if(strlen($ssmno)<1)
         <a  class="btn btn-labeled btn-warning" type="button" data-toggle="tooltip" data-placement="top" title="Approve" href="/company-detail/{{$id}}">
         <i class="fa fa-check"></i>

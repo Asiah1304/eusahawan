@@ -11,17 +11,21 @@
 @section('content')
 <div class="container-fluid ">
     <div class="fade-in">
-{{-- 
+        @if (in_array(Auth::user()->role->name, ["teacher"]))
         <div class="border rounded bg-white mb-3" id="profile">
             <div class="box-title border-bottom p-3">
-                <h6 class="m-0">Teacher</h6>
+                <h6 class="m-0">List of Company ({{ Auth::user()->institution->name }})</h6>
             </div>
             <div class="box-body p-3">
-                <p class="text-center font-weight-bold">Add new teacher</p>             
-             
+                <p class="text-center">
+                    Add company archive
+                </p>
+                <p class="text-center">
+                    <a  class="btn btn-labeled btn-info " type="button" data-toggle="tooltip" data-placement="top" title="Register" href="/company">Add</a>
+                </p> 
             </div>
-        </div> --}}
-
+        </div>
+        @endif
         <div class="row justify-content-center">
          <div class="card col-sm-10">
           <div class="card-header" >

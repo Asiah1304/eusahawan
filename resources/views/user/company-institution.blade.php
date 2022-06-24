@@ -21,7 +21,7 @@
                     <button class="btn btn-ghost-primary" id="buttonCompany" onclick="showData(1)">
                     Company
                     </button>
-                    @if($company->get('isActive'))
+                    @if($company->get('isApproved'))
                         <button class="btn btn-ghost-primary" id="buttonFile" onclick="showData(2)">
                         File
                         </button>
@@ -85,7 +85,7 @@
                                             </label>
                                                 <div class="form-group">
                                                     @if (Auth::user()->role->name == "teacher" )
-                                                    @if (!Auth::user()->institution->company || !Auth::user()->institution->company->isActive)
+                                                    @if (!Auth::user()->institution->companies->where('year', now()->year)->first()|| !Auth::user()->institution->companies->where('year', now()->year)->first()->isApproved)
                                                     <input type="text" class="form-control" name="SSMNo" placeholder="202101XXXXXX"  {{ $status }}>
                                                     @else
                                                     <input type="text" class="form-control" name="SSMNo" value="{{$company->get('SSMNo')}}" placeholder="202101XXXXXX"  {{ $status }}>
@@ -230,7 +230,7 @@
                                     </div>
                                 </div>
                                 @if (in_array(Auth::user()->role->name, ["secretariat", "admin"]))
-                                @if($company->get('isActive'))
+                                @if($company->get('isApproved'))
                                 <div class="mb-3 mt-3 ml-3">
                                     <button class="font-weight-bold btn btn-success rounded p-3 pull-right" form="company_validator" type="submit" value="Submit">
                                     &nbsp;&nbsp;&nbsp;&nbsp;   Update &nbsp;&nbsp;&nbsp;&nbsp;
@@ -293,15 +293,6 @@
                                                 </div>
                                             </div>
                                         @endforeach
-                                        <div class="form-group">
-                                            <label id="lblpositions" class="form-label font-weight-bold">
-                                            {{ $position->name }}
-                                            <span class="text-danger">*</span>
-                                            </label>
-                                            <div class="form-group">
-                                            <input value="Auto assign to remaining students" class="form-control" disabled>
-                                            </div>
-                                        </div>    
                                         <button class="btn btn-info pull-right mt-4" form="company_positions" type="submit">Update</button>
                                     </div>
                                     <!-- End Input -->

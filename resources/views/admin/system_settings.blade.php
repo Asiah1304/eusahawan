@@ -176,10 +176,6 @@
                     <div class="form-group">
                         <label class="debug-url2" data-error="wrong" data-success="right" for="defaultForm-email"></label>
                         <input type="text" name="name" class="form-control validate" required>
-                        @if ($hasRemaining==null)
-                        <label  data-success="right" for="defaultForm-email">Remaining</label>
-                        <input type="checkbox" name="remaining" class="validate" value="1">
-                        @endif
                         <input type="text" name="tableName" id='InputCategory2' class="form-control validate" hidden>
                     </div>     
                       
@@ -297,7 +293,6 @@
                 columns: [
                             {data: 'DT_RowIndex', name: 'DT_RowIndex', title: "#", searchable: false, orderable: false},
                             {data: 'name', name: 'name', title: "Name"},
-                            {data: 'remaining', name: 'remaining', title: "Remaining"},
                             {data: 'created_at', name: 'created_at', title: "Created On"},
                             {data: 'action', name: 'action', title: "Action"}
                         ]

@@ -145,7 +145,7 @@ class RegisterController extends Controller
                 'email' => $data['email'],
                 'roles_id' => $teacher->_id,
                 'institution_id' => $data['institution_id'],
-                'year' => $data['year'],
+                'year' => (int)$data['year'],
                 'phoneNumber' => $data['phoneNumber'],
                 'isActive' => 0,
                 'registerComplete' => 0,
@@ -168,7 +168,7 @@ class RegisterController extends Controller
             UserArchive::create([
                 'institution_id' => $data['institution_id'],
                 'user_id' => $user->_id,
-                'year' => $data['year'],
+                'year' => (int)$data['year'],
                 'roles_id' => $teacher->_id,
 
             ]);
@@ -215,7 +215,7 @@ class RegisterController extends Controller
                 'nric' => $data['nric'],
                 'roles_id' => $student->_id,
                 'grade_id' => $data['grade_id'],
-                'year' => $data['year'],
+                'year' => (int)$data['year'],
                 'institution_id' => $user_auth->institution->_id,
                 'phoneNumber' => $data['phoneNumber'],
                 'email' => $data['email'],
@@ -239,7 +239,7 @@ class RegisterController extends Controller
             UserArchive::create([
                 'institution_id' => $user_auth->institution->_id,
                 'user_id' => $user->_id,
-                'year' => $data['year'],
+                'year' => (int)$data['year'],
                 'roles_id' => $student->_id,
                 'grade_id' => $data['grade_id'],
             ]);

@@ -189,16 +189,13 @@ Route::middleware(['auth','auth.lock'])->group(function () {
             Route::get('/company/download-sijil', [CompanyController::class, 'downloadSijil'])->name('company.sijil.download');
             Route::get('/company-pending', [CompanyController::class, 'companyPending'])->name('company.pending');
 
-        Route::middleware('can:isSecretariatAndAdmin')->group(function () {
+        Route::middleware('can:isAdminSecTeacher')->group(function () {
             Route::get('/company-list-approved', [CompanyController::class, 'companyListApproved'])->name('company.list.approved');
             Route::get('/company-list-pending', [CompanyController::class, 'companyListPending'])->name('company.list.pending');
             Route::get('/companies', [CompanyController::class, 'companies'])->name('company.view');
             Route::get('/company-detail/{company_id}', [CompanyController::class, 'companyDetail'])->name('company.details');
-        });
-
-        Route::middleware('can:isAdminSecTeacher')->group(function () {
             Route::get('/list-company-members/{id}', [CompanyController::class, 'listCompanyMembers'])->name('company.members.list');
-            // Route::get('/companies', [CompanyController::class, 'companies'])->name('company.view');
+            Route::get('/companies-institution', [CompanyController::class, 'companiesInstitution'])->name('company.institution.view');
         });
         
         Route::prefix('/penazirans')->middleware('can:isNotUser')->group(function () {
