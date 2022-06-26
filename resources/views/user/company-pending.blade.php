@@ -24,7 +24,7 @@
                 </p>
                 <br>     
                 @else
-                <h2 class="text-center"> Your institution already registered a company.</h2>
+                <h2 class="text-center"> Your institution already registered a company for this session.</h2>
                 <br>
                 <p class="text-center">
                     View your company.
@@ -36,7 +36,7 @@
                 @endif
                 
                 @else
-                <h2 class="text-center"> Your institution does not have company yet.</h2>
+                <h2 class="text-center"> Your institution does not have a company for this session.</h2>
                 <br>
                 <p class="text-center">
                     You can create a new company.

@@ -38,11 +38,12 @@ class CompanyController extends Controller
         if(in_array($user->role->name,["teacher"])){
 
             $currentCompany = $user->institution->companies->where('year', Carbon::now()->year)->first();
-
-            if(!$currentCompany->count() == null){
+            // dd($user->institution->companies->whereIn('year',[2021]));
+            if($currentCompany){
               if($currentCompany->isApproved) {
                 return redirect('/institution-company');
-                }  
+              }  
+            } 
             $company = collect($currentCompany);
             return view('user.company')
             ->with('url', "/company")
@@ -51,7 +52,7 @@ class CompanyController extends Controller
             ->with('institution', $user->institution)
             ->with('states',State::get())
             ->with('sectors',System_settings::where('tableName','Service Sector')->get()); 
-            }   
+            
             } else {
     
             $companydetails = collect($user->company);
@@ -70,7 +71,7 @@ class CompanyController extends Controller
         if(in_array($user->role->name,["teacher"])){
            
             $currentCompany = $user->institution->companies->where('year', Carbon::now()->year)->first();
-            if($currentCompany->count() == null) {
+            if(!$currentCompany) {
                 Notify::error("Your institution doesn't have company yet.", "Alert",["closeButton" => true]);
                 return redirect('/company-pending');
             } else {
@@ -98,13 +99,26 @@ class CompanyController extends Controller
     }
     }
 
-    public function companyPending() {
-        $pro_stat = Protune::first()->isClosed;
-        return view('user.company-pending')->with('pro_stat', $pro_stat);
+
+    public function companyArchive() {
+        $user =  Auth::user();
+
+        if(in_array($user->role->name,["teacher"])){
+            $company = collect();
+            return view('user.company')
+            ->with('url', "/company-archive")
+            ->with('status', (!empty($company)) ? 'readonly' : '')
+            ->with('company',$company)
+            ->with('institution', $user->institution)
+            ->with('states',State::get())
+            ->with('sectors',System_settings::where('tableName','Service Sector')->get()); 
+        } else {
+            return redirect()->back();
+        }
     }
 
-    public function create(Request $request){
 
+    public function createCompanyArchive(Request $request) {
         $user = Auth::user();
 
         if(in_array($user->role->name, ["teacher"])){
@@ -127,18 +141,130 @@ class CompanyController extends Controller
                'isRegistered' => 1,
                'SSMNo' => ''
            );
+        //    dd(url()->previous());
+        // if($user->institution->companies->whereIn('year',[(int)$year])->count()>0) {
+        //     Notify::error("You already submitted/registered company for $year", "Error",["closeButton" => true]);
+        //     return back();
+        // } 
+        if((int)$year==Carbon::now()->year || (int)$year>Carbon::now()->year){
+            Notify::error("You cannot register session $year as archive", "Error",["closeButton" => true]);
+            return back();
+        } else {
+            $currentCompany = $user->institution->companies->where('year', (int)$year)->first();
+            if(!$currentCompany){
+            //     $companydetails= Company::where(['institution_id'=>$user->institution->_id, 'year'=>(int)$year])->update(array_merge($company, $data, ['year'=>(int)$year]));
+            //     Notify::success("Successfully update company details.", "Success",["closeButton" => true]);
+            // } else {
+                $companydetails = Company::create(array_merge($company, $data, ['year'=>(int)$year]));
+                // $user->institution->update(['company_id' => $companydetails->_id]);
+                Notify::success("Successfully created company archive", "Success",["closeButton" => true]);
+                return redirect('/companies');
+            }   
+          
+        }
+        
+    }
+}
+
+   public function updateCompanyArchive(Request $request, $company_id) {
+
+    $user = Auth::user();
+
+    if(in_array($user->role->name, ["teacher"])){
+       $company = $request->validate([
+           'name' => 'required',
+           'phoneNumber' => 'required',
+           'system_settings_id'  => 'required',
+           'email' => 'required',
+           'state_id' => 'required',
+           'region_id' => 'required',
+           'postcode' => 'required',
+           'address' => 'required',
+           'dateEstablished' => 'required',
+       ]); 
+       $year =  Carbon::createFromFormat('d/m/Y', $company['dateEstablished'])->format('Y');
+       $data = array(
+           'institution_id' => $user->institution->_id,
+           'isApproved' => 0,
+           'isActive' => 1,
+           'isRegistered' => 1,
+           'SSMNo' => ''
+       );
+    //    dd(url()->previous());
+    // if($user->institution->companies->whereIn('year',[(int)$year])->count()>0) {
+    //     Notify::error("You already submitted/registered company for $year", "Error",["closeButton" => true]);
+    //     return back();
+    // } 
+    if((int)$year==Carbon::now()->year || (int)$year>Carbon::now()->year){
+        Notify::error("You cannot register session $year as archive", "Error",["closeButton" => true]);
+        return back();
+    } else {
+        $currentCompany = $user->institution->companies->where('_id', $company_id)->first();
+        if($currentCompany){
+            if((int)$currentCompany->year != (int)$year) {
+                $companydetails = $currentCompany;
+                Notify::error("You cannot change the company year", "Error",["closeButton" => true]);
+                return redirect()->back();
+            } else {
+                $companydetails= Company::where('_id', $company_id)->update(array_merge($company, $data, ['year'=>(int)$year]));
+                Notify::success("Successfully update company details.", "Success",["closeButton" => true]);
+                return redirect()->back();
+            }
+ 
+        }   
+      
+    }
+    
+}
+
+   } 
+
+    public function companyPending() {
+        $pro_stat = Protune::first()->isClosed;
+        return view('user.company-pending')->with('pro_stat', $pro_stat);
+    }
+
+    public function create(Request $request){
+
+        $user = Auth::user();
+
+        if(in_array($user->role->name, ["teacher"])){
+           $company = $request->validate([
+               'name' => 'required',
+               'phoneNumber' => 'required',
+               'system_settings_id'  => 'required',
+               'email' => 'required',
+               'state_id' => 'required',
+               'region_id' => 'required',
+               'postcode' => 'required',
+               'address' => 'required',
+               'dateEstablished' => 'required'
+           ]); 
+           $year =  Carbon::createFromFormat('d/m/Y', $company['dateEstablished'])->format('Y');
+           $data = array(
+               'institution_id' => $user->institution->_id,
+               'isApproved' => 0,
+               'isActive' => 1,
+               'isRegistered' => 1,
+               'SSMNo' => ''
+           );
 
         $currentCompany = $user->institution->companies->where('year', Carbon::now()->year)->first();
-        if($currentCompany){
-            $companydetails= Company::where(['institution_id'=>$user->institution->_id])->update($company);
+        if((int)$year != Carbon::now()->year) {
+            $companydetails = $currentCompany;
+            Notify::error("Invalid Establishment Date", "Error",["closeButton" => true]);
+        } else {
+          if($currentCompany){
+            $companydetails= Company::where(['institution_id'=>$user->institution->_id, '_id'=>$currentCompany->_id])->update(array_merge($company, $data, ['year'=>(int)$year]));
             Notify::success("Successfully update company details.", "Success",["closeButton" => true]);
         } 
         else{
-            $companydetails = Company::create(array_merge($company, $data, ['year'=>(int)$year]));
-            $user->institution->update(['company_id' => $companydetails->_id]);
+            $companydetails = Company::create(array_merge($company, $data,['year'=>(int)$year]));
+            // $user->institution->update(['company_id' => $companydetails->_id]);
             Notify::success("Successfully create company details.", "Success",["closeButton" => true]);
             return redirect('/company-pending')->with("company", $companydetails);
-        } 
+        }    
+        }
         } 
         else {
            $company = $request->validate([
@@ -165,7 +291,7 @@ class CompanyController extends Controller
             
         if(Company::where(['user_id'=>Auth::id()])->first()){
             $companydetails= Company::where(['user_id'=>Auth::id()])->update($company);
-            Notify::success("Successfully update company details.", "Success",["closeButton" => true]);
+            Notify::success("Successfully update company detai.", "Success",["closeButton" => true]);
         } 
         else{
             $companydetails=Company::create(array_merge($data, $company, ['year'=>(int)$year]));
@@ -194,17 +320,26 @@ class CompanyController extends Controller
             'dateEstablished' => 'required',
             'SSMNo' => '',
         ]); 
+        $year =  Carbon::createFromFormat('d/m/Y', $company['dateEstablished'])->format('Y');
 
         if($com->institution){
+
             $data = array(
             'isApproved' => 1,
             'isActive' => 1,
             'isRegistered' => 1,
         );
 
-            $companydetails = $com->update(array_merge($company, $data));
+        if((int)$year == (int)$com->year){
+            $companydetails = $com->update(array_merge($company, $data, ['year'=>(int)$year]));
             Notify::success("Successfully update company details.", "Success",["closeButton" => true]);
             return redirect()->back()->with("company", $companydetails);
+        } else {
+            $companydetails = $com;
+            Notify::error("You cannot change the company year", "Error",["closeButton" => true]);
+            return redirect()->back()->with("company", $companydetails);
+        }
+           
         } else {
             $companydetails = $com->update($company);
             Notify::success("Successfully update company details.", "Success",["closeButton" => true]);
@@ -257,8 +392,8 @@ class CompanyController extends Controller
 
 
     public function companyDetail($company_id){
-        $com = Company::findOrFail($company_id);
         $user = Auth::user();
+        $com = Company::findOrFail($company_id);
         $company = collect($com);
         if(!$com->institution) {
            return view('user.company')
@@ -269,10 +404,7 @@ class CompanyController extends Controller
             ->with('states',State::get())
             ->with('sectors',System_settings::where('tableName','Service Sector')->get());   
         } else {
-            if(in_array($user->role->name, ["teacher"])){
-
-            } else {
-
+            if(!in_array($user->role->name, ["teacher"])){
             $positions = Positions::get();
             return view('user.company-institution')
                 ->with('status', '')
@@ -281,13 +413,27 @@ class CompanyController extends Controller
                 ->with('states',State::get())
                 ->with('sectors',System_settings::where('tableName','Service Sector')->get())
                 ->with('positions', $positions)
-                ->with('users', $com->institution->users->whereNotIn('roles_id', Roles::where('name','=','teacher')->first()->_id));  
+                ->with('users', $com->institution->users->whereNotIn('roles_id', Roles::where('name','=','teacher')->first()->_id));      
+            } else {
+            if((int)$com->year==Carbon::now()->year) {
+                return redirect('/company');
+            }
+            if($com->isApproved==0 && in_array($user->institution_id,[$com->institution_id])) {
+                return view('user.company')
+                ->with('url', "/company-archive/$company_id")
+                ->with('status', (!empty($company)) ? 'readonly' : '')
+                ->with('company',$company)
+                ->with('institution', $user->institution)
+                ->with('states',State::get())
+                ->with('sectors',System_settings::where('tableName','Service Sector')->get()); 
+            } else {
+                return redirect()->back();
+            }
+            
+            }
+            }
+           
         }
-    }
-      
-                 
-        
-}
 
 
 
@@ -367,7 +513,7 @@ class CompanyController extends Controller
             if(request()->ajax()){
                 if(!empty($request->from_year)){
                     $companycollection = collect(Company::where(['isApproved' => 0, 'institution_id' => $user->institution_id])->whereBetween('year', 
-                    [(int)$request->from_year, (int)$request->to_year])->whereNotIn('year', [(int)Carbon::now()->year])->get());
+                    [(int)$request->from_year, (int)$request->to_year])->get());
                 } else {
                     $companycollection = collect(Company::where(['isApproved' => 0, 'institution_id' => $user->institution_id])->get());
                 }
@@ -408,9 +554,16 @@ class CompanyController extends Controller
         ->addColumn('action','
         @if($isApproved == 0)
         @if(strlen($ssmno)<1)
+        @can("isSecretariatAndAdmin")
         <a  class="btn btn-labeled btn-warning" type="button" data-toggle="tooltip" data-placement="top" title="Approve" href="/company-detail/{{$id}}">
         <i class="fa fa-check"></i>
         </a>
+        @endcan
+        @can("isTeacher")
+        <a  class="btn btn-labeled btn-info" type="button" data-toggle="tooltip" data-placement="top" title="View/Edit" href="/company-detail/{{$id}}">
+        <i class="fa fa-eye"></i>
+        </a>
+        @endcan
         @endif
         @else
         <a  class="btn btn-labeled btn-info" type="button" data-toggle="tooltip" data-placement="top" title="View/Edit" href="/company-detail/{{$id}}">

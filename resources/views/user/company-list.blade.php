@@ -21,7 +21,7 @@
                     Add company archive
                 </p>
                 <p class="text-center">
-                    <a  class="btn btn-labeled btn-info " type="button" data-toggle="tooltip" data-placement="top" title="Register" href="/company">Add</a>
+                    <a  class="btn btn-labeled btn-info " type="button" data-toggle="tooltip" data-placement="top" title="Register" href="/company-archive">Add</a>
                 </p> 
             </div>
         </div>

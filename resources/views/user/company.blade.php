@@ -22,7 +22,7 @@
                     Company
                     </button>
                     @if (in_array(Auth::user()->role->name, ["secretariat", "admin"]))
-                    @if($company->get('isActive'))
+                    @if($company->get('isApproved'))
                         <button class="btn btn-ghost-primary" id="buttonFile" onclick="showData(2)">
                         File
                         </button>
