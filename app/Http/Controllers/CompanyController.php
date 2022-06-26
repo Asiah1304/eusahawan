@@ -202,8 +202,17 @@ class CompanyController extends Controller
         $currentCompany = $user->institution->companies->where('_id', $company_id)->first();
         if($currentCompany){
             if((int)$currentCompany->year != (int)$year) {
-                $companydetails = $currentCompany;
-                Notify::error("You cannot change the company year", "Error",["closeButton" => true]);
+                // dd($companies = Company::select('year')->where('institution_id', $data['institution_id'])->whereNotIn('year',[(int)$currentCompany->year])->get());
+                $companies = Company::select('year')->where('institution_id', $data['institution_id'])->whereNotIn('year',[(int)$currentCompany->year])->get();
+                foreach($companies as $c){
+                    if($year == $c->year) {
+                        $companydetails = $currentCompany;
+                        Notify::error("The company for session $year already registered.", "Error",["closeButton" => true]);
+                        return redirect()->back();
+                    } 
+                }
+                $companydetails= Company::where('_id', $company_id)->update(array_merge($company, $data, ['year'=>(int)$year]));
+                Notify::success("Successfully update company details.", "Success",["closeButton" => true]);
                 return redirect()->back();
             } else {
                 $companydetails= Company::where('_id', $company_id)->update(array_merge($company, $data, ['year'=>(int)$year]));

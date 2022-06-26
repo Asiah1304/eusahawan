@@ -54,6 +54,7 @@
                     @if(Request::segment($i) == 'mye-usahawan')
                         <li class="breadcrumb-item">My E-Usahawan</li>
                     @elseif((Request::segment($i-1) == 'attendance-participants'))
+
                     @else
                         <li class="breadcrumb-item">{{ ucwords(str_replace('-', ' ', Request::segment($i))) }}</li>
                     @endif
