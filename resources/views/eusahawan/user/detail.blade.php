@@ -167,7 +167,7 @@
                                           <span class="text-danger">*</span>
                                           </label>
                                           <div class="form-group">
-                                             <input type="text" class="form-control" type="tel" name="phoneNumber" id="phoneNumber" value="{{$user->get('phoneNumber')}}" {{ (Auth::user()->role->name == "secretariat") ? 'required' : 'readonly' }}>
+                                             <input type="text" class="form-control" type="tel" name="phoneNumber" id="phoneNumber" value="{{$user->get('phoneNumber')}}" >
                                           </div>
                                        </div>
                                     </div>

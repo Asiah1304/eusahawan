@@ -211,16 +211,13 @@
                         if (!isNaN(this.value) && this.value.length != 0) {
                             search = this.value
                             var table_1 = table1.column(3).search(search).draw();
-                            var table_2 = table2.column(3).search(search).draw();
                         }
                         else {
                             search = ""
                             var table_1 = table1.column(3).search(search).draw();
-                            var table_2 = table2.column(3).search(search).draw();
                         }
                      });
                      var table_11 = table1.column(3).search(search).draw();
-                     var table_22 = table2.column(3).search(search).draw();
 
 
    });

@@ -342,17 +342,23 @@ class InstitutionController extends Controller
             return redirect('/home')->withErrors('Unrecognize Action Method.');
         }
         
-        $supervision = collect(User::where('institution_id', Auth::user()->institution->_id)->whereNotIn('isBanned', [1])->get());
+        // $supervision = collect(User::where('institution_id', Auth::user()->institution->_id)->whereNotIn('isBanned', [1])->get());
+        $supervision = User_archive::with('user')->where(['institution_id' => Auth::user()->institution->_id])
+            ->whereHas('user', function ($query) {
+                $query->where(['isApproved'=>1, 'registerComplete'=>1, 'isBanned'=>0]);
+            })
+            ->get(); 
 
         $usercollection = $supervision->map(function($user) use ($role){
             if($user->role->name == $role)  
                 return [
-                    'id' => $user->_id,
-                    'name' => ucwords($user->details->fullName),
-                    'nric' => $user->nric,
+                    'id' => $user->user->_id,
+                    'name' => ucwords($user->user->details->fullName),
+                    'nric' => $user->user->nric,
+                    'year' => $user->year,
                     'grade' => $user->grade->name,
-                    'state' => $user->details->state->name,
-                    'region' => $user->details->region->name,
+                    'state' => $user->user->details->state->name,
+                    'region' => $user->user->details->region->name,
                 ];
             
         })->filter();

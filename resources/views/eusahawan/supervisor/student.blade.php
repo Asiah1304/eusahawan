@@ -155,7 +155,18 @@
             </div>
         </div>
         @endif
-       
+        <div class="row justify-content-center">
+            <div class="card col-sm-10">
+            <div class="card-header" >
+            <div class="form-group row justify-content-center">
+                <label for="year" class="col-form-label">Filter by Year</label>
+                <div class="col-sm-4">
+                    <input type="number" id="student_year_filter" class = "form-control" value="{{ now()->year }}" min="1900" max="{{ now()->year }}" maxlength="4">   
+                </div>
+            </div>
+            </div>
+            </div>
+            </div>
         <div class="card">
             <div class="card-header">
                 <h5 class="card-title">List of Students</h5>
@@ -215,7 +226,7 @@ $(document).ready(function() {
                        });
             }
                 
-      var table = $('#table2').DataTable({
+      var table1 = $('#table2').DataTable({
                 processing: true,
                 serverSide: true,
                 ajax: "{{ route('myeusahawan.institution.supervisor.list',['student']) }}",
@@ -223,15 +234,27 @@ $(document).ready(function() {
                     {data: 'DT_RowIndex', name: 'DT_RowIndex', title: "#", searchable: false, orderable: false},
                     {data: 'name', name: 'fullName', title: "FullName"},
                     {data: 'nric', name: 'nric', title: "Identity Number"},
+                    {data: 'year', name: 'year', title: "Year"},
                     {data: 'grade', name: 'grade', title: "Grade"},
                     {data: 'state', name: 'state', title: "State"},
                     {data: 'region', name: 'region', title: "Region"},
                     {data: 'action', name: 'action', title: " Action"},
-
-
                 ]
                     });
 
+
+                    var search = $("#student_year_filter").val();
+                    $("#student_year_filter").on("keyup change", function(){
+                        if (!isNaN(this.value) && this.value.length != 0) {
+                            search = this.value
+                            var table_1 = table1.column(3).search(search).draw();
+                        }
+                        else {
+                            search = ""
+                            var table_1 = table1.column(3).search(search).draw();
+                        }
+                     });
+                     var table_11 = table1.column(3).search(search).draw();
 
 
    $('#register_valid_student').bootstrapValidator({

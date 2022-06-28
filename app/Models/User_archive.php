@@ -29,8 +29,7 @@ class User_archive extends Model
         'grade_id',
         'positions_id',
         'company_id',
-        'roles_id'
-       
+        'roles_id',
     ];
 
     protected $hidden = [
