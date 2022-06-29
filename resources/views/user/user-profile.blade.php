@@ -273,7 +273,7 @@
                               </div>
                               
 
-                              @can('isUser')
+                              @cannot('isTeacher')
                               <div class="border rounded bg-white mb-3 mt-0">
                                  <div class="box-title border-bottom p-3">
                                     <h6 class="m-0">Supervisor</h6>

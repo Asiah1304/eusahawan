@@ -184,7 +184,7 @@ class User extends Authenticatable
     public static function updateUser(Request $request,$id){
         
         $user = $request->only('email','institution_id', 'roles_id');
-        $user_details = $request->only('phoneNumber','address','state_id','region_id','postcode','dateofbirth');
+        $user_details = $request->only('phoneNumber','address','state_id','region_id','postcode');
         $user_occupation = $request->only('eduLevel','Occupation','position','expertise','start_year','end_year');
         $nric_file = $request->file('uploadNRIC');
         $profile_img =  $request->file('profileImg');

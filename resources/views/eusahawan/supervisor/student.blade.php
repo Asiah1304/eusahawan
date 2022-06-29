@@ -77,7 +77,7 @@
                     <label class="col-sm-2 label-control" for="year">Year</label>
                     <div class="col-sm-9">
                         <div class="position-relative">
-                            <input class="form-control year" name="year"  type="number" id="year" value="{{ now()->year }}" min="1900" max="2300">
+                            <input class="form-control year" name="year"  type="number" id="year" value="{{ now()->year }}" min="1900" max="{{ now()->year }}">
                         </div>
                     </div>
                 </div>
@@ -90,7 +90,7 @@
                     </div>
                 </div>
                 <div class="form-group row mx-auto">
-                    <label class="col-sm-2 label-control" for="Phone Number">Phone Number</label>
+                    <label class="col-sm-2 label-control" for="phoneNumber">Phone Number</label>
                     <div class="col-sm-9">
                         <div class="position-relative">
                             <input type="text" id="phoneNumber" name="phoneNumber" placeholder="Phone Number"  class = "form-control">
@@ -343,6 +343,11 @@ $(document).ready(function() {
 
     
    });
+
+
+
+
+
 </script>
 
 @endsection

@@ -138,32 +138,16 @@ class UserController extends Controller
 
         $user_now = User::where('_id', '=', $id)->first();
 
-        if(!Auth::user()->role->name == "admin")
-        {
-           if(!$user_now->role->name == "student") 
-           {
                $data =$request->validate([
                 'fullName' => 'required',
                 'phoneNumber' => 'required',
-                'dateofbirth' => 'required',
                 'address' => 'required',
                 'state_id' => 'required',
                 'region_id' => 'required',
                 'postcode' => 'required',
+                'email' => 'required'
                ]);
-           } else {
-            $data =$request->validate([
-            'fullName' => 'required',
-            'dateofbirth' => 'required',
-            'address' => 'required',
-            'state_id' => 'required',
-            'region_id' => 'required',
-            'postcode' => 'required',
-            ]);
-           }
-           
-        }
-       
+          
        // $roles_id = Roles::where('name', '=', 'secretariat')->first();
 
         if ($user_now->role->name == "teacher" && in_array(Auth::user()->role->name, ["secretariat", "admin"])) {
@@ -172,11 +156,11 @@ class UserController extends Controller
                 ]);
         } 
 
-        if ($user_now->role->name == "student" && in_array(Auth::user()->role->name, ["secretariat", "admin", "teacher"])) {
-            $data_mentor = $request->validate([
-                'mentor_id' => 'required',
-                ]);
-        }
+        // if ($user_now->role->name == "student" && in_array(Auth::user()->role->name, ["secretariat", "admin", "teacher"])) {
+        //     $data_mentor = $request->validate([
+        //         'mentor_id' => 'required',
+        //         ]);
+        // }
        
         $user = User::where('_id',$id)->firstOrFail();
         if(!$user->registerComplete){
@@ -189,9 +173,9 @@ class UserController extends Controller
             if ($user_now->role->name == "teacher" && in_array(Auth::user()->role->name, ["secretariat", "admin"])) {
                     $user->update(["institution_id" =>$data_institution["institution_id"]]);           
             }
-            if ($user_now->role->name == "student" && in_array(Auth::user()->role->name, ["secretariat", "admin", "teacher"])) {
-                $user->update(["mentor_id" =>$data_mentor["mentor_id"]]);           
-            }
+            // if ($user_now->role->name == "student" && in_array(Auth::user()->role->name, ["secretariat", "admin", "teacher"])) {
+            //     $user->update(["mentor_id" =>$data_mentor["mentor_id"]]);           
+            // }
             $results = User::updateUser($request,$id);
             Notify::success("Successfully update user profile.", "Success",["closeButton" => true]);
             return redirect()->back();    
@@ -211,11 +195,18 @@ class UserController extends Controller
 
     public function userDetail($id){
         
+        $user_now = Auth::user();
         $user = User::findOrFail($id);
         $usercollection = User::getUser($user);
         //check if users did upload nric before
         $nric_pdf = Upload::retrieve_file('users',$user->_id)->first();
 
+        //protect cross institution
+        if($user_now->role->name == "teacher") {
+         if($user_now->institution_id != $user->institution_id) {
+            return back();
+         }   
+        }
 
         if(in_array(User::findOrFail($id)->role->name, ['teacher', 'entrepreneur', 'secretariat'])) {
             $roles =  Roles::select('_id as id', 'name')->where([['name', '<>', 'admin'],
@@ -242,6 +233,7 @@ class UserController extends Controller
         if(in_array(Auth::user()->role->name, ['secretariat', 'admin']) && $user->isActive == 0 && $user->registerComplete == 0){
             $notActive = 1;
         } else {$notActive = 0;}
+       
         $institutions  = Institution_status::where('isApproved',1)->get();   
         return view('eusahawan.user.detail')->with('user',$usercollection)
                                             ->with('mentorcollection', $mentorcollection)

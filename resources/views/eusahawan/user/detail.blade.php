@@ -86,7 +86,7 @@
                                           <span class="text-danger">*</span>
                                           </label>
                                           <div class="form-group">
-                                             <input type="text" class="form-control" name="name" id="name" value="{{$user->get('fullName')}}" {{$user_->isApproved && $user_->registerComplete ? 'readonly' : 'required'}}>
+                                             <input type="text" class="form-control" name="fullName" id="name" value="{{$user->get('fullName')}}" {{$user_->isApproved && $user_->registerComplete ? 'readonly' : 'required'}}>
                                           </div>
                                        </div>
                                     </div>
@@ -139,7 +139,7 @@
                                           <span class="text-danger">*</span>
                                           </label>
                                           <div class="form-group">
-                                             <input type="text" class="form-control" name="dob" id="dob" disabled>
+                                             <input type="text" class="form-control" name="dateofbirth" id="dob" disabled>
                                           </div>
                                        </div>
                                     </div>
@@ -212,7 +212,7 @@
                                           </div>
                                           @else
                                           <div class="form-group">
-                                             <input type="text" class="form-control" name="state" id="state1" value="{{$user->get('state_name')}}" disabled>
+                                             <input type="text" class="form-control" name="state_id" id="state1" value="{{$user->get('state_name')}}" disabled>
                                           </div>
                                           @endif
                                          
@@ -294,7 +294,7 @@
                                           Institution Name
                                           </label>
                                           <div class="form-group">
-                                             <input type="text" class="form-control" name="institution" id="institution" value="{{$user->get('institution')}}" disabled >
+                                             <input type="text" class="form-control" name="institution_id" id="institution" value="{{$user->get('institution')}}" disabled title="{{$user->get('institution')}}">
                                           </div>
                                        </div>
                                        <div class="form-group">
