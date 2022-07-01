@@ -191,6 +191,7 @@ Route::middleware(['auth','auth.lock'])->group(function () {
             Route::get('/company-certificate/{company_id}', [CompanyController::class, 'certificate'])->name('company.certificate');
             Route::get('/company/download-sijil', [CompanyController::class, 'downloadSijil'])->name('company.sijil.download');
             Route::get('/company-pending', [CompanyController::class, 'companyPending'])->name('company.pending');
+            Route::post('/addcompanymember', [CompanyController::class, 'addCompanyMember'])->name('add.company.member');
 
         Route::middleware('can:isAdminSecTeacher')->group(function () {
             Route::get('/company-list-approved', [CompanyController::class, 'companyListApproved'])->name('company.list.approved');
@@ -256,7 +257,6 @@ Route::middleware(['auth','auth.lock'])->group(function () {
                 Route::get('/teacher/{id}', [UserController::class, 'userDetail'])->name('eusahawan.active.teacher.detail'); 
 
                 Route::get('/list-active-institution', [AdminController::class, 'listActiveInstitution'])->name('myeusahawan.institution.active.list'); 
-                Route::get('/list-active-user/{category}', [UserController::class, 'listUsers'])->name('myeusahawan.user.list-users');
                 Route::get('/inactive-user', [UserController::class, 'inactiveUser'])->name('eusahawan.user.inactive'); 
                 Route::get('/list-inactive-user', [UserController::class, 'listInactiveUsers'])->name('myeusahawan.user.list-inactive-users'); 
                 Route::get('/user/{id}', [UserController::class, 'userDetail'])->name('view.user.detail'); 
@@ -276,13 +276,13 @@ Route::middleware(['auth','auth.lock'])->group(function () {
                 Route::get('/approved/teacher/{id}', [UserController::class, 'userApproved'])->name('eusahawan.active.teacher.approved'); 
 
                            
-              //  Route::get('/registration/teacher', [RegisterController::class, 'registrationTeacher'])->name('eusahawan.registration.teacher');
                 Route::post('/register/teacher', [RegisterController::class, 'registerTeacher'])->name('eusahawan.register.teacher');
 
 
                 Route::get('/list-penaziran-report/{auditor_id}', [PenaziranController::class, 'listPenaziranByPenazir'])->name('myeusahawan.penaziran.report.list'); 
                 Route::get('/penaziran-details/{id}', [PenaziranController::class, 'viewPenaziranDetails'])->name('myeusahawan.epenaziran.details.view');
             });
+            
 
             Route::middleware('can:isAdminSecTeacher')->group(function () {
                 Route::get('/institution/{institution:name}', [InstitutionController::class, 'viewInstitution'])->name('myeusahawan.institution.view-institution');
@@ -293,7 +293,6 @@ Route::middleware(['auth','auth.lock'])->group(function () {
 
                 #**********Register********#
                 Route::post('/register/student', [RegisterController::class, 'registerStudent'])->name('eusahawan.register.student');
-
                 Route::get('/my-institution/{institution:name}', [InstitutionController::class, 'myInstitution'])->name('myeusahawan.institution.my-institution');
                 
                 #*********Supervisor***********#
@@ -312,6 +311,10 @@ Route::middleware(['auth','auth.lock'])->group(function () {
                 Route::get('/list-ditazir-report/{user_id}', [PenaziranController::class, 'listPenaziranByDitazir'])->name('myeusahawan.ditazir.report.list'); 
     
             }); 
+
+            /** FUNCTION UPGRADE USER YEAR AND GRADE */
+            Route::get('/upgrade/{id}', [Institution::class, 'upgradeYear'])->name('upgrade.year'); 
+
 
             Route::get('/institutions', [InstitutionController::class, 'index']);
             Route::get('/pending-institution', function () { return view('eusahawan.institution.pending'); });

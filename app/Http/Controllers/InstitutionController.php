@@ -336,6 +336,11 @@ class InstitutionController extends Controller
     // }
 
     
+    public function upgradeYear(Request $request, $id) {
+        $user = User_archive::where('user_id', $id)->get();
+    }
+
+
     public function listSupervisor($role){
         if(!in_array($role,['student','entrepreneur'])){
             Notify::error("Unrecognize Action Method.", "Failed",["closeButton" => true]);
@@ -369,6 +374,9 @@ class InstitutionController extends Controller
         ->addColumn('action','
         <a  class="btn btn-labeled btn-info" type="button" data-toggle="tooltip" data-placement="top" title="View" href="/mye-usahawan/supervision-'.$role.'/{{$id}}">
             <i class="fa fa-eye"></i>
+        </a>
+        <a  class="btn btn-labeled btn-info" style="color:white" type="button" data-toggle="modal" id="update" data-target="#update-profile" title="Update">
+            <i class="fa fa-plus-circle"></i>
         </a>
         ')
         ->make(true);

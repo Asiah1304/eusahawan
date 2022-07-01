@@ -8,6 +8,7 @@ use  App\Models\System_settings;
 use  App\Models\Document_upload as Upload;
 use App\Models\Company;
 use App\Models\User;
+use App\Models\User_archive;
 use App\Models\Protune_status as Protune;
 use App\Models\User_roles as Roles;
 use App\Models\User_details as UserDetails;
@@ -69,7 +70,6 @@ class CompanyController extends Controller
 
         $user =  Auth::user();
         if(in_array($user->role->name,["teacher"])){
-           
             $currentCompany = $user->institution->companies->where('year', Carbon::now()->year)->first();
             if(!$currentCompany) {
                 Notify::error("Your institution doesn't have company yet.", "Alert",["closeButton" => true]);
@@ -79,11 +79,14 @@ class CompanyController extends Controller
                 Notify::error("Company currently pending at secretariat approval", "Alert",["closeButton" => true]);
                 return redirect('/company-pending');
             } else {
+                $currentInstitutionMembers = User_archive::where(['institution_id' => $user->institution_id, 'year' => Carbon::now()->year])->orderBy('roles_id', 'desc')->get();
                 $company = collect($currentCompany);
                 $positions = Positions::get();
                 return view('user.company-institution')
                 ->with('status', 'disabled')
+                ->with('instMember', ($currentInstitutionMembers) ? $currentInstitutionMembers : "")
                 ->with('company',$company)
+                ->with('year', Carbon::now()->year)
                 ->with('institution', $user->institution)
                 ->with('states',State::get())
                 ->with('sectors',System_settings::where('tableName','Service Sector')->get())
@@ -413,17 +416,20 @@ class CompanyController extends Controller
             ->with('states',State::get())
             ->with('sectors',System_settings::where('tableName','Service Sector')->get());   
         } else {
-            if(!in_array($user->role->name, ["teacher"])){
+            // if(!in_array($user->role->name, ["teacher"])){
+            $currentInstitutionMembers = User_archive::where(['institution_id' => $com->institution->_id, 'year' => $com->year])->orderBy('roles_id', 'desc')->get();
             $positions = Positions::get();
             return view('user.company-institution')
-                ->with('status', '')
+                ->with('status', (Auth::user()->role->name == "teacher") ? "disabled" :'')
+                ->with('instMember', ($currentInstitutionMembers) ? $currentInstitutionMembers : "")
+                ->with('year', $com->year)
                 ->with('company',$company)
                 ->with('institution', ($company->get('institution_id')) ? Institution::findOrFail($company->get('institution_id')) : null)
                 ->with('states',State::get())
                 ->with('sectors',System_settings::where('tableName','Service Sector')->get())
                 ->with('positions', $positions)
                 ->with('users', $com->institution->users->whereNotIn('roles_id', Roles::where('name','=','teacher')->first()->_id));      
-            } else {
+            // } else {
             if((int)$com->year==Carbon::now()->year) {
                 return redirect('/company');
             }
@@ -439,7 +445,7 @@ class CompanyController extends Controller
                 return redirect()->back();
             }
             
-            }
+            // }
             }
            
         }
@@ -794,10 +800,10 @@ class CompanyController extends Controller
     }
  
 
-    public function listCompanyMembers($institution_id){
+    public function listCompanyMembers($company_id){
 
         if(in_array(Auth::user()->role->name, ["teacher", "secretariat", "admin"])) {
-            $companyUser = collect(User::where(['isApproved'=>1, 'registerComplete'=>1,'institution_id' => $institution_id, 'isBanned'=>0])->get()); 
+            $companyUser = User_archive::where(['company_id' => $company_id])->orderBy('roles_id', "desc")->get(); 
         }
        
         $usercollection = $companyUser->map(function($user) use ($companyUser){
@@ -808,20 +814,20 @@ class CompanyController extends Controller
             }  
 
             $data = [
-                'id' => $user->_id,
-                'name' => ucwords($user->details->fullName),
-                'nric' => $user->nric,
+                'id' => $user->user_id,
+                'name' => ucwords($user->user->details->fullName),
+                'nric' => $user->user->nric,
                 'role' => $rol,
-                'state' => $user->details->state->name,
-                'region' => $user->details->region->name,
-                'link' => (in_array($user->role->name, ["teacher"])) ? "/mye-usahawan/teacher/$user->_id" : "/mye-usahawan/student/$user->_id"
+                'state' => $user->user->details->state->name,
+                'region' => $user->user->details->region->name,
+                'link' => (in_array($user->role->name, ["teacher"])) ? "/mye-usahawan/teacher/$user->user_id" : "/mye-usahawan/student/$user->user_id"
             ];
             
-            if(Auth::user()->_id==$user->_id){
+            if(Auth::user()->_id==$user->user_id){
                 $data['link'] = "/account-setting";
             }
             if(in_array(Auth::user()->role->name,['teacher']) && $user->role->name=="student"){
-                $data['link'] = "/mye-usahawan/supervision-student/$user->_id";
+                $data['link'] = "/mye-usahawan/supervision-student/$user->user_id";
             }
             return $data;
         })->filter();
@@ -834,7 +840,7 @@ class CompanyController extends Controller
                 <i class="fa fa-eye"></i>
             </a>
             ')->addColumn('edit','
-            <a  class="btn btn-labeled btn-info" type="button" data-toggle="tooltip" data-placement="top" title="View" href={{$link}}>
+            <a  class="btn btn-labeled btn-info" type="button" data-toggle="tooltip" data-placement="top" title="Edit" href={{$link}}>
                 <i class="fa fa-eye"></i>
             </a>
             ')
@@ -853,6 +859,31 @@ class CompanyController extends Controller
         return $pdf->download('certificate.pdf');
         
         // return view('event.attendance.certificate',compact('usercollection','event'));
+    }
+    
+
+
+    public function addCompanyMember(Request $request) {
+
+        $user_id = $request->input('user_id');
+        $company_id = $request->input('company_id');
+        $institution_id = $request->input('institution_id');
+        $year = $request->input('year');
+
+        // dd($user_id);
+        
+        if($user_id) {
+            foreach($user_id as $id) {
+                $user_archive = User_archive::where(['institution_id' => $institution_id, 'user_id' => $id, 'year' => (int)$year])->update(['company_id'=>$company_id]);
+            }
+            User_archive::where(['institution_id' => $institution_id, 'year' => (int)$year])->whereNotIn('user_id', $user_id)->update(['company_id'=>""]);
+            Notify::success("Successfully added", "Success",["closeButton" => true]);    
+            return back(); 
+        } else {
+            Notify::error("No user selected", "Error",["closeButton" => true]);    
+            return back(); 
+        }
+   
     }
 
   

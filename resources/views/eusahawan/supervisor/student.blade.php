@@ -179,6 +179,40 @@
                 </div>  
             </div>
         </div>
+        
+        <div class="modal fade" id="update-profile" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true">
+            <div class="modal-dialog" role="document">   
+            <form  method="POST" class="modal_form"  id="modal_form" action="/upgrade" data-name="dfd">
+                @csrf
+                <div class="modal-content">
+                
+                    <div class="modal-header">
+                    <h4 class="modal-title" id="myModalLabel">Upgrade/Downgrade Student</h4>
+                        <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+                    </div>
+                
+                    <div class="modal-body">
+                        <div class="form-group">
+                            <label class="debug-url" data-error="wrong" data-success="right" for="defaultForm-email">Student Name</label>
+                            <input type="text" name="fullName" class="form-control fullName" >
+                        </div> 
+                        <div class="form-group">
+                            <label class="debug-url" data-error="wrong" data-success="right" for="defaultForm-email">Grade</label>
+                            <input type="text" name="name" class="form-control name" >
+                        </div> 
+                        <div class="form-group">
+                        <label  data-success="right" for="defaultForm-email">Year</label>
+                    </div>                  
+                    </div>
+                    
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-default" data-dismiss="modal">Cancel</button>
+                        <button type="submit" form="modal_form" class="btn btn-success btn-ok text-white">Confirm</button>
+                    </div>
+                </div>
+            </form>
+            </div>
+        </div>
     </div>
 </div>
 
@@ -204,6 +238,17 @@
     $("#datepicker1").datepicker({ dateFormat: 'yy' });
 });
 $(document).ready(function() {
+
+
+    $('#update').on('show.bs.modal', function(e) {
+                var name = $(e.relatedTarget).data('fullName');
+                var year = $(e.relatedTarget).data('year');
+                $('.name').val(name);
+                $('.mentor_name').val(mentor_name);
+                
+                $(this).find('#modal_form').attr('action', $(e.relatedTarget).data('href'));
+            });
+
 
     get_region();
 

@@ -244,7 +244,59 @@
                                 </div>
                                 @endif
                                 @endif
-                            </div>       
+                            </div> 
+                            <div class="col-12 mt-3">
+                            <div class="card multi">
+                                <div class="card-header" data-bs-toggle="collapse" data-bs-target="#collapseApprove" aria-expanded="false"
+                                    aria-controls="collapseApprove">
+                                    <h4 class="card-title"> <i class="fa fa-angle-down"></i>
+                                        Add Company Member
+                                    </h4>               
+                                </div>
+                                <div id="collapseApprove" class="collapse multi-collapse">
+                                    <div class="card-body accordion-body">
+                                        <div class="row">
+                                            <div class="col s12" style="overflow: auto">
+                                                <div class="col-12 ">
+                                                    <div class="border rounded bg-white col-md-auto">
+                                                        <div class="box-title border-bottom p-3">
+                                                            <h6 class="m-0">Add Members</h6>
+                                                        </div>
+                                                        <div class="box-body p-3">
+                                                            <table class="table">
+                                                                <input type="hidden"  name="company_id" value="{{$company->get('_id')}}">  
+                                                                <input type="hidden"  name="institution_id" value="{{$institution->_id}}">  
+                                                                <input type="hidden"  name="year" value="{{$year}}">  
+                                                                <thead>
+                                                                  <tr>
+                                                                    <th scope="col">#</th>
+                                                                    <th scope="col">Name</th>
+                                                                    <th scope="col">NRIC</th>
+                                                                    <th scope="col">Year</th>
+                                                                  </tr>
+                                                                </thead>
+                                                                <tbody>
+                                                                    @foreach ($instMember as $member)
+                                                                    <tr>
+                                                                       <th scope="row"><input type="checkbox" class="input1" name="user_id[]" value={{ $member->user_id }}  {{  (strlen($member->company_id)>0) ? 'checked' : "" }}></th>
+                                                                       <td>{{ $member->user->details->fullName }}</td>
+                                                                       <td>{{ $member->user->nric }}</td>
+                                                                       <td>{{ $member->year }}</td>
+                                                                    </tr>   
+                                                                    @endforeach
+                                                                </tbody>
+                                                              </table>
+                                                              <button class="btn btn-info pull-right mt-4"  onclick="javascript: form.action='/addcompanymember';" type="submit">Submit</button>
+
+                                                        </div>
+                                                    </div>
+                                                </div> 
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div> 
+                </div>      
                             <div class="col-12 mt-3">
                                 <div class="border rounded bg-white col-md-auto">
                                     <div class="box-title border-bottom p-3">
@@ -259,7 +311,8 @@
                                         </div>  
                                     </div>
                                 </div>
-                            </div>        
+                            </div>       
+                   
                     </div>
                 </form>  
 
@@ -391,8 +444,6 @@
                             <div class="box-body p-3">
                                 <form action="/company/create-product" method="post" enctype="multipart/form-data" class="form-horizontal" >   
                                 @csrf
-                                
-
                                 <div class="row">
                                         <!-- Input -->
                                         <div class="col-md-6 mb-3 mb-sm-6">
@@ -519,7 +570,11 @@
 <script type="text/javascript" src="{{asset('/js/admire/jquery.min.js')}}"></script>
 <script type="text/javascript" src="{{asset('/js/admire/popper.min.js')}}"></script>
 <script type="text/javascript" src="{{asset('/vendor/admire/bootstrapvalidator/js/bootstrapValidator.min.js')}}"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.1/dist/js/bootstrap.bundle.min.js"
+      integrity="sha384-/bQdsTh/da6pkI1MST/rWKFNjaCP5gBSY4sEBT38Q/9RBh9AH40zEOg7Hlq2THRZ" crossorigin="anonymous">
+  </script>
 <script type="text/javascript" src="{{asset('/vendor/admire/wow/js/wow.min.js')}}"></script>
+<script src="{{asset('/app-assets/vendors/js/jquery-toast/jquery.toast.min.js')}}"></script>
 <script type="text/javascript" src="{{asset('/js/admire/company.js')}}"></script>
 <script src="{{asset('/app-assets/vendors/js/tables/datatable/datatables.min.js')}}"></script>
 <script type="text/javascript" src="{{asset('/app-assets/vendors/js/pickers/dateTime/moment-with-locales.min.js')}}"></script>
@@ -527,6 +582,24 @@
 
 <script>
     $(document).ready(function() {
+
+
+                // Add minus icon for collapse element which is open by default
+                $(".collapse.show").each(function() {
+                $(this).prev(".card-header").find(".fa").addClass("fa-angle-up").removeClass(
+                    "fa-angle-down");
+            });
+
+            // Toggle plus minus icon on show hide of collapse element
+            $(".collapse").on('show.bs.collapse', function() {
+                $(this).prev(".card-header").find(".fa").removeClass("fa-angle-down").addClass(
+                    "fa-angle-up");
+            }).on('hide.bs.collapse', function() {
+                $(this).prev(".card-header").find(".fa").removeClass("fa-angle-up").addClass(
+                    "fa-angle-down");
+            });
+        
+
 
         $('#established').daterangepicker({
             locale: {
@@ -570,7 +643,7 @@
         var table3 = $('#table3').DataTable({
                 processing: true,
                 serverSide: true,
-                ajax: "{{ route('company.members.list',[($institution) ? $institution->_id : 0]) }}",
+                ajax: "{{ route('company.members.list',[($company) ? $company->get('_id') : 0]) }}",
                 columns: [
                     {data: 'DT_RowIndex', name: 'DT_RowIndex', title: "#", searchable: false, orderable: false},
                     {data: 'name', name: 'fullName', title: "Full Name"},
