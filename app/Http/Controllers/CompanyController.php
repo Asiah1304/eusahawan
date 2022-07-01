@@ -875,8 +875,10 @@ class CompanyController extends Controller
         if($user_id) {
             foreach($user_id as $id) {
                 $user_archive = User_archive::where(['institution_id' => $institution_id, 'user_id' => $id, 'year' => (int)$year])->update(['company_id'=>$company_id]);
+                $usr = User::where(['institution_id' => $institution_id, 'user_id' => $id, 'year' => (int)$year])->update(['company_id'=>$company_id]);
             }
             User_archive::where(['institution_id' => $institution_id, 'year' => (int)$year])->whereNotIn('user_id', $user_id)->update(['company_id'=>""]);
+            User::where(['institution_id' => $institution_id, 'year' => (int)$year])->whereNotIn('_id', $user_id)->update(['company_id'=>""]);
             Notify::success("Successfully added", "Success",["closeButton" => true]);    
             return back(); 
         } else {
