@@ -86,6 +86,7 @@ class CompanyController extends Controller
                 ->with('status', 'disabled')
                 ->with('instMember', ($currentInstitutionMembers) ? $currentInstitutionMembers : "")
                 ->with('company',$company)
+                ->with('comMember', $currentCompany->userarchives->whereNotIn('roles_id', [Roles::where('name', 'teacher')->first()->_id]))
                 ->with('year', Carbon::now()->year)
                 ->with('institution', $user->institution)
                 ->with('states',State::get())
@@ -363,43 +364,24 @@ class CompanyController extends Controller
 
     public function createUpdatePositions(Request $request, $company_id){
         $com = Company::where('_id', $company_id)->first();
-        $company = $request->validate([
-            'user_id' => 'required',
+        $data = $request->validate([
+            'member_id' => 'required',
             'position_id' => 'required',
+            'institution_id' => 'required',
         ]); 
 
+        if($data){
 
-        // $ar = $request->input('user_id');
-        // $data = [];
-        // foreach($ar as $key=>$a){
-        // $result = explode('|', $a);
-        // array_push($data,array($result[0]=>$result[1]));
-        // }
-        // dd($company);
-        if($company){
-            $user_id = $request->input('user_id');
-            $position_id = $request->input('position_id');
-            if(array_unique($user_id)==$user_id) {
-            foreach($user_id as $key=>$id){
-            $user = User::where('_id', $id);
-            $user->update(['positions_id'=>$position_id[$key]]);
-            } 
-            $userRemain = $com->institution->users->where('roles_id', Roles::where('name', "student")->first()->_id)
-            ->whereNotIn('_id', $user_id);
-        
-            foreach($userRemain as $us) {
-                $us->update(['positions_id'=>Positions::where('remaining', 1)->first()->_id]);
+            foreach($data['member_id'] as $key=>$id) {
+                User::where(['_id'=>$id, 'institution_id'=>$data['institution_id'], 'company_id'=>$company_id])->first()->update(['positions_id'=>$data['position_id'][$key]]);
+                User_archive::where(['user_id'=>$id, 'company_id'=>$company_id])->first()->update(['positions_id'=>$data['position_id'][$key]]);
             }
-
-            Notify::success("Successfully update company profile.", "Success",["closeButton" => true]);
+            Notify::success("Successfully update company position.", "Success",["closeButton" => true]);
             return redirect()->back(); 
-            } else {
-            Notify::error("A student can only have a position", "Error",["closeButton" => true]);
+        } else {
+            Notify::error("Company position update unsuccessfull", "Error",["closeButton" => true]);
             return redirect()->back(); 
-            }
         }
-            Notify::error("Error in updating company profile", "Error",["closeButton" => true]);
-            return redirect()->back();   
     }
 
 
@@ -424,6 +406,7 @@ class CompanyController extends Controller
                 ->with('instMember', ($currentInstitutionMembers) ? $currentInstitutionMembers : "")
                 ->with('year', $com->year)
                 ->with('company',$company)
+                ->with('comMember', $com->userarchives->whereNotIn('roles_id', [Roles::where('name', 'teacher')->first()->_id]))
                 ->with('institution', ($company->get('institution_id')) ? Institution::findOrFail($company->get('institution_id')) : null)
                 ->with('states',State::get())
                 ->with('sectors',System_settings::where('tableName','Service Sector')->get())
@@ -874,8 +857,8 @@ class CompanyController extends Controller
         
         if($user_id) {
             foreach($user_id as $id) {
+                $usr = User::where(['institution_id' => $institution_id, '_id' => $id, 'year' => (int)$year])->update(['company_id'=>$company_id]);
                 $user_archive = User_archive::where(['institution_id' => $institution_id, 'user_id' => $id, 'year' => (int)$year])->update(['company_id'=>$company_id]);
-                $usr = User::where(['institution_id' => $institution_id, 'user_id' => $id, 'year' => (int)$year])->update(['company_id'=>$company_id]);
             }
             User_archive::where(['institution_id' => $institution_id, 'year' => (int)$year])->whereNotIn('user_id', $user_id)->update(['company_id'=>""]);
             User::where(['institution_id' => $institution_id, 'year' => (int)$year])->whereNotIn('_id', $user_id)->update(['company_id'=>""]);

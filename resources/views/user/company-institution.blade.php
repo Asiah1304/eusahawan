@@ -263,7 +263,7 @@
                                                             <h6 class="m-0">Add Members</h6>
                                                         </div>
                                                         <div class="box-body p-3">
-                                                            <table class="table">
+                                                            <table class="table table-bordered">
                                                                 <input type="hidden"  name="company_id" value="{{$company->get('_id')}}">  
                                                                 <input type="hidden"  name="institution_id" value="{{$institution->_id}}">  
                                                                 <input type="hidden"  name="year" value="{{$year}}">  
@@ -329,23 +329,37 @@
                                 <div class="row">
                                     <!-- Input -->
                                     <div class="col-sm-12 mb-2">
-                                        @foreach ($positions as $pos)
-                                            <div class="form-group">
-                                                <label id="lblpositions" class="form-label font-weight-bold">
-                                                {{ $pos->name }}
-                                                <span class="text-danger">*</span>
-                                                </label>
-                                                <div class="form-group">
-                                                        <input value="{{ $pos->_id }}" name="position_id[]" hidden>
-                                                    <select class="form-control " id="selectUser_id" name="user_id[]" required>
-                                                        <option value="" selected="true" disabled="disabled"></option>
-                                                        @foreach ($users as $user)
-                                                            <option value='{{ $user->_id }}' {{( $user->positions_id == $pos->_id ? 'selected' :'' )}}>{{ ucfirst($user->details->fullName)}}</option>
+                                        <table class="table table-bordered">
+                                            <input type="hidden"  name="company_id" value="{{$company->get('_id')}}">  
+                                            <input type="hidden"  name="institution_id" value="{{$institution->_id}}">  
+                                            <input type="hidden"  name="year" value="{{$year}}">  
+                                            <thead>
+                                              <tr>
+                                                <th scope="col">Name</th>
+                                                <th scope="col">NRIC</th>
+                                                <th scope="col">Year</th>
+                                                <th scope="col">Role</th>
+                                              </tr>
+                                            </thead>
+                                            <tbody>
+                                                @foreach ($comMember as $member)
+                                                <input type="hidden"  name="member_id[]" value="{{$member->user_id}}">  
+                                                <tr>
+                                                   <td>{{ $member->user->details->fullName }}</td>
+                                                   <td>{{ $member->user->nric }}</td>
+                                                   <td>{{ $member->year }}</td>
+                                                   <td>
+                                                    <select name="position_id[]" class="form-select" >
+                                                        <option  value="" {{ ($member->role) ? $member->role->name : "selected"}}>Select Role</option>
+                                                        @foreach ($positions as $rol)
+                                                        <option value="{{ $rol->_id }}" {{ ($member->positions_id == $rol->_id) ? "selected" : ""}}>{{ $rol->name }}</option>
                                                         @endforeach
-                                                    </select>
-                                                </div>
-                                            </div>
-                                        @endforeach
+                                                      </select>
+                                                   </td>
+                                                </tr>   
+                                                @endforeach
+                                            </tbody>
+                                          </table>
                                         <button class="btn btn-info pull-right mt-4" form="company_positions" type="submit">Update</button>
                                     </div>
                                     <!-- End Input -->
