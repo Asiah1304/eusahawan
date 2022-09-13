@@ -105,7 +105,6 @@ z-index: 999999">
                                                         <i class="fa fa-universal-access text-danger"></i>
                                                     </span>
                                                     <select class="form-control" id="roles" name="roles">
-                                                        <option ></option>
                                                         @foreach ($roles as $role)
                                                             <option value="{{ $role->_id }}">{{ ucfirst($role->name)}}</option>
                                                         @endforeach
