@@ -25,21 +25,21 @@ class RegisterController extends Controller
             'email' => 'required|email',
             'roles' => 'required',
             'password' => 'min:6|required_with:confirmpassword|same:confirmpassword',
-            'confirmpassword' => 'min:6',            
+            'confirmpassword' => 'min:6',
         ]);
-           
+
         $data = $request->all();
         $check = $this->create($data);
-    
 
-        if ($check) return redirect("verify-email/".$check);
+
+        if ($check) return redirect("verify-email/" . $check);
         else return redirect("sign-up");
     }
 
     public function registration()
     {
-        $roles = Roles::select('_id as id', 'name')->where([['name', '<>', 'admin'], ['name', '<>', 'instructor'],['name', '<>', 'teacher'],['name', '<>', 'student']])->get();
-        return view('auth.signUp')->with('roles',$roles);
+        $roles = Roles::select('_id as id', 'name')->where('name', 'entrepreneur')->get();
+        return view('auth.signUp')->with('roles', $roles);
     }
 
     public function create(array $data)
@@ -47,54 +47,53 @@ class RegisterController extends Controller
         $user = User::where([
             ['nric', '=', $data['nric']],
             ['roles_id', '=', $data['roles']],
-         ])->first();
+        ])->first();
 
         $role = Roles::where('_id', $data['roles'])->first();
-        if ($user == null){
-            if(in_array($role->name,["entrepreneur", "secretariat"])){
-               $user = User::create([
-                'nric' => $data['nric'],
-                'email' => $data['email'],
-                'phoneNumber' => $data['phoneNumber'],
-                'roles_id' => $data['roles'],
-                'isActive' => 0,
-                'registerComplete' => 0,
-                'isApproved' => 0,
-                'isBanned' => 0,
-                'lockout_time' => 0,
-                'password' => Hash::make($data['password'])
-            ]);
-            Notify::success("Successfully create user. Please verify your email.", "Success",["closeButton" => true]);
-            return $user->_id; 
+        if ($user == null) {
+            if (in_array($role->name, ["entrepreneur", "secretariat"])) {
+                $user = User::create([
+                    'nric' => $data['nric'],
+                    'email' => $data['email'],
+                    'phoneNumber' => $data['phoneNumber'],
+                    'roles_id' => $data['roles'],
+                    'isActive' => 0,
+                    'registerComplete' => 0,
+                    'isApproved' => 0,
+                    'isBanned' => 0,
+                    'lockout_time' => 0,
+                    'password' => Hash::make($data['password'])
+                ]);
+                Notify::success("Successfully create user. Please verify your email.", "Success", ["closeButton" => true]);
+                return $user->_id;
             } else {
-            Notify::error("The registration is unsuccessful!", "Error",["closeButton" => true]);
-            return false;
+                Notify::error("The registration is unsuccessful!", "Error", ["closeButton" => true]);
+                return false;
             }
-            
-        }else{
-            Notify::error("User already exist!", "Error",["closeButton" => true]);
+        } else {
+            Notify::error("User already exist!", "Error", ["closeButton" => true]);
             return false;
         }
-     
-    } 
+    }
 
 
-    public function registerAdmin(Request $request){
+    public function registerAdmin(Request $request)
+    {
         $request->validate([
             'nric' => 'required|numeric',
             'email' => 'required|email',
             'password' => 'min:6|required_with:confirmpassword|same:confirmpassword',
-            'confirmpassword' => 'min:6',            
+            'confirmpassword' => 'min:6',
         ]);
 
-        $admin =Roles::select('_id as id',)->where('name', 'admin')->first();
+        $admin = Roles::select('_id as id',)->where('name', 'admin')->first();
         $user = User::where([
             'nric' => $request->nric,
             'email' => $request->email,
-            'roles_id'=> $admin['_id'],
-         ])->first();
+            'roles_id' => $admin['_id'],
+        ])->first();
 
-         if ($user ==null){
+        if ($user == null) {
             $user = User::create([
                 'nric' => $request->nric,
                 'email' => $request->email,
@@ -107,9 +106,8 @@ class RegisterController extends Controller
                 'password' => Hash::make($request->password)
             ]);
             return back()->withSucess('New Admin is Added!!');
-
-        }else{
-            return back()->with('errors','User already Exist!');
+        } else {
+            return back()->with('errors', 'User already Exist!');
         }
     }
 
@@ -124,12 +122,12 @@ class RegisterController extends Controller
             'email' => 'required|email',
             'fullName' => 'required',
             'institution_id' => 'required'
-                  
-        ]);
-  // 'password' => 'min:6|required_with:confirmpassword|same:confirmpassword',
-            // 'confirmpassword' => 'min:6',    
 
-           
+        ]);
+        // 'password' => 'min:6|required_with:confirmpassword|same:confirmpassword',
+        // 'confirmpassword' => 'min:6',    
+
+
         $data = $request->all();
 
         $teacher = Roles::where('name', 'teacher')->first();
@@ -137,9 +135,9 @@ class RegisterController extends Controller
         $user = User::where([
             ['nric', '=', $data['nric']],
             ['roles_id', '=', $teacher->_id],
-         ])->first();
+        ])->first();
 
-        if ($user == null){
+        if ($user == null) {
             $user = User::create([
                 'nric' => $data['nric'],
                 'email' => $data['email'],
@@ -152,7 +150,7 @@ class RegisterController extends Controller
                 'isApproved' => 0,
                 'isBanned' => 0,
                 'lockout_time' => 0,
-               // 'password' => Hash::make($data['password'])
+                // 'password' => Hash::make($data['password'])
             ]);
 
             UserDetail::create([
@@ -173,15 +171,12 @@ class RegisterController extends Controller
 
             ]);
 
-           // Notify::success("Successfully create user. Email verification was sent.", "Success",["closeButton" => true]);
+            // Notify::success("Successfully create user. Email verification was sent.", "Success",["closeButton" => true]);
             return redirect("/verify-email/$user->_id");
-          //  return redirect("/mye-usahawan/teachers");
-        }
-
-        else {
-            Notify::error("User already exist!", "Error",["closeButton" => true]);
+            //  return redirect("/mye-usahawan/teachers");
+        } else {
+            Notify::error("User already exist!", "Error", ["closeButton" => true]);
             return redirect("/mye-usahawan/teachers");
-
         }
     }
 
@@ -199,7 +194,7 @@ class RegisterController extends Controller
             'region_id' => 'required',
             'postcode' => 'required|numeric',
         ]);
-           
+
         $data = $request->all();
 
         $student = Roles::where('name', 'student')->first();
@@ -208,9 +203,9 @@ class RegisterController extends Controller
         $user = User::where([
             ['nric', '=', $data['nric']],
             ['roles_id', '=', $student->_id],
-         ])->first();
+        ])->first();
 
-        if ($user == null){
+        if ($user == null) {
             $user = User::create([
                 'nric' => $data['nric'],
                 'roles_id' => $student->_id,
@@ -224,7 +219,7 @@ class RegisterController extends Controller
                 'isApproved' => 1,
                 'isBanned' => 0,
                 'lockout_time' => 0,
-               // 'password' => Hash::make($data['password'])
+                // 'password' => Hash::make($data['password'])
             ]);
 
             UserDetail::create([
@@ -244,18 +239,50 @@ class RegisterController extends Controller
                 'grade_id' => $data['grade_id'],
             ]);
 
-            Notify::success("Successfully create user", "Success",["closeButton" => true]);
+            Notify::success("Successfully create user", "Success", ["closeButton" => true]);
             return redirect("/mye-usahawan/supervisor-user/student");
-
-
-        }
-
-        else {
-            Notify::error("User already exist!", "Error",["closeButton" => true]);
+        } else {
+            Notify::error("User already exist!", "Error", ["closeButton" => true]);
             return redirect("/mye-usahawan/supervisor-user/student");
-
         }
     }
+
+    public function registerSecreteriat(Request $request)
+    {
+        $request->validate([
+            'nric' => 'required|numeric',
+            'phoneNumber' => 'required|numeric',
+            'email' => 'required|email',
+        ]);
+
+        $data = $request->all();
+
+        $user = User::where([
+            ['nric', '=', $data['nric']],
+            ['roles_id', '=', "617a07af5b8df0611c35c8b6"],
+        ])->first();
+
+        $role = Roles::where('_id', '617a07af5b8df0611c35c8b6')->first();
+        if ($user == null) {
+            $user = User::create([
+                'nric' => $data['nric'],
+                'email' => $data['email'],
+                'phoneNumber' => $data['phoneNumber'],
+                'roles_id' => "617a07af5b8df0611c35c8b6",
+                'isActive' => 0,
+                'registerComplete' => 0,
+                'isApproved' => 1,
+                'isBanned' => 0,
+                'lockout_time' => 0
+            ]);
+
+            return redirect("/verify-email/$user->_id");
+        } else {
+            Notify::error("User already exist!", "Error", ["closeButton" => true]);
+            return redirect("/mye-usahawan/secretariats");
+        }
+    }
+
 
     // public function registrationTeacher()
     // {

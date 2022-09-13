@@ -151,12 +151,12 @@ if(!function_exists('renderDropdown')){
                     <li class="c-sidebar-nav-item"><a class="c-sidebar-nav-link" href="/mye-usahawan/entrepreneurs">
                         <span class="c-sidebar-nav-icon"></span> Entrepreneur</a>
                     </li>
-                    <li class="c-sidebar-nav-item"><a class="c-sidebar-nav-link" href="/mye-usahawan/instructors">
+                    {{-- <li class="c-sidebar-nav-item"><a class="c-sidebar-nav-link" href="/mye-usahawan/instructors">
                         <span class="c-sidebar-nav-icon"></span> Instructor</a>
                     </li>
                     <li class="c-sidebar-nav-item"><a class="c-sidebar-nav-link" href="/mye-usahawan/apprasers">
                         <span class="c-sidebar-nav-icon"></span> Appraiser</a>
-                    </li>
+                    </li> --}}
                     @endcan
                    
                     

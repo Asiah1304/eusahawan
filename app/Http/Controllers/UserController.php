@@ -466,7 +466,6 @@ class UserController extends Controller
                     }
 
                     $nricfile = collect(Upload::retrieve_file('users', $user->_id)->first());
-
                     $data=array_merge($data,
                     [
                             'id' => $user->_id,

@@ -26,6 +26,7 @@ use App\Models\Event\Audit\Audit_mark;
 
 use  App\Models\User_roles as Roles;
 use Carbon\Carbon;
+use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 use PDF;
 set_time_limit(6000);
@@ -248,13 +249,43 @@ class EventController extends Controller
         '<a href="/events/update-events/{{$id}}">{{$name}}</a>  '
         )
         ->addColumn('action', '
-        <a  class="btn btn-labeled btn-warning" type="button" data-toggle="tooltip" data-placement="top" title="Cancel"  href="/events/event-action/cancel/{{$id}}">
+        <a  class="btn btn-labeled btn-warning" type="button" data-toggle="tooltip" data-placement="top" title="Cancel"  href="/events/event-action/pending_cancel/{{$id}}">
             <i class="fa fa-ban"></i>
         </a>    
         ')
        ->make(true);
     }
 
+    public function pendingRejectEvent()
+    {
+        $statuscollection = collect(Event_status::whereIn('status', ['pending_reject', 'pending_cancel'])->orderBy('created_at', 'DESC')->get());
+        $events = $statuscollection->map(function ($status) use ($statuscollection) {
+            info($status);
+            return [
+                'id' => $status->event_id,
+                'name' => ucwords($status->event->name),
+                'fee' => ($status->event->fee) > 0 ? 'RM ' . number_format($status->event->fee, 2) : 'Free',
+                'create_by' => ucwords($status->pendingBy->details->fullName),
+                'reject_by' => ($status->rejectBy) ? ucwords($status->rejectBy->details->fullName) : ucwords($status->pendingCancelBy->details->fullName),
+                'category' => ($status->event->category) ? $status->event->category->name : 'No Category',
+                'type' => ($status->event->event_mode) ? ucwords($status->event->event_mode) : 'No Type',
+                'status' => ucwords($status->status),
+                'location'  => $status->event->location,
+            ];
+        });
+        return DataTables::of($events)
+            ->escapeColumns([])
+            ->addIndexColumn()
+            ->addColumn('action', '
+        <a  class="btn btn-labeled btn-success" type="button" data-toggle="tooltip" data-placement="top" title="Approve" href="/events/event-action/cancel/{{$id}}">
+            <i class="fa fa-check"></i>
+        </a>  
+        <a  class="btn btn-labeled btn-warning" type="button"  data-placement="top" title="Reject" href="/events/event-action/approve/{{$id}}">
+            <i class="fa fa-close"></i>
+        </a>  
+        ')
+            ->make(true);
+    }
     public function rejectEvent(){
         $statuscollection = collect(Event_status::whereIn('status',['reject','cancel'])->orderBy('created_at','DESC')->get());
         $events = $statuscollection->map(function($status) use ($statuscollection){
@@ -289,7 +320,7 @@ class EventController extends Controller
     }
 
     public function eventAction($action,$event_id){
-        if(!in_array($action,['approve','reject','finish','cancel','forceClose'])){
+        if(!in_array($action,['approve','reject','finish','pending_cancel','cancel','forceClose'])){
             Notify::error("Unrecognize Action Method.", "Failed",["closeButton" => true]);
             return back()->withErrors('Unrecognize Action Method.');
         }
@@ -599,6 +630,9 @@ class EventController extends Controller
         ->addIndexColumn()
         ->addColumn('action', '
         @if($status == "pending")
+        <a  class="btn btn-labeled btn-primary btn-group-sm" type="button" data-toggle="tooltip" data-placement="top" title="View Receipt" href="/events/download-receipt/{{$id}}">
+            <i class="fa fa-xs fa-book" style="color:white"></i>
+        </a>  
         <a  class="btn btn-labeled btn-success btn-group-sm" type="button" data-toggle="tooltip" data-placement="top" title="Approve" href="/events/register-action/approve/{{$id}}">
             <i class="fa fa-xs fa-check" style="color:white"></i>
         </a>  
@@ -1026,7 +1060,18 @@ class EventController extends Controller
         return $count;
     }
 
-    
+    public function downloadReceipt(Request $request)
+    {
+        $download_path = 'public/test.png';
+        if (Storage::exists($download_path)) {
+            $file = Storage::disk('local')->get($download_path);
+            return Response($file)
+                ->header('Content-Type', 'image/png');
+        } else {
+            Notify::error("File not available", "Error", ["closeButton" => true]);
+            return back();
+        }
+    }
   
 
 

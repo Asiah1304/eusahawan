@@ -144,7 +144,8 @@ Route::middleware(['auth','auth.lock'])->group(function () {
 
                 Route::get('/list-draft-events', [EventController::class, 'draftEvent'])->name('event.list.draft'); 
                 Route::get('/list-pending-events', [EventController::class, 'pendingEvent'])->name('event.list.pending'); 
-                Route::get('/list-approve-events', [EventController::class, 'approveEvent'])->name('event.list.approve'); 
+                Route::get('/list-approve-events', [EventController::class, 'approveEvent'])->name('event.list.approve');
+                Route::get('/list-pending-reject-events', [EventController::class, 'pendingRejectEvent'])->name('event.list.pending.reject');
                 Route::get('/list-reject-events', [EventController::class, 'rejectEvent'])->name('event.list.reject'); 
                 Route::get('/list-penazir-progress/{event_id}', [EventController::class, 'listPenazirProgress'])->name('event.list.penazir.progress'); 
                 Route::get('/create-report/{id}', [EventController::class, 'createReport'])->name('event.create.report'); 
@@ -156,6 +157,7 @@ Route::middleware(['auth','auth.lock'])->group(function () {
                 Route::get('/attendees-approval/{action}',[EventController::class, 'approvalAttendees'])->name('events.register.attendees.approval');
                 Route::get('/register-action/{action}/{id}',[EventController::class, 'registerAction'])->name('events.registrations.action');
                 Route::post('/register-action/{action}',[EventController::class, 'registerActionPost'])->name('events.registrations.action.post');
+                Route::get('/download-receipt/{id}', [EventController::class, 'downloadReceipt'])->name('events.registrations.download');
 
                 /*****Certificate*****/
                 Route::get('/certificate-links/{event_id}', [EventController::class, 'certificateLink'])->name('event.certificate.link');
@@ -198,6 +200,7 @@ Route::middleware(['auth','auth.lock'])->group(function () {
             Route::get('/company-list-pending', [CompanyController::class, 'companyListPending'])->name('company.list.pending');
             Route::get('/companies', [CompanyController::class, 'companies'])->name('company.view');
             Route::get('/company-detail/{company_id}', [CompanyController::class, 'companyDetail'])->name('company.details');
+            Route::post('/company-detail', [CompanyController::class, 'companyDetailPost'])->name('company.details.post');
             Route::get('/list-company-members/{id}', [CompanyController::class, 'listCompanyMembers'])->name('company.members.list');
             Route::get('/companies-institution', [CompanyController::class, 'companiesInstitution'])->name('company.institution.view');
         });
@@ -277,7 +280,7 @@ Route::middleware(['auth','auth.lock'])->group(function () {
 
                            
                 Route::post('/register/teacher', [RegisterController::class, 'registerTeacher'])->name('eusahawan.register.teacher');
-
+                Route::post('/register/secreteriat', [RegisterController::class, 'registerSecreteriat'])->name('eusahawan.register.secreteriat');
 
                 Route::get('/list-penaziran-report/{auditor_id}', [PenaziranController::class, 'listPenaziranByPenazir'])->name('myeusahawan.penaziran.report.list'); 
                 Route::get('/penaziran-details/{id}', [PenaziranController::class, 'viewPenaziranDetails'])->name('myeusahawan.epenaziran.details.view');

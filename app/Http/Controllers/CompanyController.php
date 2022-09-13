@@ -496,6 +496,8 @@ class CompanyController extends Controller
         </a>
         @endif
         
+        ')->addColumn('select', '
+        <input type="checkbox" class="input1" name="company_id[]" value={{ $id }}>
         ')
         ->make(true);
     }
