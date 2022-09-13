@@ -106,7 +106,7 @@
                     {data: 'email', name: 'email', title: "Email"},
                     {data: 'roles', name: 'roles', title: "Category"},
                     {data: 'state', name: 'state', title: "State"},
-                    {data: 'region', name: 'region', title: "Region"},
+                    {data: 'region', name: 'region', title: "District"},
                     {data: 'icdoc', name: 'icdoc', title: "IC Doc"},
                     {data: 'action', name: 'action', title: "Action"}
                 ]

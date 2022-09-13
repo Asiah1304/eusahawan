@@ -46,7 +46,7 @@
                     {data: 'institution', name: 'institution', title: "Institution"},
                     {data: 'nric', name: 'nric', title: "NRIC"},
                     {data: 'email', name: 'email', title: "Email"},                   
-                    {data: 'region', name: 'region', title: "Region"},
+                    {data: 'region', name: 'region', title: "District"},
                     {data: 'state', name: 'state', title: "State"},
                     {data: 'action', name: 'action', title: "Action"}
                 ]

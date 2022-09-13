@@ -66,7 +66,7 @@
         <div class="col-lg-6 mb-4">
                 <div class="card">
                     <div class="card-header">
-                        <h4 class="card-title">Region
+                        <h4 class="card-title">District
                         <a  class="btn btn-labeled btn-success pull-right text-white" type="button"  data-placement="top" data-title="Region" data-category="Region Name"   data-toggle="modal" data-target="#confirm-add-state"  data-href="#">Add</a>  
 
                         </h4>
@@ -132,7 +132,7 @@
             <div class="modal-content">
             
                 <div class="modal-header">
-                <h4 class="modal-title" id="myModalLabel">Region</h4>
+                <h4 class="modal-title" id="myModalLabel">District</h4>
                     <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
                 </div>
             
@@ -147,7 +147,7 @@
                         </select>
                     </div>    
                     <div class="form-group">
-                        <label  data-success="right" for="defaultForm-email">Region</label>
+                        <label  data-success="right" for="defaultForm-email">District</label>
                         <input type="text" name="name" class="form-control validate" required>
                         <input type="text" name="tableName" id='InputCategory'  value='Region' class="form-control validate" hidden>
                     </div>                   
@@ -280,7 +280,7 @@
                 columns: [
                             {data: 'DT_RowIndex', name: 'DT_RowIndex', title: "#", searchable: false, orderable: false},
                             {data: 'state', name: 'state', title: "State Name"},
-                            {data: 'name', name: 'name', title: "Region Name"},
+                            {data: 'name', name: 'name', title: "District Name"},
                             {data: 'action', name: 'action', title: "Action"}
                         ]
                 });

@@ -123,7 +123,7 @@
                         </div>
                     </div>
                     <div class="form-group row mx-auto">
-                        <label class="col-sm-2 label-control" for="email">Region</label>
+                        <label class="col-sm-2 label-control" for="email">District</label>
                         <div class="col-sm-4">
                             <div class="position-relative">
                                 <select class="form-control" id="region1" name="region_id" required>
@@ -282,7 +282,7 @@ $(document).ready(function() {
                     {data: 'year', name: 'year', title: "Year"},
                     {data: 'grade', name: 'grade', title: "Grade"},
                     {data: 'state', name: 'state', title: "State"},
-                    {data: 'region', name: 'region', title: "Region"},
+                    {data: 'region', name: 'region', title: "District"},
                     {data: 'action', name: 'action', title: " Action"},
                 ]
                     });

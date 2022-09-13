@@ -103,7 +103,7 @@
                                 <div class="col-sm-6 mb-2">
                                     <div class="form-group">
                                         <label id="lblregion" class="form-label font-weight-bold">
-                                        Region
+                                        District
                                         <span class="text-danger">*</span>
                                         </label>
                                         <div class="form-group">
@@ -199,7 +199,7 @@
                     {data: 'grade', name: 'grade', title: "Grade"},
                     {data: 'role', name: 'role', title: " Category"},
                     {data: 'state', name: 'state', title: "State"},
-                    {data: 'region', name: 'region', title: "Region"},
+                    {data: 'region', name: 'region', title: "District"},
                     {data: 'action', name: 'action', title: "Action"},
                     
                 ]

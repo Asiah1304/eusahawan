@@ -110,7 +110,7 @@
                                 <div class="col-sm-6 mb-2">
                                     <div class="form-group">
                                         <label id="lblregion" class="form-label font-weight-bold">
-                                        Region
+                                        District
                                         <span class="text-danger">*</span>
                                         </label>
                                         <div class="form-group">

@@ -297,7 +297,7 @@
                     {data: 'email', name: 'email', title: "Email"},
                     {data: 'phoneNumber', name: 'phoneNumber', title: "Phone Number"},
                     {data: 'year', name: 'year', title: "Year"},
-                    {data: 'region', name: 'region', title: "Region"},
+                    {data: 'region', name: 'region', title: "District"},
                     {data: 'state', name: 'state', title: "State"},
                     {data: 'action', name: 'action', title: "Action"}
                 ]
@@ -317,7 +317,7 @@
                     {data: 'email', name: 'email', title: "Email"},
                     {data: 'phoneNumber', name: 'phoneNumber', title: "Phone Number"},
                     {data: 'year', name: 'year', title: "Year"},
-                    {data: 'region', name: 'region', title: "Region"},
+                    {data: 'region', name: 'region', title: "District"},
                     {data: 'state', name: 'state', title: "State"},
                     {data: 'icdoc', name: 'icdoc', title: "IC File"},
                     {data: 'action', name: 'action', title: "Action"}

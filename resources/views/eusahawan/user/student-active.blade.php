@@ -127,7 +127,7 @@
                         {
                             data: 'region',
                             name: 'region',
-                            title: "Region"
+                            title: "District"
                         },
                         {
                             data: 'year',

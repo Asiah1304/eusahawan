@@ -102,7 +102,7 @@
                     {data: 'name', name: 'name', title: "Name"},
                     {data: 'type', name: 'type', title: "Type"},
                     {data: 'state', name: 'state', title: "State"},
-                    {data: 'region', name: 'region', title: "Region"},
+                    {data: 'region', name: 'region', title: "District"},
                     {data: 'action', name: 'action', title: "Action"}
                 ]
                     });

@@ -72,7 +72,7 @@
                     {data: 'name', name: 'name', title: "Name"},
                     {data: 'type', name: 'type', title: "Type"},
                     {data: 'postcode', name: 'postcode', title: "Postcode"},
-                    {data: 'region', name: 'region', title: "Region"},
+                    {data: 'region', name: 'region', title: "District"},
                     {data: 'state', name: 'state', title: "State"},
                     {data: 'action', name: 'action', title: "Action"}
                 ]

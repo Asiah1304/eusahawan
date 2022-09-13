@@ -105,7 +105,7 @@
                     {data: 'nric', name: 'nric', title: "NRIC"},
                     {data: 'email', name: 'email', title: "Email"},
                     {data: 'roles', name: 'roles', title: "Category"},
-                    {data: 'region', name: 'region', title: "Region"},
+                    {data: 'region', name: 'region', title: "District"},
                     {data: 'state', name: 'state', title: "State"},
                     {data: 'action', name: 'action', title: "Action"}
                 ]

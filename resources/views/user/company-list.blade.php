@@ -211,7 +211,7 @@
                         {
                             data: 'region_company',
                             name: 'region_company',
-                            title: "Region"
+                            title: "District"
                         },
                         {
                             data: 'state_company',
@@ -275,7 +275,7 @@
                         {
                             data: 'region_company',
                             name: 'region_company',
-                            title: "Region"
+                            title: "District"
                         },
                         {
                             data: 'state_company',

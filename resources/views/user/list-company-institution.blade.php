@@ -80,7 +80,7 @@
                     {data: 'institution', name: 'institution', title: "Owner"},
                     {data: 'sector', name: 'sector', title: "Sector"},
                     {data: 'created_at', name: 'created_at', title: "Created At"},
-                    {data: 'region_company', name: 'region_company', title: "Region"},
+                    {data: 'region_company', name: 'region_company', title: "District"},
                     {data: 'state_company', name: 'state_company', title: "State"},
                     {data: 'action', name: 'action', title: "Action"}
                 ]

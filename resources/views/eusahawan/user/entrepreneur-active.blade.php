@@ -30,7 +30,7 @@
                             </div>
                         </div>
                         <div class="form-group row mx-auto">
-                            <label class="col-sm-3 label-control" for="region">Region</label>
+                            <label class="col-sm-3 label-control" for="region">District</label>
                             <div class="col-sm-9">
                                 <div class="position-relative">
                                     <input type="text" class = "form-control" id="region" name="region">
@@ -163,7 +163,7 @@
                     {data: 'fullName', name: 'fullName', title: "Name"},
                     {data: 'company', name: 'company', title: "Company"},
                     {data: 'sector', name: 'sector', title: "Sector"},            
-                    {data: 'region_company', name: 'region_company', title: "Region"},
+                    {data: 'region_company', name: 'region_company', title: "District"},
                     {data: 'state_company', name: 'state_company', title: "State"},
                     {data: 'created_at', name: 'year', title: "Year Establish"},
                     {data: 'action', name: 'action', title: "Action"}
