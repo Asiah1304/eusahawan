@@ -187,7 +187,6 @@ class RegisterController extends Controller
             'fullName' => 'required',
             'grade_id' => 'required',
             'address' => 'required',
-            'email' => 'required',
             'year' => 'required',
             'phoneNumber' => 'required',
             'state_id' => 'required',
