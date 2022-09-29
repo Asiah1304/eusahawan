@@ -122,7 +122,7 @@ Route::middleware(['auth','auth.lock'])->group(function () {
                 Route::get('/closed-events', [EventController::class, 'closedEvent'])->name('events.closed'); 
                 Route::post('/event-summary',[EventController::class, 'finishedEvent'])->name('events.finished'); 
                 /***************QR LINK */
-                Route::get('/attendance-links/{event_id}', [EventController::class, 'attenda nceLink'])->name('events.attendance.link'); 
+                Route::get('/attendance-links/{event_id}', [EventController::class, 'attendanceLink'])->name('events.attendance.link'); 
                 Route::get('/attendance-forceClose/{event_id}', [EventController::class, 'attendanceLink'])->name('events.attendance.link'); 
                 Route::get('/create-attendance/{event_id}',[EventController::class, 'createAttendance'])->name('events.ongoing.attendance.create');
                 Route::post('/update-qr-event/{qr_id}', [EventController::class, 'editAttendance'])->name('events.ongoing.attendance.edit');
