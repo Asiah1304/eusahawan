@@ -50,6 +50,7 @@
                 ajax: "{{ route('events.list.attendance.link',[$event->_id]) }}",
                 columns: [
                     {data: 'DT_RowIndex', name: 'DT_RowIndex', title: "#", searchable: false, orderable: false},
+                    {data: 'name', name: 'name', title: "Name"},
                     {data: 'link', name: 'link', title: "Link"},
                     {data: 'status', name: 'status', title: "Status"},
                     {data: 'created_at', name: 'created_at', title: "Create On"},

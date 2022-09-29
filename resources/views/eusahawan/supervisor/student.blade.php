@@ -304,17 +304,6 @@ $(document).ready(function() {
 
    $('#register_valid_student').bootstrapValidator({
         fields: {
-            email: {
-                validators: {
-                    notEmpty: {
-                        message: 'The email address is required'
-                    },
-                    regexp: {
-                        regexp: /^\S+@\S{1,}\.\S{1,}$/,
-                        message: 'The input is not a valid email address'
-                    }
-                }
-            },
             nric: {
                 validators: {
                     notEmpty: {
@@ -330,17 +319,6 @@ $(document).ready(function() {
                 validators: {
                     notEmpty: {
                         message: 'Check on the field'
-                    }
-                }
-            },
-            phoneNumber: {
-                validators: {
-                    notEmpty: {
-                        message: 'The phone number is required'
-                    },
-                    regexp: {
-                        regexp: /^\d{10,12}$/,
-                        message: 'The input is not a valid phone number. Please put phone number without -'
                     }
                 }
             },

@@ -21,6 +21,19 @@
                 </div>  
             </div>
         </div>
+
+        <div class="card">
+            <div class="card-header">
+                <h4 class="card-title">Registrants List</h4>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                <div class="col s12" style="overflow: auto">
+                    <table id="table-registrants" class="table table-striped table-bordered dataTable no-footer"></table>
+                </div>
+                </div>  
+            </div>
+        </div>
     </div>
 </div>
 

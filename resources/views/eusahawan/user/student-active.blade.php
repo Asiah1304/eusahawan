@@ -37,6 +37,14 @@
                                     </div>
                                 </div>
                             </div>
+                            <div class="form-group row mx-auto">
+                                <label class="col-sm-2 label-control" for="roles">Category</label>
+                                <div class="col-sm-9">
+                                    <div class="position-relative">
+                                        <input type="text" id="student_filter" class="form-control">
+                                    </div>
+                                </div>
+                            </div>
                         </div>
                     </form>
                 </div>

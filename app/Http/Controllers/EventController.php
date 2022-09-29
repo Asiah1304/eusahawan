@@ -26,6 +26,7 @@ use App\Models\Event\Audit\Audit_mark;
 
 use  App\Models\User_roles as Roles;
 use Carbon\Carbon;
+use DateTime;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 use PDF;
@@ -784,6 +785,7 @@ class EventController extends Controller
          
             return [
                 'id' => $link->_id,
+                'name' => $link->qr_session,
                 'link' => url('events/attendance/').'/'.$link->event_id.'/'.$link->token,
                 'status' => ($link->expires_in > Carbon::now()->timezone('Asia/Singapore')) ? 'Active' : 'Expired', 
                 'created_at' =>$link->created_at->format('d/m/Y H:i:s A'), 
@@ -826,8 +828,8 @@ class EventController extends Controller
                 return back();
             }
             
-            $qr_link = Event_QrLink::where('event_id',$event_id)->where('expires_in','>',Carbon::now())->first();
-            if(empty($qr_link)){
+            // $qr_link = Event_QrLink::where('event_id',$event_id)->where('expires_in','>',Carbon::now())->first();
+            // if(empty($qr_link)){
                 $token = Str::random(64);
                 $expires_in = Carbon::now()->addHours(12);
                 $qr_link =Event_QrLink::create([
@@ -835,13 +837,42 @@ class EventController extends Controller
                     'token' => $token,
                     'expires_in' => $expires_in->toDateTimeString()                   
                 ]);
-            }
+            // }
             $qr_link['event_name'] = $event->name;
 
             return view('event.attendance.create')
             ->with('link', $qr_link);
         }
        
+    }
+
+    public function editAttendance($qr_id, Request $request)
+    {
+        $qr_link = Event_QrLink::where('_id',$qr_id)->firstOrFail();
+        $event = Event::where('_id', $qr_link->event_id)->firstOrFail();
+
+        if (empty($event) && empty($qr_link)) {
+            Notify::error("Event Not Found ! Please Contact Admin.", "Attendance", ["closeButton" => true]);
+            return back();
+        } else {
+
+            $end_date =  Carbon::parse($event['date_end'])->format('d/m/Y');
+            $today_date = Carbon::now()->timezone('Asia/Singapore')->format('d/m/Y');
+
+
+            if ($today_date > $end_date) {
+                Notify::error("Event is Already Expired !", "Attendance", ["closeButton" => true]);
+                return back();
+            }
+
+            $qr_link->qr_session = $request->qr_session;
+            $qr_link->created_at = DateTime::createFromFormat("d/m/Y H:i A",$request->created_at); 
+            $qr_link->expires_in = DateTime::createFromFormat("d/m/Y H:i A", $request->expires_in);  
+            $qr_link->save();   
+
+            return view('event.attendance.create')
+            ->with('link', $qr_link);
+        }
     }
 
     public function viewAttendanceParticipants($event_id,$date){

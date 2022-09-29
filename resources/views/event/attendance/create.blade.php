@@ -28,10 +28,12 @@
                 </div>
             </div>
             <div class="col">
+                <form action="/events/update-qr-event/{{$link->_id}}" method="POST" enctype="multipart/form-data">
                 <div class="row">
                     <div class="col-12">
                         <div class="border rounded bg-white col-md-auto">
                             <div class="box-title border-bottom p-3">
+                                @csrf
                             <h6 class="m-0">Event Details</h6>
                             </div>
                             <div class="box-body p-3">                                        
@@ -45,13 +47,22 @@
                                                 <span class = "label label-default">{{$link->event_name}}</span>
                                             </div>
                                         </div>
+                                        
+                                        <div class="form-group">
+                                            <label for="title" class="form-label font-weight-bold">
+                                            QR Session
+                                            </label>
+                                            <div class="form-group">
+                                                 <input type="text" class = "label label-default" name="qr_session" value="{{$link->qr_session}}">
+                                            </div>
+                                        </div>
                 
                                             <div class="form-group">
                                                 <label for="title" class="form-label font-weight-bold">
                                                 QR Link created at
                                                 </label>
                                                 <div class="form-group">
-                                                    <span class = "label label-default">{{$link->created_at->format('d/m/Y H:i A')}}</span>
+                                                    <input type="datetime" name="created_at" class = "label label-default" value="{{$link->created_at->format('d/m/Y H:i A')}}">
                                                 </div>
                                             </div>
                             
@@ -61,7 +72,7 @@
                                                 QR Link expired at
                                                 </label>
                                                 <div class="form-group">
-                                                    <span class = "label label-default">{{$link->expires_in->format('d/m/Y H:i A')}}</span>
+                                                    <input type="datetime" name="expires_in" class ="label label-default" value="{{$link->expires_in->format('d/m/Y H:i A')}}">
                                                 </div>
                                             </div>
                                         @endif
@@ -81,9 +92,16 @@
                                     </div>
                                 </div>
                             </div>
+                         <div class="mb-3 mt-3 text-right col-md-8 ml-3">
+                              <button class="font-weight-bold btn btn-success rounded p-3" type="submit" value="Submit">
+                              &nbsp;&nbsp;&nbsp;&nbsp;  Update &nbsp;&nbsp;&nbsp;&nbsp;
+
+                              </button>
+                           </div>
                         </div>
                     </div>               
                 </div>
+                </form>
             </div>
         </div>
     </div>
