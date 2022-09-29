@@ -175,7 +175,7 @@ class PenaziranController extends Controller
            
             foreach ($files as $index => $file) {
                 $desc = ($description[$index]) ? $description[$index] : '-' ;
-                Upload::upload_file('audit_mark',$audit_mark_id,'private','penaziran',$file,$desc);
+                // Upload::upload_file('audit_mark',$audit_mark_id,'private','penaziran',$file,$desc);
             }      
         }
         if($request->status =='draft') return back();

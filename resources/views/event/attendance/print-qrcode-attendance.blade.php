@@ -21,7 +21,8 @@
         <div class="card center">
             <div class="card-header">
                 <h2> Attendance <br>
-                     {{$event->name}}
+                     {{$event->name}}<br>
+                     {{$qrlink->qr_session}}
                 </h2>
             </div>
             <div class="card-body">
