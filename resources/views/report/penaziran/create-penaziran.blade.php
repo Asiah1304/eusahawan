@@ -109,16 +109,22 @@
                                                             <div class="input-group col-sm-12">
                                                             @if($attandee->event->audit_item)
                                                                 @foreach( $attandee->event->audit_item as $index => $penaziran )
-                                                                    <div class="col-sm-6 mt-2">
+                                                                    <div class="col-sm-3 mt-2">
                                                                         <input type='hidden' value="{{$penaziran->_id}}" name="audit_item_id[]">
                                                                         <input type="text" class="form-control penaziran" value="{{$penaziran->name}}" readonly>                     
                                                                     </div>
-                                                                    <div class="col-sm-6 mt-2">
+                                                                    <div class="col-sm-3 mt-2">
                                                                         @if(!empty($audit->get('mark')))
                                                                             <input type="number" id="mark-{{$index}}" class="form-control penaziran" name="mark[]" value="{{$audit->get('mark')[$index]}}" placeholder="100" >                     
                                                                         @else
                                                                             <input type="number" id ="mark-{{$index}}" class="form-control penaziran" name="mark[]" value="" placeholder="100" >                     
                                                                         @endif
+                                                                    </div>
+                                                                    <div class="col-sm-3 mt-2">
+                                                                        <input type="text" class="form-control penaziran" placeholder="Nama Penilai">                     
+                                                                    </div>
+                                                                    <div class="col-sm-3 mt-2">
+                                                                        <input type="text" class="form-control penaziran" placeholder="Jawatan">                     
                                                                     </div>
                                                                 @endforeach
                                                             @endif
