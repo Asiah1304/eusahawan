@@ -133,7 +133,7 @@ class EventController extends Controller
         ->with('participants',Roles::whereNotIn('name',['admin'])->get())
         ->with('penazirs',User::where(['isActive' => 1, 'isApproved' => 1, 'registerComplete' => 1])
         ->whereHas('role', function ($q){
-            $q->whereIn('name',['teacher','instructor','secretariat']);
+            $q->whereIn('name',['admin','secretariat']);
         })->get())
         ->with('expenses',System_settings::where('tableName','Budget Expenses Type')->get())
         ->with('reasons',System_settings::where('tableName','Payment Reason')->get());
