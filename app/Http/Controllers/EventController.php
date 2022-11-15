@@ -601,7 +601,7 @@ class EventController extends Controller
             if (in_array($attendees->participant->role->name, array('student','teacher','instructor','entrepreneur','secretariat'),true)) {
                 $data['institution'] = ($attendees->participant->institution ) ? $attendees->participant->institution->name :'Not Assigned' ;
                 if (in_array($attendees->participant->role->name, array('student','teacher'),true)) {
-                    $data['company'] = ($attendees->participant->institution->company) ? $attendees->participant->institution->company->name :'N/A' ;
+                    $data['company'] = "N/A" ;
                 } else {
                     $data['company'] = ($attendees->participant->company) ? $attendees->participant->company->name :'N/A' ;
                 }
