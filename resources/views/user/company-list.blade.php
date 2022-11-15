@@ -72,7 +72,7 @@
                         </label>
                     </div>
                     <button class="btn btn-danger  text-white mb-4 mr-0" type="submit"
-                        onclick="javascript: form.action='/company-detail';">
+                        onclick="alert('Documents for company not completed. Please submit all documents before close the company.')">
                         Close
                     </button>
                 </div>
