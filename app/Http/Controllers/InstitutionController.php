@@ -184,21 +184,26 @@ class InstitutionController extends Controller
             'postcode' => 'required',
         ]);
 
-        $insert = Institution::create($validatedData);
-        
-        if($insert){
-            $institution_id = $insert['_id'];
-            Institution_status::create([
-                'institution_id' => $institution_id,
-                'created_by' => Auth::id(),
-                'isApproved' => 1,
+        $check_name = Institution::where('name',$request->name)->where('region_id',$request->region_id)->get();
+        if (!empty($check_name)){
+            Notify::error("Same instituition name has been created", "Alert", ["closeButton" => true]);
+            return redirect('/mye-usahawan/register-institution');
+        } else {
+            $insert = Institution::create($validatedData);
 
-            ]);
+            if ($insert) {
+                $institution_id = $insert['_id'];
+                Institution_status::create([
+                    'institution_id' => $institution_id,
+                    'created_by' => Auth::id(),
+                    'isApproved' => 1,
 
-            Notify::success("Successfully register your institution.", "Success",["closeButton" => true]);
-            return redirect('/mye-usahawan/view-list-institution')->with('institution',$insert);
+                ]);
+
+                Notify::success("Successfully register your institution.", "Success", ["closeButton" => true]);
+                return redirect('/mye-usahawan/view-list-institution')->with('institution', $insert);
+            }
         }
-
     }
 
      public function listInstitution(){
