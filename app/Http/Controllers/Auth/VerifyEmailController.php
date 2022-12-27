@@ -29,7 +29,7 @@ class VerifyEmailController extends Controller
         $user = User::find($user_id);
 
         if(Auth::check()){
-            if(Auth::user()->role->name == "secretariat"){
+            if(Auth::user()->role->name == "secretariat" || Auth::user()->role->name == "admin"){
               if($user){
                 $this->sendVerifyEmail($user->email,$user->roles_id);
                 Notify::success("Successfully create user. Email verification was sent.", "Success",["closeButton" => true]);
