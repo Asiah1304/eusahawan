@@ -185,7 +185,7 @@ class InstitutionController extends Controller
         ]);
 
         $check_name = Institution::where('name',$request->name)->where('region_id',$request->region_id)->get();
-        info($check_name);
+        info(!empty($check_name));
         if (!empty($check_name)){
             Notify::error("Same instituition name has been created", "Alert", ["closeButton" => true]);
             return redirect('/mye-usahawan/register-institution');
