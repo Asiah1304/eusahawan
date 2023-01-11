@@ -39,6 +39,8 @@ Route::get('/', function () {
     return redirect('login');
 });
 
+Route::get('logs', [\Rap2hpoutre\LaravelLogViewer\LogViewerController::class, 'index']);
+
 Route::get('/login', [LoginController::class, 'index'])->name('login');
 Route::post('/login', [LoginController::class, 'Login'])->name('user-login');
 Route::post('/choose-account', [LoginController::class, 'chooseAccountPost'])->name('choose-account-post');
