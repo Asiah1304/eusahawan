@@ -247,38 +247,70 @@ class RegisterController extends Controller
 
     public function registerSecreteriat(Request $request)
     {
-        $request->validate([
+        $request->validate(['password' => 'min:6|required_with:confirmpassword|same:confirmpassword']);
+        $secreteriat = $request->validate([
             'nric' => 'required|numeric',
-            'phoneNumber' => 'required|numeric',
             'email' => 'required|email',
         ]);
 
-        $data = $request->all();
+        $secreteriat_details = $request->validate([
+            'fullName' => 'required',
+            'phoneNumber' => 'required',
+        ]);
 
-        $user = User::where([
-            ['nric', '=', $data['nric']],
-            ['roles_id', '=', "617a07af5b8df0611c35c8b6"],
-        ])->first();
-
-        $role = Roles::where('_id', '617a07af5b8df0611c35c8b6')->first();
-        if ($user == null) {
+        if (!User::where(['nric' => $request->nric, 'roles_id' => "617a07af5b8df0611c35c8b6"])->first()) {
             $user = User::create([
-                'nric' => $data['nric'],
-                'email' => $data['email'],
-                'phoneNumber' => $data['phoneNumber'],
+                'nric' => $request->nric,
+                'email' => $request->email,
                 'roles_id' => "617a07af5b8df0611c35c8b6",
-                'isActive' => 0,
-                'registerComplete' => 0,
+                'isActive' => 1,
+                'registerComplete' => 1,
                 'isApproved' => 1,
-                'isBanned' => 0,
-                'lockout_time' => 0
+                'lockout_time' => 1,
+                'password' => Hash::make($request->password)
             ]);
+            UserDetail::create(array_merge(['user_id' => $user['_id']], $secreteriat_details));
 
             return redirect("/verify-email/$user->_id");
         } else {
             Notify::error("User already exist!", "Error", ["closeButton" => true]);
             return redirect("/mye-usahawan/secretariats");
         }
+
+        // $request->validate([
+        //     'nric' => 'required|numeric',
+        //     'phoneNumber' => 'required|numeric',
+        //     'email' => 'required|email',
+        //     'password' => 'min:6|required_with:confirmpassword|same:confirmpassword',
+        //     'confirmpassword' => 'min:6',
+        // ]);
+
+        // $data = $request->all();
+
+        // $user = User::where([
+        //     ['nric', '=', $data['nric']],
+        //     ['roles_id', '=', "617a07af5b8df0611c35c8b6"],
+        // ])->first();
+
+        // $role = Roles::where('_id', '617a07af5b8df0611c35c8b6')->first();
+        // if ($user == null) {
+        //     $user = User::create([
+        //         'nric' => $data['nric'],
+        //         'email' => $data['email'],
+        //         'phoneNumber' => $data['phoneNumber'],
+        //         'roles_id' => "617a07af5b8df0611c35c8b6",
+        //         'isActive' => 0,
+        //         'registerComplete' => 0,
+        //         'isApproved' => 1,
+        //         'isBanned' => 0,
+        //         'lockout_time' => 0
+        //     ]);
+
+        //     return redirect("/verify-email/$user->_id");
+        // } else {
+        //     Notify::error("User already exist!", "Error", ["closeButton" => true]);
+        //     return redirect("/mye-usahawan/secretariats");
+        // }
     }
 
 
