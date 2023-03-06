@@ -29,15 +29,16 @@ class LoginController extends Controller
         $this->middleware('guest');
     }
 
-    public function index(){
+    public function index()
+    {
 
-        $roles = Roles::select('_id as id', 'name')->where([['name', '<>', 'admin'],['name', '<>', 'student']])->get();
-        return view('auth.login')->with('roles',$roles);;
+        $roles = Roles::select('_id as id', 'name')->where([['name', '<>', 'admin'], ['name', '<>', 'student']])->get();
+        return view('auth.login')->with('roles', $roles);;
     }
 
     public function Login(Request $request)
     {
-        
+
 
         $request->validate([
             'nric' => 'required',
@@ -48,48 +49,43 @@ class LoginController extends Controller
 
         $user_login = User::where('nric', $request->nric)->get();
 
+        info(count($user_login));
 
-        // dd(count($user_login));
+        if (count($user_login) == 1) {
+            if (Auth::validate($credentials)) {
 
-
-        if(count($user_login)==1) {
-         
-
-            if(Auth::validate($credentials)){
-
-            $user = Auth::getLastAttempted();
-            $credentials['roles_id'] = $user->role->_id;
-            if($user->isActive){
-                Auth::attempt($credentials);
-                Notify::success("Successfully login.", "Success",["closeButton" => true]);
-                return redirect('home');
+                $user = Auth::getLastAttempted();
+                $credentials['roles_id'] = $user->role->_id;
+                if ($user->isActive) {
+                    Auth::attempt($credentials);
+                    Notify::success("Successfully login.", "Success", ["closeButton" => true]);
+                    return redirect('home');
+                } else if (!($user->isActive)) {
+                    return redirect('/verify-email/' . $user->_id);
+                }
             }
-            else if(!($user->isActive)){
-                return redirect('/verify-email/'.$user->_id);
-            }
-        }
-        } elseif (count($user_login)>1) {
+        } elseif (count($user_login) > 1) {
 
-            if(Auth::validate($credentials)){
-            
+            if (Auth::validate($credentials)) {
+
                 $roles = [];
-                foreach($user_login as $usr){
+                foreach ($user_login as $usr) {
                     $roles[] = $usr->roles_id;
                 }
                 $roless = Roles::whereIn('_id', $roles)->get();
                 return view('auth.chooseAccount')->with('roles', $roless)->with('nric', $request->nric)->with('password', $request->password);
             }
-            Notify::error("Credential is invalid.", "Error",["closeButton" => true]);
+            Notify::error("Credential is invalid.", "Error", ["closeButton" => true]);
             return redirect("login");
         }
 
-        Notify::error("Credential is invalid.", "Error",["closeButton" => true]);
+        Notify::error("Credential is invalid.", "Error", ["closeButton" => true]);
         return redirect("login");
-
     }
 
 
-    public function chooseAccountPost(Request $request) {
+    public function chooseAccountPost(Request $request)
+    {
 
         $request->validate([
             'nric' => 'required',
@@ -97,33 +93,31 @@ class LoginController extends Controller
             'roles' => 'required'
         ]);
 
-        $request->merge(['roles_id'=>$request->roles]);
+        $request->merge(['roles_id' => $request->roles]);
 
-        $credentials = $request->only('nric', 'roles_id','password');
+        $credentials = $request->only('nric', 'roles_id', 'password');
 
-        
-        if(Auth::validate($credentials)){
+
+        if (Auth::validate($credentials)) {
             $user = Auth::getLastAttempted();
-        
-                if($user->isActive){
-                    Auth::attempt($credentials);
-                    Notify::success("Successfully login.", "Success",["closeButton" => true]);
-                    return redirect('home');
-                }
-                else if(!($user->isActive)){
-                    return redirect('/verify-email/'.$user->_id);
-                }
 
+            if ($user->isActive) {
+                Auth::attempt($credentials);
+                Notify::success("Successfully login.", "Success", ["closeButton" => true]);
+                return redirect('home');
+            } else if (!($user->isActive)) {
+                return redirect('/verify-email/' . $user->_id);
             }
+        }
 
-            Notify::error("Credential is invalid.", "Error",["closeButton" => true]);
-            return redirect("login");
-
+        Notify::error("Credential is invalid.", "Error", ["closeButton" => true]);
+        return redirect("login");
     }
 
 
-    public function firstloginindex(){
-    
+    public function firstloginindex()
+    {
+
         return view('auth.firstLogin');
     }
 
@@ -131,80 +125,74 @@ class LoginController extends Controller
 
     public function firstLogin(Request $request)
     {
-        
+
         $request->validate([
             'nric' => 'required',
             'password' => 'required',
         ]);
 
         $users = User::where('nric', '=', $request->nric)->get();
-        if(count($users)==1){
+        if (count($users) == 1) {
             $user = User::where('nric', '=', $request->nric)->first();
             $role = $user->roles_id;
 
 
-        if(!$user->password){
-            $password = $user->update([
-                'password' => Hash::make($request->password),
-                'isApproved' => 0
+            if (!$user->password) {
+                $password = $user->update([
+                    'password' => Hash::make($request->password),
+                    'isApproved' => 0
                 ]);
-        
-   
-        $request->merge(['roles_id'=>$role]);
-        $credentials = $request->only('nric','roles_id', 'password');
 
-        if(Auth::validate($credentials)){
-            $user = Auth::getLastAttempted();
-            if($user->isActive){
-                Auth::attempt($credentials);
-                Notify::success("Successfully login.", "Success",["closeButton" => true]);
-                return redirect('home');
+
+                $request->merge(['roles_id' => $role]);
+                $credentials = $request->only('nric', 'roles_id', 'password');
+
+                if (Auth::validate($credentials)) {
+                    $user = Auth::getLastAttempted();
+                    if ($user->isActive) {
+                        Auth::attempt($credentials);
+                        Notify::success("Successfully login.", "Success", ["closeButton" => true]);
+                        return redirect('home');
+                    } else if (!($user->isActive)) {
+                        return redirect('/verify-email/' . $user->_id);
+                    }
+                } else {
+                    Notify::error("Credential is invalid.", "Error", ["closeButton" => true]);
+                    return redirect()->back();
+                }
+            } else {
+                Notify::error("You already have an account. Please Login!", "Error", ["closeButton" => true]);
+                return redirect('/login');
             }
-            else if(!($user->isActive)){
-                return redirect('/verify-email/'.$user->_id);
-            }
-        } else {
-              Notify::error("Credential is invalid.", "Error",["closeButton" => true]);
-            return redirect()->back();
-            }
-        } else {
-            Notify::error("You already have an account. Please Login!", "Error",["closeButton" => true]);
-            return redirect('/login');
+        } elseif (count($users) > 1) {
+
+            Notify::error("User already have an account. Please Login!", "Error", ["closeButton" => true]);
+            return redirect("login");
         }
-    } elseif(count($users)>1){
-      
-        Notify::error("User already have an account. Please Login!", "Error",["closeButton" => true]);
-        return redirect("login");
-
     }
-
-    
-}
     public function adminLogin()
     {
         return view('auth.loginAdmin');
-    } 
-    
-    public function LoginAdmin(Request $request){
+    }
+
+    public function LoginAdmin(Request $request)
+    {
         $request->validate([
             'email' => 'required|email',
             'password' => 'required',
         ]);
-       
-     
+
+
         $credentials = $request->only('email', 'password');
         $credentials['roles_id'] = Roles::select('_id')->where('name', 'admin')->first()['id'];
-       
+
         if (Auth::attempt($credentials)) {
-            Notify::success("Successfully login", "Success",["closeButton" => true]);
-            if(!Auth::User()->registerComplete){
+            Notify::success("Successfully login", "Success", ["closeButton" => true]);
+            if (!Auth::User()->registerComplete) {
                 return redirect('profile');
-            }
-            else return redirect('home');
+            } else return redirect('home');
         }
-        Notify::error("Credential is invalid.", "Error",["closeButton" => true]);
+        Notify::error("Credential is invalid.", "Error", ["closeButton" => true]);
         return redirect("login");
     }
-
-    
 }
