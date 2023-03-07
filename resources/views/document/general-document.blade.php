@@ -55,7 +55,6 @@
                                 <input type="checkbox" name="user[]" value="student"> Student <br/>
                                 <input type="checkbox" name="user[]" value="entrepreneur"> Entrepreneur <br/>
                                 <input type="checkbox" name="user[]" value="teacher"> Teacher <br/>
-                                <input type="checkbox" name="user[]" value="instructor"> Instructor <br/>
                                 <input type="checkbox" name="user[]" value="secretariat"> Secretariat <br/><br/> 
 
                                 <div class="form-group">
