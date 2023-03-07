@@ -49,7 +49,7 @@ class LoginController extends Controller
 
         $user_login = User::where('nric', $request->nric)->get();
 
-        info($user_login);
+        // info($user_login);
 
         if (count($user_login) == 1) {
             if (Auth::validate($credentials)) {

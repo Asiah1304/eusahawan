@@ -71,10 +71,10 @@
                         Tick All
                         </label>
                     </div>
-                    <button class="btn btn-danger  text-white mb-4 mr-0" type="submit"
+                    {{-- <button class="btn btn-danger  text-white mb-4 mr-0" type="submit"
                         onclick="alert('Documents for company not completed. Please submit all documents before close the company.')">
                         Close
-                    </button>
+                    </button> --}}
                 </div>
                 </div>
             </div>

@@ -86,7 +86,6 @@
                                 <input type="checkbox" name="role[]" value="student"> Student <br/>
                                 <input type="checkbox" name="role[]" value="entrepreneur"> Entrepreneur <br/>
                                 <input type="checkbox" name="role[]" value="teacher"> Teacher <br/>
-                                <input type="checkbox" name="role[]" value="instructor"> Instructor <br/>
                                 <input type="checkbox" name="role[]" value="secretariat"> Secretariat <br/><br/> 
 
                                                                 
