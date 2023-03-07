@@ -226,11 +226,11 @@
                     ]
                 });
 
-                if (table.rows().data().length > 0) {
-                    $('#companylist').show();
-                } else if (table.rows().data().length < 1) {
-                    $('#companylist').show();
-                }
+                // if (table.rows().data().length > 0) {
+                //     $('#companylist').show();
+                // } else if (table.rows().data().length < 1) {
+                //     $('#companylist').show();
+                // }
 
                 table2 = $('#table-pending-company').DataTable({
                     processing: true,
