@@ -117,7 +117,7 @@ z-index: 999999">
                                                     <span class="input-group-text border-right-0 rounded-left">
                                                         <i class="fa fa-key text-danger"></i>
                                                     </span>
-                                                    <input type="password" placeholder="Password"  id="password" name="password" class="form-control"/>
+                                                    <input type="password" placeholder="Password"  id="password" name="password" class="form-control" minlength="6"/>
                                                 </div>
                                             </div>
                                         </div>
