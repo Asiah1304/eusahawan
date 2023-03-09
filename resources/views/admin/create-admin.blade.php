@@ -147,7 +147,7 @@
                                              <span class="text-danger">*</span>
                                              </label>
                                              <div class="form-group">
-                                                <input type="password" class="form-control" name="password" id="password" value="" placeholder="Password">
+                                                <input type="password" class="form-control" name="password" id="password" value="" placeholder="Password" minlength="6">
                                              </div>
                                           </div>
                                     </div>

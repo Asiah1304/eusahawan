@@ -132,7 +132,7 @@
                                              Password
                                              </label>
                                              <div class="form-group">
-                                                <input type="password" class="form-control" name="password" id="password" value="" placeholder="Password" required>
+                                                <input type="password" class="form-control" name="password" id="password" value="" placeholder="Password" required minlength="6">
                                              </div>
                                           </div>
                                     </div>

@@ -59,7 +59,7 @@
                                     <label class="col-sm-2 label-control" for="Password">Password</label>
                                     <div class="col-sm-9">
                                         <div class="position-relative">
-                                            <input type="password" class="form-control" name="password" id="password" value="" placeholder="Password">
+                                            <input type="password" class="form-control" name="password" id="password" value="" placeholder="Password" minlength="6">
                                         </div>
                                     </div>
                                 </div>
