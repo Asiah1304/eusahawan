@@ -127,7 +127,7 @@
                 ajax: "{{ route('admin.finance.system.list',['Payment Reason']) }}",
                 columns: [
                             {data: 'DT_RowIndex', name: 'DT_RowIndex', title: "#", searchable: false, orderable: false},
-                            {data: 'name', name: 'region', title: "District Name"},
+                            {data: 'name', name: 'payment_reason', title: "Payment Reason"},
                             {data: 'created_at', name: 'created_at', title: "Created On"},
                             {data: 'action', name: 'action', title: "Action"}
                         ]
