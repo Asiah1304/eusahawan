@@ -51,10 +51,23 @@ if (!function_exists('renderDropdown')) {
                 <span class="badge badge-pill badge-warning" id="eventIcon" style="float:right;margin-top:-10px;"></span>
                 <script>
                     $(document).ready(function() {
-                        console.log("masuk");
 
-                        $('#eventIcon').text("data");
+                        $('#eventIcon span').text("data");
 
+                        $.ajax({
+                            type: 'GET',
+                            url: '/eventsCount',
+                            success: function(data) {
+                                if (data) {
+                                    $('#eventIcon').value("data");
+                                }
+
+                            },
+                            error: function() {
+                                $('#eventIcon').value("data");
+
+                            }
+                        });
                     });
                 </script>
             </a>
@@ -295,14 +308,6 @@ if (!function_exists('renderDropdown')) {
     data-class="c-sidebar-minimized"></button>
 </div>
 @section('javascript')
-    <script>
-        $(document).ready(function() {
-            console.log("masuk");
-
-            $('#eventIcon').text("data");
-
-        });
-    </script>
     <script src=”https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.12.0/js/all.min.js”></script>
     <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.4.1/jquery.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.16.0/umd/popper.min.js"></script>
