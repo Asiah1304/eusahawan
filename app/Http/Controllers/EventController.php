@@ -104,6 +104,8 @@ class EventController extends Controller
                         ];
             })->filter();
         }
+
+        info($events);
             return view('event.all-events')
             ->with('events',$events)->with('users', $users);
     }
@@ -1084,7 +1086,7 @@ class EventController extends Controller
     {
         $string_todayDate = Carbon::now()->toDateString();
         $todayDate = Carbon::parse($string_todayDate);
-        
+
         $events = Event_status::where('status', 'approve')->whereHas('event', function ($q) use ($todayDate) {
             return $q->where('register_before', '>=', $todayDate);
         })->orderBy('created_at', 'DESC')->get();
