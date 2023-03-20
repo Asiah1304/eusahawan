@@ -96,7 +96,6 @@ class EventController extends Controller
                     return $role_participant->roles_id;
                 })->toArray();
                 $participated = Event_attendees::where(['user_id' => Auth::user()->_id, 'event_id' => $status->event_id])->first();
-                info($participated);
                 if (in_array($roles_user, $participants_roles))
                     return [
                         'id' => $status->event_id,
@@ -111,7 +110,8 @@ class EventController extends Controller
                         'logo'  => $status->event->logo,
                         'fee'  => $status->event->fee,
                         'seats'  => ($status->event->seats == -1) ? "Unlimited" : (int) $status->event->seats - $total_attendees,
-                        'users' => ($users) ? $users : []
+                        'users' => ($users) ? $users : [],
+                        'participated' => !empty($participated) ? "Yes" : "No"
                     ];
             })->filter();
         }
