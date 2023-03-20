@@ -115,7 +115,6 @@ class EventController extends Controller
                     ];
             })->filter();
         }
-        info($events);
         return view('event.all-events')
             ->with('events', $events)->with('users', $users);
     }
