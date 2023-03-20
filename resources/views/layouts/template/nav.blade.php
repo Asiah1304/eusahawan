@@ -57,7 +57,7 @@ if (!function_exists('renderDropdown')) {
                             url: '/eventsCount',
                             success: function(data) {
                                 if (data) {
-                                    $('#eventIcon').text("data");
+                                    $('#eventIcon').text(data);
                                 }
 
                             },
