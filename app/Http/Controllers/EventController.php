@@ -1082,10 +1082,12 @@ class EventController extends Controller
 
     public function eventsCount()
     {
-
-        $events = Event::with(['participants' => function ($query) {
-            $query->where('roles_id','=', Auth::user()->role->_id);
-        }])->get();
+        $string_todayDate = Carbon::now()->toDateString();
+        $todayDate = Carbon::parse($string_todayDate);
+        
+        $events = Event_status::where('status', 'approve')->whereHas('event', function ($q) use ($todayDate) {
+            return $q->where('register_before', '>=', $todayDate);
+        })->orderBy('created_at', 'DESC')->get();
 
         $count = $events->count();
         return $count;
