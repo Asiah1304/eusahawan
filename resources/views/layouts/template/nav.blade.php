@@ -294,25 +294,10 @@ if (!function_exists('renderDropdown')) {
     <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.12.0/js/all.min.js"></script>
 
     <script>
-         $('#eventIcon').text("data");
         $(document).ready(function() {
 
             $('#eventIcon').text("data");
 
-            // $.ajax({
-            //     type: 'GET',
-            //     url: '/eventsCount',
-            //     success: function(data) {
-            //         if (data) {
-            //             $('#eventIcon').text("data");
-            //         }
-
-            //     },
-            //     error: function() {
-            //         $('#eventIcon').text("data");
-
-            //     }
-            // });
         });
     </script>
 @endsection
