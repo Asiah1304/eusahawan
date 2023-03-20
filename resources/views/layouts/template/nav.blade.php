@@ -289,6 +289,7 @@ if (!function_exists('renderDropdown')) {
 @section('javascript')
     <script>
         $(document).ready(function() {
+            console.log("masuk");
 
             $('#eventIcon').text("data");
 
