@@ -296,22 +296,22 @@ if (!function_exists('renderDropdown')) {
     <script>
         $(document).ready(function() {
 
-            $('#eventIcon span').text("data");
+            $('#eventIcon').text("data");
 
-            $.ajax({
-                type: 'GET',
-                url: '/eventsCount',
-                success: function(data) {
-                    if (data) {
-                        $('#eventIcon').text("data");
-                    }
+            // $.ajax({
+            //     type: 'GET',
+            //     url: '/eventsCount',
+            //     success: function(data) {
+            //         if (data) {
+            //             $('#eventIcon').text("data");
+            //         }
 
-                },
-                error: function() {
-                    $('#eventIcon').text("data");
+            //     },
+            //     error: function() {
+            //         $('#eventIcon').text("data");
 
-                }
-            });
+            //     }
+            // });
         });
     </script>
 @endsection
