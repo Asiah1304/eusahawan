@@ -113,7 +113,7 @@ class EventController extends Controller
         return view('event.create')
         ->with('event',collect([]))
         ->with('programs',System_settings::where('tableName','Program Category')->get())
-        ->with('participants',Roles::whereNotIn('name',['admin'])->get())
+        ->with('participants',Roles::whereNotIn('name',['admin','secreteriat'])->get())
         ->with('penazirs',User::where(['isActive' => 1, 'isApproved' => 1, 'registerComplete' => 1])
         ->whereHas('role', function ($q){
             $q->whereIn('name',['teacher','instructor','secretariat','admin']);

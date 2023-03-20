@@ -45,7 +45,7 @@ if(!function_exists('renderDropdown')){
                 <a class="c-sidebar-nav-link " href="/events">
                     <i class="c-sidebar-nav-icon fa fa-joomla"></i>
                     Events
-                <span class="badge badge-pill badge-warning" id="eventIcon" style="float:right;margin-top:-10px;" >2</span> 
+                <span class="badge badge-pill badge-warning" id="eventIcon" style="float:right;margin-top:-10px;" ></span> 
                 </a>
             </li>
         @endcannot
