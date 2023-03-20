@@ -258,7 +258,7 @@
                                                     data-end="{{ $event['end_date'] }}"
                                                     data-fee="RM {{ number_format($event['fee'], 2) }}"
                                                     data-toggle="modal" data-target="#create-event">
-                                                    <i class="text-white fa fa-calendar-check-o"></i>$event['participated']</a>
+                                                    <i class="text-white fa fa-calendar-check-o"></i>{{$event['participated']}}</a>
                                             </div>
                                         </div>
                                     </div>
