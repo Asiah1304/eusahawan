@@ -249,7 +249,7 @@
                                                 </li>
                                             </ul>
                                             <div class="pull-right">
-                                                <a class="btn btn-labeled btn-danger text-white {{ is_numeric($event['seats']) ? ($event['seats'] <= 0 ? 'disabled' : '') : '' }} {{($event['participated'] === 'Yes') ? 'disabled' : '';}}"
+                                                <a class="btn btn-labeled btn-danger text-white {{ is_numeric($event['seats']) ? ($event['seats'] <= 0 ? 'disabled' : '') : '' }} {{($event['participated'] === 'Registered') ? 'disabled' : '';}}"
                                                     data-href="/event/register/{{ $event['id'] }}/{{ Auth::id() }}"
                                                     data-title="{{ $event['name'] }}"
                                                     data-location="{{ $event['location'] }}"
@@ -258,7 +258,7 @@
                                                     data-end="{{ $event['end_date'] }}"
                                                     data-fee="RM {{ number_format($event['fee'], 2) }}"
                                                     data-toggle="modal" data-target="#create-event">
-                                                    <i class="text-white fa fa-calendar-check-o"></i>Register</a>
+                                                    <i class="text-white fa fa-calendar-check-o"></i>$event['participated']</a>
                                             </div>
                                         </div>
                                     </div>

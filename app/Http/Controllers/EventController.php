@@ -111,7 +111,7 @@ class EventController extends Controller
                         'fee'  => $status->event->fee,
                         'seats'  => ($status->event->seats == -1) ? "Unlimited" : (int) $status->event->seats - $total_attendees,
                         'users' => ($users) ? $users : [],
-                        'participated' => !empty($participated) ? "Yes" : "No"
+                        'participated' => !empty($participated) ? "Registered" : "Register"
                     ];
             })->filter();
         }
