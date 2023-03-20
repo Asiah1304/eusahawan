@@ -95,7 +95,8 @@ class EventController extends Controller
                 $participants_roles = collect(Event_participant::where('event_id', $status->event_id)->get())->map(function ($role_participant) {
                     return $role_participant->roles_id;
                 })->toArray();
-                info($status);
+                $participated = Event_attendees::where(['user_id' => $roles_user->id, 'event_id' => $status->event_id])->first();
+                info($participated);
                 if (in_array($roles_user, $participants_roles))
                     return [
                         'id' => $status->event_id,
