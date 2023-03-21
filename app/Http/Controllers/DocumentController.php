@@ -59,6 +59,7 @@ class DocumentController extends Controller
 
     public function downloadFile($type,$path){
      
+        info('lalu sini pun tidakkkkk, macam mana hahaha');
         $folder =  explode("_",$path);
         info($folder);
         $download_path = $type.'/'.$folder[0].'/'.$path;
