@@ -199,7 +199,7 @@ class DocumentController extends Controller
                                                             'refer_id' => $refer_id
                                                         ])->orderBy('created_at','DESC')->get();
 
-        
+        info($documents);
         return DataTables::of($documents)
         ->editColumn('created_at', function ($user) {
             return [
@@ -226,8 +226,6 @@ class DocumentController extends Controller
         
         ')
         ->make(true);
-
-        info($documents);
 
     }
 
