@@ -60,9 +60,11 @@ class DocumentController extends Controller
     public function downloadFile($type,$path){
      
         $folder =  explode("_",$path);
+        info($folder);
         $download_path = $type.'/'.$folder[0].'/'.$path;
+        info($download_path);
         $file = Storage::disk('local')->get($download_path);
-         
+        info($file); 
         return Response($file)
                 ->header('Content-Type', 'application/octet-stream');
     }
