@@ -81,7 +81,7 @@ Route::middleware(['auth','auth.lock'])->group(function () {
 
     Route::get('/user-profile', [UserController::class, 'profile'])->name('profile'); 
     Route::get('/account-pending', [UserController::class, 'accountPending'])->name('account-pending');
-    Route::get('/download/{folder}/{path}', [DocumentController::class, 'downloadFile'])
+    Route::get('/download/{type}/{path}', [DocumentController::class, 'downloadFile'])
     ->where('path', '.+\.(png|pdf)')
     ->name('file.download.get');
     Route::get('/deleteFileUpload/{id}',[DocumentController::class, 'deleteDocumentById'])->name('file.download.delete');
