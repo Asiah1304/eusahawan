@@ -293,7 +293,7 @@ Route::middleware(['auth','auth.lock'])->group(function () {
             
 
             Route::middleware('can:isAdminSecTeacher')->group(function () {
-                Route::get('/institution/{institution:name}', [InstitutionController::class, 'viewInstitution'])->name('myeusahawan.institution.view-institution');
+                Route::get('/institution/{institution:name}', [InstitutionController::class, 'viewInstitution'])->name('myeusahawan.institution.view-institutions');
                 Route::get('/list-student-teacher/{id}', [InstitutionController::class, 'listStudentTeacher'])->name('myeusahawan.institution.students.list'); 
             });
 
