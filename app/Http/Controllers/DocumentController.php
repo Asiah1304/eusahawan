@@ -126,10 +126,6 @@ class DocumentController extends Controller
             return [
                 'display' => Carbon::parse($user->created_at)->format('d/m/Y H:i:s A'),
             ];
-        })->editColumn('created_at', function ($user) {
-            return [
-                'display' => Carbon::parse($user->created_at)->format('d/m/Y H:i:s A'),
-            ];
         })
         ->escapeColumns([])
         ->addIndexColumn()
@@ -157,7 +153,7 @@ class DocumentController extends Controller
         })
         ->addColumn('action','
         <a  class="btn btn-labeled btn-success" type="button" data-toggle="tooltip" data-placement="top" title="View" href="/download/{{$path}}">
-            <i class="fa fa-download"></i>
+            <i class="fa fa-download">{{$path}}</i>
         </a>
         @if(  $type=="general")
             @can("isAdmin")
