@@ -105,7 +105,6 @@ class DocumentController extends Controller
 
     public function listDocumentEvent($type,$tableName,$refer_id){
 
-
         $documents = ($type == 'general') ? Upload::whereHas("document_event", function ($q) {
             if (Auth::user()->role->name !='admin') {
                 $q->where('role', "=", Auth::user()->role->name);
@@ -211,7 +210,7 @@ class DocumentController extends Controller
         ->escapeColumns([])
         ->addIndexColumn()
         ->addColumn('action','
-        <a  class="btn btn-labeled btn-success" type="button" data-toggle="tooltip" data-placement="top" title="View" href="/download/{{$path}}">
+        <a  class="btn btn-labeled btn-success" type="button" data-toggle="tooltip" data-placement="top" title="View" href="/download/{{urlencode($path)}}">
             <i class="fa fa-download"></i>
         </a>
         @if(  $type=="general")
