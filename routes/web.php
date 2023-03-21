@@ -205,7 +205,7 @@ Route::middleware(['auth','auth.lock'])->group(function () {
             Route::get('/company-list-pending', [CompanyController::class, 'companyListPending'])->name('company.list.pending');
             Route::get('/companies', [CompanyController::class, 'companies'])->name('company.view');
             Route::get('/company-detail/{company_id}', [CompanyController::class, 'companyDetail'])->name('company.details');
-            Route::post('/company-detail', [CompanyController::class, 'companyDetailPost'])->name('company.details.post');
+            Route::post('/company-detail', [CompanyController::class, 'companyDetailPost'])->name('company.detail.post');
             Route::get('/list-company-members/{id}', [CompanyController::class, 'listCompanyMembers'])->name('company.members.list');
             Route::get('/companies-institution', [CompanyController::class, 'companiesInstitution'])->name('company.institution.view');
         });
