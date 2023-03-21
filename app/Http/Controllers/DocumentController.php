@@ -152,7 +152,7 @@ class DocumentController extends Controller
             
         })
         ->addColumn('action', '
-        <a  class="btn btn-labeled btn-success" type="button" data-toggle="tooltip" data-placement="top" title="View {{$path}}" href="/download/{{$path}}">
+        <a  class="btn btn-labeled btn-success" type="button" data-toggle="tooltip" data-placement="top" title="View HHH {{$path}}" href="/download/{{$path}}">
             <i class="fa fa-download"></i>
         </a>
         @if(  $type=="general")
