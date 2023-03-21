@@ -199,7 +199,7 @@ class DocumentController extends Controller
                                                             'refer_id' => $refer_id
                                                         ])->orderBy('created_at','DESC')->get();
 
-        info($path);
+        info($documents->path);
         return DataTables::of($documents)
         ->editColumn('created_at', function ($user) {
             return [
