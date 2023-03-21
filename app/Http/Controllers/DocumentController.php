@@ -209,7 +209,7 @@ class DocumentController extends Controller
         ->escapeColumns([])
         ->addIndexColumn()
         ->addColumn('action','
-        <a  class="btn btn-labeled btn-success" type="button" data-toggle="tooltip" data-placement="top" title="View {{path}}" href="/download/{{$path}}">
+        <a  class="btn btn-labeled btn-success" type="button" data-toggle="tooltip" data-placement="top" title="View" href="/download/{{$path}}">
             <i class="fa fa-download"></i>
         </a>
         @if(  $type=="general")
