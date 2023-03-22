@@ -66,6 +66,7 @@ class EventController extends Controller
                 })->toArray();
                 $users = Auth::user()->institution->users->whereIn('roles_id', $participants_roles);
                 $student = Roles::where('name', "student")->first()->_id;
+                $participated = Event_attendees::where(['user_id' => Auth::user()->_id, 'event_id' => $status->event_id])->first();
                 if (in_array($roles_user, $participants_roles) || in_array($student, $participants_roles))
                     return [
                         'id' => $status->event_id,
@@ -80,7 +81,8 @@ class EventController extends Controller
                         'logo'  => $status->event->logo,
                         'fee'  => $status->event->fee,
                         'seats'  => ($status->event->seats == -1) ? "Unlimited" : (int) $status->event->seats - $total_attendees,
-                        'users' => ($users) ? $users : []
+                        'users' => ($users) ? $users : [],
+                    'participated' => !empty($participated) ? "Registered" : "Register"
                     ];
             })->filter();
         } else {
@@ -276,7 +278,6 @@ class EventController extends Controller
     {
         $statuscollection = collect(Event_status::whereIn('status', ['pending_reject', 'pending_cancel'])->orderBy('created_at', 'DESC')->get());
         $events = $statuscollection->map(function ($status) use ($statuscollection) {
-            info($status);
             return [
                 'id' => $status->event_id,
                 'name' => ucwords($status->event->name),
