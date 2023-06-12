@@ -91,7 +91,7 @@ class CreateTeacherCommand extends Command
                     ]);
 
                     // Notify::success("Successfully create user. Email verification was sent.", "Success",["closeButton" => true]);
-                    $this->sendVerifyEmail($user->email, $user->roles_id);
+                    $this->info("Successfully create user.");
                     //  return redirect("/mye-usahawan/teachers");
                 } else {
                     $this->error("User already exists!");
