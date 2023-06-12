@@ -1,12 +1,11 @@
-
 @extends('layouts.template.base')
 @section('css')
 <link rel="stylesheet" type="text/css" href="{{asset('/app-assets/vendors/css/tables/datatable/datatables.min.css')}}">
 <link rel="stylesheet" type="text/css" href="{{asset('/css/filter-style.css')}}">
-<link type="text/css" rel="stylesheet" href="{{asset('/vendor/admire/bootstrapvalidator/css/bootstrapValidator.min.css')}}"/>
-<link type="text/css" rel="stylesheet" href="{{asset('/css/admire/login.css')}}"/>
+<link type="text/css" rel="stylesheet" href="{{asset('/vendor/admire/bootstrapvalidator/css/bootstrapValidator.min.css')}}" />
+<link type="text/css" rel="stylesheet" href="{{asset('/css/admire/login.css')}}" />
 <link rel="stylesheet" type="text/css" href="{{asset('/app-assets/vendors/css/forms/selects/select2.css')}}">
-<link type="text/css" rel="stylesheet" href="{{asset('/vendor/admire/wow/css/animate.css')}}"/>
+<link type="text/css" rel="stylesheet" href="{{asset('/vendor/admire/wow/css/animate.css')}}" />
 @endsection
 
 @section('content')
@@ -22,7 +21,7 @@
                         <div class="box-title border-bottom p-3">
                             <h6 class="m-0">{{ Auth::user()->role->name == "teacher" ? "My Institution" : "Institution Details" }}</h6>
                             @if($institution->status->isApproved == 1)
-                                <a  class="btn btn-labeled btn-info pull-right text-white" type="button" data-toggle="tooltip" data-placement="top" title="Certificate">Download Certificates</a> 
+                            <a class="btn btn-labeled btn-info pull-right text-white" type="button" data-toggle="tooltip" data-placement="top" title="Certificate">Download Certificates</a>
                             @endif
                         </div>
                         <div class="box-body p-3">
@@ -30,21 +29,21 @@
                             <div class="row">
                                 <!-- Input -->
                                 <div class="col-sm-12 mb-2">
-                                <div class="form-group">
-                                    <label id="name" class="form-label font-weight-bold">
-                                    Institution Name
-                                    <span class="text-danger">*</span>
-                                    </label>
                                     <div class="form-group">
-                                        <input type="text" class="form-control" name="name" id="name" value="{{$institution->name}}" disabled>
+                                        <label id="name" class="form-label font-weight-bold">
+                                            Institution Name
+                                            <span class="text-danger">*</span>
+                                        </label>
+                                        <div class="form-group">
+                                            <input type="text" class="form-control" name="name" id="name" value="{{$institution->name}}" disabled>
+                                        </div>
                                     </div>
-                                </div>
                                 </div>
                                 <!-- End Input -->
                             </div>
                             <div class="row">
-                                  <!-- Input -->
-                                  <div class="col-sm-6 mb-2">
+                                <!-- Input -->
+                                <div class="col-sm-6 mb-2">
                                     <div class="form-group">
                                         <label id="postcode" class="form-label font-weight-bold">
                                             Institution Type
@@ -69,29 +68,29 @@
                                     </div>
                                 </div>
                                 <!-- End Input -->
-                            </div>  
+                            </div>
                             <div class="row">
                                 <!-- Input -->
                                 <div class="col-sm-12 mb-2">
                                     <div class="form-group">
                                         <label id="address" class="form-label font-weight-bold">
-                                        Address
-                                        <span class="text-danger">*</span>
+                                            Address
+                                            <span class="text-danger">*</span>
                                         </label>
                                         <div class="form-group">
-                                            <textarea rows=5 class="form-control"  name="address" id="address" value="{{$institution->address}}" disabled>{{$institution->address}}</textarea>
+                                            <textarea rows=5 class="form-control" name="address" id="address" value="{{$institution->address}}" disabled>{{$institution->address}}</textarea>
                                         </div>
                                     </div>
                                 </div>
                                 <!-- End Input -->
                             </div>
                             <div class="row">
-                                       <!-- Input -->
+                                <!-- Input -->
                                 <div class="col-sm-6 mb-2">
                                     <div class="form-group">
                                         <label id="lblstate" class="form-label font-weight-bold">
-                                        State
-                                        <span class="text-danger">*</span>
+                                            State
+                                            <span class="text-danger">*</span>
                                         </label>
                                         <div class="form-group">
                                             <input type="text" class="form-control" name="state" id="state" value="{{$institution->state->name}}" disabled>
@@ -103,8 +102,8 @@
                                 <div class="col-sm-6 mb-2">
                                     <div class="form-group">
                                         <label id="lblregion" class="form-label font-weight-bold">
-                                        District
-                                        <span class="text-danger">*</span>
+                                            District
+                                            <span class="text-danger">*</span>
                                         </label>
                                         <div class="form-group">
                                             <input type="text" class="form-control" name="region" id="region" value="{{$institution->region->name}}" disabled>
@@ -113,37 +112,52 @@
                                     </div>
                                 </div>
                                 <!-- End Input -->
+                                <div class="row">
+                                    <!-- Input -->
+                                    <div class="col-sm-12 mb-2">
+                                        <div class="form-group">
+                                            <label id="nophone" class="form-label font-weight-bold">
+                                                Institution Telephone Number
+                                                <span class="text-danger">*</span>
+                                            </label>
+                                            <div class="form-group">
+                                                <input type="number" class="form-control" name="nophone" id="nophone" value="{{$institution->nophone}}">
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <!-- End Input -->
+                                </div>
                             </div>
                         </div>
                     </div>
                     <div class="row justify-content-center">
                         <div class="card col-sm-10">
-                        <div class="card-header" >
-                        <div class="form-group row justify-content-center">
-                            <label for="year" class="col-form-label">Filter by Year</label>
-                            <div class="col-sm-4">
-                                <input type="number" id="teacher_year_filter" class = "form-control" value="{{ now()->year }}" min="1900" max="{{ now()->year }}" maxlength="4">   
+                            <div class="card-header">
+                                <div class="form-group row justify-content-center">
+                                    <label for="year" class="col-form-label">Filter by Year</label>
+                                    <div class="col-sm-4">
+                                        <input type="number" id="teacher_year_filter" class="form-control" value="{{ now()->year }}" min="1900" max="{{ now()->year }}" maxlength="4">
+                                    </div>
+                                </div>
                             </div>
                         </div>
+                    </div>
+                    <div class="card">
+                        <div class="card-header">
+                            <h4 class="card-title"></i>
+                                List Teacher And Students
+                            </h4>
                         </div>
-                        </div>
-                        </div>
-                            <div class="card">
-                                <div class="card-header">
-                                    <h4 class="card-title" ></i> 
-                                        List Teacher And  Students
-                                    </h4>
-                                </div>
-                            <div >
+                        <div>
                             <div class="card-body accordion-body">
-                                    <div class="row">
-                                        <div class="col s12" style="overflow: auto">
-                                            <table id="table2" class="table table-striped table-bordered dataTable no-footer" style="width: 100%;"></table>
-                                        </div>
-                                    </div>  
+                                <div class="row">
+                                    <div class="col s12" style="overflow: auto">
+                                        <table id="table2" class="table table-striped table-bordered dataTable no-footer" style="width: 100%;"></table>
+                                    </div>
                                 </div>
                             </div>
-                            </div>                           
+                        </div>
+                    </div>
                 </div>
             </div>
         </div>
@@ -161,69 +175,105 @@
 
 
 <script>
-   
-   $(document).ready(function() {
-      get_region();
+    $(document).ready(function() {
+        get_region();
 
-      $('#state').change(function(){
-         get_region();
-      }); 
+        $('#state').change(function() {
+            get_region();
+        });
 
-      function get_region(){
-         var state = $('#state').val();
+        function get_region() {
+            var state = $('#state').val();
             var $select = $('#region');
             var option;
             $select.empty();
-            $.get( "/get-region", { state_id : state} )
-               .done(function( data ) {
-                  for (var index in data) {
-                     $option = $("<option value='" + data[index]._id + "'>" + data[index].name + '</option>'); 
-                     $select.append($option);
-                     if(data[index]._id == '{{$institution->region_id}}')
-                     $('option[value='+data[index]._id+']').attr('selected','selected');
-                  }
-               });
-      }
+            $.get("/get-region", {
+                    state_id: state
+                })
+                .done(function(data) {
+                    for (var index in data) {
+                        $option = $("<option value='" + data[index]._id + "'>" + data[index].name + '</option>');
+                        $select.append($option);
+                        if (data[index]._id == '{{$institution->region_id}}')
+                            $('option[value=' + data[index]._id + ']').attr('selected', 'selected');
+                    }
+                });
+        }
 
 
-      var table1 = $('#table2').DataTable({
-                order: [[ 5, "desc" ]],
-                processing: true,
-                serverSide: true,
-                ajax: "{{ route('myeusahawan.institution.students.list',[($institution) ? $institution->_id : 0]) }}",
-                columns: [
-                    {data: 'DT_RowIndex', name: 'DT_RowIndex', title: "#", searchable: false, orderable: false},
-                    {data: 'name', name: 'fullName', title: "Full Name"},
-                    {data: 'nric', name: 'nric', title: "Identity Number"},
-                    {data: 'year', name: 'year', title: "Year"},
-                    {data: 'grade', name: 'grade', title: "Grade"},
-                    {data: 'role', name: 'role', title: " Category"},
-                    {data: 'state', name: 'state', title: "State"},
-                    {data: 'region', name: 'region', title: "District"},
-                    {data: 'action', name: 'action', title: "Action"},
-                    
-                ]
-                    });
+        var table1 = $('#table2').DataTable({
+            order: [
+                [5, "desc"]
+            ],
+            processing: true,
+            serverSide: true,
+            ajax: "{{ route('myeusahawan.institution.students.list',[($institution) ? $institution->_id : 0]) }}",
+            columns: [{
+                    data: 'DT_RowIndex',
+                    name: 'DT_RowIndex',
+                    title: "#",
+                    searchable: false,
+                    orderable: false
+                },
+                {
+                    data: 'name',
+                    name: 'fullName',
+                    title: "Full Name"
+                },
+                {
+                    data: 'nric',
+                    name: 'nric',
+                    title: "Identity Number"
+                },
+                {
+                    data: 'year',
+                    name: 'year',
+                    title: "Year"
+                },
+                {
+                    data: 'grade',
+                    name: 'grade',
+                    title: "Grade"
+                },
+                {
+                    data: 'role',
+                    name: 'role',
+                    title: " Category"
+                },
+                {
+                    data: 'state',
+                    name: 'state',
+                    title: "State"
+                },
+                {
+                    data: 'region',
+                    name: 'region',
+                    title: "District"
+                },
+                {
+                    data: 'action',
+                    name: 'action',
+                    title: "Action"
+                },
+
+            ]
+        });
 
 
-                    var search = $("#teacher_year_filter").val();
-                    $("#teacher_year_filter").on("keyup change", function(){
-                        if (!isNaN(this.value) && this.value.length != 0) {
-                            search = this.value
-                            var table_1 = table1.column(3).search(search).draw();
-                        }
-                        else {
-                            search = ""
-                            var table_1 = table1.column(3).search(search).draw();
-                        }
-                     });
-                     var table_11 = table1.column(3).search(search).draw();
+        var search = $("#teacher_year_filter").val();
+        $("#teacher_year_filter").on("keyup change", function() {
+            if (!isNaN(this.value) && this.value.length != 0) {
+                search = this.value
+                var table_1 = table1.column(3).search(search).draw();
+            } else {
+                search = ""
+                var table_1 = table1.column(3).search(search).draw();
+            }
+        });
+        var table_11 = table1.column(3).search(search).draw();
 
 
-   });
-
-
-
+    });
 </script>
 
 @endsection

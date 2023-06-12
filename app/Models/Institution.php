@@ -26,7 +26,8 @@ class Institution extends Model
         'region_id',
         'type',
         'postcode',
-        'address'
+        'address',
+        'nophone'
     ];
 
 

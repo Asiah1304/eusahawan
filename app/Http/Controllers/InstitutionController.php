@@ -182,6 +182,7 @@ class InstitutionController extends Controller
             'state_id' => 'required',
             'region_id' => 'required',
             'postcode' => 'required',
+            'nophone' => 'required'
         ]);
 
         $check_name = Institution::where('name',$request->name)->where('region_id',$request->region_id)->get();
