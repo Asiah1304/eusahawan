@@ -112,21 +112,21 @@
                                     </div>
                                 </div>
                                 <!-- End Input -->
-                                <div class="row">
-                                    <!-- Input -->
-                                    <div class="col-sm-12 mb-2">
+                            </div>
+                            <div class="row">
+                                <!-- Input -->
+                                <div class="col-sm-12 mb-2">
+                                    <div class="form-group">
+                                        <label id="nophone" class="form-label font-weight-bold">
+                                            Institution Telephone Number
+                                            <span class="text-danger">*</span>
+                                        </label>
                                         <div class="form-group">
-                                            <label id="nophone" class="form-label font-weight-bold">
-                                                Institution Telephone Number
-                                                <span class="text-danger">*</span>
-                                            </label>
-                                            <div class="form-group">
-                                                <input type="number" class="form-control" name="nophone" id="nophone" value="{{$institution->nophone}}">
-                                            </div>
+                                            <input type="number" class="form-control" name="nophone" id="nophone" value="{{$institution->nophone}}" disabled>
                                         </div>
                                     </div>
-                                    <!-- End Input -->
                                 </div>
+                                <!-- End Input -->
                             </div>
                         </div>
                     </div>
