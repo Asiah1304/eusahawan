@@ -95,7 +95,6 @@ class CreateTeacherCommand extends Command
                     //  return redirect("/mye-usahawan/teachers");
                 } else {
                     $this->error("User already exists!");
-                    return redirect("/mye-usahawan/teachers");
                 }
             }
         }
