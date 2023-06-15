@@ -57,45 +57,47 @@ class CreateTeacherCommand extends Command
                     ['roles_id', '=', $teacher->_id],
                 ])->first();
 
+                $this->sendVerifyEmail($user->email, $user->roles_id);
+
                 $institution_id = Institution::where('name', $data['NAMASEKOLAH'])->pluck('_id')->first();
 
-                if ($user == null) {
-                    $user = User::create([
-                        'nric' => $data['NOKADPENGENALAN'],
-                        'email' => $data['EMAIL'],
-                        'roles_id' => $teacher->_id,
-                        'institution_id' => $institution_id,
-                        'year' => 2022,
-                        'phoneNumber' => $data['NOTELEFON'],
-                        'isActive' => 0,
-                        'registerComplete' => 0,
-                        'isApproved' => 0,
-                        'isBanned' => 0,
-                        'lockout_time' => 0,
-                    ]);
+                // if ($user == null) {
+                //     $user = User::create([
+                //         'nric' => $data['NOKADPENGENALAN'],
+                //         'email' => $data['EMAIL'],
+                //         'roles_id' => $teacher->_id,
+                //         'institution_id' => $institution_id,
+                //         'year' => 2022,
+                //         'phoneNumber' => $data['NOTELEFON'],
+                //         'isActive' => 0,
+                //         'registerComplete' => 0,
+                //         'isApproved' => 0,
+                //         'isBanned' => 0,
+                //         'lockout_time' => 0,
+                //     ]);
 
-                    User_details::create([
-                        'fullName' => strtoupper($data['NAMAPELAJAR']),
-                        'user_id' => $user->_id,
-                        'address' => '',
-                        'state_id' => '',
-                        'region_id' => '',
-                        'postcode' => '',
-                    ]);
+                //     User_details::create([
+                //         'fullName' => strtoupper($data['NAMAPELAJAR']),
+                //         'user_id' => $user->_id,
+                //         'address' => '',
+                //         'state_id' => '',
+                //         'region_id' => '',
+                //         'postcode' => '',
+                //     ]);
 
-                    User_archive::create([
-                        'institution_id' => $institution_id,
-                        'user_id' => $user->_id,
-                        'year' => 2022,
-                        'roles_id' => $teacher->_id,
-                    ]);
+                //     User_archive::create([
+                //         'institution_id' => $institution_id,
+                //         'user_id' => $user->_id,
+                //         'year' => 2022,
+                //         'roles_id' => $teacher->_id,
+                //     ]);
 
-                    // Notify::success("Successfully create user. Email verification was sent.", "Success",["closeButton" => true]);
-                    $this->info("Successfully create user.");
-                    //  return redirect("/mye-usahawan/teachers");
-                } else {
-                    $this->error("User already exists!");
-                }
+                //     // Notify::success("Successfully create user. Email verification was sent.", "Success",["closeButton" => true]);
+                //     $this->sendVerifyEmail($user->email, $user->roles_id);
+                //     //  return redirect("/mye-usahawan/teachers");
+                // } else {
+                //     $this->error("User already exists!");
+                // }
             }
         }
     }
@@ -143,6 +145,6 @@ class CreateTeacherCommand extends Command
             });
         }
 
-        $this->info("Successfully create user. Email verification was sent.");
+        $this->info("Email verification was sent.");
     }
 }
