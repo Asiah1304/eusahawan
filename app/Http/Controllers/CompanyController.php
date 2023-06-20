@@ -802,7 +802,7 @@ class CompanyController extends Controller
 
             if (in_array($user->role->name, ["teacher"])) $rol = ucwords("Supervisor");
             if (in_array($user->role->name, ["student"])) {
-                ($user->position) ? $rol = ucwords($user->position->name) : $rol = "N/A";
+                $rol = ($user->position && $user->position->name) ? ucwords($user->position->name) : "N/A";
             }
 
             $data = [
