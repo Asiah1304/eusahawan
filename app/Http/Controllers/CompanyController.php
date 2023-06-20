@@ -810,8 +810,8 @@ class CompanyController extends Controller
                 'name' => ucwords($user->user->details->fullName),
                 'nric' => $user->user->nric,
                 'role' => $rol,
-                'state' => $user->user->details->state->name,
-                'region' => $user->user->details->region->name,
+                'state' => ($user->user->details && is_object($user->user->details->state)) ? $user->user->details->state->name : "N/A",
+                'region'=> ($user->user->details && is_object($user->user->details->region)) ? $user->user->details->region->name : "N/A",
                 'link' => (in_array($user->role->name, ["teacher"])) ? "/mye-usahawan/teacher/$user->user_id" : "/mye-usahawan/student/$user->user_id"
             ];
 
