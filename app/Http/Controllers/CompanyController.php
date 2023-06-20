@@ -28,296 +28,293 @@ use \Illuminate\Auth\Access\Response;
 
 class CompanyController extends Controller
 {
-    public function __construct(){
+    public function __construct()
+    {
         $this->middleware('auth');
         // $this->middleware("can:isUser");
     }
 
-    public function index(){
+    public function index()
+    {
         $user =  Auth::user();
 
-        if(in_array($user->role->name,["teacher"])){
+        if (in_array($user->role->name, ["teacher"])) {
 
             $currentCompany = $user->institution->companies->where('year', Carbon::now()->year)->first();
             // dd($user->institution->companies->whereIn('year',[2021]));
-            if($currentCompany){
-              if($currentCompany->isApproved) {
-                return redirect('/institution-company');
-              }  
-            } 
+            if ($currentCompany) {
+                if ($currentCompany->isApproved) {
+                    return redirect('/institution-company');
+                }
+            }
             $company = collect($currentCompany);
             return view('user.company')
-            ->with('url', "/company")
-            ->with('status', (!empty($company)) ? 'readonly' : '')
-            ->with('company',$company)
-            ->with('institution', $user->institution)
-            ->with('states',State::get())
-            ->with('sectors',System_settings::where('tableName','Service Sector')->get()); 
-            
-            } else {
-    
-            $companydetails = collect($user->company);
-            return view('user.company')
-            ->with('url', "/company")
-            ->with('status', (!empty($companydetails)) ? 'readonly' : '')
-            ->with('company',$companydetails)
-            ->with('states',State::get())
-            ->with('sectors',System_settings::where('tableName','Service Sector')->get());       
-        }
-}
-
-    public function companyInstitution() {
-
-        $user =  Auth::user();
-        if(in_array($user->role->name,["teacher"])){
-            $currentCompany = $user->institution->companies->where('year', Carbon::now()->year)->first();
-            if(!$currentCompany) {
-                Notify::error("Your institution doesn't have company yet.", "Alert",["closeButton" => true]);
-                return redirect('/company-pending');
-            } else {
-            if(!$currentCompany->isApproved){
-                Notify::error("Company currently pending at secretariat approval", "Alert",["closeButton" => true]);
-                return redirect('/company-pending');
-            } else {
-                $currentInstitutionMembers = User_archive::where(['institution_id' => $user->institution_id, 'year' => Carbon::now()->year])->orderBy('roles_id', 'desc')->get();
-                $company = collect($currentCompany);
-                $positions = Positions::get();
-                return view('user.company-institution')
-                ->with('status', 'disabled')
-                ->with('instMember', ($currentInstitutionMembers) ? $currentInstitutionMembers : "")
-                ->with('company',$company)
-                ->with('comMember', $currentCompany->userarchives->whereNotIn('roles_id', [Roles::where('name', 'teacher')->first()->_id]))
-                ->with('year', Carbon::now()->year)
+                ->with('url', "/company")
+                ->with('status', (!empty($company)) ? 'readonly' : '')
+                ->with('company', $company)
                 ->with('institution', $user->institution)
-                ->with('states',State::get())
-                ->with('sectors',System_settings::where('tableName','Service Sector')->get())
-                ->with('positions', $positions)
-                ->with('users', $user->institution->users->whereNotIn('roles_id', Roles::where('name','=','teacher')->first()->_id)); 
-
-            }
-            }
-            
+                ->with('states', State::get())
+                ->with('sectors', System_settings::where('tableName', 'Service Sector')->get());
         } else {
 
-        return redirect()->back();  
+            $companydetails = collect($user->company);
+            return view('user.company')
+                ->with('url', "/company")
+                ->with('status', (!empty($companydetails)) ? 'readonly' : '')
+                ->with('company', $companydetails)
+                ->with('states', State::get())
+                ->with('sectors', System_settings::where('tableName', 'Service Sector')->get());
+        }
     }
+
+    public function companyInstitution()
+    {
+
+        $user =  Auth::user();
+        if (in_array($user->role->name, ["teacher"])) {
+            $currentCompany = $user->institution->companies->where('year', Carbon::now()->year)->first();
+            if (!$currentCompany) {
+                Notify::error("Your institution doesn't have company yet.", "Alert", ["closeButton" => true]);
+                return redirect('/company-pending');
+            } else {
+                if (!$currentCompany->isApproved) {
+                    Notify::error("Company currently pending at secretariat approval", "Alert", ["closeButton" => true]);
+                    return redirect('/company-pending');
+                } else {
+                    $currentInstitutionMembers = User_archive::where(['institution_id' => $user->institution_id, 'year' => Carbon::now()->year])->orderBy('roles_id', 'desc')->get();
+                    $company = collect($currentCompany);
+                    $positions = Positions::get();
+                    return view('user.company-institution')
+                        ->with('status', 'disabled')
+                        ->with('instMember', ($currentInstitutionMembers) ? $currentInstitutionMembers : "")
+                        ->with('company', $company)
+                        ->with('comMember', $currentCompany->userarchives->whereNotIn('roles_id', [Roles::where('name', 'teacher')->first()->_id]))
+                        ->with('year', Carbon::now()->year)
+                        ->with('institution', $user->institution)
+                        ->with('states', State::get())
+                        ->with('sectors', System_settings::where('tableName', 'Service Sector')->get())
+                        ->with('positions', $positions)
+                        ->with('users', $user->institution->users->whereNotIn('roles_id', Roles::where('name', '=', 'teacher')->first()->_id));
+                }
+            }
+        } else {
+
+            return redirect()->back();
+        }
     }
 
 
-    public function companyArchive() {
+    public function companyArchive()
+    {
         $user =  Auth::user();
 
-        if(in_array($user->role->name,["teacher"])){
+        if (in_array($user->role->name, ["teacher"])) {
             $company = collect();
             return view('user.company')
-            ->with('url', "/company-archive")
-            ->with('status', (!empty($company)) ? 'readonly' : '')
-            ->with('company',$company)
-            ->with('institution', $user->institution)
-            ->with('states',State::get())
-            ->with('sectors',System_settings::where('tableName','Service Sector')->get()); 
+                ->with('url', "/company-archive")
+                ->with('status', (!empty($company)) ? 'readonly' : '')
+                ->with('company', $company)
+                ->with('institution', $user->institution)
+                ->with('states', State::get())
+                ->with('sectors', System_settings::where('tableName', 'Service Sector')->get());
         } else {
             return redirect()->back();
         }
     }
 
 
-    public function createCompanyArchive(Request $request) {
+    public function createCompanyArchive(Request $request)
+    {
         $user = Auth::user();
 
-        if(in_array($user->role->name, ["teacher"])){
-           $company = $request->validate([
-               'name' => 'required',
-               'phoneNumber' => 'required',
-               'system_settings_id'  => 'required',
-               'email' => 'required',
-               'state_id' => 'required',
-               'region_id' => 'required',
-               'postcode' => 'required',
-               'address' => 'required',
-               'dateEstablished' => 'required',
-           ]); 
-           $year =  Carbon::createFromFormat('d/m/Y', $company['dateEstablished'])->format('Y');
-           $data = array(
-               'institution_id' => $user->institution->_id,
-               'isApproved' => 0,
-               'isActive' => 1,
-               'isRegistered' => 1,
-               'SSMNo' => ''
-           );
-        //    dd(url()->previous());
-        // if($user->institution->companies->whereIn('year',[(int)$year])->count()>0) {
-        //     Notify::error("You already submitted/registered company for $year", "Error",["closeButton" => true]);
-        //     return back();
-        // } 
-        if((int)$year==Carbon::now()->year || (int)$year>Carbon::now()->year){
-            Notify::error("You cannot register session $year as archive", "Error",["closeButton" => true]);
-            return back();
-        } else {
-            $currentCompany = $user->institution->companies->where('year', (int)$year)->first();
-            if(!$currentCompany){
-            //     $companydetails= Company::where(['institution_id'=>$user->institution->_id, 'year'=>(int)$year])->update(array_merge($company, $data, ['year'=>(int)$year]));
-            //     Notify::success("Successfully update company details.", "Success",["closeButton" => true]);
-            // } else {
-                $companydetails = Company::create(array_merge($company, $data, ['year'=>(int)$year]));
-                // $user->institution->update(['company_id' => $companydetails->_id]);
-                Notify::success("Successfully created company archive", "Success",["closeButton" => true]);
-                return redirect('/companies');
-            }   
-          
-        }
-        
-    }
-}
-
-   public function updateCompanyArchive(Request $request, $company_id) {
-
-    $user = Auth::user();
-
-    if(in_array($user->role->name, ["teacher"])){
-       $company = $request->validate([
-           'name' => 'required',
-           'phoneNumber' => 'required',
-           'system_settings_id'  => 'required',
-           'email' => 'required',
-           'state_id' => 'required',
-           'region_id' => 'required',
-           'postcode' => 'required',
-           'address' => 'required',
-           'dateEstablished' => 'required',
-       ]); 
-       $year =  Carbon::createFromFormat('d/m/Y', $company['dateEstablished'])->format('Y');
-       $data = array(
-           'institution_id' => $user->institution->_id,
-           'isApproved' => 0,
-           'isActive' => 1,
-           'isRegistered' => 1,
-           'SSMNo' => ''
-       );
-    //    dd(url()->previous());
-    // if($user->institution->companies->whereIn('year',[(int)$year])->count()>0) {
-    //     Notify::error("You already submitted/registered company for $year", "Error",["closeButton" => true]);
-    //     return back();
-    // } 
-    if((int)$year==Carbon::now()->year || (int)$year>Carbon::now()->year){
-        Notify::error("You cannot register session $year as archive", "Error",["closeButton" => true]);
-        return back();
-    } else {
-        $currentCompany = $user->institution->companies->where('_id', $company_id)->first();
-        if($currentCompany){
-            if((int)$currentCompany->year != (int)$year) {
-                // dd($companies = Company::select('year')->where('institution_id', $data['institution_id'])->whereNotIn('year',[(int)$currentCompany->year])->get());
-                $companies = Company::select('year')->where('institution_id', $data['institution_id'])->whereNotIn('year',[(int)$currentCompany->year])->get();
-                foreach($companies as $c){
-                    if($year == $c->year) {
-                        $companydetails = $currentCompany;
-                        Notify::error("The company for session $year already registered.", "Error",["closeButton" => true]);
-                        return redirect()->back();
-                    } 
-                }
-                $companydetails= Company::where('_id', $company_id)->update(array_merge($company, $data, ['year'=>(int)$year]));
-                Notify::success("Successfully update company details.", "Success",["closeButton" => true]);
-                return redirect()->back();
+        if (in_array($user->role->name, ["teacher"])) {
+            $company = $request->validate([
+                'name' => 'required',
+                'phoneNumber' => 'required',
+                'system_settings_id'  => 'required',
+                'email' => 'required',
+                'state_id' => 'required',
+                'region_id' => 'required',
+                'postcode' => 'required',
+                'address' => 'required',
+                'dateEstablished' => 'required',
+            ]);
+            $year =  Carbon::createFromFormat('d/m/Y', $company['dateEstablished'])->format('Y');
+            $data = array(
+                'institution_id' => $user->institution->_id,
+                'isApproved' => 0,
+                'isActive' => 1,
+                'isRegistered' => 1,
+                'SSMNo' => ''
+            );
+            //    dd(url()->previous());
+            // if($user->institution->companies->whereIn('year',[(int)$year])->count()>0) {
+            //     Notify::error("You already submitted/registered company for $year", "Error",["closeButton" => true]);
+            //     return back();
+            // } 
+            if ((int)$year == Carbon::now()->year || (int)$year > Carbon::now()->year) {
+                Notify::error("You cannot register session $year as archive", "Error", ["closeButton" => true]);
+                return back();
             } else {
-                $companydetails= Company::where('_id', $company_id)->update(array_merge($company, $data, ['year'=>(int)$year]));
-                Notify::success("Successfully update company details.", "Success",["closeButton" => true]);
-                return redirect()->back();
+                $currentCompany = $user->institution->companies->where('year', (int)$year)->first();
+                if (!$currentCompany) {
+                    //     $companydetails= Company::where(['institution_id'=>$user->institution->_id, 'year'=>(int)$year])->update(array_merge($company, $data, ['year'=>(int)$year]));
+                    //     Notify::success("Successfully update company details.", "Success",["closeButton" => true]);
+                    // } else {
+                    $companydetails = Company::create(array_merge($company, $data, ['year' => (int)$year]));
+                    // $user->institution->update(['company_id' => $companydetails->_id]);
+                    Notify::success("Successfully created company archive", "Success", ["closeButton" => true]);
+                    return redirect('/companies');
+                }
             }
- 
-        }   
-      
+        }
     }
-    
-}
 
-   } 
+    public function updateCompanyArchive(Request $request, $company_id)
+    {
 
-    public function companyPending() {
+        $user = Auth::user();
+
+        if (in_array($user->role->name, ["teacher"])) {
+            $company = $request->validate([
+                'name' => 'required',
+                'phoneNumber' => 'required',
+                'system_settings_id'  => 'required',
+                'email' => 'required',
+                'state_id' => 'required',
+                'region_id' => 'required',
+                'postcode' => 'required',
+                'address' => 'required',
+                'dateEstablished' => 'required',
+            ]);
+            $year =  Carbon::createFromFormat('d/m/Y', $company['dateEstablished'])->format('Y');
+            $data = array(
+                'institution_id' => $user->institution->_id,
+                'isApproved' => 0,
+                'isActive' => 1,
+                'isRegistered' => 1,
+                'SSMNo' => ''
+            );
+            //    dd(url()->previous());
+            // if($user->institution->companies->whereIn('year',[(int)$year])->count()>0) {
+            //     Notify::error("You already submitted/registered company for $year", "Error",["closeButton" => true]);
+            //     return back();
+            // } 
+            if ((int)$year == Carbon::now()->year || (int)$year > Carbon::now()->year) {
+                Notify::error("You cannot register session $year as archive", "Error", ["closeButton" => true]);
+                return back();
+            } else {
+                $currentCompany = $user->institution->companies->where('_id', $company_id)->first();
+                if ($currentCompany) {
+                    if ((int)$currentCompany->year != (int)$year) {
+                        // dd($companies = Company::select('year')->where('institution_id', $data['institution_id'])->whereNotIn('year',[(int)$currentCompany->year])->get());
+                        $companies = Company::select('year')->where('institution_id', $data['institution_id'])->whereNotIn('year', [(int)$currentCompany->year])->get();
+                        foreach ($companies as $c) {
+                            if ($year == $c->year) {
+                                $companydetails = $currentCompany;
+                                Notify::error("The company for session $year already registered.", "Error", ["closeButton" => true]);
+                                return redirect()->back();
+                            }
+                        }
+                        $companydetails = Company::where('_id', $company_id)->update(array_merge($company, $data, ['year' => (int)$year]));
+                        Notify::success("Successfully update company details.", "Success", ["closeButton" => true]);
+                        return redirect()->back();
+                    } else {
+                        $companydetails = Company::where('_id', $company_id)->update(array_merge($company, $data, ['year' => (int)$year]));
+                        Notify::success("Successfully update company details.", "Success", ["closeButton" => true]);
+                        return redirect()->back();
+                    }
+                }
+            }
+        }
+    }
+
+    public function companyPending()
+    {
         $pro_stat = Protune::first()->isClosed;
         return view('user.company-pending')->with('pro_stat', $pro_stat);
     }
 
-    public function create(Request $request){
+    public function create(Request $request)
+    {
 
         $user = Auth::user();
 
-        if(in_array($user->role->name, ["teacher"])){
-           $company = $request->validate([
-               'name' => 'required',
-               'phoneNumber' => 'required',
-               'system_settings_id'  => 'required',
-               'email' => 'required',
-               'state_id' => 'required',
-               'region_id' => 'required',
-               'postcode' => 'required',
-               'address' => 'required',
-               'dateEstablished' => 'required'
-           ]); 
-           $year =  Carbon::createFromFormat('d/m/Y', $company['dateEstablished'])->format('Y');
-           $data = array(
-               'institution_id' => $user->institution->_id,
-               'isApproved' => 0,
-               'isActive' => 1,
-               'isRegistered' => 1,
-               'SSMNo' => ''
-           );
+        if (in_array($user->role->name, ["teacher"])) {
+            $company = $request->validate([
+                'name' => 'required',
+                'phoneNumber' => 'required',
+                'system_settings_id'  => 'required',
+                'email' => 'required',
+                'state_id' => 'required',
+                'region_id' => 'required',
+                'postcode' => 'required',
+                'address' => 'required',
+                'dateEstablished' => 'required'
+            ]);
+            $year =  Carbon::createFromFormat('d/m/Y', $company['dateEstablished'])->format('Y');
+            $data = array(
+                'institution_id' => $user->institution->_id,
+                'isApproved' => 0,
+                'isActive' => 1,
+                'isRegistered' => 1,
+                'SSMNo' => ''
+            );
 
-        $currentCompany = $user->institution->companies->where('year', Carbon::now()->year)->first();
-        if((int)$year != Carbon::now()->year) {
-            $companydetails = $currentCompany;
-            Notify::error("Invalid Establishment Date", "Error",["closeButton" => true]);
+            $currentCompany = $user->institution->companies->where('year', Carbon::now()->year)->first();
+            if ((int)$year != Carbon::now()->year) {
+                $companydetails = $currentCompany;
+                Notify::error("Invalid Establishment Date", "Error", ["closeButton" => true]);
+            } else {
+                if ($currentCompany) {
+                    $companydetails = Company::where(['institution_id' => $user->institution->_id, '_id' => $currentCompany->_id])->update(array_merge($company, $data, ['year' => (int)$year]));
+                    Notify::success("Successfully update company details.", "Success", ["closeButton" => true]);
+                } else {
+                    $companydetails = Company::create(array_merge($company, $data, ['year' => (int)$year]));
+                    // $user->institution->update(['company_id' => $companydetails->_id]);
+                    Notify::success("Successfully create company details.", "Success", ["closeButton" => true]);
+                    return redirect('/company-pending')->with("company", $companydetails);
+                }
+            }
         } else {
-          if($currentCompany){
-            $companydetails= Company::where(['institution_id'=>$user->institution->_id, '_id'=>$currentCompany->_id])->update(array_merge($company, $data, ['year'=>(int)$year]));
-            Notify::success("Successfully update company details.", "Success",["closeButton" => true]);
-        } 
-        else{
-            $companydetails = Company::create(array_merge($company, $data,['year'=>(int)$year]));
-            // $user->institution->update(['company_id' => $companydetails->_id]);
-            Notify::success("Successfully create company details.", "Success",["closeButton" => true]);
-            return redirect('/company-pending')->with("company", $companydetails);
-        }    
-        }
-        } 
-        else {
-           $company = $request->validate([
-            'name' => 'required',
-            'phoneNumber' => 'required',
-            'system_settings_id'  => 'required',
-            'email' => 'required',
-            'state_id' => 'required',
-            'region_id' => 'required',
-            'postcode' => 'required',
-            'address' => 'required',
-            'SSMNo' => 'required',
-            'dateEstablished' => 'required'
-        ]); 
+            $company = $request->validate([
+                'name' => 'required',
+                'phoneNumber' => 'required',
+                'system_settings_id'  => 'required',
+                'email' => 'required',
+                'state_id' => 'required',
+                'region_id' => 'required',
+                'postcode' => 'required',
+                'address' => 'required',
+                'SSMNo' => 'required',
+                'dateEstablished' => 'required'
+            ]);
 
-        $year =  Carbon::createFromFormat('d/m/Y', $company['dateEstablished'])->format('Y');
+            $year =  Carbon::createFromFormat('d/m/Y', $company['dateEstablished'])->format('Y');
 
-        $data = array(
-            'user_id' => $user->_id,
-            'isApproved' => 1,
-            'isActive' => 1,
-            'isRegistered' => 1,
-        );
-            
-        if(Company::where(['user_id'=>Auth::id()])->first()){
-            $companydetails= Company::where(['user_id'=>Auth::id()])->update($company);
-            Notify::success("Successfully update company detai.", "Success",["closeButton" => true]);
-        } 
-        else{
-            $companydetails=Company::create(array_merge($data, $company, ['year'=>(int)$year]));
-            $userUpdate=User::findOrFail(Auth::user()->_id)->update(['company_id'=>$companydetails->_id]);
-            Notify::success("Successfully create company details.", "Success",["closeButton" => true]);
-        } 
+            $data = array(
+                'user_id' => $user->_id,
+                'isApproved' => 1,
+                'isActive' => 1,
+                'isRegistered' => 1,
+            );
+
+            if (Company::where(['user_id' => Auth::id()])->first()) {
+                $companydetails = Company::where(['user_id' => Auth::id()])->update($company);
+                Notify::success("Successfully update company detai.", "Success", ["closeButton" => true]);
+            } else {
+                $companydetails = Company::create(array_merge($data, $company, ['year' => (int)$year]));
+                $userUpdate = User::findOrFail(Auth::user()->_id)->update(['company_id' => $companydetails->_id]);
+                Notify::success("Successfully create company details.", "Success", ["closeButton" => true]);
+            }
         }
-    
-        return back()->with('company',$companydetails);
+
+        return back()->with('company', $companydetails);
     }
 
 
-    public function createUpdate(Request $request, $company_id){
+    public function createUpdate(Request $request, $company_id)
+    {
 
 
         $com = Company::where('_id', $company_id)->first();
@@ -332,158 +329,159 @@ class CompanyController extends Controller
             'address' => 'required',
             'dateEstablished' => 'required',
             'SSMNo' => '',
-        ]); 
+        ]);
         $year =  Carbon::createFromFormat('d/m/Y', $company['dateEstablished'])->format('Y');
 
-        if($com->institution){
+        if ($com->institution) {
 
             $data = array(
-            'isApproved' => 1,
-            'isActive' => 1,
-            'isRegistered' => 1,
-        );
+                'isApproved' => 1,
+                'isActive' => 1,
+                'isRegistered' => 1,
+            );
 
-        if((int)$year == (int)$com->year){
-            $companydetails = $com->update(array_merge($company, $data, ['year'=>(int)$year]));
-            Notify::success("Successfully update company details.", "Success",["closeButton" => true]);
-            return redirect()->back()->with("company", $companydetails);
-        } else {
-            $companydetails = $com;
-            Notify::error("You cannot change the company year", "Error",["closeButton" => true]);
-            return redirect()->back()->with("company", $companydetails);
-        }
-           
+            if ((int)$year == (int)$com->year) {
+                $companydetails = $com->update(array_merge($company, $data, ['year' => (int)$year]));
+                Notify::success("Successfully update company details.", "Success", ["closeButton" => true]);
+                return redirect()->back()->with("company", $companydetails);
+            } else {
+                $companydetails = $com;
+                Notify::error("You cannot change the company year", "Error", ["closeButton" => true]);
+                return redirect()->back()->with("company", $companydetails);
+            }
         } else {
             $companydetails = $com->update($company);
-            Notify::success("Successfully update company details.", "Success",["closeButton" => true]);
-            return redirect()->back()->with("company", $companydetails);   
+            Notify::success("Successfully update company details.", "Success", ["closeButton" => true]);
+            return redirect()->back()->with("company", $companydetails);
         }
-        
-        
     }
 
-    public function createUpdatePositions(Request $request, $company_id){
+    public function createUpdatePositions(Request $request, $company_id)
+    {
         $com = Company::where('_id', $company_id)->first();
         $data = $request->validate([
             'member_id' => 'required',
             'position_id' => 'required',
             'institution_id' => 'required',
-        ]); 
+        ]);
 
-        if($data){
+        if ($data) {
 
-            foreach($data['member_id'] as $key=>$id) {
-                User::where(['_id'=>$id, 'institution_id'=>$data['institution_id'], 'company_id'=>$company_id])->first()->update(['positions_id'=>$data['position_id'][$key]]);
-                User_archive::where(['user_id'=>$id, 'company_id'=>$company_id])->first()->update(['positions_id'=>$data['position_id'][$key]]);
+            foreach ($data['member_id'] as $key => $id) {
+                User::where(['_id' => $id, 'institution_id' => $data['institution_id'], 'company_id' => $company_id])->first()->update(['positions_id' => $data['position_id'][$key]]);
+                User_archive::where(['user_id' => $id, 'company_id' => $company_id])->first()->update(['positions_id' => $data['position_id'][$key]]);
             }
-            Notify::success("Successfully update company position.", "Success",["closeButton" => true]);
-            return redirect()->back(); 
+            Notify::success("Successfully update company position.", "Success", ["closeButton" => true]);
+            return redirect()->back();
         } else {
-            Notify::error("Company position update unsuccessfull", "Error",["closeButton" => true]);
-            return redirect()->back(); 
+            Notify::error("Company position update unsuccessfull", "Error", ["closeButton" => true]);
+            return redirect()->back();
         }
     }
 
 
-    public function companyDetail($company_id){
+    public function companyDetail($company_id)
+    {
         $user = Auth::user();
         $com = Company::findOrFail($company_id);
         $company = collect($com);
-        if(!$com->institution) {
-           return view('user.company')
-            ->with('url', "/company/update/$company_id")
-            ->with('status', '')
-            ->with('institution', ($company->get('institution_id')) ? Institution::findOrFail($company->get('institution_id')) : null)
-            ->with('company',$company)
-            ->with('states',State::get())
-            ->with('sectors',System_settings::where('tableName','Service Sector')->get());   
+        if (!$com->institution) {
+            return view('user.company')
+                ->with('url', "/company/update/$company_id")
+                ->with('status', '')
+                ->with('institution', ($company->get('institution_id')) ? Institution::findOrFail($company->get('institution_id')) : null)
+                ->with('company', $company)
+                ->with('states', State::get())
+                ->with('sectors', System_settings::where('tableName', 'Service Sector')->get());
         } else {
             // if(!in_array($user->role->name, ["teacher"])){
             $currentInstitutionMembers = User_archive::where(['institution_id' => $com->institution->_id, 'year' => $com->year])->orderBy('roles_id', 'desc')->get();
             $positions = Positions::get();
             return view('user.company-institution')
-                ->with('status', (Auth::user()->role->name == "teacher") ? "disabled" :'')
+                ->with('status', (Auth::user()->role->name == "teacher") ? "disabled" : '')
                 ->with('instMember', ($currentInstitutionMembers) ? $currentInstitutionMembers : "")
                 ->with('year', $com->year)
-                ->with('company',$company)
+                ->with('company', $company)
                 ->with('comMember', $com->userarchives->whereNotIn('roles_id', [Roles::where('name', 'teacher')->first()->_id]))
                 ->with('institution', ($company->get('institution_id')) ? Institution::findOrFail($company->get('institution_id')) : null)
-                ->with('states',State::get())
-                ->with('sectors',System_settings::where('tableName','Service Sector')->get())
+                ->with('states', State::get())
+                ->with('sectors', System_settings::where('tableName', 'Service Sector')->get())
                 ->with('positions', $positions)
-                ->with('users', $com->institution->users->whereNotIn('roles_id', Roles::where('name','=','teacher')->first()->_id));      
+                ->with('users', $com->institution->users->whereNotIn('roles_id', Roles::where('name', '=', 'teacher')->first()->_id));
             // } else {
-            if((int)$com->year==Carbon::now()->year) {
+            if ((int)$com->year == Carbon::now()->year) {
                 return redirect('/company');
             }
-            if($com->isApproved==0 && in_array($user->institution_id,[$com->institution_id])) {
+            if ($com->isApproved == 0 && in_array($user->institution_id, [$com->institution_id])) {
                 return view('user.company')
-                ->with('url', "/company-archive/$company_id")
-                ->with('status', (!empty($company)) ? 'readonly' : '')
-                ->with('company',$company)
-                ->with('institution', $user->institution)
-                ->with('states',State::get())
-                ->with('sectors',System_settings::where('tableName','Service Sector')->get()); 
+                    ->with('url', "/company-archive/$company_id")
+                    ->with('status', (!empty($company)) ? 'readonly' : '')
+                    ->with('company', $company)
+                    ->with('institution', $user->institution)
+                    ->with('states', State::get())
+                    ->with('sectors', System_settings::where('tableName', 'Service Sector')->get());
             } else {
                 return redirect()->back();
             }
-            
+
             // }
-            }
-           
         }
+    }
 
 
 
-    public function companyListApproved(Request $request) {
+    public function companyListApproved(Request $request)
+    {
 
         $user = Auth::user();
-        
-        if(in_array($user->role->name, ["teacher"])) {
 
-            if(request()->ajax()){
-                if(!empty($request->from_year)){
-                    $companycollection = collect(Company::where(['isApproved' => 1, 'institution_id' => $user->institution_id])->whereBetween('year', 
-                    [(int)$request->from_year, (int)$request->to_year])->get());
+        if (in_array($user->role->name, ["teacher"])) {
+
+            if (request()->ajax()) {
+                if (!empty($request->from_year)) {
+                    $companycollection = collect(Company::where(['isApproved' => 1, 'institution_id' => $user->institution_id])->whereBetween(
+                        'year',
+                        [(int)$request->from_year, (int)$request->to_year]
+                    )->get());
                 } else {
                     $companycollection = collect(Company::where(['isApproved' => 1, 'institution_id' => $user->institution_id])->get());
                 }
-            } 
-
+            }
         } else {
 
-        if(request()->ajax()){
-            if(!empty($request->from_year)){
-                $companycollection = collect(Company::where('isApproved','=',1)->whereBetween('year', 
-                [(int)$request->from_year, (int)$request->to_year])->get());
-            } else {
-                $companycollection = collect(Company::where('isApproved','=',1)->get());
+            if (request()->ajax()) {
+                if (!empty($request->from_year)) {
+                    $companycollection = collect(Company::where('isApproved', '=', 1)->whereBetween(
+                        'year',
+                        [(int)$request->from_year, (int)$request->to_year]
+                    )->get());
+                } else {
+                    $companycollection = collect(Company::where('isApproved', '=', 1)->get());
+                }
             }
-        } 
-
         }
 
-        $companies = $companycollection->map(function($company) use ($companycollection){
-         
+        $companies = $companycollection->map(function ($company) use ($companycollection) {
+
             $data = [
                 'id' => $company->_id,
-                'company' => ($company) ? $company->name :'No Company Name' ,
-                'sector' => ($company) ? $company->sector->name :'No Sector' ,
-                'state_company' => ($company) ? $company->state->name :'No State' ,
-                'region_company' => ($company) ? $company->region->name :'No Region' ,
+                'company' => ($company) ? $company->name : 'No Company Name',
+                'sector' => ($company) ? $company->sector->name : 'No Sector',
+                'state_company' => ($company) ? $company->state->name : 'No State',
+                'region_company' => ($company) ? $company->region->name : 'No Region',
                 'created_at' => ($company) ? $company->dateEstablished : 0000,
                 'isApproved' => ($company) ? $company->isApproved : 0,
                 'institution' => ($company->institution) ? $company->institution->name :  UserDetails::where('user_id', $company->user_id)->first()->fullName,
-                'ssmno' => ($company->SSMNo) ? $company->SSMNo : "" 
+                'ssmno' => ($company->SSMNo) ? $company->SSMNo : ""
             ];
 
             return $data;
         });
 
         return DataTables::of($companies)
-        ->escapeColumns([])
-        ->addIndexColumn()
-        ->addColumn('action','
+            ->escapeColumns([])
+            ->addIndexColumn()
+            ->addColumn('action', '
         @if($isApproved == 0)
         @if(strlen($ssmno)<1)
         <a  class="btn btn-labeled btn-warning" type="button" data-toggle="tooltip" data-placement="top" title="Approve" href="/company-detail/{{$id}}">
@@ -499,59 +497,63 @@ class CompanyController extends Controller
         ')->addColumn('select', '
         <input type="checkbox" class="input1" name="company_id[]" value={{ $id }}>
         ')
-        ->make(true);
+            ->make(true);
     }
 
 
-    public function companyListPending(Request $request) {
+    public function companyListPending(Request $request)
+    {
 
 
         $user = Auth::user();
-        
-        if(in_array($user->role->name, ["teacher"])) {
 
-            if(request()->ajax()){
-                if(!empty($request->from_year)){
-                    $companycollection = collect(Company::where(['isApproved' => 0, 'institution_id' => $user->institution_id])->whereBetween('year', 
-                    [(int)$request->from_year, (int)$request->to_year])->get());
+        if (in_array($user->role->name, ["teacher"])) {
+
+            if (request()->ajax()) {
+                if (!empty($request->from_year)) {
+                    $companycollection = collect(Company::where(['isApproved' => 0, 'institution_id' => $user->institution_id])->whereBetween(
+                        'year',
+                        [(int)$request->from_year, (int)$request->to_year]
+                    )->get());
                 } else {
                     $companycollection = collect(Company::where(['isApproved' => 0, 'institution_id' => $user->institution_id])->get());
                 }
-            } 
-
+            }
         } else {
 
-        if(request()->ajax()){
-            if(!empty($request->from_year)){
-                $companycollection = collect(Company::where('isApproved','=',0)->whereBetween('year', 
-                [(int)$request->from_year, (int)$request->to_year])->get());
-            } else {
-                $companycollection = collect(Company::where('isApproved','=',0)->get());
+            if (request()->ajax()) {
+                if (!empty($request->from_year)) {
+                    $companycollection = collect(Company::where('isApproved', '=', 0)->whereBetween(
+                        'year',
+                        [(int)$request->from_year, (int)$request->to_year]
+                    )->get());
+                } else {
+                    $companycollection = collect(Company::where('isApproved', '=', 0)->get());
+                }
             }
-        } 
-    }
+        }
 
-        $companies = $companycollection->map(function($company) use ($companycollection){
-         
+        $companies = $companycollection->map(function ($company) use ($companycollection) {
+
             $data = [
                 'id' => $company->_id,
-                'company' => ($company) ? $company->name :'No Company Name' ,
-                'sector' => ($company) ? $company->sector->name :'No Sector' ,
-                'state_company' => ($company) ? $company->state->name :'No State' ,
-                'region_company' => ($company) ? $company->region->name :'No Region' ,
+                'company' => ($company) ? $company->name : 'No Company Name',
+                'sector' => ($company) ? $company->sector->name : 'No Sector',
+                'state_company' => ($company) ? $company->state->name : 'No State',
+                'region_company' => ($company) ? $company->region->name : 'No Region',
                 'created_at' => ($company) ? $company->dateEstablished : 0000,
                 'isApproved' => ($company) ? $company->isApproved : 0,
                 'institution' => ($company->institution) ? $company->institution->name :  UserDetails::where('user_id', $company->user_id)->first()->fullName,
-                'ssmno' => ($company->SSMNo) ? $company->SSMNo : "" 
+                'ssmno' => ($company->SSMNo) ? $company->SSMNo : ""
             ];
 
             return $data;
         });
 
         return DataTables::of($companies)
-        ->escapeColumns([])
-        ->addIndexColumn()
-        ->addColumn('action','
+            ->escapeColumns([])
+            ->addIndexColumn()
+            ->addColumn('action', '
         @if($isApproved == 0)
         @if(strlen($ssmno)<1)
         @can("isSecretariatAndAdmin")
@@ -572,43 +574,47 @@ class CompanyController extends Controller
         @endif
         
         ')
-        ->make(true);
+            ->make(true);
     }
 
-    public function companies() {
+    public function companies()
+    {
         return view('user.company-list');
     }
 
 
-    public function listCompanyInstitution (Request $request) {
-        if(request()->ajax()){
-            if(!empty($request->from_year)){
-                $companycollection = collect(Company::whereBetween('year', 
-                [(int)$request->from_year, (int)$request->to_year])->get());
+    public function listCompanyInstitution(Request $request)
+    {
+        if (request()->ajax()) {
+            if (!empty($request->from_year)) {
+                $companycollection = collect(Company::whereBetween(
+                    'year',
+                    [(int)$request->from_year, (int)$request->to_year]
+                )->get());
             } else {
                 $companycollection = collect(Company::get());
             }
-            $companies = $companycollection->map(function($company) use ($companycollection){
-         
-            $data = [
-                'id' => $company->_id,
-                'company' => ($company) ? $company->name :'No Company Name' ,
-                'sector' => ($company) ? $company->sector->name :'No Sector' ,
-                'state_company' => ($company) ? $company->state->name :'No State' ,
-                'region_company' => ($company) ? $company->region->name :'No Region' ,
-                'created_at' => ($company) ? $company->dateEstablished : 0000,
-                'isActive' => ($company) ? $company->isActive : 0,
-                'institution' => ($company->institution) ? $company->institution->name :  UserDetails::where('user_id', $company->user_id)->first()->fullName,
-                'ssmno' => ($company->SSMNo) ? $company->SSMNo : "" 
-            ];
+            $companies = $companycollection->map(function ($company) use ($companycollection) {
 
-            return $data;
-        });
+                $data = [
+                    'id' => $company->_id,
+                    'company' => ($company) ? $company->name : 'No Company Name',
+                    'sector' => ($company) ? $company->sector->name : 'No Sector',
+                    'state_company' => ($company) ? $company->state->name : 'No State',
+                    'region_company' => ($company) ? $company->region->name : 'No Region',
+                    'created_at' => ($company) ? $company->dateEstablished : 0000,
+                    'isActive' => ($company) ? $company->isActive : 0,
+                    'institution' => ($company->institution) ? $company->institution->name :  UserDetails::where('user_id', $company->user_id)->first()->fullName,
+                    'ssmno' => ($company->SSMNo) ? $company->SSMNo : ""
+                ];
 
-        return DataTables::of($companies)
-        ->escapeColumns([])
-        ->addIndexColumn()
-        ->addColumn('action','
+                return $data;
+            });
+
+            return DataTables::of($companies)
+                ->escapeColumns([])
+                ->addIndexColumn()
+                ->addColumn('action', '
         @if($isActive == 0)
         @if(strlen($ssmno)<1)
         <a  class="btn btn-labeled btn-warning" type="button" data-toggle="tooltip" data-placement="top" title="Approve" href="/company-detail/{{$id}}">
@@ -622,51 +628,51 @@ class CompanyController extends Controller
         @endif
         
         ')
-        ->make(true);
-    }
+                ->make(true);
+        }
 
         return view('user.list-company-institution');
-
     }
 
-    
 
 
 
-    public function uploadFile(Request $request){
+
+    public function uploadFile(Request $request)
+    {
 
         $validationRules = array(
             "fields"    => "required|array",
             "fields.*"  => "required|file|max:5120",
         );
-       
+
         $validator = Validator::make($request->all(), $validationRules);
-        if ($validator->fails())
-        {
-            Notify::error("Failed upload files.", "Failed",["closeButton" => true]);
+        if ($validator->fails()) {
+            Notify::error("Failed upload files.", "Failed", ["closeButton" => true]);
             return back()->withErrors($validator);
         }
 
-            $files = $request->file('fields');
-            $description = $request->fields_desc;
-            foreach ($files as $index => $file) {
-                $desc = ($description[$index]) ? $description[$index] : '-' ;
-                Upload::upload_file('company',$request->id,'private','company',$file,$desc);
-            }
-            Notify::success("Successfully upload files.", "Success",["closeButton" => true]);
+        $files = $request->file('fields');
+        $description = $request->fields_desc;
+        foreach ($files as $index => $file) {
+            $desc = ($description[$index]) ? $description[$index] : '-';
+            Upload::upload_file('company', $request->id, 'private', 'company', $file, $desc);
+        }
+        Notify::success("Successfully upload files.", "Success", ["closeButton" => true]);
 
         return back();
     }
 
-    public function createProduct(Request $request){
+    public function createProduct(Request $request)
+    {
 
         $products = $request->products;
         $brand = $request->brand;
         $description = $request->description;
         $sijil = $request->sijil;
-        
 
-        
+
+
         $result = Product::create([
             'company_id' => $request->id,
             'name' => $products,
@@ -675,74 +681,74 @@ class CompanyController extends Controller
             'sijil' => $sijil
         ]);
 
-    
+
 
         $extension = $request->file('productimg')->extension();
-        $filename ='productImg_'.md5(time().rand()).'.'.$extension;
-        $path='public/company_'.$request->id;
+        $filename = 'productImg_' . md5(time() . rand()) . '.' . $extension;
+        $path = 'public/company_' . $request->id;
         $storage = Storage::disk('local')->putFileAs(
             $path,
             $request->file('productimg'),
             $filename
         );
-        Product::find($result->id)->update(['productImg' =>'company_'.$request->id.'/'.$filename]);  
+        Product::find($result->id)->update(['productImg' => 'company_' . $request->id . '/' . $filename]);
 
-        if(!empty($request->productSijil)){
-                # code...
-                $extension = $request->file('productSijil')->extension();
-                $filename = 'productSijil_'. md5(time() . rand()) . '.' . $extension;
-                $path = 'public/sijil_' . $request->id;
-                $storage = Storage::disk('local')->putFileAs(
-                    $path,
-                    $request->file('productSijil'),
-                    $filename
-                );
+        if (!empty($request->productSijil)) {
+            # code...
+            $extension = $request->file('productSijil')->extension();
+            $filename = 'productSijil_' . md5(time() . rand()) . '.' . $extension;
+            $path = 'public/sijil_' . $request->id;
+            $storage = Storage::disk('local')->putFileAs(
+                $path,
+                $request->file('productSijil'),
+                $filename
+            );
 
-                Product::find($result->id)->update(['productSijil' => 'sijil_' . $request->id . '/' . $filename]);  
+            Product::find($result->id)->update(['productSijil' => 'sijil_' . $request->id . '/' . $filename]);
         } else {
-            Product::find($result->id)->update(['productSijil' => null]);  
+            Product::find($result->id)->update(['productSijil' => null]);
         }
-       
-         
 
-        
-        Notify::success("Successfully create product.", "Success",["closeButton" => true]);
+
+
+
+        Notify::success("Successfully create product.", "Success", ["closeButton" => true]);
         return back();
-
     }
-    
 
 
 
-    public function listProducts($company_id){
 
-        $productlist= Product::where('company_id',$company_id)->get();
-        
+    public function listProducts($company_id)
+    {
 
-        
+        $productlist = Product::where('company_id', $company_id)->get();
+
+
+
         return DataTables::of($productlist)
 
-        ->editColumn('created_at', function ($user) {
+            ->editColumn('created_at', function ($user) {
 
-        $productSijilRaR = Upload::retrieve_file('company_products',$user->_id)->first();
+                $productSijilRaR = Upload::retrieve_file('company_products', $user->_id)->first();
 
 
-            return [
-                'display' => Carbon::parse($user->created_at)->format('d/m/Y H:i:s A'),
-            ];
-        })->editColumn('brand', function ($user) {
-            return $user->brand?$user->brand:'';
-        })->editColumn('description', function ($user) {
-            return  $user->description?$user->description:'';
-        })->editColumn('sijil', function ($user) {
-            return $user->sijil?$user->sijil:'N/A';
-        })->editColumn('productImg', function ($user) {
-            // return $user->productImg?'<img src="{{asset(storage/. $user->productImg)}}" class="img" width="50" height="30">':'';
-            return $user->productImg?'<img src="/storage/'.$user->productImg.'" class="img" width="50" height="30">':'no';
-        })
-        ->escapeColumns([])
-        ->addIndexColumn()
-        ->addColumn('action','
+                return [
+                    'display' => Carbon::parse($user->created_at)->format('d/m/Y H:i:s A'),
+                ];
+            })->editColumn('brand', function ($user) {
+                return $user->brand ? $user->brand : '';
+            })->editColumn('description', function ($user) {
+                return  $user->description ? $user->description : '';
+            })->editColumn('sijil', function ($user) {
+                return $user->sijil ? $user->sijil : 'N/A';
+            })->editColumn('productImg', function ($user) {
+                // return $user->productImg?'<img src="{{asset(storage/. $user->productImg)}}" class="img" width="50" height="30">':'';
+                return $user->productImg ? '<img src="/storage/' . $user->productImg . '" class="img" width="50" height="30">' : 'no';
+            })
+            ->escapeColumns([])
+            ->addIndexColumn()
+            ->addColumn('action', '
             @if($productSijil)
             <a  class="btn btn-labeled btn-success" type="button" data-toggle="tooltip" data-placement="top" title="View Proof of Certificates" href="/company/download-sijil?path={{$productSijil}}" >
             <i class="fa fa-download"></i>
@@ -756,47 +762,48 @@ class CompanyController extends Controller
         ')
 
 
-        ->make(true);
+            ->make(true);
     }
 
-    public function deleteProducts($id){
+    public function deleteProducts($id)
+    {
         $product = Product::find($id);
-        $product_path = "public/".$product->productImg;
-        $sijil_path = "public/".$product->productSijil;
-        if(Storage::exists($product_path)) Storage::delete($product_path);
-        if(Storage::exists($sijil_path)) Storage::delete($sijil_path);
+        $product_path = "public/" . $product->productImg;
+        $sijil_path = "public/" . $product->productSijil;
+        if (Storage::exists($product_path)) Storage::delete($product_path);
+        if (Storage::exists($sijil_path)) Storage::delete($sijil_path);
         $product->delete();
-        Notify::error("Successfully delete item in products.", "Delete",["closeButton" => true]);
+        Notify::error("Successfully delete item in products.", "Delete", ["closeButton" => true]);
         return back();
     }
 
-    public function downloadSijil(Request $request){
-        $download_path = 'public/'.$request->path;
-        if(Storage::exists($download_path)) {
+    public function downloadSijil(Request $request)
+    {
+        $download_path = 'public/' . $request->path;
+        if (Storage::exists($download_path)) {
             $file = Storage::disk('local')->get($download_path);
             return Response($file)
-                    ->header('Content-Type', 'application/zip');
+                ->header('Content-Type', 'application/zip');
         } else {
-            Notify::error("File not available", "Error",["closeButton" => true]);
+            Notify::error("File not available", "Error", ["closeButton" => true]);
             return back();
         }
-        
-        
     }
- 
 
-    public function listCompanyMembers($company_id){
 
-        if(in_array(Auth::user()->role->name, ["teacher", "secretariat", "admin"])) {
-            $companyUser = User_archive::where(['company_id' => $company_id])->orderBy('roles_id', "desc")->get(); 
+    public function listCompanyMembers($company_id)
+    {
+
+        if (in_array(Auth::user()->role->name, ["teacher", "secretariat", "admin"])) {
+            $companyUser = User_archive::where(['company_id' => $company_id])->orderBy('roles_id', "desc")->get();
         }
-       
-        $usercollection = $companyUser->map(function($user) use ($companyUser){
 
-            if(in_array($user->role->name, ["teacher"])) $rol = ucwords("Supervisor");
-            if(in_array($user->role->name, ["student"])){
-                ($user->position) ? $rol = ucwords($user->position->name) : $rol = "N/A"; 
-            }  
+        $usercollection = $companyUser->map(function ($user) use ($companyUser) {
+
+            if (in_array($user->role->name, ["teacher"])) $rol = ucwords("Supervisor");
+            if (in_array($user->role->name, ["student"])) {
+                ($user->position) ? $rol = ucwords($user->position->name) : $rol = "N/A";
+            }
 
             $data = [
                 'id' => $user->user_id,
@@ -807,48 +814,49 @@ class CompanyController extends Controller
                 'region' => $user->user->details->region->name,
                 'link' => (in_array($user->role->name, ["teacher"])) ? "/mye-usahawan/teacher/$user->user_id" : "/mye-usahawan/student/$user->user_id"
             ];
-            
-            if(Auth::user()->_id==$user->user_id){
+
+            if (Auth::user()->_id == $user->user_id) {
                 $data['link'] = "/account-setting";
             }
-            if(in_array(Auth::user()->role->name,['teacher']) && $user->role->name=="student"){
+            if (in_array(Auth::user()->role->name, ['teacher']) && $user->role->name == "student") {
                 $data['link'] = "/mye-usahawan/supervision-student/$user->user_id";
             }
             return $data;
         })->filter();
-    
-            return DataTables::of($usercollection)
+
+        return DataTables::of($usercollection)
             ->escapeColumns([])
             ->addIndexColumn()
-            ->addColumn('action','
+            ->addColumn('action', '
             <a  class="btn btn-labeled btn-info" type="button" data-toggle="tooltip" data-placement="top" title="View" href={{$link}}>
                 <i class="fa fa-eye"></i>
             </a>
-            ')->addColumn('edit','
+            ')->addColumn('edit', '
             <a  class="btn btn-labeled btn-info" type="button" data-toggle="tooltip" data-placement="top" title="Edit" href={{$link}}>
                 <i class="fa fa-eye"></i>
             </a>
             ')
-           ->make(true);  
-
+            ->make(true);
     }
 
 
-    
-    public function certificate(Request $request,$company_id){
+
+    public function certificate(Request $request, $company_id)
+    {
         set_time_limit(6000);
-        $user =Auth::User();
+        $user = Auth::User();
         $usercollection = User::getUser($user);
-        $event = Event::where('_id',$event_id)->firstOrFail();
-        $pdf = PDF::loadView('event.attendance.certificate',compact('usercollection','event'));
+        $event = Event::where('_id', $event_id)->firstOrFail();
+        $pdf = PDF::loadView('event.attendance.certificate', compact('usercollection', 'event'));
         return $pdf->download('certificate.pdf');
-        
+
         // return view('event.attendance.certificate',compact('usercollection','event'));
     }
-    
 
 
-    public function addCompanyMember(Request $request) {
+
+    public function addCompanyMember(Request $request)
+    {
 
         $user_id = $request->input('user_id');
         $company_id = $request->input('company_id');
@@ -856,23 +864,19 @@ class CompanyController extends Controller
         $year = $request->input('year');
 
         // dd($user_id);
-        
-        if($user_id) {
-            foreach($user_id as $id) {
-                $usr = User::where(['institution_id' => $institution_id, '_id' => $id, 'year' => (int)$year])->update(['company_id'=>$company_id]);
-                $user_archive = User_archive::where(['institution_id' => $institution_id, 'user_id' => $id, 'year' => (int)$year])->update(['company_id'=>$company_id]);
+
+        if ($user_id) {
+            foreach ($user_id as $id) {
+                $usr = User::where(['institution_id' => $institution_id, '_id' => $id, 'year' => (int)$year])->update(['company_id' => $company_id]);
+                $user_archive = User_archive::where(['institution_id' => $institution_id, 'user_id' => $id, 'year' => (int)$year])->update(['company_id' => $company_id]);
             }
-            User_archive::where(['institution_id' => $institution_id, 'year' => (int)$year])->whereNotIn('user_id', $user_id)->update(['company_id'=>""]);
-            User::where(['institution_id' => $institution_id, 'year' => (int)$year])->whereNotIn('_id', $user_id)->update(['company_id'=>""]);
-            Notify::success("Successfully added", "Success",["closeButton" => true]);    
-            return back(); 
+            User_archive::where(['institution_id' => $institution_id, 'year' => (int)$year])->whereNotIn('user_id', $user_id)->update(['company_id' => ""]);
+            User::where(['institution_id' => $institution_id, 'year' => (int)$year])->whereNotIn('_id', $user_id)->update(['company_id' => ""]);
+            Notify::success("Successfully added", "Success", ["closeButton" => true]);
+            return back();
         } else {
-            Notify::error("No user selected", "Error",["closeButton" => true]);    
-            return back(); 
+            Notify::error("No user selected", "Error", ["closeButton" => true]);
+            return back();
         }
-   
     }
-
-  
-
 }

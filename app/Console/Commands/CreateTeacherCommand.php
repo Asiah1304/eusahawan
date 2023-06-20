@@ -57,9 +57,14 @@ class CreateTeacherCommand extends Command
                     ['roles_id', '=', $teacher->_id],
                 ])->first();
 
-                $this->sendVerifyEmail($user->email, $user->roles_id);
+                // $user->isActive = 1;
+                // $user->registerComplete = 1;
+                // $user->isApproved = 1;
+                // $user->save();
 
-                $institution_id = Institution::where('name', $data['NAMASEKOLAH'])->pluck('_id')->first();
+                // $this->sendVerifyEmail($user->email, $user->roles_id);
+
+                // $institution_id = Institution::where('name', $data['NAMASEKOLAH'])->pluck('_id')->first();
 
                 // if ($user == null) {
                 //     $user = User::create([
