@@ -503,8 +503,6 @@ class CompanyController extends Controller
 
     public function companyListPending(Request $request)
     {
-
-
         $user = Auth::user();
 
         if (in_array($user->role->name, ["teacher"])) {
@@ -534,7 +532,7 @@ class CompanyController extends Controller
         }
 
         $companies = $companycollection->map(function ($company) use ($companycollection) {
-
+            info($company->_id);
             $data = [
                 'id' => $company->_id,
                 'company' => ($company) ? $company->name : 'No Company Name',
