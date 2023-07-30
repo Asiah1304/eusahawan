@@ -52,12 +52,25 @@ class CreateCompanyCommands extends Command
         foreach ($companies as $datac) {
             $user_id = User::where('nric', $datac['NRIC'])->pluck('_id')->first();
             $details = User_details::where('user_id',$user_id)->first();
-            $sector = System_settings::where('tableName','Service Sector')->where('name', $datac['settings'])->firstOrCreate();
+            $sector = System_settings::where('tableName','Service Sector')->where('name', $datac['settings'])->first();
+
+            if (empty($sector)) {
+                // If no matching record is found, create a new record with the given attributes.
+                $newSettings = new System_settings();
+                $newSettings->tableName = 'Service Sector';
+                $newSettings->name = $datac['settings'];
+                $newSettings->save();
+                // Use the _id of the newly created record
+                $system_settings_id = $newSettings->_id;
+            } else {
+                // Use the _id of the existing record
+                $system_settings_id = $sector->_id;
+            }
 
             $company = [
-                'name' => $datac['NRIC'],
+                'name' => $datac['name'],
                 'phoneNumber' => $datac['phoneNumber'],
-                'system_settings_id'  => $sector->_id,
+                'system_settings_id'  => $system_settings_id,
                 'email' => $datac['email'],
                 'state_id' => $details->state_id,
                 'region_id' => $details->region_id,
