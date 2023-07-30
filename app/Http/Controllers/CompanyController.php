@@ -531,29 +531,22 @@ class CompanyController extends Controller
             }
         }
 
-        $companies = $companycollection->map(function ($company) {
-
-            // Check if $company is an object, if not, set default values
-            $sectorName = $company->sector->name ?? 'No Sector';
-            $stateName = $company->state->name ?? 'No State';
-            $regionName = $company->region->name ?? 'No Region';
-            $institutionName = $company->institution ? $company->institution->name : UserDetails::where('user_id', $company->user_id)->first()->fullName ?? 'No Institution';
-
+        $companies = $companycollection->map(function ($company) use ($companycollection) {
+            info($company->_id);
             $data = [
-                    'id' => $company->_id,
-                    'company' => $company->name ?? 'No Company Name',
-                    'sector' => $sectorName,
-                    'state_company' => $stateName,
-                    'region_company' => $regionName,
-                    'created_at' => $company->dateEstablished ?? '0000',
-                    'isApproved' => $company->isApproved ?? 0,
-                    'institution' => $institutionName,
-                    'ssmno' => $company->SSMNo ?? ""
-                ];
+                'id' => $company->_id,
+                'company' => ($company) ? $company->name : 'No Company Name',
+                'sector' => ($company) ? $company->sector->name : 'No Sector',
+                'state_company' => ($company) ? $company->state->name : 'No State',
+                'region_company' => ($company) ? $company->region->name : 'No Region',
+                'created_at' => ($company) ? $company->dateEstablished : 0000,
+                'isApproved' => ($company) ? $company->isApproved : 0,
+                'institution' => ($company->institution) ? $company->institution->name :  UserDetails::where('user_id', $company->user_id)->first()->fullName,
+                'ssmno' => ($company->SSMNo) ? $company->SSMNo : ""
+            ];
 
             return $data;
         });
-
 
         return DataTables::of($companies)
             ->escapeColumns([])
