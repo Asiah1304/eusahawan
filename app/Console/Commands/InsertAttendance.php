@@ -45,11 +45,19 @@ class InsertAttendance extends Command
 
         foreach ($data as $datac) {
             $user_id = User::where('nric', $datac['NRIC'])->pluck('_id')->first();
+            $event_id = $datac['event'];
 
-            $attendance = new Event_attendees();
+            $attendance = Event_attendees::firstOrCreate([
+                'event_id' => $event_id,
+                'user_id' => $user_id,
+            ], [
+                'status' => 'approve',
+            ]);
+
+            $attendance = new Event_attendance();
             $attendance->event_id = $datac['event'];
             $attendance->user_id = $user_id;
-            $attendance->status = 'approve';
+            $attendance->attend_on = $datac['date'];
             $attendance->save();
         }
     }
