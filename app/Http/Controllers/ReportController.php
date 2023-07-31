@@ -146,7 +146,7 @@ class ReportController extends Controller
             [
                 'name' => $attendee->participant->details->fullName,
                 'nric' => $attendee->participant->nric,
-                'role' => $attendee->participant->role->name,
+                'role' => $attendee->participant->role->name ?? null,
                 'email' => $attendee->participant->email,
                 'phoneNumber' => $attendee->participant->details->phoneNumber,
                 'present' => $present,
