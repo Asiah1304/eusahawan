@@ -136,15 +136,10 @@ class ReportController extends Controller
         $attendance = $participants->map(function($attendee) use($event_id,$duration) {
             $present= $attendee->attendance->where('event_id',$event_id)->count();
             $data=array();
-            if (
-                $attendee->participant &&
-                is_object($attendee->participant) &&
-                $attendee->participant->role &&
-                is_object($attendee->participant->role) &&
-                in_array($attendee->participant->role->name, array('student', 'teacher', 'instructor', 'entrepreneur', 'secretariat'), true)
-            ) {
-                $data['institution'] = ($attendee->participant->institution) ? $attendee->participant->institution->name : 'Not Assigned';
-                $data['company'] = ($attendee->participant->company) ? $attendee->participant->company->name : 'No Company Name';
+            info($attendee);
+            if (in_array($attendee->participant->role->name, array('student','teacher','instructor','entrepreneur','secretariat'),true)) {
+                $data['institution'] = ($attendee->participant->institution ) ? $attendee->participant->institution->name :'Not Assigned' ;
+                $data['company'] = ($attendee->participant->company) ? $attendee->participant->company->name :'No Company Name' ;
             }
 
             $data=array_merge($data,
@@ -152,7 +147,7 @@ class ReportController extends Controller
             [
                 'name' => $attendee->participant->details->fullName,
                 'nric' => $attendee->participant->nric,
-                'role' => $attendee->participant->role->name ?? null,
+                'role' => $attendee->participant->role->name,
                 'email' => $attendee->participant->email,
                 'phoneNumber' => $attendee->participant->details->phoneNumber,
                 'present' => $present,
