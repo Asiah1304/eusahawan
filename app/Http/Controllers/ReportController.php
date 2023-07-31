@@ -131,11 +131,9 @@ class ReportController extends Controller
 
     public function listAttendance($event_id){
         $participants = collect(Event_attendees::where('event_id',$event_id)->where('status','approve')->get()); 
-        info('1: '.$participants);
         $event = Event::find($event_id);
         $duration = Carbon::parse($event->date_end)->diffInDays(Carbon::parse($event->date_start)) + 1;
         $attendance = $participants->map(function($attendee) use($event_id,$duration) {
-            info('2: ' . $attendee);
             $present= $attendee->attendance->where('event_id',$event_id)->count();
             $data=array();
             if (in_array($attendee->participant->role->name, array('student','teacher','instructor','entrepreneur','secretariat'),true)) {
