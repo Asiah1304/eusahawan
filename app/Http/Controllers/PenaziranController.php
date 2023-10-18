@@ -15,6 +15,7 @@ use  App\Models\Event\Event_attendees;
 use  App\Models\Document_upload as Upload;
 use App\Models\Event\Audit\Audit_mark;
 use  App\Models\User_roles as Roles;
+use DateTimeZone;
 
 class PenaziranController extends Controller
 {
@@ -122,8 +123,8 @@ class PenaziranController extends Controller
                     'category' => ($event->category) ? $event->category->name : 'No Category',
                     'type' => ($event->event_mode) ? ucwords($event->event_mode) : 'No Type',
                     'location'  => $event->location, 
-                    'start_date' => $event->date_start->format('d/m/Y'),
-                    'end_date' => $event->date_end->format('d/m/Y'),             
+                    'start_date' => $event-> date_start->setTimezone(new DateTimeZone('Asia/Kuala_Lumpur'))->format('d/m/Y'),
+                    'end_date' => $event-> date_end->setTimezone(new DateTimeZone('Asia/Kuala_Lumpur'))->format('d/m/Y'),             
                 ];
             }); 
     

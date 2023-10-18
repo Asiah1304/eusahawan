@@ -44,13 +44,13 @@ class EventAttendanceController extends Controller
 
             $attended =Attendance::where(['event_id' => $event_id,
             'user_id' => Auth::id(),
-            'attend_on' => Carbon::now()->timezone('Asia/Singapore')->toDateString()
+            'attend_on' => Carbon::now()->timezone('Asia/Kuala_Lumpur')->toDateString()
             ])->first();
 
             if(empty($attended)){
                 $attendance = Attendance::create(['event_id' => $event_id,
                                                 'user_id' => Auth::id(),
-                                                'attend_on' =>  Carbon::now()->timezone('Asia/Singapore')->toDateString()
+                                                'attend_on' =>  Carbon::now()->timezone('Asia/Kuala_Lumpur')->toDateString()
                                                 ]);
              
             } 
@@ -77,12 +77,12 @@ class EventAttendanceController extends Controller
             }
         $attended =Attendance::where(['event_id' => $request->event_id,
             'user_id' => $user['_id'],
-            'attend_on' => Carbon::now()->timezone('Asia/Singapore')->toDateString()
+            'attend_on' => Carbon::now()->timezone('Asia/Kuala_Lumpur')->toDateString()
         ])->first();
         if(empty($attended)){
             $attendance = Attendance::create(['event_id' => $request->event_id,
                                             'user_id' => $user['_id'],
-                                            'attend_on' =>  Carbon::now()->timezone('Asia/Singapore')->toDateString()
+                                            'attend_on' =>  Carbon::now()->timezone('Asia/Kuala_Lumpur')->toDateString()
                                             ]);
         }
         return view('event.attendance.checked-in')->with('message', "Your Attended Is Recorded For Today !");
