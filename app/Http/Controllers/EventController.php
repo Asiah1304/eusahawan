@@ -82,7 +82,7 @@ class EventController extends Controller
                         'fee'  => $status->event->fee,
                         'seats'  => ($status->event->seats == -1) ? "Unlimited" : (int) $status->event->seats - $total_attendees,
                         'users' => ($users) ? $users : [],
-                    'participated' => !empty($participated) ? "Registered" : "Register"
+                        'participated' => !empty($participated) ? "Registered" : "Register"
                     ];
             })->filter();
         } else {
@@ -642,6 +642,15 @@ class EventController extends Controller
             //     $data['company'] = ($attendees->participant->company) ? $attendees->participant->company->name :'No Company Name' ;
 
             // }
+
+            if (isset($attendees->participant->details->phoneNumber) && !empty($attendees->participant->details->phoneNumber)) {
+                $phone = $attendees->participant->details->phoneNumber;
+            } elseif (isset($attendees->participant->phoneNumber) && !empty($attendees->participant->phoneNumber)) {
+                $phone = $attendees->participant->phoneNumber;
+            } else {
+                $phone = "N/A";
+            }
+
             $data = array_merge(
                 $data,
 
@@ -652,7 +661,7 @@ class EventController extends Controller
                     'name' => ucwords($attendees->participant->details->fullName),
                     'nric' => $attendees->participant->nric,
                     'role' => ucwords($attendees->participant->role->name),
-                    'phone' => ($attendees->participant->details->phoneNumber) ? $attendees->participant->details->phoneNumber : "N/A",
+                    'phone' => $phone,
                     'email' => ($attendees->participant->email) ? $attendees->participant->email : "N/A",
                 ]
             );
