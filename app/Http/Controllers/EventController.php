@@ -587,12 +587,17 @@ class EventController extends Controller
 
     public function registerEvent($event_id, $user_id, Request $request)
     {
-        dd($request->all());   
+        // Add code to handle the receipt file
+        if ($request->hasFile('paymentreceipt')) {
+            $receiptFile = $request->file('paymentreceipt');
+            $receiptFileName = $user_id . '_' . time() . '.' . $receiptFile->getClientOriginalExtension();
+            $receiptPath = $receiptFile->storeAs('public/' . $event_id . '/' . $user_id, $receiptFileName);
+        } 
 
         $participated = Event_attendees::where(['user_id' => $user_id, 'event_id' => $event_id])->first();
         if ($participated) Notify::error("User already on List Registered", "Registered", ["closeButton" => true]);
         else {
-            $registered = Event_attendees::create(['event_id' => $event_id, "user_id" => $user_id, 'isPresent' => 0, 'status' => 'pending']);
+            $registered = Event_attendees::create(['event_id' => $event_id, "user_id" => $user_id, 'isPresent' => 0, 'status' => 'pending', 'receipt_file' => isset($receiptPath) ? $receiptPath : null]);
             if ($registered) Notify::success("Event Successfully Registered!", "Register", ["closeButton" => true]);
             else  Notify::error("Failed to Registered! Please Contact Admin.", "Register", ["closeButton" => true]);
         }
