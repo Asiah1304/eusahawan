@@ -36,7 +36,7 @@ class UserController extends Controller
     }
 
     public function notice(){
-        return Notice::where('start','>=' ,now())->where('end','>=',now())->where(function($query){
+        return Notice::where('start', '<=' ,now())->where('end','>=',now())->where(function($query){
             if( Auth::user()->role->name != 'admin')
             return $query
             ->where('role','all')
