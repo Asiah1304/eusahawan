@@ -602,7 +602,6 @@ class EventController extends Controller
 
     public function registerEventUsers($event_id, Request $request)
     {
-        dd($request->all());
         $user_id = $request->input('user_id');
 
         // Add code to handle the receipt file
