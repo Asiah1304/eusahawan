@@ -1119,11 +1119,8 @@ class EventController extends Controller
 
         // Determine the query based on the user role
         if (Auth::user()->role->name === 'admin') {
-            // For admin, get all unique event_ids from event_attendees
-            $eventIds = Event_attendees::distinct('event_id')->pluck('event_id')->toArray();
-
-            // Get events based on unique event_ids
-            $eventAttendees = Event_attendees::whereIn('event_id', $eventIds)->orderBy('created_at', 'DESC')->get();
+            // For admin, get all event_attendees
+            $eventAttendees = Event_attendees::orderBy('created_at', 'DESC')->get()->groupBy('event_id');
         } else {
             // For non-admin users, filter event_attendees by user_id and status
             $eventAttendees = Event_attendees::where(['user_id' => Auth::id(), 'status' => 'approve'])
