@@ -6,7 +6,7 @@
 
 @section('content')
     <a id="button"></a>
-    <div class="modal fade creat-event" id="create-event" tabindex="-1" role="dialog">
+    <div class="modal fade creat-event" id="register-event" tabindex="-1" role="dialog">
         <div class="modal-dialog modal-dialog-centered">
             <div class="modal-content">
                 <div class="modal-header">
@@ -257,7 +257,7 @@
                                                     data-id="/event/register/{{ $event['id'] }}"
                                                     data-end="{{ $event['end_date'] }}"
                                                     data-fee="RM {{ number_format($event['fee'], 2) }}"
-                                                    data-toggle="modal" data-target="#create-event">
+                                                    data-toggle="modal" data-target="#register-event">
                                                     <i class="text-white fa fa-calendar-check-o"></i>{{$event['participated']}}</a>
                                             </div>
                                         </div>

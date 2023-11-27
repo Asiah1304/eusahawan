@@ -20,6 +20,7 @@ class Event_attendees extends Model
         'event_id',
         'user_id',  
         'status',
+        'receipt_file',
     ];
 
     protected $hidden = [
