@@ -2,9 +2,11 @@
 
 namespace App\Console\Commands;
 
+use App\Models\Event\Event;
 use App\Models\Event\Event_attendance;
 use App\Models\Event\Event_attendees;
 use App\Models\User;
+use Carbon\Carbon;
 use Illuminate\Console\Command;
 
 class InsertAttendance extends Command
@@ -40,25 +42,12 @@ class InsertAttendance extends Command
      */
     public function handle()
     {
-        $jsonData = file_get_contents(public_path('data-event-attendance-1.json'));
-        $data = json_decode($jsonData, true);
-
-        foreach ($data as $datac) {
-            $user_id = User::where('nric', $datac['NRIC'])->pluck('_id')->first();
-            $event_id = $datac['event'];
-
-            $attendance = Event_attendees::firstOrCreate([
-                'event_id' => $event_id,
-                'user_id' => $user_id,
-            ], [
-                'status' => 'approve',
-            ]);
-
-            $attendance = new Event_attendance();
-            $attendance->event_id = $datac['event'];
-            $attendance->user_id = $user_id;
-            $attendance->attend_on = $datac['date'];
-            $attendance->save();
+        $events = Event::all();
+        foreach ($events as $key => $event) {
+            $event->date_start = Carbon::parse($event->date_start)->startOfDay();
+            $event->date_end = Carbon::parse($event->date_end)->startOfDay();
+            $event->register_before = Carbon::parse($event->register_before)->startOfDay();
+            $event->save();
         }
     }
 }
