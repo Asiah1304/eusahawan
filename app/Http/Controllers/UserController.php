@@ -35,27 +35,14 @@ class UserController extends Controller
 
     }
 
-    public function notice()
-    {
-        $notices = Notice::where('start', '>=', now())
-            ->where('end', '>=', now())
-            ->where(function ($query) {
-                if (Auth::user()->role->name != 'admin') {
-                    return $query->where('role', 'all')
-                    ->orWhere('role', '=', Auth::user()->role->name);
-                }
-            })
-            ->get();
-
-        if (Auth::user()->role->name == 'admin') {
-            // Remove duplicate titles for admin
-            $uniqueNotices = $notices->unique('title');
-            return $uniqueNotices->values()->all();
-        }
-
-        return $notices;
+    public function notice(){
+        return Notice::where('start','>=' ,now())->where('end','>=',now())->where(function($query){
+            if( Auth::user()->role->name != 'admin')
+            return $query
+            ->where('role','all')
+            ->orWhere('role', '=', Auth::user()->role->name);
+        })->get();
     }
-
 
     public function index(){
 
