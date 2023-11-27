@@ -610,10 +610,7 @@ class EventController extends Controller
             $receiptFile = $request->file('paymentreceipt');
             $receiptFileName = $user_id . '_' . time() . '.' . $receiptFile->getClientOriginalExtension();
             $receiptPath = $receiptFile->storeAs('public/' . $event_id . '/' . $user_id, $receiptFileName);
-        } else {
-            dd($request->all());
-        }
-
+        } 
 
         foreach ($user_id as $user) {
             $participated = Event_attendees::where(['user_id' => $user, 'event_id' => $event_id])->first();
