@@ -48,6 +48,7 @@ class UserController extends Controller
                     ->orWhere('role', '=', Auth::user()->role->name);
             });
         } else {
+            dd($query);
             // If the user is an admin, group by title to get unique titles
             $query = $query->groupBy('title');
         }
