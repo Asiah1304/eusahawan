@@ -1146,13 +1146,12 @@ class EventController extends Controller
         return $count;
     }
 
-    public function downloadReceipt(Request $request)
+    public function downloadReceipt($id)
     {
-        $download_path = 'public/test.png';
-        if (Storage::exists($download_path)) {
-            $file = Storage::disk('local')->get($download_path);
-            return Response($file)
-                ->header('Content-Type', 'image/png');
+        $attendee = Event_attendees::find($id);
+        if ($attendee && Storage::exists($attendee->receipt_file)) {
+            $filePath = storage_path('app/' . $attendee->receipt_file);
+            return response()->download($filePath);
         } else {
             Notify::error("File not available", "Error", ["closeButton" => true]);
             return back();
