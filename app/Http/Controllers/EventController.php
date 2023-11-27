@@ -1116,25 +1116,40 @@ class EventController extends Controller
     public function listCertificateUser()
     {
         set_time_limit(6000);
-        $eventcollection = collect(Event_attendees::where(['user_id' => Auth::id(), 'status' => 'approve'])->orderBy('created_at', 'DESC')->get());
-        $events = $eventcollection->map(function ($attendees) use ($eventcollection) {
+
+        // Determine the query based on the user role
+        if (Auth::user()->role->name === 'admin') {
+            // For admin, get all event_attendees
+            $eventAttendees = Event_attendees::orderBy('created_at', 'DESC')->get();
+        } else {
+            // For non-admin users, filter event_attendees by user_id and status
+            $eventAttendees = Event_attendees::where(['user_id' => Auth::id(), 'status' => 'approve'])
+            ->orderBy('created_at', 'DESC')
+            ->get();
+        }
+
+        // Use collection to process the event attendees
+        $eventcollection = collect($eventAttendees);
+        $events = $eventcollection->map(function ($attendees) {
             return [
                 'id' => $attendees->event_id,
                 'name' => ucwords($attendees->event->name),
-                'start_date' => $attendees->event-> date_start->setTimezone(new DateTimeZone('Asia/Kuala_Lumpur'))->format('d/m/Y '),
-                'end_date' => $attendees->event-> date_end->setTimezone(new DateTimeZone('Asia/Kuala_Lumpur'))->format('d/m/Y '),
+                'start_date' => $attendees->event->date_start->setTimezone(new DateTimeZone('Asia/Kuala_Lumpur'))->format('d/m/Y '),
+                'end_date' => $attendees->event->date_end->setTimezone(new DateTimeZone('Asia/Kuala_Lumpur'))->format('d/m/Y '),
                 'category' => ($attendees->event->category) ? $attendees->event->category->name : 'No Category',
                 'type' => ($attendees->event->event_mode) ? ucwords($attendees->event->event_mode) : 'No Type',
-                'location'  => $attendees->event->location,
-                'banner'  => $attendees->event->bannerImg,
-                'logo'  => $attendees->event->logo,
-                'fee'  => $attendees->event->fee,
-                'seats'  => ($attendees->event->seats == -1) ? "Unlimited" : $attendees->event->seats,
+                'location' => $attendees->event->location,
+                'banner' => $attendees->event->bannerImg,
+                'logo' => $attendees->event->logo,
+                'fee' => $attendees->event->fee,
+                'seats' => ($attendees->event->seats == -1) ? "Unlimited" : $attendees->event->seats,
             ];
         });
+
         return view('event.attendance.certificate-user')
-            ->with('events', $events);
+        ->with('events', $events);
     }
+
 
 
 

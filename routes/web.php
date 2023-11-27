@@ -168,6 +168,9 @@ Route::middleware(['auth','auth.lock'])->group(function () {
                 Route::get('/certificate-links/{event_id}', [EventController::class, 'certificateLink'])->name('event.certificate.link');
                 Route::get('/create-certificate/{event_id}',[EventController::class, 'createCertificate'])->name('event.certificate.create');
 
+            Route::get('/certificate-user', [EventController::class, 'certificateUser'])->name('certificate.user');
+            Route::get('/list-certificate-user', [EventController::class, 'listCertificateUser'])->name('list.user.certificate.');
+
             });        
           
         });
@@ -176,8 +179,6 @@ Route::middleware(['auth','auth.lock'])->group(function () {
             Route::get('/events/my-events', [EventController::class, 'myEvents'])->name('event.my.events');
             Route::post('/event/register/{event_id}/{id}', [EventController::class, 'registerEvent'])->name('register.events');
             Route::post('/event/register/{event_id}', [EventController::class, 'registerEventUsers'])->name('register.events.users');
-            Route::get('/certificate-user', [EventController::class, 'certificateUser'])->name('certificate.user');
-            Route::get('/list-certificate-user', [EventController::class, 'listCertificateUser'])->name('list.user.certificate.');
             // Route::resource('users','UserController');
         });
 
