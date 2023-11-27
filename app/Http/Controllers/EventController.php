@@ -1100,7 +1100,14 @@ class EventController extends Controller
         $usercollection = User::getUser($user);
         $event = Event::where('_id', $event_id)->firstOrFail();
         $pdf = PDF::loadView('event.attendance.certificate', compact('usercollection', 'event'));
-        return $pdf->download('certificate.pdf');
+        // Check if the user is an admin
+        if ($user->roles_id === '617a07af5b8df0611c35c8b7') {
+            // If admin, return a PDF preview
+            return $pdf->stream('certificate.pdf');
+        } else {
+            // If not admin, download the PDF
+            return $pdf->download('certificate.pdf');
+        }
 
         // return view('event.attendance.certificate',compact('usercollection','event'));
     }
