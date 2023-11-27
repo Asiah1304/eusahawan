@@ -37,23 +37,23 @@ class UserController extends Controller
 
     public function notice()
     {
-        // Start the query
-        $query = Notice::where('start', '>=', now())
-            ->where('end', '>=', now());
-
-        // Check if the user is not an admin
-        if (Auth::user()->role->name != 'admin') {
-            $query = $query->where(function ($q) {
-                return $q->where('role', 'all')
+        $notices = Notice::where('start', '>=', now())
+            ->where('end', '>=', now())
+            ->where(function ($query) {
+                if (Auth::user()->role->name != 'admin') {
+                    return $query->where('role', 'all')
                     ->orWhere('role', '=', Auth::user()->role->name);
-            });
-        } else {
-            // If the user is an admin, group by title to get unique titles
-            $query = $query->groupBy('title');
+                }
+            })
+            ->get();
+
+        if (Auth::user()->role->name == 'admin') {
+            // Remove duplicate titles for admin
+            $uniqueNotices = $notices->unique('title');
+            return $uniqueNotices->values()->all();
         }
 
-        // Execute the query and get the results
-        return $query->get();
+        return $notices;
     }
 
 
