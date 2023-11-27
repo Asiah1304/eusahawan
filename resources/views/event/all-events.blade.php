@@ -169,7 +169,7 @@
                          <button  type="submit" class="btn btn-danger m-t-50 pull-right" href="#">CONFIRM</button>
                         </form> --}}
                     @else
-                    <form id="form1" method="POST" action="{{ route('event.register', ['event_id' => $event['id'], 'user_id' => Auth::id()]) }}" enctype="multipart/form-data" class="col-xl-12">
+                    <form id="form1" method="POST" enctype="multipart/form-data" class="col-xl-12">
                         @csrf
                         <div class="row">
                             <div class="col-md-12">
