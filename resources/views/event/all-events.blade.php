@@ -128,7 +128,7 @@
                                 @endforeach
                             </tfoot>
                         </table>
-                        @if ($event['fee'] > 1) <div class="row">
+                        <div class="row">
                             <div class="col-md-12">
                                 <label class="m-t-20 mt-4" for="exampleFormControlTextarea">PAYMENT RECEIPT</label>
                                 <div class="input-group clockpicker">
@@ -141,7 +141,6 @@
                                 </div>
                             </div>
                         </div>
-                        @endif
                         <button type="submit" class="btn btn-danger m-t-50 pull-right" href="#">CONFIRM</button>
                     </form>
                     {{-- <form id="form" method="POST"  enctype="multipart/form-data" class="col-xl-12">
@@ -170,9 +169,8 @@
                          <button  type="submit" class="btn btn-danger m-t-50 pull-right" href="#">CONFIRM</button>
                         </form> --}}
                     @else
-                    <form id="form" method="POST" action="{{ route('event.register', ['event_id' => $event['id'], 'user_id' => Auth::id()]) }}" enctype="multipart/form-data" class="col-xl-12">
+                    <form id="form1" method="POST" action="{{ route('event.register', ['event_id' => $event['id'], 'user_id' => Auth::id()]) }}" enctype="multipart/form-data" class="col-xl-12">
                         @csrf
-                        @if ($event['fee'] > 1)
                         <div class="row">
                             <div class="col-md-12">
                                 <label class="m-t-20 mt-4" for="exampleFormControlTextarea">PAYMENT RECEIPT</label>
@@ -186,7 +184,6 @@
                                 </div>
                             </div>
                         </div>
-                        @endif
                         <button type="submit" class="btn btn-danger m-t-50 pull-right" href="#">CONFIRM</button>
                         @endif
                     </form>
@@ -312,6 +309,7 @@
                 var end_date = new Date(+endDate[2], endDate[1] - 1, +endDate[0]);
                 var durationDay = ((end_date.getTime() - start_date.getTime()) / (1000 * 3600 * 24)) + 1;
                 var action = $(e.relatedTarget).data('id');
+                var action1 = $(e.relatedTarget).data('href');
                 var date = start_date.toLocaleDateString('en-GB', {
                     day: 'numeric',
                     month: 'short',
@@ -330,6 +328,7 @@
                 $('.location').attr('value', location);
                 $('#confirmReg').attr('href', href);
                 $('#form').attr('action', action);
+                $('#form1').attr('action', action1);
 
                 // $.each(users, function(index, value){
 
