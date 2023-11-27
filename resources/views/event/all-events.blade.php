@@ -128,7 +128,7 @@
                                 @endforeach
                             </tfoot>
                         </table>
-                        <div class="row">
+                        @if ($event['fee'] > 1) <div class="row">
                             <div class="col-md-12">
                                 <label class="m-t-20 mt-4" for="exampleFormControlTextarea">PAYMENT RECEIPT</label>
                                 <div class="input-group clockpicker">
@@ -141,6 +141,7 @@
                                 </div>
                             </div>
                         </div>
+                        @endif
                         <button type="submit" class="btn btn-danger m-t-50 pull-right" href="#">CONFIRM</button>
                     </form>
                     {{-- <form id="form" method="POST"  enctype="multipart/form-data" class="col-xl-12">
@@ -169,8 +170,26 @@
                          <button  type="submit" class="btn btn-danger m-t-50 pull-right" href="#">CONFIRM</button>
                         </form> --}}
                     @else
-                    <a id='confirmReg' class="btn btn-danger m-t-50 pull-right" href="#">CONFIRM</a>
-                    @endif
+                    <form id="form" method="POST" action="{{ route('event.register', ['event_id' => $event['id'], 'user_id' => Auth::id()]) }}" enctype="multipart/form-data" class="col-xl-12">
+                        @csrf
+                        @if ($event['fee'] > 1)
+                        <div class="row">
+                            <div class="col-md-12">
+                                <label class="m-t-20 mt-4" for="exampleFormControlTextarea">PAYMENT RECEIPT</label>
+                                <div class="input-group clockpicker">
+                                    <input type="file" class="form-control" name="paymentreceipt" onchange="readProductImg(this);" accept="image/*" required />
+                                    <span class="input-group-append">
+                                        <span class="input-group-text">
+                                            <i class="fa fa-money"></i>
+                                        </span>
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                        @endif
+                        <button type="submit" class="btn btn-danger m-t-50 pull-right" href="#">CONFIRM</button>
+                        @endif
+                    </form>
                 </div>
 
             </div>
