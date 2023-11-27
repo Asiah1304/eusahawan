@@ -607,6 +607,7 @@ class EventController extends Controller
 
         // Add code to handle the receipt file
         if ($request->hasFile('paymentreceipt')) {
+            dd('ada');
             $receiptFile = $request->file('paymentreceipt');
             $receiptFileName = $user_id . '_' . time() . '.' . $receiptFile->getClientOriginalExtension();
             $receiptPath = $receiptFile->storeAs('public/' . $event_id . '/' . $user_id, $receiptFileName);
