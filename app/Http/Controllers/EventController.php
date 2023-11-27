@@ -611,7 +611,7 @@ class EventController extends Controller
             $receiptFileName = $user_id . '_' . time() . '.' . $receiptFile->getClientOriginalExtension();
             $receiptPath = $receiptFile->storeAs('public/' . $event_id . '/' . $user_id, $receiptFileName);
         } else {
-            dd('guane ni tak save');
+            dd($request->all());
         }
 
 
