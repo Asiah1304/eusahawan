@@ -604,14 +604,14 @@ class EventController extends Controller
     {
         $user_id = $request->input('user_id');
 
-        // Add code to handle the receipt file
-        if ($request->hasFile('paymentreceipt')) {
-            $receiptFile = $request->file('paymentreceipt');
-            $receiptFileName = $user_id . '_' . time() . '.' . $receiptFile->getClientOriginalExtension();
-            $receiptPath = $receiptFile->storeAs('public/' . $event_id . '/' . $user_id, $receiptFileName);
-        } 
-
         foreach ($user_id as $user) {
+            // Add code to handle the receipt file
+            if ($request->hasFile('paymentreceipt')) {
+                $receiptFile = $request->file('paymentreceipt');
+                $receiptFileName = $user . '_' . time() . '.' . $receiptFile->getClientOriginalExtension();
+                $receiptPath = $receiptFile->storeAs('public/' . $event_id . '/' . $user, $receiptFileName);
+            } 
+
             $participated = Event_attendees::where(['user_id' => $user, 'event_id' => $event_id])->first();
             if ($participated) Notify::error("User already on List Registered", "Registered", ["closeButton" => true]);
             else {
