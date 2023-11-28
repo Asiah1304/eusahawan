@@ -60,7 +60,7 @@ class EventAttendanceController extends Controller
                 ]);
             }
 
-            dd($attendance);
+            dd($qrcode->_id);
             Notify::success("Your Attended Is Recorded, Thank You !", "Attendance", ["closeButton" => true]);
             return redirect('home')->with('message', "Your Attended Is Recorded, Thank You!");
         }
