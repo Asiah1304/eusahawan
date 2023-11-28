@@ -941,7 +941,7 @@ class EventController extends Controller
 
     public function listAttendanceParticipants($event_id, $qr_id)
     {
-        $participants_attend = collect(Attendance::where(['event_id' => $event_id, 'attend_on' => $date])->get());
+        $participants_attend = collect(Attendance::where(['event_id' => $event_id, 'qr_id' => $qr_id])->get());
         $attendees = $participants_attend->map(function ($attendee) use ($participants_attend) {
             return [
                 'id' => $attendee->_id,
@@ -954,10 +954,6 @@ class EventController extends Controller
                 'event' => $attendee->event->name,
                 'date' => $attendee->event->date_start->format('d/m/y'),
                 'venue'  => $attendee->event->location
-
-
-
-
             ];
         });
 
