@@ -26,6 +26,8 @@ class EventAttendanceController extends Controller
         ])
             ->where('expires_in', '>', Carbon::now())
             ->first();
+
+            dd($qrcode);
         if (empty($qrcode) && Auth::check()) {
             Notify::error("Event QR Code is Expired !", "Attendance", ["closeButton" => true]);
             return redirect('home');
