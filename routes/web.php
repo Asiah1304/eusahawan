@@ -138,6 +138,7 @@ Route::middleware(['auth', 'auth.lock'])->group(function () {
             Route::get('/list-attendance-participants/{event_id}/{qr_id}', [EventController::class, 'listAttendanceParticipants'])->name('events.attendance.participants.list');
             Route::get('/attendance-all-participants/{event_id}', [EventController::class, 'viewAttendanceAllParticipants'])->name('events.attendance.all.participants.view');
             Route::get('/list-attendance-all-participants/{event_id}', [EventController::class, 'listAttendanceAllParticipants'])->name('events.attendance.all.participants.list');
+            Route::get('/list-registrants/{event_id}', [EventController::class, 'listRegistrants'])->name('events.registrants.list');
             /******************** */
 
             Route::get('/list-all-participants/{event_id}', [EventController::class, 'listAllParticipants'])->name('events.all.participants.list');

@@ -129,7 +129,7 @@
 
 
         ]);
-        const registrantsTable = initializeDataTable('#table-registrants', "{{ route('events.register.attendees.approval', ['approve']) }}", [{
+        const registrantsTable = initializeDataTable('#table-registrants', "{{ route('events.registrants.list', [$event_id]) }}", [{
                 data: 'DT_RowIndex',
                 name: 'DT_RowIndex',
                 title: "#",
@@ -137,14 +137,9 @@
                 orderable: false
             },
             {
-                data: 'event',
-                name: 'event',
-                title: "Event Name"
-            },
-            {
                 data: 'name',
-                name: 'fullName',
-                title: "Participant Name"
+                name: 'name',
+                title: "Name"
             },
             {
                 data: 'nric',
@@ -152,14 +147,9 @@
                 title: "Identity Number"
             },
             {
-                data: 'institution',
-                name: 'institution',
-                title: "Institution"
-            },
-            {
                 data: 'role',
                 name: 'role',
-                title: " Category"
+                title: "Category"
             },
             {
                 data: 'email',
@@ -171,6 +161,17 @@
                 name: 'phone',
                 title: "Phone Number"
             },
+            {
+                data: 'last_updated',
+                name: 'last_updated',
+                title: "Last Updated On"
+            },
+            {
+                data: 'action',
+                name: 'action',
+                title: "Action"
+            }
+
         ]);
     });
 </script>
