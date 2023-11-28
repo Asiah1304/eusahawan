@@ -994,60 +994,44 @@ class EventController extends Controller
             ->make(true);
     }
 
-    public function listRegistrants($id)
+    public function listRegistrants($event_id)
     {
-        // 1. Audit tu xde lagi dia akan show as new
-        // 2. Kalau ada ada tunjuk event tu yg drpd draft if xsubmit lagi
-        // 3. Kalau dah siap, tunjuk value sahaja
+        $registrants = Event_attendees::where('event_id', $event_id)
+            ->where('status', 'approve')
+            ->get();
 
-        $attandeescollection = collect(Event_attendees::where('event_id', $id)
-        ->where('status', 'approve')
-        ->get());
+        $mappedRegistrants = $registrants->map(function ($registrant) {
+            // Assuming there is a method to check attendance
+            $attended = $registrant->attendance()->exists(); // Or any appropriate logic to determine attendance
 
-        $attandees = $attandeescollection->map(function ($attandee) use ($attandeescollection) {
-            if ($attandee->auditStatus != null) {
-                $mark = $attandee->auditStatus->where([
-                    'auditor_id' => Auth::id(),
-                    'event_id' => $attandee->event_id,
-                    'attendees_id' => $attandee->_id,
-                ])->first();
-            } else $mark = null;
-
-            $last_updated = 'None';
-            $status = 'None';
-            if ($mark) {
-                $last_updated = $mark['updated_at']->format('d/m/Y H:i:s A');
-                $status = $mark['status'];
-            }
             return [
-                'id' => $attandee->_id,
-                'name' => ucwords($attandee->participant->details->fullName),
-                'nric' => ucwords($attandee->participant->nric),
-                'role' => ucwords($attandee->participant->role->name),
-                'phone' => $attandee->participant->details->phoneNumber,
-                'email' => $attandee->participant->email,
-                'last_updated' => $last_updated,
-                'status' => $status,
-
+                'id' => $registrant->_id,
+                'name' => ucwords($registrant->participant->details->fullName),
+                'nric' => $registrant->participant->nric,
+                'role' => ucwords($registrant->participant->role->name),
+                'phone' => $registrant->participant->details->phoneNumber,
+                'email' => $registrant->participant->email,
+                'status' => $attended ? 'attended' : 'not attended', // Set the status based on attendance
             ];
         });
 
-        return DataTables::of($attandees)
+        return DataTables::of($mappedRegistrants)
             ->escapeColumns([])
             ->addIndexColumn()
             ->addColumn('action', '
-        @if($status != "complete")
-            <a  class="btn btn-labeled btn-info" type="button" data-toggle="tooltip" data-placement="top" title="Menazir" href="/penazirans/create-penaziran/{{$id}}">
-                <i class="fa fa-clipboard "></i>
+        @if($status != "attended")
+            <a  class="btn btn-labeled btn-danger" type="button" data-toggle="tooltip" data-placement="top" title="Attend" href="/penazirans/create-penaziran/{{$id}}">
+                <i class="fa fa-circle "></i>
             </a>
         @else
-            <a  class="btn btn-labeled btn-success" type="button" data-toggle="tooltip" data-placement="top" title="View" href="/penazirans/penaziran-details/{{$id}}">
-                <i class="fa fa-eye "></i>
+            <a  class="btn btn-labeled btn-secondary" type="button" data-toggle="tooltip" data-placement="top" title="Attended" href=#">
+                <i class="fa fa-check-square-o "></i>
             </a>
         @endif
         ')
             ->make(true);
     }
+
 
     public function viewAttendanceLink($qrink_id)
     {

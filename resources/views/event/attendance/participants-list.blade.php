@@ -32,13 +32,6 @@
                         </table>
                     </div>
                 </div>
-                <div class="form-check">
-                    <input class="form-check-input" id="tick" type="checkbox" value="">
-                    Tick All
-                    <button class="btn btn-success  text-white mb-4 mr-0" type="submit" onclick="javascript: form.action='/events/register-action/attend';">
-                        Attend
-                    </button>
-                </div>
             </div>
         </div>
     </div>
@@ -59,10 +52,6 @@
     });
 
     $(function() {
-        $('#tick').click(function() {
-            $('.input1').not(this).prop('checked', this.checked);
-        });
-
         // Function to initialize DataTable
         function initializeDataTable(tableSelector, ajaxUrl, columns) {
             return $(tableSelector).DataTable({
@@ -160,11 +149,6 @@
                 data: 'phone',
                 name: 'phone',
                 title: "Phone Number"
-            },
-            {
-                data: 'last_updated',
-                name: 'last_updated',
-                title: "Last Updated On"
             },
             {
                 data: 'action',
