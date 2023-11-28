@@ -1032,7 +1032,6 @@ class EventController extends Controller
         ')
             ->make(true);
     }
-    }
 
 
     public function adminAttendance($qr_id, $user_id)
