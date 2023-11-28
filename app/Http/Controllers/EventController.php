@@ -1025,7 +1025,7 @@ class EventController extends Controller
                 <i class="fa fa-circle "></i>
             </a>
         @else
-            <a  class="btn btn-labeled btn-secondary" type="button" data-toggle="tooltip" data-placement="top" title="Attended" href=#">
+            <a  class="btn btn-labeled btn-secondary" type="button" data-toggle="tooltip" data-placement="top" title="Attended" href="#">
                 <i class="fa fa-check-square-o "></i>
             </a>
         @endif
