@@ -996,7 +996,7 @@ class EventController extends Controller
 
     public function listRegistrants($event_id, $qr_id)
     {
-        $qr_id = $qr_id;
+        $qr = $qr_id;
         $registrants = Event_attendees::where('event_id', $event_id)
             ->where('status', 'approve')
             ->get();
@@ -1021,7 +1021,7 @@ class EventController extends Controller
             ->addIndexColumn()
             ->addColumn('action', '
         @if($status != "attended")
-            <a  class="btn btn-labeled btn-danger" type="button" data-toggle="tooltip" data-placement="top" title="Attend" href="/events/admin-attends/{{$qr_id}}/{{$registrant->_id}}">
+            <a  class="btn btn-labeled btn-danger" type="button" data-toggle="tooltip" data-placement="top" title="Attend" href="/events/admin-attends/{{$registrant->_id}}">
                 <i class="fa fa-circle "></i>
             </a>
         @else
