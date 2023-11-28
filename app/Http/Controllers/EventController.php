@@ -1000,9 +1000,9 @@ class EventController extends Controller
             ->where('status', 'approve')
             ->get();
 
-        $mappedRegistrants = $registrants->map(function ($registrant) use ($qr_id) {
+        $mappedRegistrants = $registrants->map(function ($registrant) use ($event_id,$qr_id) {
             // Assuming there is a method to check attendance
-            $attended = $registrant->attendance()->exists(); // Or any appropriate logic to determine attendance
+            $attended = $registrant->eventAttendance($event_id)->exists(); // Or any appropriate logic to determine attendance
 
             return [
                 'id' => $registrant->_id,
