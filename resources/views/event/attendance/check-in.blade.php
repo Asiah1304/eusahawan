@@ -1,24 +1,25 @@
-
 <!DOCTYPE html>
 <html>
+
 <head>
     <title>Check-In | BUIPA</title>
-    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-    <link rel="shortcut icon" href="{{asset('/img/logo-pkink.png')}}"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="shortcut icon" href="{{asset('/img/logo-pkink.png')}}" />
     <!--Global styles -->
     <link type="text/css" rel="stylesheet" href="{{asset('/css/admire/components.css')}}" />
     <link type="text/css" rel="stylesheet" href="{{asset('/css/admire/custom.css')}}" />
     <!--End of Global styles -->
     <!--Plugin styles-->
-    <link type="text/css" rel="stylesheet" href="{{asset('/vendor/admire/bootstrapvalidator/css/bootstrapValidator.min.css')}}"/>
-    <link type="text/css" rel="stylesheet" href="{{asset('/vendor/admire/wow/css/animate.css')}}"/>
+    <link type="text/css" rel="stylesheet" href="{{asset('/vendor/admire/bootstrapvalidator/css/bootstrapValidator.min.css')}}" />
+    <link type="text/css" rel="stylesheet" href="{{asset('/vendor/admire/wow/css/animate.css')}}" />
     <!--End of Plugin styles-->
-    <link type="text/css" rel="stylesheet" href="{{asset('/css/admire/login.css')}}"/>
+    <link type="text/css" rel="stylesheet" href="{{asset('/css/admire/login.css')}}" />
     <link href="{{ asset('css/buipa/custom.css') }}" rel="stylesheet">
 </head>
+
 <body>
-{!! Notify::render() !!}
-<div class="preloader" style=" position: fixed;
+    {!! Notify::render() !!}
+    <div class="preloader" style=" position: fixed;
   width: 100%;
   height: 100%;
   top: 0;
@@ -26,16 +27,16 @@
   z-index: 100000;
   backface-visibility: hidden;
   background: #ffffff;">
-    <div class="preloader_img" style="width: 200px;
+        <div class="preloader_img" style="width: 200px;
   height: 200px;
   position: absolute;
   left: 48%;
   top: 48%;
   background-position: center;
 z-index: 999999">
-        <img src="{{asset('/img/loader.gif')}}" style=" width: 40px;" alt="loading...">
+            <img src="{{asset('/img/loader.gif')}}" style=" width: 40px;" alt="loading...">
+        </div>
     </div>
-</div>
     <div class="container wow fadeInDown" data-wow-delay="0.5s" data-wow-duration="2s">
         <div class="row">
             <div class="col-lg-12 col-md-12 col-sm-12 login_top_bottom">
@@ -46,9 +47,9 @@ z-index: 999999">
                                 <img src="{{asset('/img/logo-pkink.png')}}" alt="pkink logo" class="logo-img">
                                 <br>
                                 <span class="text-white">
-                                Bahagian Usahawan, IKS & Perhubungan Antarabangsa
-                                <br>
-                                <br>
+                                    Bahagian Usahawan, IKS & Perhubungan Antarabangsa
+                                    <br>
+                                    <br>
                                     Check-In Event
                                 </span>
                             </h3>
@@ -56,24 +57,23 @@ z-index: 999999">
                         <div class="bg-white login_content login_border_radius">
                             <form action="{{route('events.attendance.post')}}" id="login_validator" method="post" class="login_validator">
                                 @csrf
-                                     <div class="form-group">
+                                <div class="form-group">
                                     <label for="nric" class="col-form-label"> NRIC</label>
                                     <div class="input-group input-group-prepend">
-                                        <span class="input-group-text border-right-0 rounded-left input_email"><i
-                                                class="fa fa-credit-card text-danger"></i></span>
+                                        <span class="input-group-text border-right-0 rounded-left input_email"><i class="fa fa-credit-card text-danger"></i></span>
                                         <input type="text" class="form-control form-control-md" id="nric" name="nric" placeholder="NRIC">
                                     </div>
                                 </div>
                                 <div class="form-group">
                                     <label for="roles" class="col-form-label">Category *</label>
                                     <div class="input-group input-group-prepend">
-                                    <span class="input-group-text border-right-0 rounded-left">
-                                        <i class="fa fa-universal-access text-danger"></i>
-                                    </span>
+                                        <span class="input-group-text border-right-0 rounded-left">
+                                            <i class="fa fa-universal-access text-danger"></i>
+                                        </span>
                                         <select class="form-control" id="roles" name="roles">
-                                            <option ></option>
+                                            <option></option>
                                             @foreach ($roles as $role)
-                                                <option value="{{ $role->_id }}">{{ ucfirst($role->name)}}</option>
+                                            <option value="{{ $role->_id }}">{{ ucfirst($role->name)}}</option>
                                             @endforeach
                                         </select>
                                     </div>
@@ -83,6 +83,7 @@ z-index: 999999">
                                         <div class="col-lg-12">
                                             <input type="hidden" name="event_id" value="{{$event_id}}">
                                             <input type="hidden" name="token" value="{{$token}}">
+                                            <input type="hidden" name="qr_id" value="{{$qr_id}}">
                                             <input type="submit" value="Log In" class="btn bg-pkink text-white btn-block login_button">
                                         </div>
                                     </div>
@@ -93,7 +94,7 @@ z-index: 999999">
                 </div>
             </div>
         </div>
-    </div>  
+    </div>
     <!-- global js -->
     <script type="text/javascript" src="{{asset('/js/admire/jquery.min.js')}}"></script>
     <script type="text/javascript" src="{{asset('/js/admire/popper.min.js')}}"></script>

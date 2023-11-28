@@ -60,7 +60,6 @@ class EventAttendanceController extends Controller
                 ]);
             }
 
-            dd($qrcode->_id);
             Notify::success("Your Attended Is Recorded, Thank You !", "Attendance", ["closeButton" => true]);
             return redirect('home')->with('message', "Your Attended Is Recorded, Thank You!");
         }
@@ -82,13 +81,15 @@ class EventAttendanceController extends Controller
         $attended = Attendance::where([
             'event_id' => $request->event_id,
             'user_id' => $user['_id'],
-            'attend_on' => Carbon::now()->timezone('Asia/Kuala_Lumpur')->toDateString()
+            'attend_on' => Carbon::now()->timezone('Asia/Kuala_Lumpur')->toDateString(),
+            'qr_id' => $request->qr_id,
         ])->first();
         if (empty($attended)) {
             $attendance = Attendance::create([
                 'event_id' => $request->event_id,
                 'user_id' => $user['_id'],
-                'attend_on' =>  Carbon::now()->timezone('Asia/Kuala_Lumpur')->toDateString()
+                'attend_on' =>  Carbon::now()->timezone('Asia/Kuala_Lumpur')->toDateString(),
+                'qr_id' => $request->qr_id,
             ]);
         }
         return view('event.attendance.checked-in')->with('message', "Your Attended Is Recorded For Today !");
