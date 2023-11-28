@@ -857,7 +857,7 @@ class EventController extends Controller
             ->escapeColumns([])
             ->addIndexColumn()
             ->addColumn('action', '
-        <a  class="btn btn-labeled btn-info" type="button" data-toggle="tooltip" data-placement="top" title="View attendance"  href="/events/attendance-participants/' . $event_id . '/{{$date}}">
+        <a  class="btn btn-labeled btn-info" type="button" data-toggle="tooltip" data-placement="top" title="View attendance"  href="/events/attendance-participants/' . $event_id . '/{{$id}}">
             <i class="fa fa-list-ol"></i>
         </a>    
         ')
@@ -934,14 +934,13 @@ class EventController extends Controller
         }
     }
 
-    public function viewAttendanceParticipants($event_id, $date)
+    public function viewAttendanceParticipants($event_id, $qr_id)
     {
-        return view('event.attendance.participants-list')->with('date', $date)->with('event_id', $event_id);
+        return view('event.attendance.participants-list')->with('qr_id', $qr_id)->with('event_id', $event_id);
     }
 
-    public function listAttendanceParticipants($event_id, $date)
+    public function listAttendanceParticipants($event_id, $qr_id)
     {
-        $date = Carbon::createFromFormat('d-m-Y', $date)->timezone('Asia/Kuala_Lumpur')->format('Y-m-d');
         $participants_attend = collect(Attendance::where(['event_id' => $event_id, 'attend_on' => $date])->get());
         $attendees = $participants_attend->map(function ($attendee) use ($participants_attend) {
             return [
@@ -989,7 +988,7 @@ class EventController extends Controller
                 'event' => $attendee->event->name,
                 'date' => $attendee->event->date_start->format('d/m/y'),
                 'venue'  => $attendee->event->location,
-                'session' => $attendee->qr_session ?? 'N/A'
+                'session' => $attendee->qr->qr_session ?? 'N/A'
             ];
         });
 

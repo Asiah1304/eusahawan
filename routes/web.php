@@ -134,8 +134,8 @@ Route::middleware(['auth', 'auth.lock'])->group(function () {
             Route::get('/print-qrcode-attendance/{event_id}', [EventController::class, 'printQRCodeAttendance'])->name('events.print.qrcode.attendance');
             Route::get('/list-attendance-links/{event_id}', [EventController::class, 'listAttendanceLink'])->name('events.list.attendance.link');
             Route::get('/attendance-link/{qr_id}', [EventController::class, 'viewAttendanceLink'])->name('events.attendance.link.view');
-            Route::get('/attendance-participants/{event_id}/{date}', [EventController::class, 'viewAttendanceParticipants'])->name('events.attendance.participants.view');
-            Route::get('/list-attendance-participants/{event_id}/{date}', [EventController::class, 'listAttendanceParticipants'])->name('events.attendance.participants.list');
+            Route::get('/attendance-participants/{event_id}/{qr_id}', [EventController::class, 'viewAttendanceParticipants'])->name('events.attendance.participants.view');
+            Route::get('/list-attendance-participants/{event_id}/{qr_id}', [EventController::class, 'listAttendanceParticipants'])->name('events.attendance.participants.list');
             Route::get('/attendance-all-participants/{event_id}', [EventController::class, 'viewAttendanceAllParticipants'])->name('events.attendance.all.participants.view');
             Route::get('/list-attendance-all-participants/{event_id}', [EventController::class, 'listAttendanceAllParticipants'])->name('events.attendance.all.participants.list');
             /******************** */

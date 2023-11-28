@@ -17,6 +17,7 @@ class Event_attendance extends Model
         'event_id',
         'user_id', 
         'attend_on',
+        'qr_id',
     ];
 
     protected $hidden = [
@@ -30,6 +31,10 @@ class Event_attendance extends Model
 
     public function participant(){
         return $this->hasOne(User::class, '_id', 'user_id');
+    }
+
+    public function qr(){
+        return $this->hasOne(Event_QrLink::class, '_id', 'qr_id');
     }
 
 }
