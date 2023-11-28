@@ -994,7 +994,7 @@ class EventController extends Controller
             ->make(true);
     }
 
-    public function listRegistrants($event_id)
+    public function listRegistrants($event_id, $qr_id)
     {
         $registrants = Event_attendees::where('event_id', $event_id)
             ->where('status', 'approve')
@@ -1020,7 +1020,7 @@ class EventController extends Controller
             ->addIndexColumn()
             ->addColumn('action', '
         @if($status != "attended")
-            <a  class="btn btn-labeled btn-danger" type="button" data-toggle="tooltip" data-placement="top" title="Attend" href="/penazirans/create-penaziran/{{$id}}">
+            <a  class="btn btn-labeled btn-danger" type="button" data-toggle="tooltip" data-placement="top" title="Attend" href="/events/admin-attends/{{$qr_id}}/{{$registrant->_id}}">
                 <i class="fa fa-circle "></i>
             </a>
         @else
@@ -1030,6 +1030,42 @@ class EventController extends Controller
         @endif
         ')
             ->make(true);
+    }
+
+    public function adminAttendance($qr_id, $user_id)
+    {
+        $qrcode = Event_QrLink::where([
+            '_id' => $qr_id,
+        ])
+            ->where('expires_in', '>', Carbon::now())
+            ->first();
+
+        if (empty($qrcode)) {
+            Notify::error("Event QRCode/Link is Expired!", "Attendance", ["closeButton" => true]);
+        }
+
+
+        $participated = Event_attendees::where(['user_id' => Auth::id(), 'event_id' => $qrcode->event_id, 'status' => 'approve'])->first();
+        if (empty($participated)) {
+            Notify::error("User Not Participate In Event !", "Attendance", ["closeButton" => true]);
+        }
+
+        $attended = Attendance::where([
+            'event_id' => $qrcode->event_id,
+            'user_id' => $user_id,
+            'attend_on' => Carbon::now()->timezone('Asia/Kuala_Lumpur')->toDateString(),
+            'qr_id' => $qr_id,
+        ])->first();
+
+        if (empty($attended)) {
+            $attendance = Attendance::create([
+                'event_id' => $qrcode->event_id,
+                'user_id' => $user_id,
+                'attend_on' =>  Carbon::now()->timezone('Asia/Kuala_Lumpur')->toDateString(),
+                'qr_id' => $qr_id,
+            ]);
+        }
+        Notify::success("Your Attended Is Recorded, Thank You !", "Attendance", ["closeButton" => true]);
     }
 
 
