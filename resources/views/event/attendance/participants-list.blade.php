@@ -124,7 +124,7 @@
             ]
         });
 
-        var table = $('#table-registrants').DataTable({
+        var table2 = $('#table-registrants').DataTable({
             processing: true,
             serverSide: true,
             ajax: "{{ route('events.register.attendees.approval', ['approve']) }}",
