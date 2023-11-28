@@ -63,116 +63,115 @@
             $('.input1').not(this).prop('checked', this.checked);
         });
 
-        var table = $('.table').DataTable({
-            processing: true,
-            serverSide: true,
-            ajax: "{{ route('events.attendance.participants.list', [$event_id, $qr_id]) }}",
-            columns: [{
-                    data: 'DT_RowIndex',
-                    name: 'DT_RowIndex',
-                    title: "#",
-                    searchable: false,
-                    orderable: false
-                },
-                {
-                    data: 'event',
-                    name: 'name',
-                    title: "Event Name"
-                },
-                {
-                    data: 'date',
-                    name: 'name',
-                    title: "Date"
-                },
-                {
-                    data: 'venue',
-                    name: 'venue',
-                    title: "Venue"
-                },
-                {
-                    data: 'name',
-                    name: 'name',
-                    title: "Participant Name"
-                },
-                {
-                    data: 'nric',
-                    name: 'nric',
-                    title: "Identity Number"
-                },
-                {
-                    data: 'role',
-                    name: 'role',
-                    title: "Category"
-                },
-                {
-                    data: 'email',
-                    name: 'email',
-                    title: "Email"
-                },
-                {
-                    data: 'phone',
-                    name: 'phone',
-                    title: "Phone Number"
-                },
-                {
-                    data: 'attend_on',
-                    name: 'attend_on',
-                    title: "Attend At"
-                }
+        // Function to initialize DataTable
+        function initializeDataTable(tableSelector, ajaxUrl, columns) {
+            return $(tableSelector).DataTable({
+                processing: true,
+                serverSide: true,
+                ajax: ajaxUrl,
+                columns: columns
+            });
+        }
+
+        // Initialize DataTables
+        const participantsTable = initializeDataTable('#table', "{{ route('events.attendance.participants.list', [$event_id, $qr_id]) }}", [{
+                data: 'DT_RowIndex',
+                name: 'DT_RowIndex',
+                title: "#",
+                searchable: false,
+                orderable: false
+            },
+            {
+                data: 'event',
+                name: 'name',
+                title: "Event Name"
+            },
+            {
+                data: 'date',
+                name: 'name',
+                title: "Date"
+            },
+            {
+                data: 'venue',
+                name: 'venue',
+                title: "Venue"
+            },
+            {
+                data: 'name',
+                name: 'name',
+                title: "Participant Name"
+            },
+            {
+                data: 'nric',
+                name: 'nric',
+                title: "Identity Number"
+            },
+            {
+                data: 'role',
+                name: 'role',
+                title: "Category"
+            },
+            {
+                data: 'email',
+                name: 'email',
+                title: "Email"
+            },
+            {
+                data: 'phone',
+                name: 'phone',
+                title: "Phone Number"
+            },
+            {
+                data: 'attend_on',
+                name: 'attend_on',
+                title: "Attend At"
+            }
 
 
-            ]
-        });
-
-        var table2 = $('.table-registrants').DataTable({
-            processing: true,
-            serverSide: true,
-            ajax: "{{ route('events.register.attendees.approval', ['approve']) }}",
-            columns: [{
-                    data: 'DT_RowIndex',
-                    name: 'DT_RowIndex',
-                    title: "#",
-                    searchable: false,
-                    orderable: false
-                },
-                {
-                    data: 'event',
-                    name: 'event',
-                    title: "Event Name"
-                },
-                {
-                    data: 'name',
-                    name: 'fullName',
-                    title: "Participant Name"
-                },
-                {
-                    data: 'nric',
-                    name: 'nric',
-                    title: "Identity Number"
-                },
-                {
-                    data: 'institution',
-                    name: 'institution',
-                    title: "Institution"
-                },
-                {
-                    data: 'role',
-                    name: 'role',
-                    title: " Category"
-                },
-                {
-                    data: 'email',
-                    name: 'email',
-                    title: "Email"
-                },
-                {
-                    data: 'phone',
-                    name: 'phone',
-                    title: "Phone Number"
-                },
-            ]
-        });
-
+        ]);
+        const registrantsTable = initializeDataTable('#table-registrants', "{{ route('events.register.attendees.approval', ['approve']) }}", [{
+                data: 'DT_RowIndex',
+                name: 'DT_RowIndex',
+                title: "#",
+                searchable: false,
+                orderable: false
+            },
+            {
+                data: 'event',
+                name: 'event',
+                title: "Event Name"
+            },
+            {
+                data: 'name',
+                name: 'fullName',
+                title: "Participant Name"
+            },
+            {
+                data: 'nric',
+                name: 'nric',
+                title: "Identity Number"
+            },
+            {
+                data: 'institution',
+                name: 'institution',
+                title: "Institution"
+            },
+            {
+                data: 'role',
+                name: 'role',
+                title: " Category"
+            },
+            {
+                data: 'email',
+                name: 'email',
+                title: "Email"
+            },
+            {
+                data: 'phone',
+                name: 'phone',
+                title: "Phone Number"
+            },
+        ]);
     });
 </script>
 @endsection
