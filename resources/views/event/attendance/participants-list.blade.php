@@ -118,7 +118,7 @@
 
 
         ]);
-        const registrantsTable = initializeDataTable('#table-registrants', "{{ route('events.registrants.list', [$event_id]) }}", [{
+        const registrantsTable = initializeDataTable('#table-registrants', "{{ route('events.registrants.list', [$event_id, $qr_id]) }}", [{
                 data: 'DT_RowIndex',
                 name: 'DT_RowIndex',
                 title: "#",
