@@ -47,7 +47,7 @@ class EventAttendanceController extends Controller
                 'event_id' => $event_id,
                 'user_id' => Auth::id(),
                 'attend_on' => Carbon::now()->timezone('Asia/Kuala_Lumpur')->toDateString(),
-                'qr_id' => $qrcode->_id,
+                'qr_id' => $qrcode->id,
             ])->first();
 
             if (empty($attended)) {
@@ -55,7 +55,7 @@ class EventAttendanceController extends Controller
                     'event_id' => $event_id,
                     'user_id' => Auth::id(),
                     'attend_on' =>  Carbon::now()->timezone('Asia/Kuala_Lumpur')->toDateString(),
-                    'qr_id' => $qrcode->_id,
+                    'qr_id' => $qrcode->id,
                 ]);
             }
             Notify::success("Your Attended Is Recorded, Thank You !", "Attendance", ["closeButton" => true]);
