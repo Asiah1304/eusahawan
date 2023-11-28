@@ -48,10 +48,10 @@ class Event_attendees extends Model
         return $this->hasOne(Audit_mark::class, 'attendees_id', '_id');
     }
 
-    public function eventAttendance($eventId)
+    public function eventAttendance($eventId, $qr_id)
     {
         return $this->hasMany(Event_attendance::class, 'user_id', 'user_id')
-        ->where('event_id', $eventId);
+        ->where('event_id', $eventId)->where('qr_id', $qr_id);
     }
 
 }
