@@ -1036,20 +1036,22 @@ class EventController extends Controller
 
     public function adminAttendance($qr_id, $user_id)
     {
-        $qrcode = Event_QrLink::where([
-            '_id' => $qr_id,
-        ])
+        $qrcode = Event_QrLink::where('_id', $qr_id)
             ->where('expires_in', '>', Carbon::now())
             ->first();
 
         if (empty($qrcode)) {
-            Notify::error("Event QRCode/Link is Expired!", "Attendance", ["closeButton" => true]);
+            return back()->with('message', Notify::error("Event QRCode/Link is Expired!", "Attendance", ["closeButton" => true]));
         }
 
+        $participated = Event_attendees::where([
+            'user_id' => $user_id,
+            'event_id' => $qrcode->event_id,
+            'status' => 'approve'
+        ])->first();
 
-        $participated = Event_attendees::where(['user_id' => Auth::id(), 'event_id' => $qrcode->event_id, 'status' => 'approve'])->first();
         if (empty($participated)) {
-            Notify::error("User Not Participate In Event !", "Attendance", ["closeButton" => true]);
+            return back()->with('message', Notify::error("User Not Participate In Event !", "Attendance", ["closeButton" => true]));
         }
 
         $attended = Attendance::where([
@@ -1060,15 +1062,17 @@ class EventController extends Controller
         ])->first();
 
         if (empty($attended)) {
-            $attendance = Attendance::create([
+            Attendance::create([
                 'event_id' => $qrcode->event_id,
                 'user_id' => $user_id,
                 'attend_on' =>  Carbon::now()->timezone('Asia/Kuala_Lumpur')->toDateString(),
                 'qr_id' => $qr_id,
             ]);
         }
-        Notify::success("Your Attended Is Recorded, Thank You !", "Attendance", ["closeButton" => true]);
+
+        return back()->with('message', Notify::success("Your Attended Is Recorded, Thank You !", "Attendance", ["closeButton" => true]));
     }
+
 
 
     public function viewAttendanceLink($qrink_id)
