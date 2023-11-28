@@ -996,12 +996,11 @@ class EventController extends Controller
 
     public function listRegistrants($event_id, $qr_id)
     {
-        $qr = $qr_id;
         $registrants = Event_attendees::where('event_id', $event_id)
             ->where('status', 'approve')
             ->get();
 
-        $mappedRegistrants = $registrants->map(function ($registrant) {
+        $mappedRegistrants = $registrants->map(function ($registrant) use ($qr_id) {
             // Assuming there is a method to check attendance
             $attended = $registrant->attendance()->exists(); // Or any appropriate logic to determine attendance
 
@@ -1012,26 +1011,24 @@ class EventController extends Controller
                 'role' => ucwords($registrant->participant->role->name),
                 'phone' => $registrant->participant->details->phoneNumber,
                 'email' => $registrant->participant->email,
-                'status' => $attended ? 'attended' : 'not attended', // Set the status based on attendance
+                'status' => $attended ? 'attended' : 'not attended',
+                'qr' => $qr_id,
             ];
         });
 
         return DataTables::of($mappedRegistrants)
             ->escapeColumns([])
             ->addIndexColumn()
-            ->addColumn('action', '
-        @if($status != "attended")
-            <a  class="btn btn-labeled btn-danger" type="button" data-toggle="tooltip" data-placement="top" title="Attend" href="/events/admin-attends/{{$registrant->_id}}">
-                <i class="fa fa-circle "></i>
-            </a>
-        @else
-            <a  class="btn btn-labeled btn-secondary" type="button" data-toggle="tooltip" data-placement="top" title="Attended" href=#">
-                <i class="fa fa-check-square-o "></i>
-            </a>
-        @endif
-        ')
+            ->addColumn('action', function ($registrant) {
+                if ($registrant['status'] != "attended") {
+                    return '<a class="btn btn-labeled btn-danger" type="button" data-toggle="tooltip" data-placement="top" title="Attend" href="' . route('events.admin.attends', ['qr_id' => $registrant['qr'], 'id' => $registrant['id']]) . '"><i class="fa fa-circle "></i></a>';
+                } else {
+                    return '<a class="btn btn-labeled btn-secondary" type="button" data-toggle="tooltip" data-placement="top" title="Attended" href="#"><i class="fa fa-check-square-o "></i></a>';
+                }
+            })
             ->make(true);
     }
+
 
     public function adminAttendance($qr_id, $user_id)
     {
