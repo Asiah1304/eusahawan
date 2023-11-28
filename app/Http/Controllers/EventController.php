@@ -1025,7 +1025,7 @@ class EventController extends Controller
                 <i class="fa fa-circle "></i>
             </a>
         @else
-            <a  class="btn btn-labeled btn-secondary" type="button" data-toggle="tooltip" data-placement="top" title="Attended" href="#">
+            <a  class="btn btn-labeled btn-secondary" type="button" data-toggle="tooltip" data-placement="top" title="Attended" href="#" onclick="return false;">
                 <i class="fa fa-check-square-o "></i>
             </a>
         @endif
@@ -1044,6 +1044,7 @@ class EventController extends Controller
             return back()->with('message', Notify::error("Event QRCode/Link is Expired!", "Attendance", ["closeButton" => true]));
         }
 
+        dd($user_id);
         $participated = Event_attendees::where([
             'user_id' => $user_id,
             'event_id' => $qrcode->event_id,
