@@ -996,6 +996,7 @@ class EventController extends Controller
 
     public function listRegistrants($event_id, $qr_id)
     {
+        $qr_id = $qr_id;
         $registrants = Event_attendees::where('event_id', $event_id)
             ->where('status', 'approve')
             ->get();
