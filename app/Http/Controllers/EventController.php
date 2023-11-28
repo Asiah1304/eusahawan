@@ -1006,6 +1006,7 @@ class EventController extends Controller
 
             return [
                 'id' => $registrant->_id,
+                'user_id' => $registrant->participant->_id,
                 'name' => ucwords($registrant->participant->details->fullName),
                 'nric' => $registrant->participant->nric,
                 'role' => ucwords($registrant->participant->role->name),
@@ -1021,7 +1022,7 @@ class EventController extends Controller
             ->addIndexColumn()
             ->addColumn('action', '
         @if($status != "attended")
-            <a  class="btn btn-labeled btn-danger" type="button" data-toggle="tooltip" data-placement="top" title="Attend" href="/events/admin-attends/{{$qr}}/{{$id}}">
+            <a  class="btn btn-labeled btn-danger" type="button" data-toggle="tooltip" data-placement="top" title="Attend" href="/events/admin-attends/{{$qr}}/{{$user_id}}">
                 <i class="fa fa-circle "></i>
             </a>
         @else
