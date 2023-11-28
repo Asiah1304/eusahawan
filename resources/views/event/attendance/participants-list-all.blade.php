@@ -56,9 +56,8 @@
                     {data: 'role', name: 'role', title: "Category"},
                     {data: 'email', name: 'email', title: "Email"},
                     {data: 'phone', name: 'phone', title: "Phone Number"},
-                    {data: 'attend_on', name: 'attend_on', title: "Attend At"}
-
-
+                    {data: 'attend_on', name: 'attend_on', title: "Attend At"},
+                    {data: 'session', name: 'session', title: "Session"}
                 ]
                     });
         });        

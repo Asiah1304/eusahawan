@@ -385,8 +385,8 @@ class EventController extends Controller
                 'anugerah' => ($status->event->isAward) ? 'Yes' : 'No',
                 'create_by' => ucwords($status->pendingBy->details->fullName),
                 'approve_by' => ucwords($status->approveBy->details->fullName),
-                'start_date' => $status->event-> date_start->setTimezone(new DateTimeZone('Asia/Kuala_Lumpur'))->format('d/m/Y'),
-                'end_date' => $status->event-> date_end->setTimezone(new DateTimeZone('Asia/Kuala_Lumpur'))->format('d/m/Y'),
+                'start_date' => $status->event->date_start->setTimezone(new DateTimeZone('Asia/Kuala_Lumpur'))->format('d/m/Y'),
+                'end_date' => $status->event->date_end->setTimezone(new DateTimeZone('Asia/Kuala_Lumpur'))->format('d/m/Y'),
                 'category' => ($status->event->category) ? $status->event->category->name : 'No Category',
                 'type' => ($status->event->event_mode) ? ucwords($status->event->event_mode) : 'No Type',
                 'location'  => $status->event->location,
@@ -433,8 +433,8 @@ class EventController extends Controller
                 'anugerah' => ($status->event->isAward) ? 'Yes' : 'No',
                 'create_by' => ucwords($status->pendingBy->details->fullName),
                 'approve_by' => ucwords($status->approveBy->details->fullName),
-                'start_date' => $status->event-> date_start->format('d/m/Y'),
-                'end_date' => $status->event-> date_end->format('d/m/Y'),
+                'start_date' => $status->event->date_start->format('d/m/Y'),
+                'end_date' => $status->event->date_end->format('d/m/Y'),
                 'category' => ($status->event->category) ? $status->event->category->name : 'No Category',
                 'type' => ($status->event->event_mode) ? ucwords($status->event->event_mode) : 'No Type',
                 'location'  => $status->event->location,
@@ -565,8 +565,8 @@ class EventController extends Controller
             return [
                 'id' => $attendees->event_id,
                 'name' => ucwords($attendees->event->name),
-                'start_date' => $attendees->event-> date_start->setTimezone(new DateTimeZone('Asia/Kuala_Lumpur'))->format('d/m/Y '),
-                'end_date' => $attendees->event-> date_end->setTimezone(new DateTimeZone('Asia/Kuala_Lumpur'))->format('d/m/Y '),
+                'start_date' => $attendees->event->date_start->setTimezone(new DateTimeZone('Asia/Kuala_Lumpur'))->format('d/m/Y '),
+                'end_date' => $attendees->event->date_end->setTimezone(new DateTimeZone('Asia/Kuala_Lumpur'))->format('d/m/Y '),
                 'category' => ($attendees->event->category) ? $attendees->event->category->name : 'No Category',
                 'type' => ($attendees->event->event_mode) ? ucwords($attendees->event->event_mode) : 'No Type',
                 'location'  => $attendees->event->location,
@@ -592,7 +592,7 @@ class EventController extends Controller
             $receiptFile = $request->file('paymentreceipt');
             $receiptFileName = $user_id . '_' . time() . '.' . $receiptFile->getClientOriginalExtension();
             $receiptPath = $receiptFile->storeAs('public/' . $event_id . '/' . $user_id, $receiptFileName);
-        } 
+        }
 
         $participated = Event_attendees::where(['user_id' => $user_id, 'event_id' => $event_id])->first();
         if ($participated) Notify::error("User already on List Registered", "Registered", ["closeButton" => true]);
@@ -615,7 +615,7 @@ class EventController extends Controller
                 $receiptFile = $request->file('paymentreceipt');
                 $receiptFileName = $user . '_' . time() . '.' . $receiptFile->getClientOriginalExtension();
                 $receiptPath = $receiptFile->storeAs('public/' . $event_id . '/' . $user, $receiptFileName);
-            } 
+            }
 
             $participated = Event_attendees::where(['user_id' => $user, 'event_id' => $event_id])->first();
             if ($participated) Notify::error("User already on List Registered", "Registered", ["closeButton" => true]);
@@ -795,8 +795,8 @@ class EventController extends Controller
                 'name' => ucwords($status->event->name),
                 'create_by' => ucwords($status->pendingBy->details->fullName),
                 'approve_by' => ucwords($status->approveBy->details->fullName),
-                'start_date' => $status->event-> date_start->setTimezone(new DateTimeZone('Asia/Kuala_Lumpur'))->format('d/m/Y'),
-                'end_date' => $status->event-> date_end->setTimezone(new DateTimeZone('Asia/Kuala_Lumpur'))->format('d/m/Y'),
+                'start_date' => $status->event->date_start->setTimezone(new DateTimeZone('Asia/Kuala_Lumpur'))->format('d/m/Y'),
+                'end_date' => $status->event->date_end->setTimezone(new DateTimeZone('Asia/Kuala_Lumpur'))->format('d/m/Y'),
                 'category' => ($status->event->category) ? $status->event->category->name : 'No Category',
                 'type' => ($status->event->event_mode) ? ucwords($status->event->event_mode) : 'No Type',
                 'location'  => $status->event->location,
@@ -988,10 +988,8 @@ class EventController extends Controller
                 'attend_on' => $attendee->created_at->format('d/m/y H:i:s A'),
                 'event' => $attendee->event->name,
                 'date' => $attendee->event->date_start->format('d/m/y'),
-                'venue'  => $attendee->event->location
-
-
-
+                'venue'  => $attendee->event->location,
+                'session' => $attendee->qr_session ?? 'N/A'
             ];
         });
 
@@ -1131,8 +1129,8 @@ class EventController extends Controller
         } else {
             // For non-admin users, filter event_attendees by user_id and status
             $eventAttendees = Event_attendees::where(['user_id' => Auth::id(), 'status' => 'approve'])
-            ->orderBy('created_at', 'DESC')
-            ->get();
+                ->orderBy('created_at', 'DESC')
+                ->get();
         }
 
         // Use collection to process the event attendees
@@ -1154,7 +1152,7 @@ class EventController extends Controller
         });
 
         return view('event.attendance.certificate-user')
-        ->with('events', $events);
+            ->with('events', $events);
     }
 
 
