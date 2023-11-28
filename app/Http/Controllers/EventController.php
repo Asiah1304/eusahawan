@@ -1019,14 +1019,19 @@ class EventController extends Controller
         return DataTables::of($mappedRegistrants)
             ->escapeColumns([])
             ->addIndexColumn()
-            ->addColumn('action', function ($registrant) {
-                if ($registrant['status'] != "attended") {
-                    return '<a class="btn btn-labeled btn-danger" type="button" data-toggle="tooltip" data-placement="top" title="Attend" href="' . route('events.admin.attends', ['qr_id' => $registrant['qr'], 'id' => $registrant['id']]) . '"><i class="fa fa-circle "></i></a>';
-                } else {
-                    return '<a class="btn btn-labeled btn-secondary" type="button" data-toggle="tooltip" data-placement="top" title="Attended" href="#"><i class="fa fa-check-square-o "></i></a>';
-                }
-            })
+            ->addColumn('action', '
+        @if($status != "attended")
+            <a  class="btn btn-labeled btn-danger" type="button" data-toggle="tooltip" data-placement="top" title="Attend" href="/events/admin-attends/{{$qr}}/{{$id}}">
+                <i class="fa fa-circle "></i>
+            </a>
+        @else
+            <a  class="btn btn-labeled btn-secondary" type="button" data-toggle="tooltip" data-placement="top" title="Attended" href=#">
+                <i class="fa fa-check-square-o "></i>
+            </a>
+        @endif
+        ')
             ->make(true);
+    }
     }
 
 
