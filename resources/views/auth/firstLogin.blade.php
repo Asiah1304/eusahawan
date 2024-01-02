@@ -2,7 +2,7 @@
 <!DOCTYPE html>
 <html>
 <head>
-    <title>First Time Login | BUIPA</title>
+    <title>First Time Login | BPU</title>
     <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
     <link rel="shortcut icon" href="{{asset('/img/logo-pkink.png')}}"/>
     <!--Global styles -->
@@ -48,7 +48,7 @@ z-index: 999999">
                                 <img src="{{asset('/img/logo-pkink.png')}}" alt="pkink logo" class="logo-img"> 
                                 <br>
                                 <span class="text-white">
-                                Bahagian Usahawan, IKS & Perhubungan Antarabangsa
+                                Bahagian Pembangunan Usahawan
                                 <br>
                                 <br>
                                 First Time Login

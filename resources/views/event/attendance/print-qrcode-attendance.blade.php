@@ -2,7 +2,7 @@
 <!DOCTYPE html>
 <html>
 <head>
-    <title>Register Event | BUIPA</title>
+    <title>Register Event | BPU</title>
     <style>
         .center{text-align: center;}
     </style>
@@ -14,7 +14,7 @@
             <h3 class="center">
                 <img src="{{public_path('logo-pkink.png')}}" alt="buipa logo" class="img" width="100" height="100"> 
                 <br>
-                BUIPA EVENT ATTENDANCE
+                BPU EVENT ATTENDANCE
             </h3>
         </div>
         <br><br>

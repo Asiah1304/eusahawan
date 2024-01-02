@@ -2,7 +2,7 @@
 <!DOCTYPE html>
 <html>
 <head>
-    <title>Check-In | BUIPA</title>
+    <title>Check-In | BPU</title>
     <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
     <link rel="shortcut icon" href="{{asset('/img/logo-pkink.png')}}"/>
     <!--Global styles -->
@@ -49,7 +49,7 @@ z-index: 999999">
                                 <img src="{{asset('/img/logo-pkink.png')}}" alt="pkink logo" class="logo-img">
                                 <br>
                                 <span class="text-white">
-                                Bahagian Usahawan, IKS & Perhubungan Antarabangsa
+                                Bahagian Pembangunan Usahawan
                                 <br>
                                 <br>
                                     Check-In Event
@@ -58,7 +58,7 @@ z-index: 999999">
                         </div>
                         <div class="bg-white card-body">
                             <br><br><br>
-                            <h4 class="text-center"> Thank You For Joining Buipa Event</h4>
+                            <h4 class="text-center"> Thank You For Joining BPU Event</h4>
                             <br>
                             <p class="text-center">{{$message}}</p>
                         </div>
