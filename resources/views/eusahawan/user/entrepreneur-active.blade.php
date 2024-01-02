@@ -24,25 +24,25 @@
                         <div class="form-group row mx-auto">
                             <label class="col-sm-3 label-control" for="sector">Sector</label>
                             <div class="col-sm-9">
-                                <div class="position-relative">
-                                    <input type="text" class="form-control" id="sector" name="sector">
-                                </div>
+                                <select class="form-control" id="sector" name="sector">
+                                    <!-- Options will be populated here -->
+                                </select>
                             </div>
                         </div>
                         <div class="form-group row mx-auto">
-                            <label class="col-sm-3 label-control" for="region">District</label>
+                            <label class="col-sm-3 label-control" for="district">District</label>
                             <div class="col-sm-9">
-                                <div class="position-relative">
-                                    <input type="text" class="form-control" id="region" name="region">
-                                </div>
+                                <select class="form-control" id="district" name="district">
+                                    <!-- Options will be populated here -->
+                                </select>
                             </div>
                         </div>
                         <div class="form-group row mx-auto">
                             <label class="col-sm-3 label-control" for="state">State</label>
                             <div class="col-sm-9">
-                                <div class="position-relative">
-                                    <input type="text" class="form-control" id="state" name="state">
-                                </div>
+                                <select class="form-control" id="state" name="state">
+                                    <!-- Options will be populated here -->
+                                </select>
                             </div>
                         </div>
                         <div class="row">
@@ -117,9 +117,26 @@
 <script src="{{asset('/app-assets/vendors/js/extensions/dropzone.min.js')}}"></script>
 <script src="{{asset('/app-assets/vendors/js/jquery-toast/jquery.toast.min.js')}}"></script>
 <script src="{{asset('/app-assets/vendors/js/forms/select/select2.full.min.js')}}"></script>
-<script src="https://code.jquery.com/ui/1.12.1/jquery-ui.js"></script>
 
 <script>
+    document.addEventListener('DOMContentLoaded', function() {
+        loadDropdown('sector', '/sectors');
+        loadDropdown('district', '/districts');
+        loadDropdown('state', '/states');
+    });
+
+    function loadDropdown(id, apiUrl) {
+        fetch(apiUrl)
+            .then(response => response.json())
+            .then(data => {
+                const select = document.getElementById(id);
+                data.forEach(item => {
+                    select.options[select.options.length] = new Option(item.name, item.name);
+                });
+            })
+            .catch(error => console.error('Error:', error));
+    }
+
     $(".select2").select2({
         closeOnSelect: false
     });
@@ -148,21 +165,6 @@
                 table.column(i + 2).search(filter[i]).draw();
             }
 
-        });
-
-        $("#sector").autocomplete({
-            source: '/sectors',
-            minLength: 2
-        });
-
-        $("#region").autocomplete({
-            source: '/districts',
-            minLength: 2
-        });
-
-        $("#state").autocomplete({
-            source: '/states',
-            minLength: 2
         });
 
     });
