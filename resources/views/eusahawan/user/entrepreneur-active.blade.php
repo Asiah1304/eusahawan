@@ -25,6 +25,7 @@
                             <label class="col-sm-3 label-control" for="sector">Sector</label>
                             <div class="col-sm-9">
                                 <select class="form-control" id="sector" name="sector">
+                                    <option value="">Select a sector</option>
                                     <!-- Options will be populated here -->
                                 </select>
                             </div>
@@ -33,6 +34,7 @@
                             <label class="col-sm-3 label-control" for="district">District</label>
                             <div class="col-sm-9">
                                 <select class="form-control" id="district" name="district">
+                                    <option value="">Select a district</option>
                                     <!-- Options will be populated here -->
                                 </select>
                             </div>
@@ -41,6 +43,7 @@
                             <label class="col-sm-3 label-control" for="state">State</label>
                             <div class="col-sm-9">
                                 <select class="form-control" id="state" name="state">
+                                    <option value="">Select a state</option>
                                     <!-- Options will be populated here -->
                                 </select>
                             </div>
