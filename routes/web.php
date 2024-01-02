@@ -11,6 +11,7 @@ use App\Http\Controllers\LockController;
 
 use App\Http\Controllers\UserController;
 use App\Http\Controllers\AdminController;
+use App\Http\Controllers\APIController;
 use App\Http\Controllers\InstitutionController;
 use App\Http\Controllers\DocumentController;
 use App\Http\Controllers\CompanyController;
@@ -39,6 +40,11 @@ use Illuminate\Support\Facades\Auth;
 Route::get('/', function () {
     return redirect('login');
 });
+
+Route::get('/sectors', [APIController::class, 'getSectors']);
+Route::get('/districts', [APIController::class, 'getDistricts']);
+Route::get('/states', [APIController::class, 'getStates']);
+
 
 Route::get('logs', [\Rap2hpoutre\LaravelLogViewer\LogViewerController::class, 'index']);
 
