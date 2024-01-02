@@ -15,19 +15,19 @@ class APIController extends Controller
 {
     public function getSectors()
     {
-        $sectors = System_settings::where('tableName', 'Service Sector')->select('name')->get();
+        $sectors = System_settings::where('tableName', 'Service Sector')->orderBy('name', 'asc')->select('name')->get();
         return response()->json($sectors);
     }
 
     public function getDistricts()
     {
-        $districts = Region::select('name')->get();
+        $districts = Region::orderBy('name', 'asc')->select('name')->get();
         return response()->json($districts);
     }
 
     public function getStates()
     {
-        $states = State::select('name')->get();
+        $states = State::orderBy('name', 'asc')->select('name')->get();
         return response()->json($states);
     }
   
