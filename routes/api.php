@@ -13,6 +13,10 @@ use Illuminate\Support\Facades\Route;
 | is assigned the "api" middleware group. Enjoy building your API!
 |
 */
+Route::get('/sectors', 'APIController@getSectors');
+Route::get('/districts', 'APIController@getDistricts');
+Route::get('/states', 'APIController@getStates');
+
 
 
 
