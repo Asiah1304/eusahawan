@@ -98,19 +98,17 @@
             </div>
         </div>
         <!-- Certificates Section -->
-        <div class="row">
-            <div class="col-lg-6 mb-4">
-                <div class="card">
-                    <div class="card-header">
-                        <h4 class="card-title">Certificates
-                            <a class="btn btn-labeled btn-success pull-right text-white" type="button" data-toggle="modal" data-target="#certificateModal">Add</a>
-                        </h4>
-                    </div>
-                    <div class="card-body">
-                        <!-- <table id="certificateTable" class="table table-striped table-bordered"> -->
-                            <!-- Table content will be loaded via JavaScript -->
-                        <!-- </table> -->
-                    </div>
+        <div class="col-lg-6 mb-4">
+            <div class="card">
+                <div class="card-header">
+                    <h4 class="card-title">Certificates
+                        <a class="btn btn-labeled btn-success pull-right text-white" type="button" data-toggle="modal" data-target="#certificateModal">Add</a>
+                    </h4>
+                </div>
+                <div class="card-body">
+                    <!-- <table id="certificateTable" class="table table-striped table-bordered"> -->
+                    <!-- Table content will be loaded via JavaScript -->
+                    <!-- </table> -->
                 </div>
             </div>
         </div>
