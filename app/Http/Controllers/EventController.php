@@ -988,6 +988,7 @@ class EventController extends Controller
                 'venue'  => $attendee->event->location,
                 'session' => $attendee->qr->qr_session ?? 'N/A'
             ];
+            dump($attendee->qr);
         });
 
         return DataTables::of($attendees)
