@@ -975,6 +975,7 @@ class EventController extends Controller
     {
         $participants_attend = collect(Attendance::where(['event_id' => $event_id])->get());
         $attendees = $participants_attend->map(function ($attendee) use ($participants_attend) {
+            \Log::info('Attendee QR: ', ['attendee_id' => $attendee->_id, 'qr' => $attendee->qr]);
             return [
                 'id' => $attendee->_id,
                 'role' => ucwords($attendee->participant->role->name),
@@ -988,7 +989,6 @@ class EventController extends Controller
                 'venue'  => $attendee->event->location,
                 'session' => $attendee->qr->qr_session ?? 'N/A'
             ];
-            dump($attendee->qr);
         });
 
         return DataTables::of($attendees)
