@@ -107,9 +107,9 @@
                         </h4>
                     </div>
                     <div class="card-body">
-                        <table id="certificateTable" class="table table-striped table-bordered">
+                        <!-- <table id="certificateTable" class="table table-striped table-bordered"> -->
                             <!-- Table content will be loaded via JavaScript -->
-                        </table>
+                        <!-- </table> -->
                     </div>
                 </div>
             </div>
@@ -421,36 +421,6 @@
                     data: 'created_at',
                     name: 'created_at',
                     title: "Created On"
-                },
-                {
-                    data: 'action',
-                    name: 'action',
-                    title: "Action"
-                }
-            ]
-        });
-
-        var table6 = $('#table-certificates').DataTable({
-            pageLength: 3,
-            processing: true,
-            serverSide: true,
-            ajax: "{{ route('admin.settings.system.list',['certificates']) }}",
-            columns: [{
-                    data: 'DT_RowIndex',
-                    name: 'DT_RowIndex',
-                    title: "#",
-                    searchable: false,
-                    orderable: false
-                },
-                {
-                    data: 'nama',
-                    name: 'nama',
-                    title: "Nama Pegawai"
-                },
-                {
-                    data: 'jawatan',
-                    name: 'jawatan',
-                    title: "Jawatan Pegawai"
                 },
                 {
                     data: 'action',
