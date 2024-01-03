@@ -101,14 +101,27 @@
         <div class="col-lg-6 mb-4">
             <div class="card">
                 <div class="card-header">
-                    <h4 class="card-title">Certificates
-                        <a class="btn btn-labeled btn-success pull-right text-white" type="button" data-toggle="modal" data-target="#certificateModal">Add</a>
+                    <h4 class="card-title">Certificate
+                        <a class="btn btn-labeled btn-success pull-right text-white" type="button" data-toggle="modal" data-target="#certificateModal">Edit</a>
                     </h4>
                 </div>
                 <div class="card-body">
-                    <!-- <table id="certificateTable" class="table table-striped table-bordered"> -->
-                    <!-- Table content will be loaded via JavaScript -->
-                    <!-- </table> -->
+                    <table class="table table-bordered">
+                        <thead>
+                            <tr>
+                                <th>Nama Pegawai</th>
+                                <th>Jawatan Pegawai</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach ($certificate as $cert)
+                            <tr>
+                                <td>{{ $cert->employee_name }}</td>
+                                <td>{{ $cert->employee_position }}</td>
+                            </tr>
+                            @endforeach
+                        </tbody>
+                    </table>
                 </div>
             </div>
         </div>
@@ -120,7 +133,7 @@
                 @csrf
                 <div class="modal-content">
                     <div class="modal-header">
-                        <h5 class="modal-title">Add/Edit Certificate</h5>
+                        <h5 class="modal-title">Edit Certificate Details</h5>
                         <button type="button" class="close" data-dismiss="modal" aria-label="Close">
                             <span aria-hidden="true">&times;</span>
                         </button>

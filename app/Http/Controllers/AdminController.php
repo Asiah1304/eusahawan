@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use  App\Http\Controllers\DocumentController;
+use App\Models\Certificate;
 use Illuminate\Http\Request;
 use Yajra\DataTables\Facades\DataTables;
 use Illuminate\Support\Facades\Auth;
@@ -300,7 +301,8 @@ class AdminController extends Controller
         $states=State::get();
         $positions=Positions::get();
         $hasRemaining = $positions->where('remaining')->first();
-        return view('admin.system_settings')->with('states',$states)->with('positions', $positions)->with('hasRemaining', $hasRemaining);
+        $certificate = Certificate::all();
+        return view('admin.system_settings')->with('states',$states)->with('positions', $positions)->with('hasRemaining', $hasRemaining)->with('certificate',$certificate);
     }
 
     public function createSystemSettings(Request $request){
@@ -601,14 +603,21 @@ class AdminController extends Controller
 
     }
 
-    
+    public function certificateStore(Request $request)
+    {
+        // Validate request
+        $request->validate([
+            'employee_name' => 'required',
+            'employee_position' => 'required',
+        ]);
 
+        // Store or update your certificate information
+        // Assuming a single row for simplicity
+        $certificate = Certificate::firstOrNew([]);
+        $certificate->employee_name = $request->employee_name;
+        $certificate->employee_position = $request->employee_position;
+        $certificate->save();
 
-
-
-  
-
-
-
-
+        return redirect()->back()->with('success', 'Certificate settings updated successfully.');
+    }
 }
