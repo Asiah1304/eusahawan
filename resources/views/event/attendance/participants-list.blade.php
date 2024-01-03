@@ -11,7 +11,7 @@
     <div class="fade-in">
         <div class="card">
             <div class="card-header">
-                <h4 class="card-title">Participants List Attendance</h4>
+                <h4 class="card-title">Participants List Attendance ({{$session}})</h4>
             </div>
             <div class="card-body">
                 <div class="row">

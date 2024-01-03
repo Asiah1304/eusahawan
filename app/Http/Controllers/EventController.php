@@ -936,7 +936,9 @@ class EventController extends Controller
 
     public function viewAttendanceParticipants($event_id, $qr_id)
     {
-        return view('event.attendance.participants-list')->with('qr_id', $qr_id)->with('event_id', $event_id);
+        $qr_link = Event_QrLink::where('_id', $qr_id)->firstOrFail();
+        $session = $qr_link->qr_session;
+        return view('event.attendance.participants-list')->with('qr_id', $qr_id)->with('event_id', $event_id)->with('session', $session);
     }
 
     public function listAttendanceParticipants($event_id, $qr_id)
