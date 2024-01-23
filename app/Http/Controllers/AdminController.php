@@ -344,7 +344,7 @@ class AdminController extends Controller
                  'tableName' => $tableName,
                  'created_at' => $datum->created_at->format('d/m/Y H:i:s A'),
               ];
-              
+            info(ucwords($datum->name));  
             if($tableName =='region') $data['state'] = $datum->state->name;  
             return $data;
                             
