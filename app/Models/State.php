@@ -19,5 +19,9 @@ class State extends Model
         'updated_at'
     ];
 
+    public function regions()
+    {
+        return $this->hasMany(Region::class, 'state_id', '_id');
+    }
 
 }

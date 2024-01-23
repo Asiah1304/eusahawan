@@ -343,8 +343,7 @@ class AdminController extends Controller
                  'name' => ucwords($datum->name),
                  'tableName' => $tableName,
                  'created_at' => $datum->created_at->format('d/m/Y H:i:s A'),
-              ];
-            info(ucwords($datum->name));  
+              ]; 
             if($tableName =='region') $data['state'] = $datum->state->name;  
             return $data;
                             
@@ -361,15 +360,26 @@ class AdminController extends Controller
     }
 
 
-    public function deleteSystemSettings($category,$id){
-        if($category == 'state') State::find($id)->delete();
-        else if ($category == 'region') Region::find($id)->delete();
-        else if ($category == 'position') Positions::find($id)->delete();
-        else System_settings::find($id)->delete(); 
+    public function deleteSystemSettings($category, $id)
+    {
+        $message = "Delete item in " . strtolower($category) . ".";
 
-        Notify::error("Delete item in " . strtolower($category) . ".", "Delete",["closeButton" => true]);
-        return back()->with('message', "Delete Successfull");
+        if ($category == 'state') {
+            $state = State::find($id);
+            $state->regions()->delete(); // Delete associated regions
+            $state->delete();
+        } else if ($category == 'region') {
+            Region::find($id)->delete();
+        } else if ($category == 'position') {
+            Positions::find($id)->delete();
+        } else {
+            System_settings::find($id)->delete();
+        }
+
+        Notify::error($message, "Delete", ["closeButton" => true]);
+        return back()->with('message', "Delete Successful");
     }
+
 
 
     public function listAdmin(){
