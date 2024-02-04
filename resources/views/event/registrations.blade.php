@@ -14,7 +14,7 @@
                     <div class="card-header pull-left" data-bs-toggle="collapse" data-bs-target="#multiCollapseExample2"
                         aria-expanded="false" aria-controls="multiCollapseExample2">
                         <h4 class="card-title"> <i class="fa fa-angle-down"></i>
-                            List Pending Participants
+                            Senarai Peserta Menunggu
                         </h4>
                     </div>
                     <div class="collapse multi-collapse show" id="multiCollapseExample2">
@@ -34,16 +34,16 @@
                             <div id="pendinglist" >
                                 <div class="form-check">
                                     <input class="form-check-input" id="tick" type="checkbox" value="">
-                                    Tick All
+                                    Tandakan Semua
                                     </label>
                                 </div>
 
                                 <button class="btn btn-success  text-white mb-4 mr-0" type="submit">
-                                    Approve
+                                    Lulus
                                 </button>
                                 <button class="btn btn-danger  text-white mb-4 mr-0" type="submit"
                                     onclick="javascript: form.action='/events/register-action/reject';">
-                                    Reject
+                                    Tolak
                                 </button>  
                             </div>  
                             {{-- @endif --}}
@@ -58,7 +58,7 @@
             <div class="card-header" data-bs-toggle="collapse" data-bs-target="#collapseApprove" aria-expanded="false"
                 aria-controls="collapseApprove">
                 <h4 class="card-title"> <i class="fa fa-angle-down"></i>
-                    List Approve Participants
+                    Senarai Peserta Yang Diluluskan
                 </h4>
             </div>
             <div id="collapseApprove" class="collapse multi-collapse">
@@ -77,7 +77,7 @@
             <div class="card-header mb-0" data-bs-toggle="collapse" data-bs-target="#collapseReject" aria-expanded="false"
                 aria-controls="collapseReject">
                 <h4 class="card-title"> <i class="fa fa-angle-down"></i>
-                    List Reject Participants
+                    Senarai Peserta Yang Ditolak
                 </h4>
             </div>
             <div id="collapseReject" class="collapse multi-collapse" role="tabpanel" aria-labelledby="headingReject">
@@ -148,31 +148,31 @@
                         orderable: false
                     },
                     {
-                        data: 'event',name: 'event', title: "Event Name"
+                        data: 'event',name: 'event', title: "Nama Majlis"
                     },
                     {
-                        data: 'name',name: 'fullName', title: "Participant Name"
+                        data: 'name',name: 'fullName', title: "Nama Peserta"
                     },
                     {
-                        data: 'nric',name: 'nric', title: "Identity Number"
+                        data: 'nric',name: 'nric', title: "NRIC"
                     },
                     {
-                        data: 'institution',name: 'institution', title: "Institution"
+                        data: 'institution',name: 'institution', title: "Institusi"
                     },
                     {
-                        data: 'company',name: 'company', title: "Company"
+                        data: 'company',name: 'company', title: "Syarikat"
                     },
                     {
-                        data: 'role',name: 'role', title: " Category"
+                        data: 'role',name: 'role', title: " Kategori"
                     },
                     {
-                        data: 'email',name: 'email', title: "Email"
+                        data: 'email',name: 'email', title: "Emel"
                     },
                     {
-                        data: 'phone',name: 'phone', title: "Phone Number"
+                        data: 'phone',name: 'phone', title: "Nombor Telefon"
                     },
                     {
-                        data: 'action',name: 'action', title: "Action"
+                        data: 'action',name: 'action', title: "Tindakan"
                     }
                 ],
             });
@@ -207,25 +207,25 @@
                         orderable: false
                     },
                     {
-                        data: 'event',name: 'event', title: "Event Name"
+                        data: 'event',name: 'event', title: "Nama Majlis"
                     },
                     {
-                        data: 'name',name: 'fullName', title: "Participant Name"
+                        data: 'name',name: 'fullName', title: "Nama Peserta"
                     },
                     {
-                        data: 'nric',name: 'nric', title: "Identity Number"
+                        data: 'nric',name: 'nric', title: "NRIC"
                     },
                     {
-                        data: 'institution',name: 'institution', title: "Institution"
+                        data: 'institution',name: 'institution', title: "Institusi"
                     },
                     {
-                        data: 'role',name: 'role', title: " Category"
+                        data: 'role',name: 'role', title: " Kategori"
                     },
                     {
-                        data: 'email',name: 'email', title: "Email"
+                        data: 'email',name: 'email', title: "Emel"
                     },
                     {
-                        data: 'phone',name: 'phone', title: "Phone Number"
+                        data: 'phone',name: 'phone', title: "Nombor Telefon"
                     },
                 ]
             });
@@ -240,23 +240,23 @@
                         orderable: false
                     },
                     {
-                        data: 'event',name: 'event', title: "Event Name"
+                        data: 'event',name: 'event', title: "Nama Majlis"
                     },
                     {
-                        data: 'name',name: 'fullName', title: "Participant Name"
+                        data: 'name',name: 'fullName', title: "Nama Peserta"
                     },
                     {
-                        data: 'nric',name: 'nric', title: "Identity Number"
+                        data: 'nric',name: 'nric', title: "NRIC"
                     },
                     // {data: 'instituname: 'institu title: "Institution"},
                     {
-                        data: 'role',name: 'role', title: " Category"
+                        data: 'role',name: 'role', title: " Kategori"
                     },
                     {
-                        data: 'email',name: 'email', title: "Email"
+                        data: 'email',name: 'email', title: "Emel"
                     },
                     {
-                        data: 'phone',name: 'phone', title: "Phone Number"
+                        data: 'phone',name: 'phone', title: "Nombor Telefon"
                     },
                 ]
             });

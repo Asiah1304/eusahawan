@@ -14,8 +14,8 @@
         <div class="col-lg-6 mb-4">
             <div class="card">
                 <div class="card-header">
-                    <h4 class="card-title">Program Category
-                        <a class="btn btn-labeled btn-success pull-right text-white" type="button" data-placement="top" data-title="Program Category" data-category="Program Name" data-toggle="modal" data-target="#confirm-add" data-href="#">Add</a>
+                    <h4 class="card-title">Kategori Program
+                        <a class="btn btn-labeled btn-success pull-right text-white" type="button" data-placement="top" data-title="Program Category" data-category="Program Name" data-toggle="modal" data-target="#confirm-add" data-href="#">Tambah</a>
 
                     </h4>
                 </div>
@@ -31,8 +31,8 @@
         <div class="col-lg-6 mb-4">
             <div class="card">
                 <div class="card-header">
-                    <h4 class="card-title">Service Sector
-                        <a class="btn btn-labeled btn-success pull-right text-white" type="button" data-placement="top" data-title="Service Sector" data-category="Sector Name" data-toggle="modal" data-target="#confirm-add" data-href="#">Add</a>
+                    <h4 class="card-title">Sektor Perkhidmatan
+                        <a class="btn btn-labeled btn-success pull-right text-white" type="button" data-placement="top" data-title="Service Sector" data-category="Sector Name" data-toggle="modal" data-target="#confirm-add" data-href="#">Tambah</a>
                     </h4>
                 </div>
                 <div class="card-body">
@@ -49,8 +49,8 @@
         <div class="col-lg-6 mb-4">
             <div class="card">
                 <div class="card-header">
-                    <h4 class="card-title">State
-                        <a class="btn btn-labeled btn-success pull-right text-white" type="button" data-placement="top" data-title="State" data-category="State Name" data-toggle="modal" data-target="#confirm-add" data-href="#">Add</a>
+                    <h4 class="card-title">Negeri
+                        <a class="btn btn-labeled btn-success pull-right text-white" type="button" data-placement="top" data-title="State" data-category="State Name" data-toggle="modal" data-target="#confirm-add" data-href="#">Tambah</a>
 
                     </h4>
                 </div>
@@ -66,8 +66,8 @@
         <div class="col-lg-6 mb-4">
             <div class="card">
                 <div class="card-header">
-                    <h4 class="card-title">District
-                        <a class="btn btn-labeled btn-success pull-right text-white" type="button" data-placement="top" data-title="Region" data-category="Region Name" data-toggle="modal" data-target="#confirm-add-state" data-href="#">Add</a>
+                    <h4 class="card-title">Daerah
+                        <a class="btn btn-labeled btn-success pull-right text-white" type="button" data-placement="top" data-title="Region" data-category="Region Name" data-toggle="modal" data-target="#confirm-add-state" data-href="#">Tambah</a>
 
                     </h4>
                 </div>
@@ -83,8 +83,8 @@
         <div class="col-lg-6 mb-4">
             <div class="card">
                 <div class="card-header">
-                    <h4 class="card-title">Company Position
-                        <a class="btn btn-labeled btn-success pull-right text-white" type="button" data-placement="top" data-title="Position" data-category="Company Position" data-toggle="modal" data-target="#confirm-add-position" data-href="#">Add</a>
+                    <h4 class="card-title">Kedudukan Syarikat
+                        <a class="btn btn-labeled btn-success pull-right text-white" type="button" data-placement="top" data-title="Position" data-category="Company Position" data-toggle="modal" data-target="#confirm-add-position" data-href="#">Tambah</a>
 
                     </h4>
                 </div>
@@ -101,8 +101,8 @@
         <div class="col-lg-6 mb-4">
             <div class="card">
                 <div class="card-header">
-                    <h4 class="card-title">Certificate
-                        <a class="btn btn-labeled btn-success pull-right text-white" type="button" data-toggle="modal" data-target="#certificateModal">Edit</a>
+                    <h4 class="card-title">Sijil
+                        <a class="btn btn-labeled btn-success pull-right text-white" type="button" data-toggle="modal" data-target="#certificateModal">Mengubah Suai</a>
                     </h4>
                 </div>
                 <div class="card-body">
@@ -133,7 +133,7 @@
                 @csrf
                 <div class="modal-content">
                     <div class="modal-header">
-                        <h5 class="modal-title">Edit Certificate Details</h5>
+                        <h5 class="modal-title">Ubahsuai Butiran Sijil</h5>
                         <button type="button" class="close" data-dismiss="modal" aria-label="Close">
                             <span aria-hidden="true">&times;</span>
                         </button>
@@ -149,8 +149,8 @@
                         </div>
                     </div>
                     <div class="modal-footer">
-                        <button type="button" class="btn btn-secondary" data-dismiss="modal">Cancel</button>
-                        <button type="submit" class="btn btn-primary">Save</button>
+                        <button type="button" class="btn btn-secondary" data-dismiss="modal">Batal</button>
+                        <button type="submit" class="btn btn-primary">Simpan</button>
                     </div>
                 </div>
             </form>
@@ -163,7 +163,7 @@
                 <div class="modal-content">
 
                     <div class="modal-header">
-                        <h4 class="modal-title" id="myModalLabel">Confirm Delete</h4>
+                        <h4 class="modal-title" id="myModalLabel">Sahkan Padam</h4>
                         <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
                     </div>
 
@@ -176,8 +176,8 @@
                     </div>
 
                     <div class="modal-footer">
-                        <button type="button" class="btn btn-default" data-dismiss="modal">Cancel</button>
-                        <button type="submit" form="modal_form" class="btn btn-success btn-ok text-white">Confirm</button>
+                        <button type="button" class="btn btn-default" data-dismiss="modal">Batal</button>
+                        <button type="submit" form="modal_form" class="btn btn-success btn-ok text-white">Sahkan</button>
                     </div>
                 </div>
             </form>
@@ -190,13 +190,13 @@
                 <div class="modal-content">
 
                     <div class="modal-header">
-                        <h4 class="modal-title" id="myModalLabel">District</h4>
+                        <h4 class="modal-title" id="myModalLabel">Daerah</h4>
                         <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
                     </div>
 
                     <div class="modal-body">
                         <div class="form-group">
-                            <label data-success="right" for="defaultForm-email">State</label>
+                            <label data-success="right" for="defaultForm-email">Negeri</label>
                             <select class="form-control custom-select" id="state" name="state_id" required>
                                 <option value=""></option>
                                 @foreach ($states as $state)
@@ -205,15 +205,15 @@
                             </select>
                         </div>
                         <div class="form-group">
-                            <label data-success="right" for="defaultForm-email">District</label>
+                            <label data-success="right" for="defaultForm-email">Daerah</label>
                             <input type="text" name="name" class="form-control validate" required>
                             <input type="text" name="tableName" id='InputCategory' value='Region' class="form-control validate" hidden>
                         </div>
                     </div>
 
                     <div class="modal-footer">
-                        <button type="button" class="btn btn-default" data-dismiss="modal">Cancel</button>
-                        <button type="submit" form="modal_form2" class="btn btn-success btn-ok text-white">Confirm</button>
+                        <button type="button" class="btn btn-default" data-dismiss="modal">Batal</button>
+                        <button type="submit" form="modal_form2" class="btn btn-success btn-ok text-white">Sahkan</button>
                     </div>
                 </div>
             </form>
@@ -226,7 +226,7 @@
                 <div class="modal-content">
 
                     <div class="modal-header">
-                        <h4 class="modal-title" id="myModalLabel2">Company Position</h4>
+                        <h4 class="modal-title" id="myModalLabel2">Kedudukan Syarikat</h4>
                         <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
                     </div>
 
@@ -306,17 +306,17 @@
                 {
                     data: 'name',
                     name: 'name',
-                    title: "Name"
+                    title: "Nama"
                 },
                 {
                     data: 'created_at',
                     name: 'created_at',
-                    title: "Created On"
+                    title: "Dibuat Pada"
                 },
                 {
                     data: 'action',
                     name: 'action',
-                    title: "Action"
+                    title: "Tindakan"
                 }
             ]
         });
@@ -336,17 +336,17 @@
                 {
                     data: 'name',
                     name: 'name',
-                    title: "Name"
+                    title: "Nama"
                 },
                 {
                     data: 'created_at',
                     name: 'created_at',
-                    title: "Created On"
+                    title: "Dibuat Pada"
                 },
                 {
                     data: 'action',
                     name: 'action',
-                    title: "Action"
+                    title: "Tindakan"
                 }
             ]
         });
@@ -366,17 +366,17 @@
                 {
                     data: 'name',
                     name: 'name',
-                    title: "Name"
+                    title: "Nama"
                 },
                 {
                     data: 'created_at',
                     name: 'created_at',
-                    title: "Created On"
+                    title: "Dibuat Pada"
                 },
                 {
                     data: 'action',
                     name: 'action',
-                    title: "Action"
+                    title: "Tindakan"
                 }
             ]
         });
@@ -396,17 +396,17 @@
                 {
                     data: 'state',
                     name: 'state',
-                    title: "State Name"
+                    title: "Nama Negeri"
                 },
                 {
                     data: 'name',
                     name: 'name',
-                    title: "District Name"
+                    title: "Nama Daerah"
                 },
                 {
                     data: 'action',
                     name: 'action',
-                    title: "Action"
+                    title: "Tindakan"
                 }
             ]
         });
@@ -426,17 +426,17 @@
                 {
                     data: 'name',
                     name: 'name',
-                    title: "Name"
+                    title: "Nama"
                 },
                 {
                     data: 'created_at',
                     name: 'created_at',
-                    title: "Created On"
+                    title: "Dibuat Pada"
                 },
                 {
                     data: 'action',
                     name: 'action',
-                    title: "Action"
+                    title: "Tindakan"
                 }
             ]
         });

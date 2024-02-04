@@ -1,4 +1,4 @@
-<h1>Forget Password Email</h1>
+<h1>Lupa Kata Laluan Emel</h1>
    
-You can reset password from below link:
-<a href="{{ route('reset.password.get', $token) }}">Reset Password</a> 
+Anda boleh menetapkan semula kata laluan dari pautan di bawah:
+<a href="{{ route('reset.password.get', $token) }}">Tetapkan Semula Kata Laluan</a> 

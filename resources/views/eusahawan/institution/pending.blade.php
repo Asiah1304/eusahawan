@@ -12,21 +12,21 @@
         <div class="modal-content">
         
             <div class="modal-header">
-                <h4 class="modal-title" id="myModalLabel">Confirm Delete</h4>
+                <h4 class="modal-title" id="myModalLabel">Sahkan Padam</h4>
 
                 <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
             </div>
         
             <div class="modal-body">
                 <p class="debug-url"></p>
-                <p>You are about to you are about to <a id='message'><a> institution permanently, this procedure is irreversible.</p>
-                <p>Do you want to proceed?</p>
+                <p>Anda akan <a id='message'><a> institusi secara kekal, prosedur ini tidak dapat dibatalkan.</p>
+                <p>Adakah anda ingin meneruskan?</p>
                 
             </div>
             
             <div class="modal-footer">
                 <button type="button" class="btn btn-default" data-dismiss="modal">Cancel</button>
-                <a class="btn btn-danger btn-ok" >Proceed</a>
+                <a class="btn btn-danger btn-ok" >Meneruskan</a>
             </div>
         </div>
     </div>
@@ -35,7 +35,7 @@
     <div class="fade-in">
         <div class="card">
             <div class="card-header">
-                <h4 class="card-title">List</h4>
+                <h4 class="card-title">Senarai</h4>
             </div>
             <div class="card-body">
                 <div class="row">
@@ -72,13 +72,13 @@
                 ajax: "{{ route('myeusahawan.institution.pending.list') }}",
                 columns: [
                     {data: 'DT_RowIndex', name: 'DT_RowIndex', title: "#", searchable: false, orderable: false},
-                    {data: 'name', name: 'name', title: "Name"},
-                    {data: 'type', name: 'type', title: "Type"},
-                    {data: 'createdBy', name: 'createdBy', title: "Created By"},
-                    {data: 'postcode', name: 'postcode', title: "Postcode"},
-                    {data: 'region', name: 'region', title: "District"},
-                    {data: 'state', name: 'state', title: "State"},
-                    {data: 'action', name: 'action', title: "Action"}
+                    {data: 'name', name: 'name', title: "Nama"},
+                    {data: 'type', name: 'type', title: "Jenis"},
+                    {data: 'createdBy', name: 'createdBy', title: "Dicipta Oleh"},
+                    {data: 'postcode', name: 'postcode', title: "Poskod"},
+                    {data: 'region', name: 'region', title: "Daerah"},
+                    {data: 'state', name: 'state', title: "Negeri"},
+                    {data: 'action', name: 'action', title: "Tindakan"}
                 ]
                     });
         });        

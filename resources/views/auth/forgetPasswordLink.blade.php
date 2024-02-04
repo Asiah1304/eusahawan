@@ -2,7 +2,7 @@
 <!DOCTYPE html>
 <html>
 <head>
-    <title>Reset Password | BPU</title>
+    <title>Tetapkan Semula Kata Laluan | BPU</title>
     <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
     <link rel="shortcut icon" href="{{asset('/img/logo-pkink.png')}}"/>
     <!--Global styles -->
@@ -51,7 +51,7 @@ z-index: 999999">
                                 Bahagian Pembangunan Usahawan
                                 <br>
                                 <br>
-                                Reset Password
+                                Tetapkan Semula Kata Laluan
                                 </span>
                             </h3>
                         </div>
@@ -71,22 +71,22 @@ z-index: 999999">
                                         </div>
                                     </div>
                                     <div class="col-sm-12">
-                                        <label for="password" class="col-form-label text-sm-right">Password *</label>
+                                        <label for="password" class="col-form-label text-sm-right">Kata Laluan *</label>
                                         <div class="input-group input-group-prepend">
                                             <span class="input-group-text border-right-0 rounded-left">
                                                 <i class="fa fa-key text-danger"></i>
                                             </span>
-                                            <input type="password" placeholder="Password"  id="password" name="password" class="form-control" minlength="6"/>
+                                            <input type="password" placeholder="Kata Laluan"  id="password" name="password" class="form-control" minlength="6"/>
                                                     
                                         </div>
                                     </div>
                                     <div class="col-sm-12">
-                                        <label for="confirmpassword" class="col-form-label">Confirm Password *</label>
+                                        <label for="confirmpassword" class="col-form-label">Sahkan Kata Laluan *</label>
                                         <div class="input-group input-group-prepend">
                                         <span class="input-group-text border-right-0 rounded-left">
                                             <i class="fa fa-key text-danger"></i>
                                         </span>
-                                            <input type="password" placeholder="Confirm Password" name="confirmpassword" id="confirmpassword" class="form-control" />
+                                            <input type="password" placeholder="Sahkan Kata Laluan" name="confirmpassword" id="confirmpassword" class="form-control" />
                                             
                                         </div>
                                     </div>
@@ -95,7 +95,7 @@ z-index: 999999">
                                 <div class="form-group">
                                     <div class="row">
                                         <div class="col-lg-12">
-                                            <input type="submit" value="Reset Password" class="btn bg-pkink text-white"/>
+                                            <input type="submit" value="Tetapkan Semula Kata Laluan" class="btn bg-pkink text-white"/>
                                         </div>
                                     </div>
                                 </div>

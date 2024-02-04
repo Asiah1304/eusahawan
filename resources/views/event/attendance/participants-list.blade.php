@@ -11,7 +11,7 @@
     <div class="fade-in">
         <div class="card">
             <div class="card-header">
-                <h4 class="card-title">Participants List Attendance ({{$session}})</h4>
+                <h4 class="card-title">Senarai Kehadiran Peserta ({{$session}})</h4>
             </div>
             <div class="card-body">
                 <div class="row">
@@ -23,7 +23,7 @@
         </div>
         <div class="card">
             <div class="card-header">
-                <h4 class="card-title">Registrants List</h4>
+                <h4 class="card-title">Senarai Pendaftar</h4>
             </div>
             <div class="card-body">
                 <div class="row">
@@ -73,47 +73,47 @@
             {
                 data: 'event',
                 name: 'name',
-                title: "Event Name"
+                title: "Nama Majlis"
             },
             {
                 data: 'date',
                 name: 'name',
-                title: "Date"
+                title: "Tarikh"
             },
             {
                 data: 'venue',
                 name: 'venue',
-                title: "Venue"
+                title: "Lokasi"
             },
             {
                 data: 'name',
                 name: 'name',
-                title: "Participant Name"
+                title: "Nama Peserta"
             },
             {
                 data: 'nric',
                 name: 'nric',
-                title: "Identity Number"
+                title: "NRIC"
             },
             {
                 data: 'role',
                 name: 'role',
-                title: "Category"
+                title: "Kategori"
             },
             {
                 data: 'email',
                 name: 'email',
-                title: "Email"
+                title: "Emel"
             },
             {
                 data: 'phone',
                 name: 'phone',
-                title: "Phone Number"
+                title: "Nombor Telefon"
             },
             {
                 data: 'attend_on',
                 name: 'attend_on',
-                title: "Attend At"
+                title: "Hadir Pada"
             }
 
 
@@ -128,32 +128,32 @@
             {
                 data: 'name',
                 name: 'name',
-                title: "Name"
+                title: "Nama"
             },
             {
                 data: 'nric',
                 name: 'nric',
-                title: "Identity Number"
+                title: "NRIC"
             },
             {
                 data: 'role',
                 name: 'role',
-                title: "Category"
+                title: "Kategori"
             },
             {
                 data: 'email',
                 name: 'email',
-                title: "Email"
+                title: "Emel"
             },
             {
                 data: 'phone',
                 name: 'phone',
-                title: "Phone Number"
+                title: "Nombor Telefon"
             },
             {
                 data: 'action',
                 name: 'action',
-                title: "Action"
+                title: "Tindakan"
             }
 
         ]);

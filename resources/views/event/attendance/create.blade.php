@@ -11,7 +11,7 @@
             <div class="col">
                 <div class="card">
                     <div class="card-header">
-                        <h4>Register Attendance
+                        <h4>Daftar Kehadiran
                             <a  class="btn btn-primary text-white pull-right" title="Print" type="button" href="/events/print-qrcode-attendance/{{$link->event_id}}">
                                 <i class="fa fa-print"></i>
                             </a>  
@@ -34,14 +34,14 @@
                         <div class="border rounded bg-white col-md-auto">
                             <div class="box-title border-bottom p-3">
                                 @csrf
-                            <h6 class="m-0">Event Details</h6>
+                            <h6 class="m-0">Butiran Majlis</h6>
                             </div>
                             <div class="box-body p-3">                                        
                                 <div class="row">
                                     <div class="col mb-3 mb-sm-6">
                                         <div class="form-group">
                                             <label for="title" class="form-label font-weight-bold">
-                                            Event Name
+                                            Nama Majlis
                                             </label>
                                             <div class="form-group">
                                                 <span class = "label label-default">{{$link->event_name}}</span>
@@ -50,7 +50,7 @@
                                         
                                         <div class="form-group">
                                             <label for="title" class="form-label font-weight-bold">
-                                            QR Session
+                                            Sesi QR
                                             </label>
                                             <div class="form-group">
                                                  <input type="text" class = "label label-default" name="qr_session" value="{{$link->qr_session}}">
@@ -59,7 +59,7 @@
                 
                                             <div class="form-group">
                                                 <label for="title" class="form-label font-weight-bold">
-                                                QR Link created at
+                                                Pautan QR dicipta pada
                                                 </label>
                                                 <div class="form-group">
                                                     <input type="datetime" name="created_at" class = "label label-default" value="{{$link->created_at->format('d/m/Y H:i A')}}">
@@ -69,7 +69,7 @@
                                         @if($link->expires_in > date('Y-m-d H:i:s') )
                                             <div class="form-group">
                                                 <label for="title" class="form-label font-weight-bold">
-                                                QR Link expired at
+                                                Pautan QR tamat pada
                                                 </label>
                                                 <div class="form-group">
                                                     <input type="datetime" name="expires_in" class ="label label-default" value="{{$link->expires_in->format('d/m/Y H:i A')}}">
@@ -79,13 +79,13 @@
 
                                         <div class="form-group">
                                             <label for="title" class="form-label font-weight-bold">
-                                            QR Link Status
+                                            Status Pautan QR
                                             </label>
                                             <h4 class="form-group">
                                             @if($link->expires_in > date('Y-m-d H:i:s') )
-                                                <span class = "badge  badge-success">Active</h3>
+                                                <span class = "badge  badge-success">Aktif</h3>
                                             @else
-                                                <span class = "badge  badge-danger">Expired</h3>
+                                                <span class = "badge  badge-danger">Tamat Tempoh</h3>
                                             @endif
                                             </h4>
                                         </div>
@@ -94,7 +94,7 @@
                             </div>
                          <div class="mb-3 mt-3 text-right col-md-8 ml-3">
                               <button class="font-weight-bold btn btn-success rounded p-3" type="submit" value="Submit">
-                              &nbsp;&nbsp;&nbsp;&nbsp;  Update &nbsp;&nbsp;&nbsp;&nbsp;
+                              &nbsp;&nbsp;&nbsp;&nbsp;  Kemaskini &nbsp;&nbsp;&nbsp;&nbsp;
 
                               </button>
                            </div>

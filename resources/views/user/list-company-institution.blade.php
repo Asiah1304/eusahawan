@@ -11,10 +11,10 @@
 {{-- 
         <div class="border rounded bg-white mb-3" id="profile">
             <div class="box-title border-bottom p-3">
-                <h6 class="m-0">Teacher</h6>
+                <h6 class="m-0">Guru</h6>
             </div>
             <div class="box-body p-3">
-                <p class="text-center font-weight-bold">Add new teacher</p>             
+                <p class="text-center font-weight-bold">Tambah Guru Baru</p>             
              
             </div>
         </div> --}}
@@ -23,15 +23,15 @@
          <div class="card col-sm-10">
           <div class="card-header" >
             <div class="form-group row justify-content-center">
-                <label for="year" class="col-form-label">From Year</label>
+                <label for="year" class="col-form-label">Dari Tahun</label>
                 <div class="col-sm-4">
                     <input type="number" id="from_year" class = "form-control" value="{{ now()->year-1 }}" min="1900" max="2300">   
                 </div>
-                <label for="year" class="col-form-label">To Year</label>
+                <label for="year" class="col-form-label">Hingga Tahun</label>
                 <div class="col-sm-4">
                     <input type="number" id="to_year" class = "form-control" value="{{ now()->year }}" min="1900" max="2300">   
                 </div>
-                <button type="button" name="filter" id="filter" class="btn btn-primary">Filter</button>
+                <button type="button" name="filter" id="filter" class="btn btn-primary">Tapis</button>
             </div>
           </div>
          </div>
@@ -39,7 +39,7 @@
        
         <div class="card">
             <div class="card-header">
-                <h4 class="card-title">List of Companies</h4>
+                <h4 class="card-title">Senarai Syarikat</h4>
             </div>
             <div class="card-body">
                 <div class="row">
@@ -76,13 +76,13 @@
                 },
                 columns: [
                     {data: 'DT_RowIndex', name: 'DT_RowIndex', title: "#", searchable: false, orderable: false},
-                    {data: 'company', name: 'company', title: "Name"},
-                    {data: 'institution', name: 'institution', title: "Owner"},
-                    {data: 'sector', name: 'sector', title: "Sector"},
-                    {data: 'created_at', name: 'created_at', title: "Created At"},
-                    {data: 'region_company', name: 'region_company', title: "District"},
-                    {data: 'state_company', name: 'state_company', title: "State"},
-                    {data: 'action', name: 'action', title: "Action"}
+                    {data: 'company', name: 'company', title: "Nama"},
+                    {data: 'institution', name: 'institution', title: "Pemilik"},
+                    {data: 'sector', name: 'sector', title: "Sektor"},
+                    {data: 'created_at', name: 'created_at', title: "Dicipta Pada"},
+                    {data: 'region_company', name: 'region_company', title: "Daerah"},
+                    {data: 'state_company', name: 'state_company', title: "Negeri"},
+                    {data: 'action', name: 'action', title: "Tindakan"}
                 ]
                 });
             };       
@@ -97,7 +97,7 @@
                     }
                     else
                     {
-                     alert('Both Date is required');
+                     alert('Kedua-dua Tarikh diperlukan');
                     }
                     });
 

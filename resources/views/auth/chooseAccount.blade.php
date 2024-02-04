@@ -2,7 +2,7 @@
 <!DOCTYPE html>
 <html>
 <head>
-    <title>Login | BPU</title>
+    <title>Log Masuk | BPU</title>
     <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
     <link rel="shortcut icon" href="{{asset('/img/logo-pkink.png')}}"/>
     <!--Global styles -->
@@ -50,7 +50,7 @@ z-index: 999999">
                                 Bahagian Pembangunan Usahawan
                                 <br>
                                 <br>
-                                Choose Account to Login
+                                Pilih Akaun untuk Log Masuk.
                                 </span>
                             </h3>
                         </div>
@@ -59,7 +59,7 @@ z-index: 999999">
                                 @csrf
 
                                  <div class="form-group">
-                                    <label for="roles" class="col-form-label">Roles *</label>
+                                    <label for="roles" class="col-form-label">Peranan *</label>
                                     <div class="input-group input-group-prepend">
                                     <span class="input-group-text border-right-0 rounded-left">
                                         <i class="fa fa-universal-access text-danger"></i>
@@ -77,7 +77,7 @@ z-index: 999999">
                                 <div class="row">
                                     <div class="col-lg-12">
                                         <input type="hidden" value="{{url()->previous()}}" name='previous'>
-                                        <input type="submit" value="Log In" class="btn bg-pkink btn-block login_button text-white">
+                                        <input type="submit" value="Log Masuk" class="btn bg-pkink btn-block login_button text-white">
                                     </div>
                                 </div>
                             </div>

@@ -10,7 +10,7 @@
     <div class="modal-dialog modal-dialog-centered">
         <div class="modal-content">
             <div class="modal-header">
-                <h2>Confirm Registration Event</h2>
+                <h2>Sahkan Pendaftaran Acara</h2>
                 <button type="button" class="close" data-dismiss="modal" aria-label="Close">
                     <span aria-hidden="true">&times;</span>
                 </button>
@@ -21,7 +21,7 @@
                     <div class="col-xl-7">
                         <div class="row">
                             <div class="col-md-12">
-                                <label class="m-t-20">TITLE</label>
+                                <label class="m-t-20">Tajuk</label>
                                 <input type="text " class="form-control text-body title" placeholder="Music Awards" readonly>
                             </div>
                         </div>
@@ -29,7 +29,7 @@
                         <div class="row">
 
                             <div class="col-md-6">
-                                <label class="m-t-20 mt-4" for="exampleFormControlTextarea">DATE</label>
+                                <label class="m-t-20 mt-4" for="exampleFormControlTextarea">Tarikh</label>
                                 <div class="input-group clockpicker">
                                     <input type="text" class="form-control text-body date" value="15 June 2018" readonly>
                                     <span class="input-group-append">
@@ -42,7 +42,7 @@
 
 
                             <div class="col-md-6">
-                                <label class="m-t-20 mt-4" for="exampleFormControlTextarea">DURATION</label>
+                                <label class="m-t-20 mt-4" for="exampleFormControlTextarea">Tempoh</label>
                                 <div class="input-group clockpicker">
                                     <input type="text" class="form-control text-body duration" value="2 h 45 m" readonly>
                                     <span class="input-group-append">
@@ -57,7 +57,7 @@
 
                         <div class="row">
                             <div class="col-md-12">
-                                <label class="m-t-20 mt-4" for="exampleFormControlTextarea">LOCATION</label>
+                                <label class="m-t-20 mt-4" for="exampleFormControlTextarea">Lokasi</label>
                                 <div class="input-group clockpicker">
                                     <input type="text" class="form-control b-r-0 text-body location" value="New York City" readonly>
                                     <span class="input-group-append">
@@ -72,15 +72,15 @@
 
                     <div class="col-xl-5">
                         @if (Auth::user()->role->name == 'teacher')
-                        <label class="m-t-20">REGISTRANT NAME</label>
+                        <label class="m-t-20">Nama Pendaftar</label>
                         <form class="search-area" action="#" method="post">
-                            <input type="text" class="form-control text-body username" placeholder="participant Name" readonly>
+                            <input type="text" class="form-control text-body username" placeholder="Nama Pendaftar" readonly>
                             <i class="fa fa-user"></i>
                         </form>
                         @else
-                        <label class="m-t-20">PARTICIPANT NAME</label>
+                        <label class="m-t-20">Nama Peserta</label>
                         <form class="search-area" action="#" method="post">
-                            <input type="text" class="form-control text-body username" placeholder="participant Name" readonly>
+                            <input type="text" class="form-control text-body username" placeholder="Nama Peserta" readonly>
                             <i class="fa fa-user"></i>
                         </form>
                         @endif
@@ -88,7 +88,7 @@
 
                         <div class="row">
                             <div class="col-md-12">
-                                <label class="m-t-20 mt-4" for="exampleFormControlTextarea">ADMISSION FEE</label>
+                                <label class="m-t-20 mt-4" for="exampleFormControlTextarea">CAJ PENDAFTARAN</label>
                                 <div class="input-group clockpicker">
                                     <input type="text" class="form-control b-r-0 text-body fee" value="Search location" readonly>
                                     <span class="input-group-append">
@@ -104,14 +104,14 @@
                     @if (Auth::user()->role->name == 'teacher')
                     <form id="form" method="POST" enctype="multipart/form-data" class="col-xl-12">
                         @csrf
-                        <label class="m-t-20 mt-4" for="exampleFormControlTextarea">STUDENTS</label>
+                        <label class="m-t-20 mt-4" for="exampleFormControlTextarea">Pelajar</label>
                         <table id="example" class="display select table" cellspacing="0" width="100%">
                             <thead>
                                 <tr>
-                                    <th>Name</th>
-                                    <th>Grade</th>
-                                    <th>Postition</th>
-                                    <th>Email</th>
+                                    <th>Nama</th>
+                                    <th>Gred</th>
+                                    <th>Jawatan</th>
+                                    <th>Emel</th>
                                     <th><input id="select_all" value="1" type="checkbox"></th>
                                 </tr>
                             </thead>
@@ -130,7 +130,7 @@
                         </table>
                         <div class="row">
                             <div class="col-md-12">
-                                <label class="m-t-20 mt-4" for="exampleFormControlTextarea">PAYMENT RECEIPT</label>
+                                <label class="m-t-20 mt-4" for="exampleFormControlTextarea">Resit Bayaran</label>
                                 <div class="input-group clockpicker">
                                     <input type="file" class="form-control" name="paymentreceipt" onchange="readProductImg(this);" accept="image/*" required />
                                     <span class="input-group-append">
@@ -141,18 +141,18 @@
                                 </div>
                             </div>
                         </div>
-                        <button type="submit" class="btn btn-danger m-t-50 pull-right" href="#">CONFIRM</button>
+                        <button type="submit" class="btn btn-danger m-t-50 pull-right" href="#">Sahkan</button>
                     </form>
                     {{-- <form id="form" method="POST"  enctype="multipart/form-data" class="col-xl-12">
                             @csrf
-                            <label class="m-t-20 mt-4" for="exampleFormControlTextarea">STUDENTS</label>
+                            <label class="m-t-20 mt-4" for="exampleFormControlTextarea">Pelajar</label>
                             <table id="example" class="display select table" cellspacing="0" width="100%">
                                 <thead>
                                    <tr>
-                                      <th>Name</th>
-                                      <th>Grade</th>
-                                      <th>Postition</th>
-                                      <th>Email</th>
+                                      <th>Nama</th>
+                                      <th>Gred</th>
+                                      <th>Jawatan</th>
+                                      <th>Emel</th>
                                       <th><input id="select_all" value="1" type="checkbox"></th>
                                    </tr>
                                 </thead>
@@ -166,14 +166,14 @@
                                    </tr>
                                  </tfoot>
                              </table>
-                         <button  type="submit" class="btn btn-danger m-t-50 pull-right" href="#">CONFIRM</button>
+                         <button  type="submit" class="btn btn-danger m-t-50 pull-right" href="#">Sahkan</button>
                         </form> --}}
                     @else
                     <form id="form1" method="POST" enctype="multipart/form-data" class="col-xl-12">
                         @csrf
                         <div class="row">
                             <div class="col-md-12">
-                                <label class="m-t-20 mt-4" for="exampleFormControlTextarea">PAYMENT RECEIPT</label>
+                                <label class="m-t-20 mt-4" for="exampleFormControlTextarea">Resit Bayaran</label>
                                 <div class="input-group clockpicker">
                                     <input type="file" class="form-control" name="paymentreceipt" onchange="readProductImg(this);" accept="image/*" required />
                                     <span class="input-group-append">
@@ -184,7 +184,7 @@
                                 </div>
                             </div>
                         </div>
-                        <button type="submit" class="btn btn-danger m-t-50 pull-right" href="#">CONFIRM</button>
+                        <button type="submit" class="btn btn-danger m-t-50 pull-right" href="#">Sahkan</button>
                         @endif
                     </form>
                 </div>
@@ -227,17 +227,17 @@
                             <div class="card-body">
                                 <div class="row">
                                     <div class="col-auto">
-                                        <h5>Date</h5>
+                                        <h5>Tarikh</h5>
                                         <p class="text-body">{{ $event['start_date'] }} -
                                             {{ $event['end_date'] }}
                                         </p>
                                     </div>
                                     <div class="col-auto">
-                                        <h5>Location</h5>
+                                        <h5>Lokasi</h5>
                                         <p class="text-body">{{ $event['location'] }}</p>
                                     </div>
                                     <div class="col-auto">
-                                        <h5>Seat Left</h5>
+                                        <h5>Tempat Tinggal</h5>
                                         <p class="text-body">{{ $event['seats'] }}</p>
                                     </div>
                                 </div>
@@ -245,16 +245,16 @@
                             <div class="card-footer">
                                 <ul>
                                     <li>
-                                        @if ($event['fee'] < 1) <p class="text-danger">Free</p>
+                                        @if ($event['fee'] < 1) <p class="text-danger">Percuma</p>
                                             @else
-                                            <p class="text-body">Fee : RM
+                                            <p class="text-body">Caj : RM
                                                 {{ number_format($event['fee'], 2) }}
                                             </p>
                                             @endif
                                     </li>
                                 </ul>
                                 <div class="pull-right">
-                                    <a class="btn btn-labeled btn-danger text-white {{ is_numeric($event['seats']) ? ($event['seats'] <= 0 ? 'disabled' : '') : '' }} {{($event['participated'] === 'Registered') ? 'disabled' : '';}}" data-href="/event/register/{{ $event['id'] }}/{{ Auth::id() }}" data-title="{{ $event['name'] }}" data-location="{{ $event['location'] }}" data-start="{{ $event['start_date'] }}" data-id="/event/register/{{ $event['id'] }}" data-end="{{ $event['end_date'] }}" data-fee="RM {{ number_format($event['fee'], 2) }}" data-toggle="modal" data-target="#register-event">
+                                    <a class="btn btn-labeled btn-danger text-white {{ is_numeric($event['seats']) ? ($event['seats'] <= 0 ? 'disabled' : '') : '' }} {{($event['participated'] === 'Registered') ? 'disabled' : ''}}" data-href="/event/register/{{ $event['id'] }}/{{ Auth::id() }}" data-title="{{ $event['name'] }}" data-location="{{ $event['location'] }}" data-start="{{ $event['start_date'] }}" data-id="/event/register/{{ $event['id'] }}" data-end="{{ $event['end_date'] }}" data-fee="RM {{ number_format($event['fee'], 2) }}" data-toggle="modal" data-target="#register-event">
                                         <i class="text-white fa fa-calendar-check-o"></i>{{$event['participated']}}</a>
                                 </div>
                             </div>
@@ -270,7 +270,7 @@
                 <br><br><br>
                 <h2 class="text-center"> :(</h2>
                 <br>
-                <h2 class="text-center">There is no event for you to participate at the moment</h2>
+                <h2 class="text-center">Tidak ada acara yang dapat anda ikuti pada masa ini</h2>
                 <br>
                 <br><br><br>
             </div>

@@ -14,7 +14,7 @@
                 <form id="form-filters" class="form form-horizontal form-bordered">
                     <div class="form-body">
                         <div class="form-group row mx-auto">
-                            <label class="col-sm-3 label-control" for="company_registered">Company Registered</label>
+                            <label class="col-sm-3 label-control" for="company_registered">Syarikat Terdaftar</label>
                             <div class="col-sm-9">
                                 <div class="position-relative">
                                     <input type="text" class="form-control" id="company_registered" name="company_registered">
@@ -22,35 +22,35 @@
                             </div>
                         </div>
                         <div class="form-group row mx-auto">
-                            <label class="col-sm-3 label-control" for="sector">Sector</label>
+                            <label class="col-sm-3 label-control" for="sector">Sektor</label>
                             <div class="col-sm-9">
                                 <select class="form-control" id="sector" name="sector">
-                                    <option value="">Select a sector</option>
+                                    <option value="">Pilih satu sektor</option>
                                     <!-- Options will be populated here -->
                                 </select>
                             </div>
                         </div>
                         <div class="form-group row mx-auto">
-                            <label class="col-sm-3 label-control" for="district">District</label>
+                            <label class="col-sm-3 label-control" for="district">Daerah</label>
                             <div class="col-sm-9">
                                 <select class="form-control" id="district" name="district">
-                                    <option value="">Select a district</option>
+                                    <option value="">Pilih satu Daerah</option>
                                     <!-- Options will be populated here -->
                                 </select>
                             </div>
                         </div>
                         <div class="form-group row mx-auto">
-                            <label class="col-sm-3 label-control" for="state">State</label>
+                            <label class="col-sm-3 label-control" for="state">Negeri</label>
                             <div class="col-sm-9">
                                 <select class="form-control" id="state" name="state">
-                                    <option value="">Select a state</option>
+                                    <option value="">Pilih satu Negeri</option>
                                     <!-- Options will be populated here -->
                                 </select>
                             </div>
                         </div>
                         <div class="row">
                             <div class="col-sm-12 mb-1">
-                                <button class="btn mt-1 btn-info float-right" id="filterbtn" type="button"><i class="la la-filter"></i> Apply
+                                <button class="btn mt-1 btn-info float-right" id="filterbtn" type="button"><i class="la la-filter"></i> Mohon
                                 </button>
                             </div>
                         </div>
@@ -60,7 +60,7 @@
         </div>
         <div class="card">
             <div class="card-header">
-                <h4 class="card-title">List</h4>
+                <h4 class="card-title">Senarai</h4>
             </div>
             <div class="card-body">
                 <div class="row">
@@ -77,17 +77,17 @@
                 <div class="modal-content">
                 
                     <div class="modal-header">
-                    <h4 class="modal-title" id="myModalLabel">Assign Mentor Supervision</h4>
+                    <h4 class="modal-title" id="myModalLabel">Tugaskan Penyeliaan Mentor</h4>
                         <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
                     </div>
                 
                     <div class="modal-body">
                         <div class="form-group">
-                            <label class="debug-url" data-error="wrong" data-success="right" for="defaultForm-email">Mentor Name</label>
+                            <label class="debug-url" data-error="wrong" data-success="right" for="defaultForm-email">Nama Mentor</label>
                             <input type="text" name="mentor_name" class="form-control mentor_name" disabled >
                         </div> 
                         <div class="form-group">
-                            <label class="debug-url" data-error="wrong" data-success="right" for="defaultForm-email">Student Name</label>
+                            <label class="debug-url" data-error="wrong" data-success="right" for="defaultForm-email">Nama Pelajar</label>
                             <input type="text" name="name" class="form-control name" disabled >
                         </div> 
                         <div class="form-group">
@@ -102,8 +102,8 @@
 </div>
 
 <div class="modal-footer">
-    <button type="button" class="btn btn-default" data-dismiss="modal">Cancel</button>
-    <button type="submit" form="modal_form" class="btn btn-success btn-ok text-white">Confirm</button>
+    <button type="button" class="btn btn-default" data-dismiss="modal">Batal</button>
+    <button type="submit" form="modal_form" class="btn btn-success btn-ok text-white">Sahkan</button>
 </div>
 </div>
 </form>
@@ -187,37 +187,37 @@
                 {
                     data: 'fullName',
                     name: 'fullName',
-                    title: "Name"
+                    title: "Nama"
                 },
                 {
                     data: 'company',
                     name: 'company',
-                    title: "Company"
+                    title: "Syarikat"
                 },
                 {
                     data: 'sector',
                     name: 'sector',
-                    title: "Sector"
+                    title: "Sektor"
                 },
                 {
                     data: 'region_company',
                     name: 'region_company',
-                    title: "District"
+                    title: "Daerah"
                 },
                 {
                     data: 'state_company',
                     name: 'state_company',
-                    title: "State"
+                    title: "Negeri"
                 },
                 {
                     data: 'created_at',
                     name: 'year',
-                    title: "Year Establish"
+                    title: "Tahun Ditubuhkan"
                 },
                 {
                     data: 'action',
                     name: 'action',
-                    title: "Action"
+                    title: "Tindakan"
                 }
             ]
         });

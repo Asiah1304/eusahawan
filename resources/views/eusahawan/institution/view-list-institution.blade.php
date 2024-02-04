@@ -14,14 +14,14 @@
          
                 <div class="border rounded bg-white mb-3" id="profile">
                     <div class="box-title border-bottom p-3">
-                        <h6 class="m-0">Institution</h6>
+                        <h6 class="m-0">Institusi</h6>
                     </div>
                     <div class="box-body p-3">
                         <p class="text-center">
-                            Add new institution
+                            Tambah Institusi Baru
                         </p>
                         <p class="text-center">
-                            <a  class="btn btn-labeled btn-info " type="button" data-toggle="tooltip" data-placement="top" title="Register" href="/mye-usahawan/register-institution">Create</a>
+                            <a  class="btn btn-labeled btn-info " type="button" data-toggle="tooltip" data-placement="top" title="Register" href="/mye-usahawan/register-institution">Tambah</a>
                         </p> 
                     </div>
                 </div>
@@ -35,7 +35,7 @@
                             <div class="card multi">
                                 <div class="card-header pull-left" >
                                     <h4 class="card-title" > 
-                                            List of Institutions
+                                        Senarai Institusi
                                     </h4>
                                 </div>
                                 <div class="card-body accordion-body">
@@ -99,11 +99,11 @@
                 ajax: "{{ route('myeusahawan.institution.list-institution') }}",
                 columns: [
                     {data: 'DT_RowIndex', name: 'DT_RowIndex', title: "#", searchable: false, orderable: false},
-                    {data: 'name', name: 'name', title: "Name"},
-                    {data: 'type', name: 'type', title: "Type"},
-                    {data: 'state', name: 'state', title: "State"},
-                    {data: 'region', name: 'region', title: "District"},
-                    {data: 'action', name: 'action', title: "Action"}
+                    {data: 'name', name: 'name', title: "Nama"},
+                    {data: 'type', name: 'type', title: "Jenis"},
+                    {data: 'state', name: 'state', title: "Negeri"},
+                    {data: 'region', name: 'region', title: "Daerah"},
+                    {data: 'action', name: 'action', title: "Tindakan"}
                 ]
                     });
         });    

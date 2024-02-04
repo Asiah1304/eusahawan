@@ -14,7 +14,7 @@
             <div class="card multi">
                 <div class="card-header pull-left" >
                     <h4 class="card-title" > 
-                            List Events
+                            Senarai Majlis
                     </h4>
                 </div>
                 <div class="card-body accordion-body">
@@ -44,13 +44,13 @@
                 ajax: "{{ route('event.list.anugerah') }}",
                 columns: [
                     {data: 'DT_RowIndex', name: 'DT_RowIndex', title: "#", searchable: false, orderable: false},
-                    {data: 'name', name: 'fullName', title: "Name"},
-                    {data: 'type', name: 'company', title: "Type"},
-                    {data: 'category', name: 'sector', title: "Program Category"},
-                    {data: 'location', name: 'location', title: "Location"},
-                    {data: 'start_date', name: 'year', title: "Event Start"},
-                    {data: 'end_date', name: 'year', title: "Event End"},
-                    {data: 'action', name: 'action', title: "Action"}
+                    {data: 'name', name: 'fullName', title: "Nama"},
+                    {data: 'type', name: 'company', title: "Jenis"},
+                    {data: 'category', name: 'sector', title: "Kategori Program"},
+                    {data: 'location', name: 'location', title: "Lokasi"},
+                    {data: 'start_date', name: 'year', title: "Majlis Mula"},
+                    {data: 'end_date', name: 'year', title: "Majlis Akhir"},
+                    {data: 'action', name: 'action', title: "Tindakan"}
                 ]
                     });
         });    

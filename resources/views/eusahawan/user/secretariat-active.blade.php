@@ -11,19 +11,19 @@
             @if (Auth::user()->role->name == 'admin')
                 <div class="border rounded bg-white mb-3" id="profile">
                     <div class="box-title border-bottom p-3">
-                        <h6 class="m-0">Secreteriat</h6>
+                        <h6 class="m-0">Sekretariat</h6>
                     </div>
                     <div class="box-body p-3">
-                        <p class="text-center font-weight-bold">Add new Secreteriat</p>
+                        <p class="text-center font-weight-bold">Tambah Sekretariat Baru</p>
                         <form id="register_valid_secreteriat" class="form form-horizontal form-bordered login_validator"
                             action="/mye-usahawan/register/secreteriat" method="POST">
                             @csrf
                             <div class="form-body">
                                 <div class="form-group row mx-auto">
-                                    <label class="col-sm-2 label-control" for="name">Name</label>
+                                    <label class="col-sm-2 label-control" for="name">Nama</label>
                                     <div class="col-sm-9">
                                         <div class="position-relative">
-                                            <input type="text" id="name" name="fullName" placeholder="Full Name"
+                                            <input type="text" id="name" name="fullName" placeholder="Nama Penuh"
                                                 class="form-control">
                                         </div>
                                     </div>
@@ -38,43 +38,43 @@
                                     </div>
                                 </div>
                                 <div class="form-group row mx-auto">
-                                    <label class="col-sm-2 label-control" for="phoneNumber">Phone Number</label>
+                                    <label class="col-sm-2 label-control" for="phoneNumber">Nombor Telefon</label>
                                     <div class="col-sm-9">
                                         <div class="position-relative">
-                                            <input type="text" placeholder="Phone Number" name="phoneNumber"
+                                            <input type="text" placeholder="Nombor Telefon" name="phoneNumber"
                                                 id="phoneNumber" class="form-control">
                                         </div>
                                     </div>
                                 </div>
                                 <div class="form-group row mx-auto">
-                                    <label class="col-sm-2 label-control" for="email">Email</label>
+                                    <label class="col-sm-2 label-control" for="email">Emel</label>
                                     <div class="col-sm-9">
                                         <div class="position-relative">
-                                            <input type="text" placeholder="Email Address" name="email" id="email"
+                                            <input type="text" placeholder="Alamat Emel" name="email" id="email"
                                                 class="form-control">
                                         </div>
                                     </div>
                                 </div>
                                 <div class="form-group row mx-auto">
-                                    <label class="col-sm-2 label-control" for="Password">Password</label>
+                                    <label class="col-sm-2 label-control" for="Password">Kata Laluan</label>
                                     <div class="col-sm-9">
                                         <div class="position-relative">
-                                            <input type="password" class="form-control" name="password" id="password" value="" placeholder="Password" minlength="6">
+                                            <input type="password" class="form-control" name="password" id="password" value="" placeholder="Kata Laluan" minlength="6">
                                         </div>
                                     </div>
                                 </div>
                                 <div class="form-group row mx-auto">
-                                    <label class="col-sm-2 label-control" for="confirmpassword">Confirm Password</label>
+                                    <label class="col-sm-2 label-control" for="confirmpassword">Sahkan Kata Laluan</label>
                                     <div class="col-sm-9">
                                         <div class="position-relative">
-                                            <input class="form-control" type="password" name="confirmpassword" id="confirmpassword" value="" placeholder="Confim Password">
+                                            <input class="form-control" type="password" name="confirmpassword" id="confirmpassword" value="" placeholder="Sahkan Kata Laluan">
                                         </div>
                                     </div>
                                 </div>
                                 <div class="row form-group">
                                     <div class="col-sm-10 mb-1">
-                                        <button class="btn mt-1 btn-info float-right" type="submit" value="Submit">
-                                            <i class="la la-filter"></i> Add New
+                                        <button class="btn mt-1 btn-info float-right" type="submit" value="Hantar">
+                                            <i class="la la-filter"></i> Tambah Baru
                                         </button>
                                     </div>
                                 </div>
@@ -85,7 +85,7 @@
             @endif
             <div class="card">
                 <div class="card-header">
-                    <h4 class="card-title">List</h4>
+                    <h4 class="card-title">Senarai</h4>
                 </div>
                 <div class="card-body">
                     <div class="row">
@@ -122,7 +122,7 @@
                     {
                         data: 'fullName',
                         name: 'fullName',
-                        title: "Name"
+                        title: "Nama"
                     },
                     {
                         data: 'nric',
@@ -132,22 +132,22 @@
                     {
                         data: 'email',
                         name: 'email',
-                        title: "Email"
+                        title: "Emel"
                     },
                     {
                         data: 'region',
                         name: 'region',
-                        title: "Region"
+                        title: "Daerah"
                     },
                     {
                         data: 'state',
                         name: 'state',
-                        title: "State"
+                        title: "Negeri"
                     },
                     {
                         data: 'action',
                         name: 'action',
-                        title: "Action"
+                        title: "Tindakan"
                     }
                 ]
             });

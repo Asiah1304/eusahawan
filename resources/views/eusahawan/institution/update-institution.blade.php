@@ -17,8 +17,8 @@
                         @csrf
                         <div class="border rounded bg-white mb-3" id="profile">
                             <div class="box-title border-bottom p-3">
-                                <h6 class="m-0">Institution Update Form</h6>
-                                <p class="mb-0 mt-0 small">This information will be used to update the school/institution.
+                                <h6 class="m-0">Borang Kemaskini Institusi</h6>
+                                <p class="mb-0 mt-0 small">Informasi ini akan digunakan untuk mengemaskini maklumat sekolah/institusi.
                                 </p>
                             </div>
                             <div class="box-body p-3">
@@ -27,7 +27,7 @@
                                     <div class="col-sm-12 mb-2">
                                         <div class="form-group">
                                             <label id="name" class="form-label font-weight-bold">
-                                                Institution Name
+                                                Nama Institusi
                                                 <span class="text-danger">*</span>
                                             </label>
                                             <div class="form-group">
@@ -42,7 +42,7 @@
                                     <div class="col-sm-6 mb-2">
                                         <div class="form-group">
                                             <label id="postcode" class="form-label font-weight-bold">
-                                                Institution Type
+                                                Jenis Institusi
                                                 <span class="text-danger">*</span>
                                                 {{$institution->type}}
                                             </label>
@@ -50,7 +50,7 @@
                                                 <select class="form-control custom-select" id="type" name="type">
                                                     <option value="JPN" {{ $institution->type === 'JPN' ? 'selected' : '' }}>JPN</option>
                                                     <option value="YIK" {{ $institution->type === 'YIK' ? 'selected' : '' }}>YIK</option>
-                                                    <option value="Others" {{ $institution->type === 'Others' ? 'selected' : '' }}>Others</option>
+                                                    <option value="Others" {{ $institution->type === 'Others' ? 'selected' : '' }}>Lain-lain</option>
                                                 </select>
                                             </div>
                                         </div>
@@ -60,7 +60,7 @@
                                     <div class="col-sm-6 mb-2">
                                         <div class="form-group">
                                             <label id="postcode" class="form-label font-weight-bold">
-                                                Postcode
+                                                Postkod
                                                 <span class="text-danger">*</span>
                                             </label>
                                             <div class="form-group">
@@ -76,7 +76,7 @@
                                     <div class="col-sm-12 mb-2">
                                         <div class="form-group">
                                             <label id="address" class="form-label font-weight-bold">
-                                                Address
+                                                Alamat
                                                 <span class="text-danger">*</span>
                                             </label>
                                             <div class="form-group">
@@ -91,7 +91,7 @@
                                     <div class="col-sm-6 mb-2">
                                         <div class="form-group">
                                             <label id="lblstate" class="form-label font-weight-bold">
-                                                State
+                                                Negeri
                                                 <span class="text-danger">*</span>
                                             </label>
                                             <div class="form-group">
@@ -109,7 +109,7 @@
                                     <div class="col-sm-6 mb-2">
                                         <div class="form-group">
                                             <label id="lblregion" class="form-label font-weight-bold">
-                                                District
+                                                Daerah
                                                 <span class="text-danger">*</span>
                                             </label>
                                             <div class="form-group">
@@ -126,7 +126,7 @@
                                     <div class="col-sm-12 mb-2">
                                         <div class="form-group">
                                             <label id="nophone" class="form-label font-weight-bold">
-                                                Institution Telephone Number
+                                                Nombor Telefon Institusi
                                                 <span class="text-danger">*</span>
                                             </label>
                                             <div class="form-group">
@@ -150,7 +150,7 @@
                         @endif
                         <div class="mb-3 text-right">
                             <button class="font-weight-bold btn btn-success rounded p-3" form="institution_validator" type="submit" value="Submit">
-                                &nbsp;&nbsp;&nbsp;&nbsp; Submit &nbsp;&nbsp;&nbsp;&nbsp;
+                                &nbsp;&nbsp;&nbsp;&nbsp; Hantar &nbsp;&nbsp;&nbsp;&nbsp;
                             </button>
                         </div>
                     </form>

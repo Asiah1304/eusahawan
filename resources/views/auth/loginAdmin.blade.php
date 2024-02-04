@@ -2,7 +2,7 @@
 <!DOCTYPE html>
 <html>
 <head>
-    <title>Login | BPU</title>
+    <title>Log Masuk | BPU</title>
     <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
     <link rel="shortcut icon" href="{{asset('/img/thelogo250x250')}}"/>
     <!--Global styles -->
@@ -51,7 +51,7 @@ z-index: 999999">
                                 Bahagian Pembangunan Usahawan
                                 <br>
                                 <br>
-                                Log In
+                                Log Masuk
                                 </span>
                             </h3>
                         </div>
@@ -68,17 +68,17 @@ z-index: 999999">
                                 </div>
                                 <!--</h3>-->
                                 <div class="form-group">
-                                    <label for="password" class="col-form-label">Password</label>
+                                    <label for="password" class="col-form-label">Kata Laluan</label>
                                     <div class="input-group input-group-prepend">
                                         <span class="input-group-text border-right-0 rounded-left addon_password"><i
                                                 class="fa fa-lock text-danger"></i></span>
-                                        <input type="password" class="form-control form-control-md" id="password"   name="password" placeholder="Password">
+                                        <input type="password" class="form-control form-control-md" id="password"   name="password" placeholder="Kata Laluan">
                                     </div>
                                 </div>
                                 <div class="form-group">
                                     <div class="row">
                                         <div class="col-lg-12">
-                                            <input type="submit" value="Log In" class="btn bg-pkink text-white btn-block login_button">
+                                            <input type="submit" value="Log Masuk" class="btn bg-pkink text-white btn-block login_button">
                                         </div>
                                     </div>
                                 </div>

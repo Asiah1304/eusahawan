@@ -2,7 +2,7 @@
 <!DOCTYPE html>
 <html>
 <head>
-    <title>Login | BPU</title>
+    <title>Log Masuk | BPU</title>
     <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
     <link rel="shortcut icon" href="{{asset('/img/logo-pkink.png')}}"/>
     <!--Global styles -->
@@ -50,7 +50,7 @@ z-index: 999999">
                                 Bahagian Pembangunan Usahawan
                                 <br>
                                 <br>
-                                Log In
+                                Log Masuk
                                 </span>
                             </h3>
                         </div>
@@ -67,18 +67,18 @@ z-index: 999999">
                                 </div>
                                
                                 <div class="form-group">
-                                    <label for="password" class="col-form-label">Password</label>
+                                    <label for="password" class="col-form-label">Kata Laluan</label>
                                     <div class="input-group input-group-prepend">
                                         <span class="input-group-text border-right-0 rounded-left addon_password"><i
                                                 class="fa fa-lock text-danger"></i></span>
-                                        <input type="password" class="form-control form-control-md" id="password"   name="password" placeholder="Password">
+                                        <input type="password" class="form-control form-control-md" id="password"   name="password" placeholder="Kata Laluan">
                                     </div>
                                 </div>
                                 <div class="form-group">
                                     <div class="row">
                                         <div class="col-lg-12">
                                             <input type="hidden" value="{{url()->previous()}}" name='previous'>
-                                            <input type="submit" value="Log In" class="btn bg-pkink btn-block login_button text-white">
+                                            <input type="submit" value="Log Masuk" class="btn bg-pkink btn-block login_button text-white">
                                         </div>
                                     </div>
                                 </div>
@@ -86,13 +86,13 @@ z-index: 999999">
                             <div class="form-group">
                                 <div class="row">
                                     <div class="col-6 forgot_pwd">
-                                        <a href="/forgot-password" class="custom-control-description text-danger">Forgot password?</a>
+                                        <a href="/forgot-password" class="custom-control-description text-danger">Lupa Kata Laluan?</a>
                                     </div>
                                 </div>
                             </div>
                             <div class="form-group">
-                                <label class="col-form-label">Don't have an Account? </label>
-                                <a href='/sign-up' class="text-danger"><b>Sign Up</b></a>
+                                <label class="col-form-label">Tiada Akaun? </label>
+                                <a href='/sign-up' class="text-danger"><b>Daftar Akaun</b></a>
                             </div>
                         </div>
                     </div>

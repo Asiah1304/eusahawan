@@ -1,4 +1,4 @@
-<h1>Verify Email</h1>
+<h1>Sahkan Emel</h1>
    
-You can verify email from below link:
-<a href="{{ route('verify.email.form',$token) }}">Verify email</a> 
+Anda boleh sahkan emel dari pautan di bawah:
+<a href="{{ route('verify.email.form',$token) }}">Sahkan Emel</a> 

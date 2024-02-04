@@ -18,7 +18,7 @@
                 <form id="form-filters" class="form form-horizontal form-bordered">
                     <div class="form-body">
                         <div class="form-group row mx-auto">
-                            <label class="col-sm-2 label-control" for="roles">School / Institution</label>
+                            <label class="col-sm-2 label-control" for="roles">Sekolah / Institusi</label>
                             <div class="col-sm-9">
                                 <div class="position-relative">
                                     <input type="text" id="school_filter" class = "form-control">
@@ -28,7 +28,7 @@
                         <div class="row">
                             <div class="col-sm-12 mb-1">
                                 <button class="btn mt-1 btn-info float-right" id="filterbtn"
-                                        type="button"><i class="la la-filter"></i> Apply
+                                        type="button"><i class="la la-filter"></i> Mohon
                                 </button>
                             </div>
                         </div>
@@ -39,18 +39,18 @@
         @elseif (Auth::user()->role->name == "secretariat")
         <div class="border rounded bg-white mb-3" id="profile">
             <div class="box-title border-bottom p-3">
-                <h6 class="m-0">Teacher</h6>
+                <h6 class="m-0">Guru</h6>
             </div>
             <div class="box-body p-3">
-                <p class="text-center font-weight-bold">Add new teacher</p>             
+                <p class="text-center font-weight-bold">Tambah Guru Baru</p>             
             <form id="register_valid_teacher" class="form form-horizontal form-bordered login_validator" action="/mye-usahawan/register/teacher" method="POST">
                     @csrf
             <div class="form-body">
                 <div class="form-group row mx-auto">
-                    <label class="col-sm-2 label-control" for="name">Name</label>
+                    <label class="col-sm-2 label-control" for="name">Nama</label>
                     <div class="col-sm-9">
                         <div class="position-relative">
-                            <input type="text" id="name" name="fullName" placeholder="Full Name"  class = "form-control">
+                            <input type="text" id="name" name="fullName" placeholder="Nama Penuh"  class = "form-control">
                         </div>
                     </div>
                 </div>
@@ -63,23 +63,23 @@
                     </div>
                 </div>
                 <div class="form-group row mx-auto">
-                    <label class="col-sm-2 label-control" for="phoneNumber">Phone Number</label>
+                    <label class="col-sm-2 label-control" for="phoneNumber">Nombor Telefon</label>
                     <div class="col-sm-9">
                         <div class="position-relative">
-                            <input type="text" placeholder="Phone Number"  name="phoneNumber" id="phoneNumber" class = "form-control">
+                            <input type="text" placeholder="Nombor Telefon"  name="phoneNumber" id="phoneNumber" class = "form-control">
                         </div>
                     </div>
                 </div>
                 <div class="form-group row mx-auto">
-                    <label class="col-sm-2 label-control" for="email">Email</label>
+                    <label class="col-sm-2 label-control" for="email">Emel</label>
                     <div class="col-sm-9">
                         <div class="position-relative">
-                            <input type="text" placeholder="Email Address"  name="email" id="email" class = "form-control">
+                            <input type="text" placeholder="Alamat Emel"  name="email" id="email" class = "form-control">
                         </div>
                     </div>
                 </div>
                 <div class="form-group row mx-auto">
-                    <label class="col-sm-2 label-control" for="year">Year</label>
+                    <label class="col-sm-2 label-control" for="year">Tahun</label>
                     <div class="col-sm-9">
                         <div class="position-relative">
                             <input class="form-control year" name="year"  type="number" id="yearpicker" value="{{ now()->year }}" min="1900" max="2300">
@@ -87,11 +87,11 @@
                     </div>
                 </div>
                 <div class="form-group row mx-auto">
-                    <label class="col-sm-2 label-control" for="institution">Institution</label>
+                    <label class="col-sm-2 label-control" for="institution">Institusi</label>
                     <div class="col-sm-9">
                         <div class="position-relative">
                             <select class="form-control" id="institution" name="institution_id" >
-                                <option value="" disabled selected>Select Institution</option>
+                                <option value="" disabled selected>Pilih Institusi</option>
                                 @if(count($institutions) > 0)
                                    @foreach ($institutions as $institution)
                                       <option value="{{ $institution->institution->_id }}" >{{ ucfirst($institution->institution->name)}}</option>
@@ -105,7 +105,7 @@
                 <div class="row form-group">
                     <div class="col-sm-10 mb-1">
                         <button class="btn mt-1 btn-info float-right" type="submit" value="Submit">
-                            <i class="la la-filter"></i> Add New
+                            <i class="la la-filter"></i> Tambah Baru
                     </button>
                     </div>
                 </div>
@@ -118,7 +118,7 @@
         <div class="card col-sm-10">
         <div class="card-header" >
         <div class="form-group row justify-content-center">
-            <label for="year" class="col-form-label">Filter by Year</label>
+            <label for="year" class="col-form-label">Tapis mengikut Tahun</label>
             <div class="col-sm-4">
                 <input type="number" id="teacher_year_filter" class = "form-control" value="{{ now()->year }}" min="1900" max="2300">   
             </div>
@@ -130,7 +130,7 @@
             <div class="card-header" data-bs-toggle="collapse" data-bs-target="#collapseApprove" aria-expanded="false"
                 aria-controls="collapseApprove">
                 <h4 class="card-title"> <i class="fa fa-angle-down"></i>
-                    List Teachers
+                    Senarai Guru
                 </h4>               
             </div>
             <div id="collapseApprove" class="collapse multi-collapse">
@@ -148,7 +148,7 @@
             <div class="card-header" data-bs-toggle="collapse" data-bs-target="#collapsePending" aria-expanded="false"
                 aria-controls="collapsePending">
                 <h4 class="card-title"> <i class="fa fa-angle-down"></i>
-                    List Pending Teacher
+                    Senarai Guru Menunggu
                 </h4>
             </div>
             <div id="collapsePending" class="collapse multi-collapse">
@@ -211,54 +211,54 @@
         email: {
             validators: {
                 notEmpty: {
-                    message: 'The email address is required'
+                    message: 'Alamat emel diperlukan'
                 },
                 regexp: {
                     regexp: /^\S+@\S{1,}\.\S{1,}$/,
-                    message: 'The input is not a valid email address'
+                    message: 'Input bukan alamat emel yang sah'
                 }
             }
         },
         nric: {
             validators: {
                 notEmpty: {
-                    message: 'The ic number is required'
+                    message: 'Nombor Kad Pengenalan diperlukan'
                 },
                 regexp: {
                     regexp: /^\d{12}$/,
-                    message: 'The input is not a valid ic number. Insert ic number without -'
+                    message: 'Input bukan nombor Kad Pengenalan yang sah. Masukkan nombor Kad Pengenalan tanpa tanda -'
                 }
             }
         },
         check: {
             validators: {
                 notEmpty: {
-                    message: 'Check on the field'
+                    message: 'Semak pada medan'
                 }
             }
         },
         year: {
                 validators: {
                     notEmpty: {
-                        message: 'The year is required'
+                        message: 'Tahun diperlukan'
                     }
                 }
             },
         phoneNumber: {
             validators: {
                 notEmpty: {
-                    message: 'The phone number is required'
+                    message: 'Nombor telefon diperlukan'
                 },
                 regexp: {
                     regexp: /^\d{10,12}$/,
-                    message: 'The input is not a valid phone number. Please put phone number without -'
+                    message: 'Input bukan nombor telefon yang sah. Sila masukkan nombor telefon tanpa tanda -'
                 }
             }
         },
         institution_id: {
             validators: {
                 notEmpty: {
-                    message: 'The institution is required'
+                    message: 'Institusi diperlukan'
                 }
             }
         },
@@ -291,15 +291,15 @@
                 ajax: "{{ route('myeusahawan.user.list-users',['teacher']) }}",
                 columns: [
                     {data: 'DT_RowIndex', name: 'DT_RowIndex', title: "#", searchable: false, orderable: false},
-                    {data: 'fullName', name: 'fullName', title: "Name"},
-                    {data: 'institution', name: 'institution', title: "Institution"},
+                    {data: 'fullName', name: 'fullName', title: "Nama"},
+                    {data: 'institution', name: 'institution', title: "Institusi"},
                     {data: 'nric', name: 'nric', title: "NRIC"},
-                    {data: 'email', name: 'email', title: "Email"},
-                    {data: 'phoneNumber', name: 'phoneNumber', title: "Phone Number"},
-                    {data: 'year', name: 'year', title: "Year"},
-                    {data: 'region', name: 'region', title: "District"},
-                    {data: 'state', name: 'state', title: "State"},
-                    {data: 'action', name: 'action', title: "Action"}
+                    {data: 'email', name: 'email', title: "Emel"},
+                    {data: 'phoneNumber', name: 'phoneNumber', title: "Nombor Telefon"},
+                    {data: 'year', name: 'year', title: "Tahun"},
+                    {data: 'region', name: 'region', title: "Daerah"},
+                    {data: 'state', name: 'state', title: "Negeri"},
+                    {data: 'action', name: 'action', title: "Tindakan"}
                 ]
                     });
 
@@ -312,15 +312,15 @@
                 columns: [
                     {data: 'DT_RowIndex', name: 'DT_RowIndex', title: "#", searchable: false, orderable: false},
                     {data: 'fullName', name: 'fullName', title: "Name"},
-                    {data: 'institution', name: 'institution', title: "Institution"},
+                    {data: 'institution', name: 'institution', title: "Institusi"},
                     {data: 'nric', name: 'nric', title: "NRIC"},
-                    {data: 'email', name: 'email', title: "Email"},
-                    {data: 'phoneNumber', name: 'phoneNumber', title: "Phone Number"},
-                    {data: 'year', name: 'year', title: "Year"},
-                    {data: 'region', name: 'region', title: "District"},
-                    {data: 'state', name: 'state', title: "State"},
-                    {data: 'icdoc', name: 'icdoc', title: "IC File"},
-                    {data: 'action', name: 'action', title: "Action"}
+                    {data: 'email', name: 'email', title: "Emel"},
+                    {data: 'phoneNumber', name: 'phoneNumber', title: "Nombor Telefon"},
+                    {data: 'year', name: 'year', title: "Tahun"},
+                    {data: 'region', name: 'region', title: "Daerah"},
+                    {data: 'state', name: 'state', title: "Negeri"},
+                    {data: 'icdoc', name: 'icdoc', title: "Fail IC"},
+                    {data: 'action', name: 'action', title: "Tindakan"}
                 ]
                     });     
                     

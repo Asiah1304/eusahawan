@@ -37,19 +37,19 @@
                            <!-- <button class="btnprn btn">Print</button> -->
                            <!-- <a href="javascript:window.print()">Print</a> -->
                            
-                           <button class="btn btn-info pull-right mt-4" onclick="Print()">Print</button>
+                           <button class="btn btn-info pull-right mt-4" onclick="Print()">Cetak</button>
                           
 
                         </aside>
                         <main class="col-md-10">
                            <div class="rounded btn-group btn-group-toggle bg-white" data-toggle="buttons">
                                  <button class="btn btn-ghost-primary" id="buttonProfile" onclick="showData(1)">
-                                    Profile
+                                    Profil
                                  </button>
 
                                  @if(in_array($user->get('role'),['entrepreneur']))
                                  <button class="btn btn-ghost-primary" id="buttonCompany" onclick="showData(2)">
-                                   Company
+                                    Syarikat
                                  </button>
                                  @endif
                                  <!-- @if(in_array($user->get('role'),['student','entrepreneur'])) -->
@@ -58,7 +58,7 @@
                                  </button> -->
                                  <!-- @endif                                  -->
                                  <button class="btn btn-ghost-primary" id="buttonReport" onclick="showData(3)">
-                                    Report
+                                    Laporan
                                  </button>
                                  @if(in_array($user->get('role'),['student','entrepreneur']))
                                  <button class="btn btn-ghost-primary" id="buttonPenaziran" onclick="showData(4)">
@@ -71,8 +71,8 @@
                            <div class="row">
                            <div class="border rounded bg-white col-sm-8" id="profile">
                               <div class="box-title border-bottom p-3">
-                                 <h6 class="m-0">Update Basic Information</h6>
-                                 <p class="mb-0 mt-0 small">This information will be used to contact you.
+                                 <h6 class="m-0">Kemaskini Maklumat Asas</h6>
+                                 <p class="mb-0 mt-0 small">Informasi ini akan digunakan untuk menghubungi anda.
                                  </p>
                               </div>
                               <div class="box-body p-3">
@@ -82,7 +82,7 @@
                                     <div class="col-sm-6 mb-2">
                                        <div class="form-group">
                                           <label id="name" class="form-label font-weight-bold">
-                                          Full Name
+                                          Nama Penuh
                                           <span class="text-danger">*</span>
                                           </label>
                                           <div class="form-group">
@@ -111,7 +111,7 @@
 
                                           <div class="form-group">
                                              <label id="nameLabel" class="form-label font-weight-bold">
-                                             Category
+                                                kategori
                                              <span class="text-danger">*</span>
                                              </label>
                                              @if (in_array(Auth::user()->role->name, ["admin", "teacher", "entrepreneur", "secretariat"]) || $user_->role->name=="student")
@@ -135,7 +135,7 @@
                                     <div class="col-sm-6 mb-2">
                                        <div class="form-group">
                                           <label id="bod" class="form-label font-weight-bold">
-                                          Date of Birth
+                                          Tarikh Lahir
                                           <span class="text-danger">*</span>
                                           </label>
                                           <div class="form-group">
@@ -150,7 +150,7 @@
                                     <div class="col-sm-6 mb-2">
                                        <div class="form-group">
                                              <label id="email" class="form-label font-weight-bold">
-                                             Email address
+                                             Alamat Emel
                                              <span class="text-danger">*</span>
                                              </label>
                                              <div class="form-group">
@@ -163,7 +163,7 @@
                                     <div class="col-sm-6 mb-2">
                                        <div class="form-group">
                                           <label id="phoneNumber" class="form-label font-weight-bold">
-                                          Phone Number
+                                             Nombor Telefon
                                           <span class="text-danger">*</span>
                                           </label>
                                           <div class="form-group">
@@ -181,7 +181,7 @@
                                     <div class="col-sm-12 mb-2">
                                        <div class="form-group">
                                           <label id="address" class="form-label font-weight-bold">
-                                          Address
+                                             Alamat
                                           <span class="text-danger">*</span>
                                           </label>
                                           <div class="form-group">
@@ -198,7 +198,7 @@
                                     <div class="col-sm-6 mb-2">
                                        <div class="form-group">
                                           <label id="state" class="form-label font-weight-bold">
-                                          State
+                                             Negeri
                                           <span class="text-danger">*</span>
                                           </label>
                                           @if (Auth::user()->role->name == "secretariat"|| $user_->role->name == "student")
@@ -224,7 +224,7 @@
                                     <div class="col-sm-6 mb-2">
                                        <div class="form-group">
                                           <label id="lblregion" class="form-label font-weight-bold">
-                                          District
+                                          Daerah
                                           <span class="text-danger">*</span>
                                           </label>
                                           @if (Auth::user()->role->name == "secretariat" || $user_->role->name == "student")
@@ -250,7 +250,7 @@
                                     <div class="col-sm-6 mb-2">
                                        <div class="form-group">
                                           <label id="postcode" class="form-label font-weight-bold">
-                                          Postcode
+                                          Postkod
                                           <span class="text-danger">*</span>
                                           </label>
                                           <div class="form-group">
@@ -264,7 +264,7 @@
                                     <div class="col-md-6 mb-3 mb-sm-6">
                                        <div class="form-group">
                                        <label id="uploadNRIC" class="form-label font-weight-bold">
-                                          NRIC Document
+                                          Dokumen NRIC
                                           <span class="text-danger">*</span>
                                           </label>
                                           <div class="form-group input-group mb-3">
@@ -283,7 +283,7 @@
 
                               @if ($user_->role->name != "secretariat" && $user_->role->name != "entrepreneur")
                                  <div class="box-title border-bottom p-3">
-                                    <h6 class="m-0">Education</h6>
+                                    <h6 class="m-0">Pendidikan</h6>
                                  </div>
                                  <div class="box-body p-3">
                                     <div class="col">
@@ -291,7 +291,7 @@
                                        @if(in_array($user->get('role'),['student','entrepreneur']))
                                        <div class="form-group">
                                           <label id="name" class="form-label">
-                                          Institution Name
+                                             Nama Institusi
                                           </label>
                                           <div class="form-group">
                                              <input type="text" class="form-control" name="institution_id" id="institution" value="{{$user->get('institution')}}" disabled title="{{$user->get('institution')}}">
@@ -299,7 +299,7 @@
                                        </div>
                                        <div class="form-group">
                                           <label id="name" class="form-label">
-                                          Grade
+                                          Gred
                                           </label>
                                           <div class="form-group">
                                              <input type="text" class="form-control" name="grade_id" id="grade_id" value="{{$user_->grade->name}}" disabled >
@@ -310,7 +310,7 @@
 
                                           <div class="form-group">
                                              <label id="name" class="form-label">
-                                             Institution Name
+                                             Nama Institusi
                                              </label>
                                              <div class="form-group">
                                                 <select class="form-control custom-select" id="institution" name="institution_id" >
@@ -328,7 +328,7 @@
                                        <form> 
                                        <div class="form-group">
                                           <label id="name" class="form-label">
-                                          Institution Name
+                                          Nama Institusi
                                           </label>
                                           @can('isTutor')
                                       
@@ -359,14 +359,14 @@
                               {{-- @if(in_array($user->get('role'),['student']))
                               <div class="border rounded bg-white mb-3 mt-0">
                                  <div class="box-title border-bottom p-3">
-                                    <h6 class="m-0">Supervisor</h6>
+                                    <h6 class="m-0">Penyelia</h6>
                                  </div>
                                  <div class="box-body p-3">
                                    
                                     <div class="col">
                                        <div class="form-group">
                                           <label id="name" class="form-label">
-                                          Name
+                                          Nama
                                           </label>
                                              @if(count($mentorcollection) > 0)
                                                 @foreach ($mentorcollection as $mentors)
@@ -385,13 +385,13 @@
                               @endif
                               <div class="border rounded bg-white mb-3">
                                  <div class="box-title border-bottom p-3">
-                                    <h6 class="m-0">Experience</h6>
+                                    <h6 class="m-0">Pengalaman</h6>
                                  </div>
                                  <div class="box-body p-3">
                                  <div class="col">
                                        <div class="form-group">
                                           <label id="name" class="form-label">
-                                          Highest Education Level
+                                          Tahap Pendidikan Tertinggi
                                           </label>
                                           @if (Auth::user()->role->name == "admin")
                                             <div class="form-group">
@@ -416,7 +416,7 @@
                                     <div class="col">
                                        <div class="form-group">
                                           <label id="name" class="form-label">
-                                          Occupation
+                                          Pekerjaan
                                           </label>
                                           <div class="form-group">
                                              <input type="text" class="form-control" name="occupation" id="occupation" value=""  {{ $isStudent ? 'readonly'  : ''  }}>
@@ -426,7 +426,7 @@
                                     <div class="col">
                                        <div class="form-group">
                                           <label id="name" class="form-label">
-                                          Position
+                                          Posisi
                                           </label>
                                           <div class="form-group">
                                              <input type="text" class="form-control" name="position" id="position" value="{{$user->get('position')}}" {{ $isStudent ? 'readonly'  : ''  }} >
@@ -436,7 +436,7 @@
                                     <div class="col">
                                        <div class="form-group">
                                           <label id="name" class="form-label">
-                                          Expertise
+                                          Kemahiran
                                           </label>
                                           <div class="form-group">
                                              <input type="text" class="form-control" name="expertise" id="expertise" value="{{$user->get('expertise')}}" {{ $isStudent ? 'readonly'  : ''  }} >
@@ -446,7 +446,7 @@
                                     <div class="col">
                                        <div class="form-group">
                                           <label id="name" class="form-label">
-                                          Start Year
+                                          Tahun Mula
                                           </label>
                                           <div class="form-group">
                                              <input type="text" class="form-control" name="start_year" id="start_year" value="{{$user->get('start_year')}}" {{ $isStudent ? 'readonly'  : ''  }} >
@@ -456,7 +456,7 @@
                                     <div class="col">
                                        <div class="form-group">
                                           <label id="name" class="form-label">
-                                          End Year
+                                          Tahun Akhir
                                           </label>
                                           <div class="form-group">
                                              <input type="text" class="form-control" name="end_year" id="end_year" value="{{$user->get('end_year')}}" {{ $isStudent ? 'readonly'  : ''  }} >
@@ -468,7 +468,7 @@
                               </div>
                               <div class="mb-3 mt-3 text-right col-md-8 ml-3">
                                  <button class="font-weight-bold btn btn-success rounded p-3" form="account_setting_validator" type="submit" value="Submit">
-                                 &nbsp;&nbsp;&nbsp;&nbsp;  Update &nbsp;&nbsp;&nbsp;&nbsp;
+                                 &nbsp;&nbsp;&nbsp;&nbsp;  Kemaskini &nbsp;&nbsp;&nbsp;&nbsp;
                                  </button>
                               </div>
                            </div>
@@ -481,8 +481,8 @@
                            
                            <div class="border rounded bg-white col-sm-8" id="company">
                               <div class="box-title border-bottom p-3" >
-                                 <h6 class="m-0">Company Profile</h6>
-                                 <p class="mb-0 mt-0 small">This information will be used to contact you.
+                                 <h6 class="m-0">Profil Syarikat</h6>
+                                 <p class="mb-0 mt-0 small">Informasi ini akan digunakan untuk menghubungi anda.
                                  </p>
                               </div>
                               <div class="box-body p-3">
@@ -491,7 +491,7 @@
                                     <div class="col-sm-6 mb-2">
                                        <div class="form-group">
                                           <label id="CompanyName" class="form-label font-weight-bold">
-                                          Company Name
+                                          Nama Syarikat
                                           <span class="text-danger">*</span>
                                           </label>
                                           <div class="form-group">
@@ -504,7 +504,7 @@
                                     <div class="col-sm-6 mb-2">
                                        <div class="form-group">
                                           <label id="SSMNo" class="form-label font-weight-bold">
-                                          No SSM                                          
+                                          No. SSM                                          
                                           <span class="text-danger">*</span>
                                           </label>
                                           <div class="form-group">
@@ -519,7 +519,7 @@
                                     <div class="col-md-6 mb-3 mb-sm-6">
                                           <div class="form-group">
                                              <label id="nameLabel" class="form-label font-weight-bold">
-                                             Established Date 
+                                             Tarikh Penubuhan
                                              <span class="text-danger">*</span>
                                              </label>
                                              <div class="form-group">
@@ -534,7 +534,7 @@
                                     <div class="col-sm-12 mb-2">
                                        <div class="form-group">
                                           <label id="address" class="form-label font-weight-bold">
-                                          Address
+                                          Alamat
                                           <span class="text-danger">*</span>
                                           </label>
                                           <div class="form-group">
@@ -551,7 +551,7 @@
                                     <div class="col-sm-6 mb-2">
                                        <div class="form-group">
                                              <label id="email" class="form-label font-weight-bold">
-                                             Email address
+                                             Alamat Emel
                                              <span class="text-danger">*</span>
                                              </label>
                                              <div class="form-group">
@@ -564,7 +564,7 @@
                                     <div class="col-sm-6 mb-2">
                                        <div class="form-group">
                                           <label id="phoneNumber" class="form-label font-weight-bold">
-                                          Phone Number
+                                          Nombor Telefon
                                           <span class="text-danger">*</span>
                                           </label>
                                           <div class="form-group">
@@ -581,7 +581,7 @@
                                     <div class="col-sm-6 mb-2">
                                        <div class="form-group">
                                           <label id="state" class="form-label font-weight-bold">
-                                          State
+                                          Negeri
                                           <span class="text-danger">*</span>
                                           </label>
                                           <div class="form-group">
@@ -594,7 +594,7 @@
                                     <div class="col-sm-6 mb-2">
                                        <div class="form-group">
                                           <label id="region" class="form-label font-weight-bold">
-                                          District
+                                          Daerah
                                           <span class="text-danger">*</span>
                                           </label>
                                           <div class="form-group">
@@ -609,7 +609,7 @@
                                     <div class="col-sm-6 mb-2">
                                        <div class="form-group">
                                           <label id="postcode" class="form-label font-weight-bold">
-                                          Postcode
+                                          Poskod
                                           <span class="text-danger">*</span>
                                           </label>
                                           <div class="form-group">
@@ -622,7 +622,7 @@
                                     <div class="col-sm-6 mb-2">
                                        <div class="form-group">
                                           <label id="service_sector" class="form-label font-weight-bold">
-                                          Service Sector
+                                          Sektor Perkhidmatan
                                           <span class="text-danger">*</span>
                                           </label>
                                           <div class="form-group">
@@ -637,7 +637,7 @@
                            @endif
                            <div class="border rounded bg-white" id="report">
                               <div class="box-title border-bottom p-3">
-                                 <h6 class="m-0">Reports</h6>
+                                 <h6 class="m-0">Laporan</h6>
                                  <p class="mb-0 mt-0 small">List of {{$user->get('role')}} activity reports.
                                  </p>
                               </div>
@@ -657,8 +657,8 @@
                            @if(in_array($user->get('role'),['student','entrepreneur', 'secretariat']))
                            <div class="border rounded bg-white" id="penaziran">
                            <div class="box-title border-bottom p-3">
-                              <h6 class="m-0">Penaziran Reports</h6>
-                              <p class="mb-0 mt-0 small">List of {{$user->get('role')}} penaziran reports.
+                              <h6 class="m-0">Laporan Penaziran</h6>
+                              <p class="mb-0 mt-0 small">Senarai {{$user->get('role')}} laporan penaziran.
                               </p>
                            </div>
                            <div class="box-body p-3">
@@ -809,10 +809,10 @@ var dp= $("#end_year").datepicker({
        ajax: "{{ route('list.document.download',['private','report_user', $user->get('_id') ? $user->get('_id') : 'None' ]) }}",
        columns: [
            {data: 'DT_RowIndex', name: 'DT_RowIndex', title: "#", searchable: false, orderable: false},
-           {data: 'name', name: 'DocumentName', title: "Name"},
-           {data: 'desc', name: 'desc', title: "Description"},
-           {data: 'created_at.display', name: 'created_at', title: "Created On"},
-           {data: 'action', name: 'action', title: "Action"}
+           {data: 'name', name: 'DocumentName', title: "Nama"},
+           {data: 'desc', name: 'desc', title: "Penerangan"},
+           {data: 'created_at.display', name: 'created_at', title: "Dibuat Pada"},
+           {data: 'action', name: 'action', title: "Tindakan"}
        ]
            });
 
@@ -822,11 +822,11 @@ var dp= $("#end_year").datepicker({
        ajax: "{{ route('myeusahawan.penaziran.report.list',[$user->get('_id') ? $user->get('_id') : 'None']) }}",
        columns: [
            {data: 'DT_RowIndex', name: 'DT_RowIndex', title: "#", searchable: false, orderable: false},
-           {data: 'event_name', name: 'event_name', title: "Event Name"},
-           {data: 'attandance_name', name: 'attandance_name', title: "Auditee Name"},
-           {data: 'attandance_nric', name: 'attandance_nric', title: "Auditee NRIC"},
-           {data: 'attandance_role', name: 'attandance_role', title: "Auditee Role"},
-           {data: 'action', name: 'action', title: "Action"}
+           {data: 'event_name', name: 'event_name', title: "Nama Acara"},
+           {data: 'attandance_name', name: 'attandance_name', title: "Nama Pemeriksa"},
+           {data: 'attandance_nric', name: 'attandance_nric', title: "NRIC Pemeriksa"},
+           {data: 'attandance_role', name: 'attandance_role', title: "Peranan Pemeriksa"},
+           {data: 'action', name: 'action', title: "Tindakan"}
        ]
       });
 
@@ -836,11 +836,11 @@ var dp= $("#end_year").datepicker({
        ajax: "{{ route('myeusahawan.ditazir.report.list',[$user->get('_id') ? $user->get('_id') : 'None']) }}",
        columns: [
            {data: 'DT_RowIndex', name: 'DT_RowIndex', title: "#", searchable: false, orderable: false},
-           {data: 'event_name', name: 'event_name', title: "Event Name"},
-           {data: 'auditor_name', name: 'auditor_name', title: "Auditor Name"},
-           {data: 'auditor_nric', name: 'auditor_nric', title: "Auditor NRIC"},
-           {data: 'auditor_role', name: 'auditor_role', title: "Auditor Role"},
-           {data: 'action', name: 'action', title: "Action"}
+           {data: 'event_name', name: 'event_name', title: "Nama Acara"},
+           {data: 'auditor_name', name: 'auditor_name', title: "Nama Pemeriksa"},
+           {data: 'auditor_nric', name: 'auditor_nric', title: "NRIC Pemeriksa"},
+           {data: 'auditor_role', name: 'auditor_role', title: "Peranan Pemeriksa"},
+           {data: 'action', name: 'action', title: "Tindakan"}
        ]
       });
 }); 

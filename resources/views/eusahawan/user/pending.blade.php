@@ -12,21 +12,21 @@
         <div class="modal-content">
         
             <div class="modal-header">
-                <h4 class="modal-title" id="myModalLabel">Confirm Delete</h4>
+                <h4 class="modal-title" id="myModalLabel">Sahkan Padam</h4>
 
                 <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
             </div>
         
             <div class="modal-body">
                 <p class="debug-url"></p>
-                <p>You are about to you are about to <a id='message'><a> user permanently, this procedure is irreversible.</p>
-                <p>Do you want to proceed?</p>
+                <p>Anda akan <a id='message'><a> pengguna secara kekal, prosedur ini tidak dapat dibatalkan.</p>
+                <p>Adakah anda ingin meneruskan?</p>
                 
             </div>
             
             <div class="modal-footer">
-                <button type="button" class="btn btn-default" data-dismiss="modal">Cancel</button>
-                <a class="btn btn-danger btn-ok" >Proceed</a>
+                <button type="button" class="btn btn-default" data-dismiss="modal">Batal</button>
+                <a class="btn btn-danger btn-ok" >Meneruskan</a>
             </div>
         </div>
     </div>
@@ -39,7 +39,7 @@
                 <form id="form-filters" class="form form-horizontal form-bordered" >
                     <div class="form-body">
                         <div class="form-group row mx-auto">
-                            <label class="col-sm-3 label-control" for="roles">User Category</label>
+                            <label class="col-sm-3 label-control" for="roles">Kategori Pengguna</label>
                             <div class="col-sm-9">
                                 <div class="position-relative">
                                     <select name="roles" class="select2 form-control" multiple="multiple"
@@ -54,7 +54,7 @@
                         <div class="row">
                             <div class="col-sm-12 mb-1">
                                 <button class="btn mt-1 btn-info float-right" id='filterbtn' 
-                                        type="button"><i class="la la-filter"></i> Apply
+                                        type="button"><i class="la la-filter"></i> Mohon
                                 </button>
                             </div>
                         </div>
@@ -64,7 +64,7 @@
         </div>
         <div class="card">
             <div class="card-header">
-                <h4 class="card-title">List Pending Users</h4>
+                <h4 class="card-title">Senarai Pengguna Yang Menunggu Kelulusan</h4>
             </div>
             <div class="card-body">
                 <div class="row">
@@ -101,14 +101,14 @@
                 ajax: "{{ route('myeusahawan.user-pending') }}",
                 columns: [
                     {data: 'DT_RowIndex', name: 'DT_RowIndex', title: "#", searchable: false, orderable: false},
-                    {data: 'fullName', name: 'fullName', title: "Name"},
+                    {data: 'fullName', name: 'fullName', title: "Nama"},
                     {data: 'nric', name: 'nric', title: "NRIC"},
-                    {data: 'email', name: 'email', title: "Email"},
-                    {data: 'roles', name: 'roles', title: "Category"},
-                    {data: 'state', name: 'state', title: "State"},
-                    {data: 'region', name: 'region', title: "District"},
-                    {data: 'icdoc', name: 'icdoc', title: "IC Doc"},
-                    {data: 'action', name: 'action', title: "Action"}
+                    {data: 'email', name: 'email', title: "Emel"},
+                    {data: 'roles', name: 'roles', title: "Kategori"},
+                    {data: 'state', name: 'state', title: "Negeri"},
+                    {data: 'region', name: 'region', title: "Daerah"},
+                    {data: 'icdoc', name: 'icdoc', title: "Dok IC"},
+                    {data: 'action', name: 'action', title: "Tindakan"}
                 ]
                     });
         });        

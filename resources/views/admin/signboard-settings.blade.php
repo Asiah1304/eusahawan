@@ -21,7 +21,7 @@
         @endif
             <div class="card">
                 <div class="card-header">
-                    <div class="float-left"><strong>SIGNBOARD SETTINGS</strong> </div>
+                    <div class="float-left"><strong>TETAPAN PAPAN TANDA</strong> </div>
                 </div>
                 <div class="card-body card-block">
                     <form action="signboard-settings" method="post" class="form-horizontal">   
@@ -33,7 +33,7 @@
                                         <div class="col-sm-12 mb-2">
                                             <div class="form-group">
                                                 <label id="name" class="form-label font-weight-bold">
-                                                Title
+                                                Tajuk
                                                 <span class="text-danger">*</span>
                                                 </label>
                                                 <div class="form-group">
@@ -48,7 +48,7 @@
                                         <div class="col-sm-12 mb-2">
                                             <div class="form-group">
                                                 <label id="content" class="form-label font-weight-bold">
-                                                Content
+                                                Kandungan
                                                 <span class="text-danger">*</span>
                                                 </label>
                                                 <div class="form-group">
@@ -60,7 +60,7 @@
 
                                         <div class="col-sm-6 mb-2">
                                             <div class="form-group">
-                                                <label for="start-date">Start Date
+                                                <label for="start-date">Tarikh Mula
                                                 <span class="text-danger">*</span>
                                                 </label>
                                                 <input type="datetime-local" class="form-control"  id="start-date" name="start">                                               
@@ -69,7 +69,7 @@
                                         <!-- End Input -->
                                         <div class="col-sm-6 mb-2">
                                             <div class="form-group">
-                                                <label for="end-date">End Date
+                                                <label for="end-date">Tarikh Tamat
                                                 <span class="text-danger">*</span>
                                                 </label>
                                                 <input type="datetime-local" class="form-control" id="end-date" name="end">                                               
@@ -80,16 +80,16 @@
                     
                                 <br>
                                 <label id="View By" class="form-label font-weight-bold">
-                                View By
+                                Papar Mengikut
                                 </label><br/>
-                                <input type="checkbox" id="select-all"> Select All <br/>
-                                <input type="checkbox" name="role[]" value="student"> Student <br/>
-                                <input type="checkbox" name="role[]" value="entrepreneur"> Entrepreneur <br/>
-                                <input type="checkbox" name="role[]" value="teacher"> Teacher <br/>
-                                <input type="checkbox" name="role[]" value="secretariat"> Secretariat <br/><br/> 
+                                <input type="checkbox" id="select-all"> Pilih Semua <br/>
+                                <input type="checkbox" name="role[]" value="student"> Pelajar <br/>
+                                <input type="checkbox" name="role[]" value="entrepreneur"> Perniaga <br/>
+                                <input type="checkbox" name="role[]" value="teacher"> Guru <br/>
+                                <input type="checkbox" name="role[]" value="secretariat"> Sekretariat <br/><br/> 
 
                                                                 
-                                <button class="btn btn-info pull-right mt-4">SUBMIT</button>
+                                <button class="btn btn-info pull-right mt-4">HANTAR</button>
                             </div>
                             
 
@@ -103,7 +103,7 @@
         @endcan
         <div class="card">
             <div class="card-header">
-                <h4 class="card-title">List Notice</h4>
+                <h4 class="card-title">Senarai Notis</h4>
             </div>
             <div class="card-body">
                 <div class="row">
@@ -138,13 +138,13 @@
                 ajax: "{{ route('admin.settings.signboard.list') }}",
                 columns: [
                     {data: 'DT_RowIndex', name: 'DT_RowIndex', title: "#", searchable: false, orderable: false},
-                    {data: 'title', name: 'title', title: "Title"},
-                    {data: 'content', name: 'content', title: "Content"},
-                    {data: 'role', name: 'role', title: "role"},
-                    {data: 'start.display', name: 'start', title: "Start"},
-                    {data: 'end.display', name: 'end', title: "End"},
-                    {data: 'created_at.display', name: 'created_at', title: "Created On"},
-                    {data: 'action', name: 'action', title: "Action"}
+                    {data: 'title', name: 'title', title: "Tajuk"},
+                    {data: 'content', name: 'content', title: "Kandungan"},
+                    {data: 'role', name: 'role', title: "Peranan"},
+                    {data: 'start.display', name: 'start', title: "Mula"},
+                    {data: 'end.display', name: 'end', title: "Tamat"},
+                    {data: 'created_at.display', name: 'created_at', title: "Dibuat Pada"},
+                    {data: 'action', name: 'action', title: "Tindakan"}
                 ]
             });
           

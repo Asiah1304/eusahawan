@@ -17,8 +17,8 @@
                         @csrf
                         <div class="border rounded bg-white mb-3" id="profile">
                             <div class="box-title border-bottom p-3">
-                                <h6 class="m-0">Institution Registration Form</h6>
-                                <p class="mb-0 mt-0 small">This information will be used to register your school/institution.
+                                <h6 class="m-0">Borang Pendaftaran Institusi</h6>
+                                <p class="mb-0 mt-0 small">Informasi ini akan digunakan untuk mendaftarkan sekolah/institusi anda.
                                 </p>
                             </div>
                             <div class="box-body p-3">
@@ -27,7 +27,7 @@
                                     <div class="col-sm-12 mb-2">
                                         <div class="form-group">
                                             <label id="name" class="form-label font-weight-bold">
-                                                Institution Name
+                                             Nama Institusi
                                                 <span class="text-danger">*</span>
                                             </label>
                                             <div class="form-group">
@@ -42,7 +42,7 @@
                                     <div class="col-sm-6 mb-2">
                                         <div class="form-group">
                                             <label id="postcode" class="form-label font-weight-bold">
-                                                Institution Type
+                                                Jenis Institusi
                                                 <span class="text-danger">*</span>
                                             </label>
                                             <div class="form-group">
@@ -50,9 +50,9 @@
                                                     <option value=""></option>
                                                     <option value="JPN">JPN</option>
                                                     <option value="YIK">YIK</option>
-                                                    <option value="Others">Others</option>
+                                                    <option value="Others">Lain-lain</option>
                                                 </select>
-                                                <input type="text" id="other_text" class="form-control" name="type" placeholder="Enter your institution type" required style='display:none' />
+                                                <input type="text" id="other_text" class="form-control" name="type" placeholder="Masukkan jenis institusi anda" required style='display:none' />
                                                 <script>
                                                     function checkvalue(val) {
                                                         if (val === "Others")
@@ -70,7 +70,7 @@
                                     <div class="col-sm-6 mb-2">
                                         <div class="form-group">
                                             <label id="postcode" class="form-label font-weight-bold">
-                                                Postcode
+                                            Poskod
                                                 <span class="text-danger">*</span>
                                             </label>
                                             <div class="form-group">
@@ -86,7 +86,7 @@
                                     <div class="col-sm-12 mb-2">
                                         <div class="form-group">
                                             <label id="address" class="form-label font-weight-bold">
-                                                Address
+                                                Alamat
                                                 <span class="text-danger">*</span>
                                             </label>
                                             <div class="form-group">
@@ -101,7 +101,7 @@
                                     <div class="col-sm-6 mb-2">
                                         <div class="form-group">
                                             <label id="lblstate" class="form-label font-weight-bold">
-                                                State
+                                                Negeri
                                                 <span class="text-danger">*</span>
                                             </label>
                                             <div class="form-group">
@@ -119,7 +119,7 @@
                                     <div class="col-sm-6 mb-2">
                                         <div class="form-group">
                                             <label id="lblregion" class="form-label font-weight-bold">
-                                                District
+                                                Daerah
                                                 <span class="text-danger">*</span>
                                             </label>
                                             <div class="form-group">
@@ -136,7 +136,7 @@
                                     <div class="col-sm-12 mb-2">
                                         <div class="form-group">
                                             <label id="nophone" class="form-label font-weight-bold">
-                                                Institution Telephone Number
+                                                Nombor Telefon Institusi
                                                 <span class="text-danger">*</span>
                                             </label>
                                             <div class="form-group">
@@ -159,8 +159,8 @@
                         </div>
                         @endif
                         <div class="mb-3 text-right">
-                            <button class="font-weight-bold btn btn-success rounded p-3" form="institution_validator" type="submit" value="Submit">
-                                &nbsp;&nbsp;&nbsp;&nbsp; Submit &nbsp;&nbsp;&nbsp;&nbsp;
+                            <button class="font-weight-bold btn btn-success rounded p-3" form="institution_validator" type="submit" value="Hantar">
+                                &nbsp;&nbsp;&nbsp;&nbsp; Hantar &nbsp;&nbsp;&nbsp;&nbsp;
                             </button>
                         </div>
                     </form>

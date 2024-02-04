@@ -21,7 +21,7 @@
         @endif
             <div class="card">
                 <div class="card-header">
-                    <div class="float-left"><strong>Upload in Multi Selection</strong> </div>
+                    <div class="float-left"><strong>Muat naik dalam Pilihan Pelbagai</strong> </div>
                 </div>
                 <div class="card-body card-block">
                     <form action="general-uploads-event" method="post" enctype="multipart/form-data" class="form-horizontal">   
@@ -30,10 +30,10 @@
                         <div class="col-12 col-md-12">
                             <div class="control-group" id="fields">
                                 <div class="row">
-                                    <label class="control-label font-weight-bold col" for="field1"> File  
+                                    <label class="control-label font-weight-bold col" for="field1"> Fail  
                                         <span class="text-danger">*</span>
                                     </label>
-                                    <label class="control-label font-weight-bold col mr-5" for="field1"> Description  
+                                    <label class="control-label font-weight-bold col mr-5" for="field1"> Penerangan  
                                         <span class="text-danger">*</span>
                                     </label>
                                 </div>
@@ -50,15 +50,15 @@
                                 </div>
                                 <br>
                                 <label id="View By" class="form-label font-weight-bold">
-                                Access By
+                                Akses Oleh
                                 </label><br/>
-                                <input type="checkbox" name="user[]" value="student"> Student <br/>
-                                <input type="checkbox" name="user[]" value="entrepreneur"> Entrepreneur <br/>
-                                <input type="checkbox" name="user[]" value="teacher"> Teacher <br/>
-                                <input type="checkbox" name="user[]" value="secretariat"> Secretariat <br/><br/> 
+                                <input type="checkbox" name="user[]" value="student"> Pelajar <br/>
+                                <input type="checkbox" name="user[]" value="entrepreneur"> Usahawan <br/>
+                                <input type="checkbox" name="user[]" value="teacher"> Guru <br/>
+                                <input type="checkbox" name="user[]" value="secretariat"> Sekretariat <br/><br/> 
 
                                 <div class="form-group">
-                                    <label for="event" class="col-form-label">Event</label>
+                                    <label for="event" class="col-form-label">Majlis</label>
                                     <div class="input-group input-group-prepend">
                                         <select class="form-control" id="event" name="event">
                                                 <option value=""></option>
@@ -70,7 +70,7 @@
                                     </div>
                                 </div>
                                 
-                                <button class="btn btn-info pull-right mt-4">Upload</button>
+                                <button class="btn btn-info pull-right mt-4">Muat Naik</button>
                             </div>
                             
 
@@ -84,7 +84,7 @@
         @endcan
         <div class="card">
             <div class="card-header">
-                <h4 class="card-title">List</h4>
+                <h4 class="card-title">Senarai</h4>
             </div>
             <div class="card-body">
                 <div class="row">
@@ -119,13 +119,13 @@
                 ajax: "{{ route('list.document.event',['general','none','none']) }}",
                 columns: [
                     {data: 'DT_RowIndex', name: 'DT_RowIndex', title: "#", searchable: false, orderable: false},
-                    {data: 'name', name: 'DocumentName', title: "File Name"},
-                    {data: 'event', name: 'EventName', title: "Event Name"},
-                    {data: 'desc', name: 'desc', title: "Description"},
+                    {data: 'name', name: 'DocumentName', title: "Nama Fail"},
+                    {data: 'event', name: 'EventName', title: "Nama Majlis"},
+                    {data: 'desc', name: 'desc', title: "Penerangan"},
 
-                    {data: 'created_at.display', name: 'created_at', title: "Created On"},
+                    {data: 'created_at.display', name: 'created_at', title: "Dibuat Pada"},
 
-                    {data: 'action', name: 'action', title: "Action"}
+                    {data: 'action', name: 'action', title: "Tindakan"}
                 ]
             });
           

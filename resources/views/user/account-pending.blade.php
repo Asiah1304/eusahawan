@@ -7,33 +7,33 @@
         <div class="card">
             <div class="card-body">
                 <br><br><br>
-                <h2 class="text-center"> Alert!</h2>
+                <h2 class="text-center"> Amaran!</h2>
                 <br>
                 @if(Auth::user()->registerComplete && (!Auth::user()->isApproved))
                 @if (in_array(Auth::user()->role->name, ["teacher", "entrepreneur"]))
-                <h2 class="text-center"> Your account still pending from secretariat approval.</h2>
+                <h2 class="text-center"> Akaun anda masih menunggu kelulusan dari pihak sekretariat</h2>
                
                 @else
-                <h2 class="text-center"> Your account still pending from admin approval.</h2>
+                <h2 class="text-center"> Akaun anda masih menunggu kelulusan dari pihak pentadbir.</h2>
                 @endif
                 @elseif ((!Auth::user()->registerComplete) && (!Auth::user()->isApproved))
                     @if ((!Auth::user()->registerComplete) && Auth::user()->isApproved)
-                        <h2 class="text-center"> Your account need to be completed for activation.</h2>     
+                        <h2 class="text-center"> Akaun anda perlu dilengkapkan untuk pengaktifan.</h2>     
                     @else                  
-                        <h2 class="text-center"> Your account need to be completed for futher action.</h2>
+                        <h2 class="text-center"> Akaun anda perlu dilengkapkan untuk tindakan lanjut.</h2>
                         @if (in_array(Auth::user()->role->name, ["entrepreneur"]))
-                        <h4 class="text-center"> Please update your profile account and upload identification card picture in 3 days.</h4>
+                        <h4 class="text-center"> Sila kemaskini profil akaun anda dan muat naik gambar kad pengenalan dalam masa 3 hari.</h4>
                         @endif
                     @endif
                 @else
-                <h2 class="text-center"> Your account was rejected by admin. Please update your profile for futher action.</h2>
+                <h2 class="text-center"> Akaun anda telah ditolak oleh pentadbir. Sila kemaskini profil anda untuk tindakan lanjut.</h2>
                 @endif
 
                 <br>
                 <p class="text-center">
-                    You can update your profile.
+                    Anda boleh mengemaskini profil anda.
                     <div class="mb-3 text-center">
-                        <a class="font-weight-bold btn btn-success rounded p-3" href="{{url('/user-profile')}}">User Profile</a>
+                        <a class="font-weight-bold btn btn-success rounded p-3" href="{{url('/user-profile')}}">Profile Pengguna</a>
                     </div>
                 </p>
                 <br><br><br>

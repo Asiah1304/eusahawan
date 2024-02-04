@@ -14,13 +14,13 @@
             <h3 class="center">
                 <img src="{{public_path('logo-pkink.png')}}" alt="buipa logo" class="img" width="100" height="100"> 
                 <br>
-                BPU EVENT ATTENDANCE
+                KEHADIRAN MAJLIS BPU
             </h3>
         </div>
         <br><br>
         <div class="card center">
             <div class="card-header">
-                <h2> Attendance <br>
+                <h2> KEHADIRAN <br>
                      {{$event->name}}<br>
                      {{$qrlink->qr_session}}
                 </h2>
@@ -36,7 +36,7 @@
         <br>
         <br>
         <p class="center">
-            Please scan using your camera or QR code reader
+        Sila imbas menggunakan kamera atau pembaca kod QR anda
         </p>
     </div>
 </body>

@@ -10,7 +10,7 @@
     "require": {
         "php": "^7.3|^8.0",
         "barryvdh/laravel-dompdf": "^0.9.0",
-        "fruitcake/laravel-cors": "^2.0",
+        "fruitcake/laravel-cors": "^2.7.0",
         "guzzlehttp/guzzle": "^7.0.1",
         "helmesvs/laravel-notify": "^1.1",
         "jenssegers/mongodb": "^3.8",
@@ -19,7 +19,7 @@
         "laravel/sanctum": "^2.11",
         "laravel/tinker": "^2.5",
         "laravel/ui": "^3.0",
-        "maatwebsite/excel": "^3.1",
+        "maatwebsite/excel": "^3.1.31",
         "rap2hpoutre/laravel-log-viewer": "^2.2",
         "simplesoftwareio/simple-qrcode": "^4.2",
         "spatie/laravel-medialibrary": "^9.7",

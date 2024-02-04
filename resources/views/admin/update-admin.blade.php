@@ -34,7 +34,7 @@
                         <main class="col-md-8">
                            <div class="border rounded bg-white mb-3">
                               <div class="box-title border-bottom p-3">
-                                 <h6 class="m-0">Admin Profile</h6>
+                                 <h6 class="m-0">Profil Admin</h6>
                               </div>
                               <div class="box-body p-3">
                                  @csrf
@@ -43,11 +43,11 @@
                                     <div class="col-sm-6 mb-2">
                                        <div class="form-group">
                                           <label id="name" class="form-label font-weight-bold">
-                                          Full Name
+                                          Nama Penuh
                                           <span class="text-danger">*</span>
                                           </label>
                                           <div class="form-group">
-                                             <input type="text" class="form-control" name="name" id="name" value="{{$user->get('fullName')}}" placeholder="Full Name"  {{$action}}>
+                                             <input type="text" class="form-control" name="name" id="name" value="{{$user->get('fullName')}}" placeholder="Nama Penuh"  {{$action}}>
                                           </div>
                                        </div>
                                     </div>
@@ -72,7 +72,7 @@
                                     <div class="col-md-6 mb-3 mb-sm-6">
                                           <div class="form-group">
                                              <label id="nameLabel" class="form-label font-weight-bold">
-                                             Category
+                                             Kategori
                                              <span class="text-danger">*</span>
                                              </label>
                                              <div class="form-group">
@@ -85,7 +85,7 @@
                                     <div class="col-sm-6 mb-2">
                                        <div class="form-group">
                                              <label id="bod" class="form-label font-weight-bold">
-                                             Date of Birth
+                                             Tarikh Lahir
                                              <span class="text-danger">*</span>
                                              </label>
                                              <div class="form-group">
@@ -100,11 +100,11 @@
                                     <div class="col-sm-6 mb-2">
                                        <div class="form-group">
                                              <label id="email" class="form-label font-weight-bold">
-                                             Email address
+                                             Alamat Emel
                                              <span class="text-danger">*</span>
                                              </label>
                                              <div class="form-group">
-                                                <input type="email" class="form-control" name="email" id="email" value="{{$user->get('email')}}" placeholder="Email" {{$action}}>
+                                                <input type="email" class="form-control" name="email" id="email" value="{{$user->get('email')}}" placeholder="Emel" {{$action}}>
                                              </div>
                                           </div>
                                     </div>
@@ -113,7 +113,7 @@
                                     <div class="col-sm-6 mb-2">
                                        <div class="form-group">
                                           <label id="phoneNumber" class="form-label font-weight-bold">
-                                          Phone Number
+                                          Nombor Telefon
                                           <span class="text-danger">*</span>
                                           </label>
                                           <div class="form-group">
@@ -129,10 +129,10 @@
                                     <div class="col-sm-6 mb-2">
                                        <div class="form-group" {{($action == '') ? 'hidden' : ''}} >
                                              <label id="password" class="form-label font-weight-bold">
-                                             Password
+                                             Kata Laluan
                                              </label>
                                              <div class="form-group">
-                                                <input type="password" class="form-control" name="password" id="password" value="" placeholder="Password" required minlength="6">
+                                                <input type="password" class="form-control" name="password" id="password" value="" placeholder="Kata Laluan" required minlength="6">
                                              </div>
                                           </div>
                                     </div>
@@ -141,10 +141,10 @@
                                     <div class="col-sm-6 mb-2">
                                        <div class="form-group" {{($action == '') ? 'hidden' : ''}} >
                                           <label id="confirmpassword" class="form-label font-weight-bold">
-                                          Confirm Password
+                                          Sahkan Kata Laluan
                                           </label>
                                           <div class="form-group">
-                                             <input class="form-control" type="password" name="confirmpassword" id="confirmpassword" value="" placeholder="Confim Password"  required>
+                                             <input class="form-control" type="password" name="confirmpassword" id="confirmpassword" value="" placeholder="Sahkan Kata Laluan"  required>
                                           </div>
                                        </div>
                                     </div>
@@ -156,7 +156,7 @@
                            </div>
                            <div class="mb-3 text-right" >
                               <button class="font-weight-bold btn btn-success rounded p-3" form="update_user_form_validator" type="submit" value="Submit">
-                              &nbsp;&nbsp;&nbsp;&nbsp;  Submit &nbsp;&nbsp;&nbsp;&nbsp;
+                              &nbsp;&nbsp;&nbsp;&nbsp;  Hantar &nbsp;&nbsp;&nbsp;&nbsp;
 
                               </button>
                            </div>

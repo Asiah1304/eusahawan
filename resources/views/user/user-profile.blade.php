@@ -39,8 +39,8 @@
                            <div class=" row">
                               <div class="border rounded bg-white col-sm-8">
                                  <div class="box-title border-bottom p-3">
-                                    <h6 class="m-0">User Profile</h6>
-                                    <p class="mb-0 mt-0 small">This information will be used to contact you.
+                                    <h6 class="m-0">Profil Pengguna</h6>
+                                    <p class="mb-0 mt-0 small">Informasi ini akan digunakan untuk menghubungi anda.
                                     </p>
                                  </div>
                                  <div class="box-body p-3">
@@ -50,12 +50,12 @@
                                        <div class="col-sm-6 mb-2">
                                           <div class="form-group">
                                              <label id="name" class="form-label font-weight-bold">
-                                             Full Name
+                                             Nama Penuh
                                              <span class="text-danger">*</span>
                                              </label>
                                              <div class="form-group">
                                                    <input type="text" class="form-control" name="fullName" id="fullName" value="{{$user->get('fullName')}}" placeholder="Full Name" {{Auth::user()->isApproved && Auth::user()->registerComplete ? 'readonly' : 'required'}}>            
-                                                <small class="form-text text-muted">Full Name same in the IC</small>
+                                                <small class="form-text text-muted">Nama Penuh seperti dalam Kad Pengenalan</small>
                                              </div>
                                           </div>
                                        </div>
@@ -80,7 +80,7 @@
                                        <div class="col-md-6 mb-3 mb-sm-6">
                                              <div class="form-group">
                                                 <label id="nameLabel" class="form-label font-weight-bold">
-                                                Category
+                                                Kategori
                                                 <span class="text-danger">*</span>
                                                 </label>
                                                 <div class="form-group">
@@ -93,7 +93,7 @@
                                        <div class="col-sm-6 mb-2">
                                           <div class="form-group">
                                                 <label id="bod" class="form-label font-weight-bold">
-                                                Date of Birth
+                                                Tarikh Lahir
                                                 <span class="text-danger">*</span>
                                                 </label>
                                                 <div class="form-group">
@@ -109,15 +109,15 @@
                                        <div class="col-sm-6 mb-2">
                                           <div class="form-group">
                                                 <label id="email" class="form-label font-weight-bold">
-                                                Email address
+                                                Alamat Emel
                                                 <span class="text-danger">*</span>
                                                 </label>
                                                 <div class="form-group">
                                                    @if(($user->get('isApproved') == 0) || ($user->get('registerComplete') == 0))
                                                    <input type="email" class="form-control" value="{{Auth::user()->email}}" placeholder="Email" disabled>
-                                                   <input type="hidden" class="form-control" name="email" id="email" value="{{Auth::user()->email}}" placeholder="Email">
+                                                   <input type="hidden" class="form-control" name="email" id="email" value="{{Auth::user()->email}}" placeholder="Emel">
                                                    @else
-                                                   <input type="email" class="form-control" name="email" id="email" value="{{Auth::user()->email}}" placeholder="Email">
+                                                   <input type="email" class="form-control" name="email" id="email" value="{{Auth::user()->email}}" placeholder="Emel">
                                                    @endif
                                                 </div>
                                              </div>
@@ -127,7 +127,7 @@
                                        <div class="col-sm-6 mb-2">
                                           <div class="form-group">
                                              <label id="phoneNumber" class="form-label font-weight-bold">
-                                             Phone Number
+                                             Nombor Telefon
                                              <span class="text-danger">*</span>
                                              </label>
                                              <div class="form-group">
@@ -143,7 +143,7 @@
                                        <div class="col-sm-12 mb-2">
                                           <div class="form-group">
                                              <label id="address" class="form-label font-weight-bold">
-                                             Address
+                                             Alamat
                                              <span class="text-danger">*</span>
                                              </label>
                                              <div class="form-group">
@@ -160,7 +160,7 @@
                                        <div class="col-sm-6 mb-2">
                                        <div class="form-group">
                                              <label id="lblstate" class="form-label font-weight-bold">
-                                             State
+                                             Negeri
                                              <span class="text-danger">*</span>
                                              </label>
                                              <div class="form-group">
@@ -178,7 +178,7 @@
                                        <div class="col-sm-6 mb-2">
                                           <div class="form-group">
                                              <label id="lblregion" class="form-label font-weight-bold">
-                                             District
+                                             Daerah
                                              <span class="text-danger">*</span>
                                              </label>
                                              <div class="form-group">
@@ -195,7 +195,7 @@
                                        <div class="col-sm-6 mb-2">
                                           <div class="form-group">
                                              <label id="postcode" class="form-label font-weight-bold">
-                                             Postcode
+                                             Poskod
                                              <span class="text-danger">*</span>
                                              </label>
                                              <div class="form-group">
@@ -208,7 +208,7 @@
                                        <div class="col-md-6 mb-3 mb-sm-6">
                                           <div class="form-group">
                                           <label id="uploadNRIC" class="form-label font-weight-bold">
-                                             Uploaded NRIC
+                                             NRIC Telah Dimuat Naik
                                              <span class="text-danger">*</span>
                                              </label>
                                              <div class="form-group input-group mb-3">
@@ -232,14 +232,14 @@
                               
                               <div class="border rounded bg-white mb-3 mt-0">
                                  <div class="box-title border-bottom p-3">
-                                    <h6 class="m-0">Education</h6>
+                                    <h6 class="m-0">Pendidikan</h6>
                                  </div>
                                  <div class="box-body p-3">
                                    
                                     <div class="col">
                                        <div class="form-group">
                                           <label id="name" class="form-label">
-                                          Institution Name
+                                          Nama Institusi
                                           </label>
                                           @can('isUser')
                                           @if (!in_array(Auth::user()->role->name, ["teacher"]))
@@ -276,14 +276,14 @@
                               @cannot('isTeacher')
                               <div class="border rounded bg-white mb-3 mt-0">
                                  <div class="box-title border-bottom p-3">
-                                    <h6 class="m-0">Supervisor</h6>
+                                    <h6 class="m-0">Penyelia</h6>
                                  </div>
                                  <div class="box-body p-3">
                                    
                                     <div class="col">
                                        <div class="form-group">
                                           <label id="name" class="form-label">
-                                          Name
+                                          Nama
                                           </label>
                                           <input type="text" class="form-control" value="{{$mentor->get('fullName')}}" disabled>
                                        </div>
@@ -295,13 +295,13 @@
                                  
                                  <div class="border rounded bg-white">
                                     <div class="box-title border-bottom p-3">
-                                       <h6 class="m-0">Experience</h6>
+                                       <h6 class="m-0">Pengalaman</h6>
                                     </div>
                                     <div class="box-body p-3">
                                     <div class="col">
                                           <div class="form-group">
                                              <label id="name" class="form-label">
-                                             Highest Education Level
+                                             Tahap Pendidikan Tertinggi
                                              </label>
                                              <div class="form-group">
                                                 <!-- <input type="text" class="form-control" name="eduLevel" id="eduLevel" value="{{$user->get('eduLevel')}}" placeholder="Ex. Diploma" > -->
@@ -319,7 +319,7 @@
                                        <div class="col">
                                           <div class="form-group">
                                              <label id="name" class="form-label">
-                                             Occupation
+                                                Pekerjaan
                                              </label>
                                              <div class="form-group">
                                                 <input type="text" class="form-control" name="occupation" id="occupation" value="" placeholder="Ex. Software Developer" >
@@ -329,7 +329,7 @@
                                        <div class="col">
                                           <div class="form-group">
                                              <label id="name" class="form-label">
-                                             Postion
+                                                Posisi
                                              </label>
                                              <div class="form-group">
                                                 <input type="text" class="form-control" name="position" id="position" value="{{$user->get('position')}}" placeholder="Ex. Junior" >
@@ -339,7 +339,7 @@
                                        <div class="col">
                                           <div class="form-group">
                                              <label id="name" class="form-label">
-                                             Expertise
+                                                Kecekapan
                                              </label>
                                              <div class="form-group">
                                                 <input type="text" class="form-control" name="expertise" id="expertise" value="{{$user->get('expertise')}}" placeholder="Ex. Developer" >
@@ -349,7 +349,7 @@
                                        <div class="col">
                                           <div class="form-group">
                                              <label id="name" class="form-label">
-                                             Start Year
+                                             Tahun Mula
                                              </label>
                                              <div class="form-group">
                                                 <input type="text" class="form-control" name="start_year" id="start_year" value="{{$user->get('start_year')}}" placeholder="2020" >
@@ -359,7 +359,7 @@
                                        <div class="col">
                                           <div class="form-group">
                                              <label id="name" class="form-label">
-                                             End Year
+                                             Tahun Akhir
                                              </label>
                                              <div class="form-group">
                                                 <input type="text" class="form-control" name="end_year" id="end_year" value="{{$user->get('end_year')}}" placeholder="2021" >
@@ -377,7 +377,7 @@
                            </div>
                            <div class="mb-3 mt-3 text-right col-md-8 ml-3">
                               <button class="font-weight-bold btn btn-success rounded p-3" form="account_setting_validator" type="submit" value="Submit">
-                              &nbsp;&nbsp;&nbsp;&nbsp;  Update &nbsp;&nbsp;&nbsp;&nbsp;
+                              &nbsp;&nbsp;&nbsp;&nbsp;  Kemaskini &nbsp;&nbsp;&nbsp;&nbsp;
 
                               </button>
                            </div>

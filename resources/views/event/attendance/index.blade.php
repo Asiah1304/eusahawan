@@ -11,11 +11,11 @@
     <div class="fade-in">
         <a  class="btn btn-labeled  btn-info  text-white mb-4" type="button" href="/events/create-attendance/{{$event->_id}}">
             <i class="fa fa-qrcode"></i>    
-            Generate QR Code
+            Hasilkan Kod QR
         </a>  
         <div class="card">
             <div class="card-header">
-                <h4 class="card-title">Event List Attendance</h4>
+                <h4 class="card-title">Senarai Kehadiran Majlis</h4>
             </div>
             <div class="card-body">
                 <div class="row">
@@ -51,11 +51,11 @@
                 columns: [
                     {data: 'DT_RowIndex', name: 'DT_RowIndex', title: "#", searchable: false, orderable: false},
                     {data: 'name', name: 'name', title: "Name"},
-                    {data: 'link', name: 'link', title: "Link"},
+                    {data: 'link', name: 'link', title: "Pautan"},
                     {data: 'status', name: 'status', title: "Status"},
-                    {data: 'created_at', name: 'created_at', title: "Create On"},
-                    {data: 'qrcode', name: 'qrcode', title: "QR Code"},
-                    {data: 'action', name: 'action', title: "Attendance List"}
+                    {data: 'created_at', name: 'created_at', title: "Dicipta Pada"},
+                    {data: 'qrcode', name: 'qrcode', title: "Kod QR"},
+                    {data: 'action', name: 'action', title: "Senarai Kehadiran"}
                 ]
                     });
         });        

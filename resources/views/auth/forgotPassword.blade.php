@@ -2,7 +2,7 @@
 <!DOCTYPE html>
 <html>
 <head>
-    <title>Forgot Password | BPU</title>
+    <title>Lupa Kata Laluan | BPU</title>
     <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
     <link rel="shortcut icon" href="{{asset('/img/logo-pkink.png')}}"/>
     <!--Global styles -->
@@ -52,7 +52,7 @@ z-index: 999999">
                                 Bahagian Pembangunan Usahawan
                                 <br>
                                 <br>
-                                Forgot Password
+                                Lupa Kata Laluan
                                 </span>
                             </h3>
                         </div>
@@ -68,7 +68,7 @@ z-index: 999999">
                                     </div>
                                 </div>
                                 <div class="form-group">
-                                    <label for="roles" class="col-form-label">Category *</label>
+                                    <label for="roles" class="col-form-label">Kategori *</label>
                                     <div class="input-group input-group-prepend">
                                     <span class="input-group-text border-right-0 rounded-left">
                                         <i class="fa fa-universal-access text-danger"></i>
@@ -84,7 +84,7 @@ z-index: 999999">
                                 <div class="form-group">
                                     <div class="row">
                                         <div class="col-lg-12">
-                                            <input type="submit" value="Submit" class="btn bg-pkink text-white"/>
+                                            <input type="submit" value="Hantar" class="btn bg-pkink text-white"/>
                                         </div>
                                     </div>
                                 </div>

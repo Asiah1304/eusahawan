@@ -25,7 +25,7 @@
                             
                             <div class="border rounded bg-white col-md-auto">
                                 <div class="box-title border-bottom p-3">
-                                <h6 class="m-0">Event Details</h6>
+                                <h6 class="m-0">Butiran Majlis</h6>
                                 </div>
                                 <div class="box-body p-3">                                        
                                     <div class="row">
@@ -33,7 +33,7 @@
                                         <div class="col-md-6 mb-3 mb-sm-6">
                                             <div class="form-group">
                                                 <label for="title" class="form-label font-weight-bold">
-                                                Title
+                                                Tajuk
                                                 <span class="text-danger">*</span>
                                                 </label>
                                                 <div class="form-group">
@@ -46,7 +46,7 @@
                                         <div class="col-md-6 mb-3 mb-sm-6">
                                             <div class="form-group">
                                                 <label for="seat" class="form-label font-weight-bold">
-                                                Participants Seat 
+                                                Bilangan Tempat Peserta 
                                                 <span class="text-danger">*</span>
                                                 </label>
                                                 <input type="checkbox" id="unlimited" name="seats" value="-1"  {{($event->get('seats') == -1) ? 'checked' : 'unchecked' }}> Unlimited
@@ -62,7 +62,7 @@
                                         <div class="col-md-6 mb-3 mb-sm-6">
                                             <div class="form-group">
                                                 <label id="lblsector" class="form-label font-weight-bold">
-                                                Program Category
+                                                Kategori Program
                                                 <span class="text-danger">*</span>
                                                 </label>
                                                 <div class="form-group">
@@ -79,7 +79,7 @@
                                         <div class="col-sm-6 mb-2">
                                             <div class="form-group">
                                             <label id="established" class="form-label font-weight-bold">
-                                            Participants
+                                            Peserta
                                             <span class="text-danger">*</span>
                                             </label>
                                             <div class="form-group">
@@ -121,7 +121,7 @@
                                         <div class="col-md-6 mb-3 mb-sm-6">
                                                 <div class="form-group">
                                                 <label for="start_date" class="form-label font-weight-bold">
-                                                    Start Date
+                                                    Tarikh Mula
                                                     <span class="text-danger">*</span>
                                                 </label>
                                                 <div class="form-group">
@@ -133,7 +133,7 @@
                                         <div class="col-md-6 mb-3 mb-sm-6">
                                                 <div class="form-group">
                                                 <label for="end_date" class="form-label font-weight-bold">
-                                                    End Date
+                                                    Tarikh Akhir
                                                     <span class="text-danger">*</span>
                                                 </label>
                                                 <div class="form-group">
@@ -147,7 +147,7 @@
                                         <div class="col-sm-6 mb-2">
                                             <div class="form-group">
                                                 <label for="register_before" class="form-label font-weight-bold">
-                                                    Registration Before
+                                                    Pendaftaran Sebelum
                                                     <span class="text-danger">*</span>
                                                 </label>
                                                 <div class="form-group">
@@ -160,7 +160,7 @@
                                         <div class="col-sm-6 mb-2">
                                             <div class="form-group">
                                                 <label for="fee" class="form-label font-weight-bold">
-                                                    Registration Fee
+                                                    Caj Pendaftaran
                                                     <span class="text-danger">*</span>
                                                 </label>
                                                 <div class="input-group">
@@ -178,17 +178,17 @@
                                         <div class="col-md-6 mb-3 mb-sm-6">
                                             <div class="form-group">
                                                 <label for="event_mode" class="form-label font-weight-bold">
-                                                Event Mode
+                                                Mod Acara
                                                 <span class="text-danger">*</span>
                                                 </label>
                                                 <div class="form-group">
                                                     <div class="form-check form-check-inline">
                                                         <input class="form-check-input" type="radio" name="event_mode" id="event_mode1" value="physical" {{("physical" == $event->get('event_mode') ? 'checked' :'' )}} required>
-                                                        <label class="form-check-label" for="physical">Physical</label>
+                                                        <label class="form-check-label" for="physical">Fizikal</label>
                                                     </div>
                                                     <div class="form-check form-check-inline">
                                                         <input class="form-check-input" type="radio" name="event_mode" id="event_mode2" value="online" {{("online" == $event->get('event_mode') ? 'checked' :'' )}} required>
-                                                        <label class="form-check-label" for="online">Online </label>
+                                                        <label class="form-check-label" for="online">Dalam Talian </label>
                                                     </div>
                                                 </div>
                                             </div>
@@ -197,7 +197,7 @@
                                         <div class="col-sm-6 mb-2">
                                             <div class="form-group">
                                                 <label for="location" class="form-label font-weight-bold">
-                                                    Location/URL
+                                                    Lokasi/URL
                                                     <span class="text-danger">*</span>
                                                 </label>
                                                 <div class="form-group">
@@ -234,7 +234,7 @@
                                         <div class="col-md-6 mb-3 mb-sm-6">
                                             <div class="form-group">
                                                 <label id="email" class="form-label font-weight-bold">
-                                                    Logo/Icon
+                                                    Logo/Ikon
                                                     <span class="text-danger">*</span>
                                                 </label>
                                                 <div class="form-group">
@@ -257,7 +257,7 @@
                             </div>
                             <div class="border rounded bg-white col-md-auto mb-3 mt-3">
                                 <div class="box-title border-bottom p-3">
-                                <h6 class="m-0">Anugerah Details</h6>
+                                <h6 class="m-0">Butiran Anugerah</h6>
                                 </div>
                                 <div class="box-body p-3">                                        
                                     <div class="row">
@@ -265,7 +265,7 @@
                                         <div class="col-sm-6">
                                             <div class="form-group">
                                                 <label class="checkbox-inline font-weight-bold">
-                                                Anugerah Event?
+                                                Anugerah Majlis?
                                                     <input type="checkbox" id="eventcheckbox" name='isAward' value="1"  {{( $event->get('isAward') == 0 ? '' :'checked' )}} >
                                                 </label>
                                             </div>
@@ -277,7 +277,7 @@
                                             <div class="col-sm-12">
                                                 <div class="form-group">
                                                     <label class="form-label font-weight-bold">
-                                                    Penaziran List
+                                                    Senarai Penaziran
                                                     <span class="text-danger">*</span>
                                                     </label>
                                                     <div class="penaziran-controls">
@@ -343,16 +343,16 @@
                             </div>
                             <div class="border rounded bg-white col-md-auto mb-3 mt-3">
                                 <div class="box-title border-bottom p-3">
-                                <h6 class="m-0">Budget Details   <span class="text-danger">*</span>
+                                <h6 class="m-0">Butiran Bajet   <span class="text-danger">*</span>
                                 </h6>
                                 </div>
                                 <div class="box-body p-3">      
                                     <div class="row">
-                                        <label class="control-label col font-weight-bold" for="field1"> Expenses Type :
+                                        <label class="control-label col font-weight-bold" for="field1"> Jenis Perbelanjaan :
                                         </label>
-                                        <label class="control-label col font-weight-bold" for="field1"> Payment Reason :
+                                        <label class="control-label col font-weight-bold" for="field1"> Sebab Pembayaran :
                                         </label>
-                                        <label class="control-label col font-weight-bold" for="field1"> Budget Amount :
+                                        <label class="control-label col font-weight-bold" for="field1"> Jumlah Bajet :
                                         </label>
                                     </div>                                      
                                     <div class="row expenses-controls">
@@ -361,14 +361,14 @@
                                             @foreach( $event->get('expenses') as $expensess)
                                                 <div class="input-group col-sm-12 expenses-entry">
                                                     <select name="expenses-type[]" class="form-control input-group-prepend col-sm-4 expenses" required>
-                                                        <option disabled selected hidden>Expenses Type</option>
+                                                        <option disabled selected hidden>Jenis Perbelanjaan</option>
                                                     @foreach ($expenses as $expense)
                                                         <option value="{{ $expense->_id }}"  {{($expense->_id == $expensess['type'] ? 'selected' :'' )}} >{{ ucfirst($expense->name)}}</option>
                                                     @endforeach
                                                     </select>
 
                                                     <select name="reasons-type[]" class="form-control input-group-prepend col-sm-4 expenses" required> 
-                                                            <option disabled selected hidden>Payment Reason</option>
+                                                            <option disabled selected hidden>Sebab Pembayaran</option>
                                                     @foreach ($reasons as $reason)
                                                         <option value="{{ $reason->_id }}" {{($reason->_id == $expensess['reason'] ? 'selected' :'' )}}>{{ ucfirst($reason->name)}}</option>
                                                     @endforeach
@@ -386,13 +386,13 @@
                                         
                                             <div class="input-group col-sm-12 expenses-entry">
                                                 <select name="expenses-type[]" class="form-control  col-sm-4 expenses" {{ $event->count() ? ($event->get('expenses')->isEmpty()) ? 'required' : ''  : 'required'}}>
-                                                    <option  value="">Expenses Type</option>
+                                                    <option  value="">Jenis Perbelanjaan</option>
                                                 @foreach ($expenses as $expense)
                                                     <option value="{{ $expense->_id }}" >{{ ucfirst($expense->name)}}</option>
                                                 @endforeach
                                                 </select>
                                                 <select name="reasons-type[]" class="form-control col-sm-4 expenses" {{ $event->count() ? ($event->get('expenses')->isEmpty()) ? 'required' : ''  : 'required'}}> 
-                                                    <option value="">Payment Reason</option>
+                                                    <option value="">Sebab Pembayaran</option>
                                                     @foreach ($reasons as $reason)
                                                         <option value="{{ $reason->_id }}" >{{ ucfirst($reason->name)}}</option>
                                                     @endforeach
@@ -414,13 +414,13 @@
                             </div>
                             <div class="mb-3 mt-3 ml-3">
                                 <button class="font-weight-bold btn btn-success rounded p-3 pull-right" form="event_validator" type="submit" value="Submit">
-                                    &nbsp;&nbsp;&nbsp;&nbsp;  Submit &nbsp;&nbsp;&nbsp;&nbsp;
+                                    &nbsp;&nbsp;&nbsp;&nbsp;  Hantar &nbsp;&nbsp;&nbsp;&nbsp;
                                 </button>
                                 <button class="font-weight-bold btn btn-info rounded p-3 pull-right mr-3" id='save' form="event_validator"  type="submit" value="Submit">
                                     &nbsp;&nbsp;&nbsp;
                                     <i class="fa fa-save"></i>
                                     &nbsp;  
-                                    Save &nbsp;&nbsp;&nbsp;&nbsp;
+                                    Simpan &nbsp;&nbsp;&nbsp;&nbsp;
                                 </button>
                             </div>
 

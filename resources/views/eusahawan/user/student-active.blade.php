@@ -14,7 +14,7 @@
                     <form id="form-filters" class="form form-horizontal form-bordered">
                         <div class="form-body">
                             <div class="form-group row mx-auto">
-                                <label class="col-sm-2 label-control" for="roles">School / Institution</label>
+                                <label class="col-sm-2 label-control" for="roles">Sekolah / Institusi</label>
                                 <div class="col-sm-9">
                                     <div class="position-relative">
                                         <input type="text" id="school_filter" class="form-control">
@@ -22,7 +22,7 @@
                                 </div>
                             </div>
                             <div class="form-group row mx-auto">
-                                <label class="col-sm-2 label-control" for="roles">Name</label>
+                                <label class="col-sm-2 label-control" for="roles">Nama</label>
                                 <div class="col-sm-9">
                                     <div class="position-relative">
                                         <input type="text" id="student_filter" class="form-control">
@@ -30,7 +30,7 @@
                                 </div>
                             </div>
                             <div class="form-group row mx-auto">
-                                <label class="col-sm-2 label-control" for="roles">Year</label>
+                                <label class="col-sm-2 label-control" for="roles">Tahun</label>
                                 <div class="col-sm-9">
                                     <div class="position-relative">
                                         <input type="text" id="student_filter" class="form-control">
@@ -38,7 +38,7 @@
                                 </div>
                             </div>
                             <div class="form-group row mx-auto">
-                                <label class="col-sm-2 label-control" for="roles">Category</label>
+                                <label class="col-sm-2 label-control" for="roles">Kategori</label>
                                 <div class="col-sm-9">
                                     <div class="position-relative">
                                         <input type="text" id="student_filter" class="form-control">
@@ -52,7 +52,7 @@
 
             <div class="card">
                 <div class="card-header">
-                    <h4 class="card-title">List of Students</h4>
+                    <h4 class="card-title">Senarai Pelajar</h4>
                 </div>
                 <div class="card-body">
                     <div class="row">
@@ -110,12 +110,12 @@
                         {
                             data: 'fullName',
                             name: 'fullName',
-                            title: "Name"
+                            title: "Nama"
                         },
                         {
                             data: 'institution',
                             name: 'institution',
-                            title: "Institution"
+                            title: "Institusi"
                         },
                         {
                             data: 'nric',
@@ -125,27 +125,27 @@
                         {
                             data: 'email',
                             name: 'email',
-                            title: "Email"
+                            title: "Emel"
                         },
                         {
                             data: 'phoneNumber',
                             name: 'phoneNumber',
-                            title: "Phone Number"
+                            title: "Nombor Telefon"
                         },
                         {
                             data: 'region',
                             name: 'region',
-                            title: "District"
+                            title: "Daerah"
                         },
                         {
                             data: 'year',
                             name: 'year',
-                            title: "Year"
+                            title: "Tahun"
                         },
                         {
                             data: 'action',
                             name: 'action',
-                            title: "Action"
+                            title: "Tindakan"
                         }
                     ],
 

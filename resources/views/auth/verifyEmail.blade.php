@@ -2,7 +2,7 @@
 <!DOCTYPE html>
 <html>
 <head>
-    <title>Verify Email | BPU</title>
+    <title>Sahkan Emel | BPU</title>
     <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
     <link rel="shortcut icon" href="{{asset('/img/logo-pkink.png')}}"/>
     <!--Global styles -->
@@ -50,17 +50,17 @@ z-index: 999999">
                                 Bahagian Pembangunan Usahawan
                                 <br>
                                 <br>
-                                Verify Email
+                                Sahkan Emel
                                 </span>
                             </h3>
                         </div>
                         <div class="bg-white login_content login_border_radius">
                             
                         <br><br><br>
-                                <h4 class="text-center"> A verification email has been sent to your email.</h4>
+                                <h4 class="text-center"> Sebuah emel pengesahan telah dihantar ke alamat emel anda.</h4>
                                 <br>
-                                <p class="text-center"> Please verify your email to proceed with log-in.</p>
-                                <p class="text-center"> Thank you.</p>
+                                <p class="text-center"> Sila sahkan emel anda untuk meneruskan log masuk.</p>
+                                <p class="text-center"> Terima kasih.</p>
                             
                         </div>
                     </div>

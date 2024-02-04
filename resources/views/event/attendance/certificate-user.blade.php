@@ -36,24 +36,24 @@
                             <div class="card-body">
                                 <div class="row">
                                 <div class="col-auto">
-                                        <h5>Date</h5>
+                                        <h5>Tarikh</h5>
                                         <p class="text-body">{{$event['start_date']}} - {{$event['end_date']}}</p>
                                     </div>
                                     <div class="col-auto">
-                                        <h5>Location</h5>
+                                        <h5>Lokasi</h5>
                                         <p class="text-body">{{$event['location']}}</p>
                                     </div>
                                     <div class="col-auto">
-                                        <h5>Fee</h5>
+                                        <h5>Caj</h5>
                                         @if($event['fee'] < 1)
-                                        <p class="text-danger">Free</p>
+                                        <p class="text-danger">Percuma</p>
                                         @else
-                                        <p class="text-body">Fee : RM {{number_format($event['fee'], 2) }}</p>
+                                        <p class="text-body">Caj : RM {{number_format($event['fee'], 2) }}</p>
                                         @endif
                                     </div>
                                 </div>
                                 <!-- {{$event['id']}} -->
-                        <a  class="btn btn-danger m-t-50 pull-right" href="{{route('certificate',[$event['id']])}}">CERTIFICATE</a>
+                        <a  class="btn btn-danger m-t-50 pull-right" href="{{route('certificate',[$event['id']])}}">SIJIL</a>
 
                             </div>
 
@@ -66,10 +66,10 @@
                             <br><br><br>
                             <h2 class="text-center"> :(</h2>
                             <br>
-                            <h2 class="text-center">There is no event you participate at the moment</h2>
+                            <h2 class="text-center">Tidak ada acara yang anda ikuti masa ini</h2>
                             <br>
                             <p class="text-center">
-                                You can update join events on event page.
+                            Anda dapat mengemaskini penyertaan pada halaman acara.
                                
                             </p>
                             <br><br><br>

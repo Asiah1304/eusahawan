@@ -50,7 +50,7 @@ z-index: 999999">
                                     Bahagian Pembangunan Usahawan
                                     <br>
                                     <br>
-                                    Check-In Event
+                                    Daftar Masuk Acara
                                 </span>
                             </h3>
                         </div>
@@ -65,7 +65,7 @@ z-index: 999999">
                                     </div>
                                 </div>
                                 <div class="form-group">
-                                    <label for="roles" class="col-form-label">Category *</label>
+                                    <label for="roles" class="col-form-label">Kategori *</label>
                                     <div class="input-group input-group-prepend">
                                         <span class="input-group-text border-right-0 rounded-left">
                                             <i class="fa fa-universal-access text-danger"></i>

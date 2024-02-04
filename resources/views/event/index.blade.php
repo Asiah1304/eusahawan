@@ -10,14 +10,14 @@
         <div class="fade-in">
             <a class="btn btn-labeled  btn-info  text-white mb-4" type="button" href="/create-events">
                 <i class="fa fa-plus"></i>
-                New Event
+                Event Baru
             </a>
             <div id="accordion-2" role="tablist" aria-multiselectable="true" class="o-accordion">
                 <div class="card multi">
                     <div class="card-header pull-left" data-bs-toggle="collapse" data-bs-target="#draftEvents"
                         aria-expanded="false" aria-controls="draftEvents">
                         <h4 class="card-title"> <i class="fa fa-angle-down"></i>
-                            List Draft Events
+                            Senarai Acara Draf
                         </h4>
                     </div>
                     <div class="collapse multi-collapse show" id="draftEvents">
@@ -36,7 +36,7 @@
                     <div class="card-header" data-bs-toggle="collapse" data-bs-target="#pendingEvents" aria-expanded="false"
                         aria-controls="pendingEvents">
                         <h4 class="card-title"> <i class="fa fa-angle-down"></i>
-                            List Pending Events
+                            Senarai Acara Menunggu
                         </h4>
                     </div>
                     <div id="pendingEvents" class="collapse multi-collapse">
@@ -55,7 +55,7 @@
                     <div class="card-header mb-0" data-bs-toggle="collapse" data-bs-target="#approveEvents"
                         aria-expanded="false" aria-controls="approveEvents">
                         <h4 class="card-title"> <i class="fa fa-angle-down"></i>
-                            List Approve Events
+                            Senarai Acara Diluluskan
                         </h4>
                     </div>
                     <div id="approveEvents" class="collapse multi-collapse">
@@ -74,7 +74,7 @@
                     <div class="card-header mb-0" data-bs-toggle="collapse" data-bs-target="#pendingrejectEvents"
                         aria-expanded="false" aria-controls="pendingrejectEvents">
                         <h4 class="card-title"> <i class="fa fa-angle-down"></i>
-                            List Pending Reject/Cancel Events
+                            Senarai Acara Menunggu Penolakan/Batal
                         </h4>
                     </div>
                     <div id="pendingrejectEvents" class="collapse multi-collapse">
@@ -93,7 +93,7 @@
                     <div class="card-header mb-0" data-bs-toggle="collapse" data-bs-target="#rejectEvents"
                         aria-expanded="false" aria-controls="rejectEvents">
                         <h4 class="card-title"> <i class="fa fa-angle-down"></i>
-                            List Reject/Cancel Events
+                            Senarai Acara Ditolak/Batal
                         </h4>
                     </div>
                     <div id="rejectEvents" class="collapse multi-collapse">
@@ -155,27 +155,27 @@
                     {
                         data: 'name',
                         name: 'fullName',
-                        title: "Name"
+                        title: "Nama"
                     },
                     {
                         data: 'type',
                         name: 'company',
-                        title: "Type"
+                        title: "Jenis"
                     },
                     {
                         data: 'category',
                         name: 'sector',
-                        title: "Program Category"
+                        title: "Kategori Program"
                     },
                     {
                         data: 'create_by',
                         name: 'year',
-                        title: "Created By"
+                        title: "Dicipta Oleh"
                     },
                     {
                         data: 'action',
                         name: 'action',
-                        title: "Action"
+                        title: "Tindakan"
                     }
                 ]
             });
@@ -194,7 +194,7 @@
                     {
                         data: 'name',
                         name: 'fullName',
-                        title: "Name"
+                        title: "Nama"
                     },
                     {
                         data: 'anugerah',
@@ -204,42 +204,42 @@
                     {
                         data: 'category',
                         name: 'sector',
-                        title: "Program Category"
+                        title: "Kategori Program"
                     },
                     {
                         data: 'type',
                         name: 'type',
-                        title: "Type"
+                        title: "Jenis"
                     },
                     {
                         data: 'location',
                         name: 'location',
-                        title: "Location"
+                        title: "Lokasi"
                     },
                     {
                         data: 'start_date',
                         name: 'start_date',
-                        title: "Event Start"
+                        title: "Majlis Mula"
                     },
                     {
                         data: 'end_date',
                         name: 'end_date',
-                        title: "Event End"
+                        title: "Majlis Akhir"
                     },
                     {
                         data: 'fee',
                         name: 'fee',
-                        title: "Fee"
+                        title: "Caj"
                     },
                     {
                         data: 'create_by',
                         name: 'create_by',
-                        title: "Created By"
+                        title: "Dicipta Oleh"
                     },
                     {
                         data: 'action',
                         name: 'action',
-                        title: "Action"
+                        title: "Tindakan"
                     }
                 ]
             });
@@ -258,47 +258,47 @@
                     {
                         data: 'name',
                         name: 'fullName',
-                        title: "Name"
+                        title: "Nama"
                     },
                     {
                         data: 'category',
                         name: 'sector',
-                        title: "Program Category"
+                        title: "Kategori Program"
                     },
                     {
                         data: 'type',
                         name: 'company',
-                        title: "Type"
+                        title: "Jenis"
                     },
                     {
                         data: 'location',
                         name: 'location',
-                        title: "Location"
+                        title: "Locasi"
                     },
                     {
                         data: 'create_by',
                         name: 'year',
-                        title: "Created By"
+                        title: "Dicipta Oleh"
                     },
                     {
                         data: 'approve_by',
                         name: 'year',
-                        title: "Approved By"
+                        title: "Diluluskan Oleh"
                     },
                     {
                         data: 'start_date',
                         name: 'start_date',
-                        title: "Event Start"
+                        title: "Majlis Mula"
                     },
                     {
                         data: 'end_date',
                         name: 'end_date',
-                        title: "Event End"
+                        title: "Majlis Akhir"
                     },
                     {
                         data: 'action',
                         name: 'action',
-                        title: "Action"
+                        title: "Tindakan"
                     }
                 ]
             });
@@ -317,27 +317,27 @@
                     {
                         data: 'name',
                         name: 'fullName',
-                        title: "Name"
+                        title: "Nama"
                     },
                     {
                         data: 'type',
                         name: 'type',
-                        title: "Type"
+                        title: "Jenis"
                     },
                     {
                         data: 'fee',
                         name: 'fee',
-                        title: "Fee"
+                        title: "Caj"
                     },
                     {
                         data: 'category',
                         name: 'sector',
-                        title: "Program Category"
+                        title: "Kategori Program"
                     },
                     {
                         data: 'location',
                         name: 'location',
-                        title: "Location"
+                        title: "Lokasi"
                     },
                     {
                         data: 'status',
@@ -347,17 +347,17 @@
                     {
                         data: 'create_by',
                         name: 'year',
-                        title: "Created By"
+                        title: "Dicipta Oleh"
                     },
                     {
                         data: 'reject_by',
                         name: 'reject_by',
-                        title: "Rejected/Cancel By"
+                        title: "Ditolak/Dibatalkan Oleh"
                     },
                     {
                         data: 'action',
                         name: 'action',
-                        title: "Action"
+                        title: "Tindakan"
                     }
                 ]
             });
@@ -376,27 +376,27 @@
                     {
                         data: 'name',
                         name: 'fullName',
-                        title: "Name"
+                        title: "Nama"
                     },
                     {
                         data: 'type',
                         name: 'type',
-                        title: "Type"
+                        title: "Jenis"
                     },
                     {
                         data: 'fee',
                         name: 'fee',
-                        title: "Fee"
+                        title: "Caj"
                     },
                     {
                         data: 'category',
                         name: 'sector',
-                        title: "Program Category"
+                        title: "Kategori Program"
                     },
                     {
                         data: 'location',
                         name: 'location',
-                        title: "Location"
+                        title: "Lokasi"
                     },
                     {
                         data: 'status',
@@ -406,17 +406,17 @@
                     {
                         data: 'create_by',
                         name: 'year',
-                        title: "Created By"
+                        title: "Dicipta Oleh"
                     },
                     {
                         data: 'reject_by',
                         name: 'reject_by',
-                        title: "Rejected/Cancel By"
+                        title: "Ditolak/Dibatalkan Oleh"
                     },
                     {
                         data: 'action',
                         name: 'action',
-                        title: "Action"
+                        title: "Tindakan"
                     }
                 ]
             });

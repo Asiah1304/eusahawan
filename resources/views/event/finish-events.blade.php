@@ -20,7 +20,7 @@
                 @csrf
                     <div class="form-body">
                         <div class="form-group row mx-auto">
-                            <label class="col-sm-3 label-control" for="category">Program Category</label>
+                            <label class="col-sm-3 label-control" for="category">Kategori Program</label>
                             <!-- <div class="input-group input-group-prepend">
                                     <select class="form-control" id="category" name="category">
                                            
@@ -46,7 +46,7 @@
                             </div>
                         </div>
                         <div class="form-group row mx-auto">
-                            <label class="col-sm-3 label-control" for="date_start">Start Date</label>
+                            <label class="col-sm-3 label-control" for="date_start">Tarikh Mula</label>
                             <div class="col-sm-9">
                                 <div class="position-relative">
                                 <input class="form-control" name="date_start" type="text" id="date_start">
@@ -66,7 +66,7 @@
                         <div class="row">
                             <div class="col-sm-12 mb-1">
                                 <button class="btn mt-1 btn-info float-right" id="filterbtn"
-                                        type="button"><i class="la la-filter"></i> Apply 
+                                        type="button"><i class="la la-filter"></i> Mohon 
                                 </button>
                             </div>
                         </div>
@@ -76,7 +76,7 @@
         </div>
         <div class="card">
             <div class="card-header">
-                <h4 class="card-title">List Finish Event  </h4>
+                <h4 class="card-title">Senarai Majlis Ditutup  </h4>
             </div>
             <div class="card-body">
                 <div class="row">
@@ -149,16 +149,16 @@
                 ajax: "{{ route('event.list.finished') }}",
                 columns: [
                     {data: 'DT_RowIndex', name: 'DT_RowIndex', title: "#", searchable: false, orderable: false},
-                    {data: 'name', name: 'name', title: "Name"},
-                    {data: 'category', name: 'category', title: "Program Category"},
-                    {data: 'start_date', name: 'start_date', title: "Event Start"},
-                    {data: 'end_date', name: 'end_date', title: "Event End"},
+                    {data: 'name', name: 'name', title: "Nama"},
+                    {data: 'category', name: 'category', title: "Kategori Program"},
+                    {data: 'start_date', name: 'start_date', title: "Majlis Mula"},
+                    {data: 'end_date', name: 'end_date', title: "Majlis Akhir"},
                     // {data: 'type', name: 'type', title: "Type"},
-                    {data: 'location', name: 'location', title: "Location"},
-                    {data: 'anugerah', name: 'anugerah', title: "Award"},
-                    {data: 'create_by', name: 'create_by', title: "Created By"},
-                    {data: 'approve_by', name: 'approve_by', title: "Approved By"},                    
-                    {data: 'action', name: 'action', title: "Action"}
+                    {data: 'location', name: 'location', title: "Lokasi"},
+                    {data: 'anugerah', name: 'anugerah', title: "Anugerah"},
+                    {data: 'create_by', name: 'create_by', title: "Dicipta Oleh"},
+                    {data: 'approve_by', name: 'approve_by', title: "Diluluskan Oleh"},                    
+                    {data: 'action', name: 'action', title: "Tindakan"}
                 ]
                     });
         });  

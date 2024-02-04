@@ -11,7 +11,7 @@
     <div class="fade-in">
         <div class="card">
             <div class="card-header">
-                <h4 class="card-title">Participants List Attendance</h4>
+                <h4 class="card-title">Senarai Kehadiran Peserta</h4>
             </div>
             <div class="card-body">
                 <div class="row">
@@ -48,16 +48,16 @@
 
                 columns: [
                     {data: 'DT_RowIndex', name: 'DT_RowIndex', title: "#", searchable: false, orderable: false},
-                    {data: 'event', name: 'name', title: "Event Name"},
-                    {data: 'date', name: 'date_start', title: "Date"},
-                    {data: 'venue', name: 'venue', title: "Venue"},
-                    {data: 'name', name: 'name', title: "Participant Name"},
-                    {data: 'nric', name: 'nric', title: "Identity Number"},
-                    {data: 'role', name: 'role', title: "Category"},
-                    {data: 'email', name: 'email', title: "Email"},
-                    {data: 'phone', name: 'phone', title: "Phone Number"},
-                    {data: 'attend_on', name: 'attend_on', title: "Attend At"},
-                    {data: 'session', name: 'session', title: "Session"}
+                    {data: 'event', name: 'name', title: "Nama Majlis"},
+                    {data: 'date', name: 'date_start', title: "Tarikh"},
+                    {data: 'venue', name: 'venue', title: "Lokasi"},
+                    {data: 'name', name: 'name', title: "Nama Peserta"},
+                    {data: 'nric', name: 'nric', title: "NRIC"},
+                    {data: 'role', name: 'role', title: "Kategori"},
+                    {data: 'email', name: 'email', title: "Emel"},
+                    {data: 'phone', name: 'phone', title: "Nombor Telefon"},
+                    {data: 'attend_on', name: 'attend_on', title: "Hadir Pada"},
+                    {data: 'session', name: 'session', title: "Sesi"}
                 ]
                     });
         });        

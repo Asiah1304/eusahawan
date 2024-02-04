@@ -18,14 +18,14 @@
                 @if(Session::has('message'))
                     <div class="alert alert-success" role="alert">{{ Session::get('message') }}</div>
                 @else
-                    <div class="alert alert-success" role="alert">Success</div>
+                    <div class="alert alert-success" role="alert">Berjaya!</div>
                 @endif
                 
                 @if(Session::has('back'))
                     @if(Session::has('backParams'))
-                        <a href="{{ route( Session::get('back'), Session::get('backParams') ) }}" class="btn btn-lg btn-primary">Return</a>
+                        <a href="{{ route( Session::get('back'), Session::get('backParams') ) }}" class="btn btn-lg btn-primary">Kembali</a>
                     @else
-                        <a href="{{ route( Session::get('back') ) }}" class="btn btn-lg btn-primary">Return</a>
+                        <a href="{{ route( Session::get('back') ) }}" class="btn btn-lg btn-primary">Kembali</a>
                     @endif
                 @endif
 

@@ -31,7 +31,7 @@
                                 <div class="col-sm-12 mb-2">
                                     <div class="form-group">
                                         <label id="name" class="form-label font-weight-bold">
-                                            Institution Name
+                                            Nama Institusi
                                             <span class="text-danger">*</span>
                                         </label>
                                         <div class="form-group">
@@ -46,7 +46,7 @@
                                 <div class="col-sm-6 mb-2">
                                     <div class="form-group">
                                         <label id="postcode" class="form-label font-weight-bold">
-                                            Institution Type
+                                            Jenis Institusi
                                             <span class="text-danger">*</span>
                                         </label>
                                         <div class="form-group">
@@ -59,7 +59,7 @@
                                 <div class="col-sm-6 mb-2">
                                     <div class="form-group">
                                         <label id="postcode" class="form-label font-weight-bold">
-                                            Postcode
+                                            Postkod
                                             <span class="text-danger">*</span>
                                         </label>
                                         <div class="form-group">
@@ -74,7 +74,7 @@
                                 <div class="col-sm-12 mb-2">
                                     <div class="form-group">
                                         <label id="address" class="form-label font-weight-bold">
-                                            Address
+                                            Alamat
                                             <span class="text-danger">*</span>
                                         </label>
                                         <div class="form-group">
@@ -89,7 +89,7 @@
                                 <div class="col-sm-6 mb-2">
                                     <div class="form-group">
                                         <label id="lblstate" class="form-label font-weight-bold">
-                                            State
+                                            Negeri
                                             <span class="text-danger">*</span>
                                         </label>
                                         <div class="form-group">
@@ -102,7 +102,7 @@
                                 <div class="col-sm-6 mb-2">
                                     <div class="form-group">
                                         <label id="lblregion" class="form-label font-weight-bold">
-                                            District
+                                            Daerah
                                             <span class="text-danger">*</span>
                                         </label>
                                         <div class="form-group">
@@ -118,7 +118,7 @@
                                 <div class="col-sm-12 mb-2">
                                     <div class="form-group">
                                         <label id="nophone" class="form-label font-weight-bold">
-                                            Institution Telephone Number
+                                            Nombor Telefon Institusi
                                             <span class="text-danger">*</span>
                                         </label>
                                         <div class="form-group">
@@ -134,7 +134,7 @@
                         <div class="card col-sm-10">
                             <div class="card-header">
                                 <div class="form-group row justify-content-center">
-                                    <label for="year" class="col-form-label">Filter by Year</label>
+                                    <label for="year" class="col-form-label">Tapis mengikut Tahun</label>
                                     <div class="col-sm-4">
                                         <input type="number" id="teacher_year_filter" class="form-control" value="{{ now()->year }}" min="1900" max="{{ now()->year }}" maxlength="4">
                                     </div>
@@ -145,7 +145,7 @@
                     <div class="card">
                         <div class="card-header">
                             <h4 class="card-title"></i>
-                                List Teacher And Students
+                                Senarai Guru dan Pelajar
                             </h4>
                         </div>
                         <div>
@@ -218,42 +218,42 @@
                 {
                     data: 'name',
                     name: 'fullName',
-                    title: "Full Name"
+                    title: "Nama Penuh"
                 },
                 {
                     data: 'nric',
                     name: 'nric',
-                    title: "Identity Number"
+                    title: "NRIC"
                 },
                 {
                     data: 'year',
                     name: 'year',
-                    title: "Year"
+                    title: "Tahun"
                 },
                 {
                     data: 'grade',
                     name: 'grade',
-                    title: "Grade"
+                    title: "Gred"
                 },
                 {
                     data: 'role',
                     name: 'role',
-                    title: " Category"
+                    title: " Kategori"
                 },
                 {
                     data: 'state',
                     name: 'state',
-                    title: "State"
+                    title: "Negeri"
                 },
                 {
                     data: 'region',
                     name: 'region',
-                    title: "District"
+                    title: "Daerah"
                 },
                 {
                     data: 'action',
                     name: 'action',
-                    title: "Action"
+                    title: "Tindakan"
                 },
 
             ]

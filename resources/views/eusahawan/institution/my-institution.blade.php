@@ -16,16 +16,16 @@
                 <!-- Has school registered -->
                     <div class="border rounded bg-white mb-3" id="profile">
                         <div class="box-title border-bottom p-3">
-                            <h6 class="m-0">My Institution</h6>
+                            <h6 class="m-0">Institusi Saya</h6>
                             @if(Auth::user()->institution)
-                            <a  class="btn btn-labeled btn-info pull-right text-white" type="button" data-toggle="tooltip" data-placement="top" title="Certificate">Download Certificates</a> 
+                            <a  class="btn btn-labeled btn-info pull-right text-white" type="button" data-toggle="tooltip" data-placement="top" title="Certificate">Muat Turun Sijil</a> 
                             @endif
                         </div>
                         <div class="box-body p-3">
                             <div class="card mt-5 ">
                                 <div class="card-header">
                                     <h4 class="card-title" ></i> 
-                                        List Teacher And  Students
+                                        Senarai Guru dan Pelajar
                                     </h4>
                                 </div>
                             <div >
@@ -45,11 +45,11 @@
                 <!-- Dont have school registered -->
                 <div class="border rounded bg-white mb-3" id="profile">
                     <div class="box-title border-bottom p-3">
-                        <h6 class="m-0">My Institution</h6>
+                        <h6 class="m-0">Institusi Saya</h6>
                     </div>
                     <div class="box-body p-3">
                         <p class="text-center">
-                            You dont have any institution registered yet. Please contact your secretariat.
+                            Anda belum mendaftar sebarang institusi lagi. Sila hubungi sekretariat anda.
                         </p>
                     </div>
                 </div>
@@ -95,13 +95,13 @@
                 ajax: "{{ route('myeusahawan.institution.students.list',[($institution) ? $institution->_id : 0]) }}",
                 columns: [
                     {data: 'DT_RowIndex', name: 'DT_RowIndex', title: "#", searchable: false, orderable: false},
-                    {data: 'name', name: 'fullName', title: "FullName"},
-                    {data: 'nric', name: 'nric', title: "Identity Number"},
-                    {data: 'role', name: 'role', title: " Category"},
-                    {data: 'email', name: 'email', title: "Email"},
-                    {data: 'phone', name: 'phone', title: "Phone Number"},
-                    {data: 'state', name: 'state', title: "State"},
-                    {data: 'region', name: 'region', title: "Region"},
+                    {data: 'name', name: 'fullName', title: "Nama Penuh"},
+                    {data: 'nric', name: 'nric', title: "NRIC"},
+                    {data: 'role', name: 'role', title: " Kategori"},
+                    {data: 'email', name: 'email', title: "Emel"},
+                    {data: 'phone', name: 'phone', title: "Nombor Telefon"},
+                    {data: 'state', name: 'state', title: "Negeri"},
+                    {data: 'region', name: 'region', title: "Daerah"},
 
                 ]
                     });

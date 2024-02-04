@@ -17,7 +17,7 @@
                         <!-- <div class="dropdown-menu dropdown-menu-right"><a class="dropdown-item" href="#">Action</a><a class="dropdown-item" href="#">Another action</a><a class="dropdown-item" href="#">Something else here</a></div> -->
                       </div>
                       <div class="text-value-lg">{{$users}}</div>
-                      <div>Members online</div>
+                      <div>Ahli dalam talian</div>
                     </div>
                     <div class="c-chart-wrapper mt-3 mx-3" style="height:70px;">
                       <canvas class="chart" id="card-chart1" height="70"></canvas>
@@ -34,7 +34,7 @@
                         </svg>
                       </button>
                       <div class="text-value-lg">{{$entrepreneur}}</div>
-                      <div>Entrepreneur</div>
+                      <div>Usahawan</div>
                     </div>
                     <div class="c-chart-wrapper mt-3 mx-3" style="height:70px;">
                       <canvas class="chart" id="card-chart2" height="70"></canvas>
@@ -76,7 +76,7 @@
                         <!-- <div class="dropdown-menu dropdown-menu-right"><a class="dropdown-item" href="#">Action</a><a class="dropdown-item" href="#">Another action</a><a class="dropdown-item" href="#">Something else here</a></div> -->
                       </div>                      
                       <div class="text-value-lg">RM {{number_format($expenses, 2) }}</div>
-                      <div>Budget </div>
+                      <div>Bajet </div>
                       
                     </div>
                     <div class="c-chart-wrapper mt-3 mx-3" style="height:70px;">

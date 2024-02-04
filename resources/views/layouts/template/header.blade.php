@@ -43,13 +43,13 @@
         <a class="dropdown-item" href="{{ route('login.locked') }}">
             <svg class="c-icon mr-2">
                 <use xlink:href="{{ url('/icons/sprites/free.svg#cil-lock-locked') }}"></use>
-            </svg> Lock Account
+            </svg> Kunci Akaun
         </a>
     @endcan
     <a class="dropdown-item" onclick="event.preventDefault(); document.getElementById('logout-form').submit();">
         <svg class="c-icon mr-2">
             <use xlink:href="{{ url('/icons/sprites/free.svg#cil-account-logout') }}"></use>
-        </svg>Logout
+        </svg>Log Keluar
         <form id="logout-form" action="{{ route('signout') }}" method="POST" style="display: none;">
             @csrf
         </form>
@@ -65,20 +65,20 @@
             <?php $segments .= '/' . Request::segment($i); ?>
             @if ($i < count(Request::segments()))
                 @if (Request::segment($i) == 'mye-usahawan')
-                    <li class="breadcrumb-item">My E-Usahawan</li>
+                    <li class="breadcrumb-item">E-Usahawan Saya</li>
                 @elseif(Request::segment($i - 1) == 'attendance-participants')
                 @else
                     <li class="breadcrumb-item">{{ ucwords(str_replace('-', ' ', Request::segment($i))) }}</li>
                 @endif
             @else
                 @if ($i > 1 && Request::segment($i - 1) == 'user')
-                    <li class="breadcrumb-item active">User Details</li>
+                    <li class="breadcrumb-item active">Butiran Pengguna</li>
                 @elseif($i > 1 && in_array(Request::segment($i - 1), ['institution', 'update-institution']))
-                    <li class="breadcrumb-item active">Institution Details</li>
+                    <li class="breadcrumb-item active">Butiran Institusi</li>
                 @elseif($i > 1 && in_array(Request::segment($i - 1), ['admin']))
-                    <li class="breadcrumb-item active">Admin Details</li>
+                    <li class="breadcrumb-item active">Butiran Pentadbir</li>
                 @elseif($i > 1 && in_array(Request::segment($i - 1), ['student', 'entrepreneur', 'teacher', 'instructor', 'secretariat']))
-                    <li class="breadcrumb-item active">{{ ucwords(Request::segment($i - 1)) }} Details</li>
+                    <li class="breadcrumb-item active">{{ ucwords(Request::segment($i - 1)) }} Butiran</li>
                 @elseif(
                     $i > 1 &&
                         (in_array(Request::segment($i - 1), [

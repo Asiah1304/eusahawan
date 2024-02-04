@@ -2,7 +2,7 @@
 <!DOCTYPE html>
 <html>
 <head>
-    <title>Forgot Password | BPU</title>
+    <title>Lock Screen | BPU</title>
     <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
     <link rel="shortcut icon" href="{{asset('/img/logo-pkink.png')}}"/>
     <!--Global styles -->
@@ -57,17 +57,17 @@ z-index: 999999">
                             <form id="login_validator" method="post" action="{{ route('login.unlock') }}" class="login_validator">
                                 @csrf
                                 <div class="form-group">
-                                    <label for="password" class="col-form-label">Password</label>
+                                    <label for="password" class="col-form-label">Kata Laluan</label>
                                     <div class="input-group input-group-prepend">
                                         <span class="input-group-text border-right-0 rounded-left addon_password"><i
                                                 class="fa fa-lock text-danger"></i></span>
-                                        <input type="password" class="form-control form-control-md" id="password" required  name="password" placeholder="Password">
+                                        <input type="password" class="form-control form-control-md" id="password" required  name="password" placeholder="Kata Laluan">
                                     </div>
                                 </div>
                                 <div class="form-group">
                                     <div class="row">
                                         <div class="col-lg-12">
-                                            <input type="submit" value="Submit" class="btn bg-pkink text-white"/>
+                                            <input type="submit" value="Hantar" class="btn bg-pkink text-white"/>
                                         </div>
                                     </div>
                                 </div>

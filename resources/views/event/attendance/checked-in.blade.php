@@ -52,13 +52,13 @@ z-index: 999999">
                                 Bahagian Pembangunan Usahawan
                                 <br>
                                 <br>
-                                    Check-In Event
+                                    Daftar Masuk Acara
                                 </span>
                             </h3>
                         </div>
                         <div class="bg-white card-body">
                             <br><br><br>
-                            <h4 class="text-center"> Thank You For Joining BPU Event</h4>
+                            <h4 class="text-center"> Terima kasih kerana menyertai Acara BPU</h4>
                             <br>
                             <p class="text-center">{{$message}}</p>
                         </div>

@@ -2,7 +2,7 @@
 <!DOCTYPE html>
 <html>
 <head>
-    <title>First Time Login | BPU</title>
+    <title>Log Masuk Pertama Kali | BPU</title>
     <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
     <link rel="shortcut icon" href="{{asset('/img/logo-pkink.png')}}"/>
     <!--Global styles -->
@@ -51,7 +51,7 @@ z-index: 999999">
                                 Bahagian Pembangunan Usahawan
                                 <br>
                                 <br>
-                                First Time Login
+                                Log Masuk Pertama Kali
                                 </span>
                             </h3>
                         </div>
@@ -75,23 +75,23 @@ z-index: 999999">
                                                 </div>
                                             </div>
                                             <div class="col-sm-12">
-                                                <label for="password" class="col-form-label text-sm-right">Password *</label>
+                                                <label for="password" class="col-form-label text-sm-right">Kata Laluan *</label>
                                                 <div class="input-group input-group-prepend">
                                                     <span class="input-group-text border-right-0 rounded-left">
                                                         <i class="fa fa-key text-danger"></i>
                                                     </span>
-                                                    <input type="password" placeholder="Password"  id="password1" name="password" class="form-control" minlength="6"/>
+                                                    <input type="password" placeholder="Kata Laluan"  id="password1" name="password" class="form-control" minlength="6"/>
                                                 </div>
                                             </div>
                                         </div>
                                         <div class="form-group row">
                                             <div class="col-sm-12">
-                                                <label for="confirmpassword" class="col-form-label">Confirm Password *</label>
+                                                <label for="confirmpassword" class="col-form-label">Sahkan Kata Laluan *</label>
                                                 <div class="input-group input-group-prepend">
                                                 <span class="input-group-text border-right-0 rounded-left">
                                                     <i class="fa fa-key text-danger"></i>
                                                 </span>
-                                                    <input type="password" placeholder="Confirm Password" name="confirmpassword" id="confirmpassword1" class="form-control" />
+                                                    <input type="password" placeholder="Sahkan Kata Laluan" name="confirmpassword" id="confirmpassword1" class="form-control" />
                                                 </div>
                                             </div>
                                         </div>
@@ -101,7 +101,7 @@ z-index: 999999">
                                             <div class="row">
                                                 <div class="col-lg-12">
                                                     <input type="submit" value="Submit" class="btn bg-pkink text-white"/>
-                                                    <button type="reset" class="btn btn-warning">Reset</button>
+                                                    <button type="reset" class="btn btn-warning">Tetapkan Semula</button>
                                                 </div>
                                             </div>
                                         </div>

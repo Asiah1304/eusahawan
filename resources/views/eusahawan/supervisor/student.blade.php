@@ -36,7 +36,7 @@
             @endif
             
             <div class="box-body p-3">
-                <p class="text-center font-weight-bold">Add student</p>             
+                <p class="text-center font-weight-bold">Tambah Pelajar</p>             
             <form id="register_valid_student" class="form form-horizontal form-bordered login_validator" action="/mye-usahawan/register/student" method="POST">
                     @csrf
             <div class="form-body">
@@ -50,19 +50,19 @@
                 </div>
                 
                 <div class="form-group row mx-auto">
-                    <label class="col-sm-2 label-control" for="name">Name</label>
+                    <label class="col-sm-2 label-control" for="name">Nama Penuh</label>
                     <div class="col-sm-9">
                         <div class="position-relative">
-                            <input type="text" id="name" name="fullName" placeholder="Full Name"  class = "form-control">
+                            <input type="text" id="name" name="fullName" placeholder="Nama Penuh"  class = "form-control">
                         </div>
                     </div>
                 </div>
                 <div class="form-group row mx-auto">
-                    <label class="col-sm-2 label-control" for="grade">Grade</label>
+                    <label class="col-sm-2 label-control" for="grade">Gred</label>
                     <div class="col-sm-9">
                         <div class="position-relative">
                             <select class="form-control" id="grade_id" name="grade_id" >
-                                <option value="" disabled selected>Select Grade</option>
+                                <option value="" disabled selected>Pilih Gred</option>
                                 @if(count($grades) > 0)
                                    @foreach ($grades as $grade)
                                       <option value="{{ $grade->_id }}" >{{ ucfirst($grade->name)}}</option>
@@ -74,7 +74,7 @@
                 </div>
 
                 <div class="form-group row mx-auto">
-                    <label class="col-sm-2 label-control" for="year">Year</label>
+                    <label class="col-sm-2 label-control" for="year">Tahun</label>
                     <div class="col-sm-9">
                         <div class="position-relative">
                             <input class="form-control year" name="year"  type="number" id="year" value="{{ now()->year }}" min="1900" max="{{ now()->year }}">
@@ -82,24 +82,24 @@
                     </div>
                 </div>
                 <div class="form-group row mx-auto">
-                    <label class="col-sm-2 label-control" for="email">Email</label>
+                    <label class="col-sm-2 label-control" for="email">Emel</label>
                     <div class="col-sm-9">
                         <div class="position-relative">
-                            <input type="text" id="email" name="email" placeholder="Email"  class = "form-control">
+                            <input type="text" id="email" name="email" placeholder="Emel"  class = "form-control">
                         </div>
                     </div>
                 </div>
                 <div class="form-group row mx-auto">
-                    <label class="col-sm-2 label-control" for="phoneNumber">Phone Number</label>
+                    <label class="col-sm-2 label-control" for="phoneNumber">Nombor Telefon</label>
                     <div class="col-sm-9">
                         <div class="position-relative">
-                            <input type="text" id="phoneNumber" name="phoneNumber" placeholder="Phone Number"  class = "form-control">
+                            <input type="text" id="phoneNumber" name="phoneNumber" placeholder="Nombor Telefon"  class = "form-control">
                         </div>
                     </div>
                 </div>
                 
                 <div class="form-group row mx-auto">
-                    <label class="col-sm-2 label-control" for="address">Address</label>
+                    <label class="col-sm-2 label-control" for="address">Alamat</label>
                     <div class="col-sm-9">
                         <div class="position-relative">
                             <textarea type="text" placeholder="Address" rows=5 class="form-control"  name="address" ></textarea>
@@ -110,11 +110,11 @@
                 
 
                     <div class="form-group row mx-auto">
-                        <label class="col-sm-2 label-control" for="state1">State</label>
+                        <label class="col-sm-2 label-control" for="state1">Negeri</label>
                         <div class="col-sm-4">
                             <div class="position-relative">
                                 <select class="form-control" id="state1" name="state_id" required>
-                                    <option value="" selected disabled>Select State</option>
+                                    <option value="" selected disabled>Pilih Negeri</option>
                                     @foreach ($states as $state)
                                        <option value="{{ $state->_id }}">{{ ucfirst($state->name)}}</option>
                                     @endforeach
@@ -123,7 +123,7 @@
                         </div>
                     </div>
                     <div class="form-group row mx-auto">
-                        <label class="col-sm-2 label-control" for="email">District</label>
+                        <label class="col-sm-2 label-control" for="email">Daerah</label>
                         <div class="col-sm-4">
                             <div class="position-relative">
                                 <select class="form-control" id="region1" name="region_id" required>
@@ -134,7 +134,7 @@
                     </div>
 
                     <div class="form-group row mx-auto">
-                        <label class="col-sm-2 label-control" for="postcode">Postcode</label>
+                        <label class="col-sm-2 label-control" for="postcode">Postkod</label>
                         <div class="col-sm-4">
                             <div class="position-relative">
                                 <input type="text" placeholder="Postcode"  name="postcode" id="postcode" class = "form-control">
@@ -145,8 +145,8 @@
                    
                 <div class="row form-group">
                     <div class="col-sm-10 mb-1">
-                        <button class="btn mt-1 btn-info float-right" type="submit" value="Submit">
-                            <i class="la la-filter"></i> Submit
+                        <button class="btn mt-1 btn-info float-right" type="submit" value="Hantar">
+                            <i class="la la-filter"></i> Hantar
                     </button>
                     </div>
                 </div>
@@ -159,7 +159,7 @@
             <div class="card col-sm-10">
             <div class="card-header" >
             <div class="form-group row justify-content-center">
-                <label for="year" class="col-form-label">Filter by Year</label>
+                <label for="year" class="col-form-label">Tapis mengikut Tahun</label>
                 <div class="col-sm-4">
                     <input type="number" id="student_year_filter" class = "form-control" value="{{ now()->year }}" min="1900" max="{{ now()->year }}" maxlength="4">   
                 </div>
@@ -169,7 +169,7 @@
             </div>
         <div class="card">
             <div class="card-header">
-                <h5 class="card-title">List of Students</h5>
+                <h5 class="card-title">Senarai Pelajar</h5>
             </div>
             <div class="card-body">
                 <div class="row">
@@ -187,27 +187,27 @@
                 <div class="modal-content">
                 
                     <div class="modal-header">
-                    <h4 class="modal-title" id="myModalLabel">Upgrade/Downgrade Student</h4>
+                    <h4 class="modal-title" id="myModalLabel">Naik Taraf/Turun Taraf Pelajar</h4>
                         <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
                     </div>
                 
                     <div class="modal-body">
                         <div class="form-group">
-                            <label class="debug-url" data-error="wrong" data-success="right" for="defaultForm-email">Student Name</label>
+                            <label class="debug-url" data-error="wrong" data-success="right" for="defaultForm-email">Nama Pelajar</label>
                             <input type="text" name="fullName" class="form-control fullName" >
                         </div> 
                         <div class="form-group">
-                            <label class="debug-url" data-error="wrong" data-success="right" for="defaultForm-email">Grade</label>
+                            <label class="debug-url" data-error="wrong" data-success="right" for="defaultForm-email">Gred</label>
                             <input type="text" name="name" class="form-control name" >
                         </div> 
                         <div class="form-group">
-                        <label  data-success="right" for="defaultForm-email">Year</label>
+                        <label  data-success="right" for="defaultForm-email">Tahun</label>
                     </div>                  
                     </div>
                     
                     <div class="modal-footer">
-                        <button type="button" class="btn btn-default" data-dismiss="modal">Cancel</button>
-                        <button type="submit" form="modal_form" class="btn btn-success btn-ok text-white">Confirm</button>
+                        <button type="button" class="btn btn-default" data-dismiss="modal">Batal</button>
+                        <button type="submit" form="modal_form" class="btn btn-success btn-ok text-white">Pasti</button>
                     </div>
                 </div>
             </form>
@@ -277,13 +277,13 @@ $(document).ready(function() {
                 ajax: "{{ route('myeusahawan.institution.supervisor.list',['student']) }}",
                 columns: [
                     {data: 'DT_RowIndex', name: 'DT_RowIndex', title: "#", searchable: false, orderable: false},
-                    {data: 'name', name: 'fullName', title: "FullName"},
-                    {data: 'nric', name: 'nric', title: "Identity Number"},
-                    {data: 'year', name: 'year', title: "Year"},
-                    {data: 'grade', name: 'grade', title: "Grade"},
-                    {data: 'state', name: 'state', title: "State"},
-                    {data: 'region', name: 'region', title: "District"},
-                    {data: 'action', name: 'action', title: " Action"},
+                    {data: 'name', name: 'fullName', title: "Nama Penuh"},
+                    {data: 'nric', name: 'nric', title: "NRIC"},
+                    {data: 'year', name: 'year', title: "Tahun"},
+                    {data: 'grade', name: 'grade', title: "Gred"},
+                    {data: 'state', name: 'state', title: "Negeri"},
+                    {data: 'region', name: 'region', title: "Daerah"},
+                    {data: 'action', name: 'action', title: " Tindakan"},
                 ]
                     });
 
@@ -307,57 +307,57 @@ $(document).ready(function() {
             nric: {
                 validators: {
                     notEmpty: {
-                        message: 'The ic number is required'
+                        message: 'Nombor Kad Pengenalan diperlukan'
                     },
                     regexp: {
                         regexp: /^\d{12}$/,
-                        message: 'The input is not a valid ic number. Insert ic number without -'
+                        message: 'Input bukan nombor Kad Pengenalan yang sah. Masukkan nombor Kad Pengenalan tanpa tanda -'
                     }
                 }
             },
             check: {
                 validators: {
                     notEmpty: {
-                        message: 'Check on the field'
+                        message: 'Semak pada medan'
                     }
                 }
             },
             address: {
                 validators: {
                     notEmpty: {
-                        message: 'The addresss is required'
+                        message: 'Alamat diperlukan'
                     }
                 }
             },
             year: {
                 validators: {
                     notEmpty: {
-                        message: 'The year is required'
+                        message: 'Tahun diperlukan'
                     }
                 }
             },
             state_id: {
                 validators: {
                     notEmpty: {
-                        message: 'Please select at least one state'
+                        message: 'Sila pilih sekurang-kurangnya satu negeri'
                     }
                 }
             },
             region_id: {
                 validators: {
                     notEmpty: {
-                        message: 'Please select at least one region'
+                        message: 'Sila pilih sekurang-kurangnya satu wilayah'
                     }
                 }
             },
             postcode: {
                 validators: {
                     notEmpty: {
-                        message: 'The postcode is required'
+                        message: 'Poskod diperlukan'
                     },
                     regexp: {
                         regexp: /^\d{5}$/,
-                        message: 'The input is not a valid postcode'
+                        message: 'Input bukan poskod yang sah.'
                     }
                 }
             },

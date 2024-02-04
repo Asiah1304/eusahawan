@@ -19,17 +19,17 @@
             <div class="container">
                 <div class="rounded btn-group btn-group-toggle bg-white" data-toggle="buttons">
                     <button class="btn btn-ghost-primary" id="buttonCompany" onclick="showData(1)">
-                    Company
+                    Syarikat
                     </button>
                     @if($company->get('isApproved'))
                         <button class="btn btn-ghost-primary" id="buttonFile" onclick="showData(2)">
-                        File
+                        Fail
                         </button>
                         <button class="btn btn-ghost-primary" id="buttonProduct" onclick="showData(3)">
-                        Product
+                        Produk
                         </button>
                         <button class="btn btn-ghost-primary" id="buttonRole" onclick="showData(4)">
-                        Role
+                        Peranan
                         </button>
                     @endif
                 </div>
@@ -39,7 +39,7 @@
                             <div class="col-12">
                                 <div class="border rounded bg-white col-md-auto">
                                     <div class="box-title border-bottom p-3">
-                                    <h6 class="m-0">Company Profile</h6>
+                                    <h6 class="m-0">Profil Syarikat</h6>
                                     </div>
                                     <div class="box-body p-3">
                                     @csrf
@@ -48,11 +48,11 @@
                                         <div class="col-sm-12 mb-2">
                                             <div class="form-group">
                                                 <label id="name" class="form-label font-weight-bold">
-                                                Name
+                                                Nama Syarikat
                                                 <span class="text-danger">*</span>
                                                 </label>
                                                 <div class="form-group">
-                                                    <input type="text" class="form-control" name="name" id="name" value="{{$company->get('name')}}" placeholder="Company Name" {{ $status }} >            
+                                                    <input type="text" class="form-control" name="name" id="name" value="{{$company->get('name')}}" placeholder="Nama Syarikat" {{ $status }} >            
                                                 </div>
                                             </div>
                                         </div>
@@ -64,11 +64,11 @@
                                         <div class="col-sm-12 mb-2">
                                             <div class="form-group">
                                                 <label id="institution_id" class="form-label font-weight-bold">
-                                                Institution
+                                                Institusi
                                                 <span class="text-danger">*</span>
                                                 </label>
                                                 <div class="form-group">
-                                                    <input type="text" class="form-control" name="institution" id="institution" value="{{$institution->name}}" placeholder="Institution Name" disabled >   
+                                                    <input type="text" class="form-control" name="institution" id="institution" value="{{$institution->name}}" placeholder="Institusi" disabled >   
                                                 </div>
                                             </div>
                                         </div>
@@ -80,7 +80,7 @@
                                         <div class="col-md-6 mb-3 mb-sm-6">
                                             <div class="form-group">
                                                 <label id="nossm" class="form-label font-weight-bold">
-                                                No SSM
+                                                No. SSM
                                                 <span class="text-danger">*</span>
                                             </label>
                                                 <div class="form-group">
@@ -101,7 +101,7 @@
                                         <div class="col-sm-6 mb-2">
                                             <div class="form-group">
                                             <label  class="form-label font-weight-bold">
-                                            Established Date
+                                            Tarikh Penubuhan
                                             <span class="text-danger">*</span>
                                             </label>
                                             <div class="form-group">
@@ -118,7 +118,7 @@
                                         <div class="col-sm-12 mb-2">
                                             <div class="form-group">
                                                 <label id="address" class="form-label font-weight-bold">
-                                                Address
+                                                Alamat
                                                 <span class="text-danger">*</span>
                                                 </label>
                                                 <div class="form-group">
@@ -135,7 +135,7 @@
                                         <div class="col-sm-6 mb-2">
                                             <div class="form-group">
                                                 <label id="lblstate" class="form-label font-weight-bold">
-                                                State
+                                                Negeri
                                                 <span class="text-danger">*</span>
                                                 </label>
                                                 <div class="form-group">
@@ -153,7 +153,7 @@
                                         <div class="col-sm-6 mb-2">
                                             <div class="form-group">
                                                 <label id="lblregion" class="form-label font-weight-bold">
-                                                District
+                                                Daerah
                                                 <span class="text-danger">*</span>
                                                 </label>
                                                 <div class="form-group">
@@ -170,7 +170,7 @@
                                         <div class="col-sm-6 mb-2">
                                             <div class="form-group">
                                                 <label id="postcode" class="form-label font-weight-bold">
-                                                Postcode
+                                                Poskod
                                                 <span class="text-danger">*</span>
                                                 </label>
                                                 <div class="form-group">
@@ -183,7 +183,7 @@
                                         <div class="col-md-6 mb-3 mb-sm-6">
                                             <div class="form-group">
                                                 <label id="lblsector" class="form-label font-weight-bold">
-                                                Service Sector
+                                                Sektor Perkhidmatan
                                                 <span class="text-danger">*</span>
                                                 </label>
                                                 <div class="form-group">
@@ -203,7 +203,7 @@
                                         <div class="col-md-6 mb-3 mb-sm-6">
                                                 <div class="form-group">
                                                 <label id="email" class="form-label font-weight-bold">
-                                                Email Address
+                                                Alamat Emel
                                                 <span class="text-danger">*</span>
                                                 </label>
                                                 <div class="form-group">
@@ -216,7 +216,7 @@
                                         <div class="col-sm-6 mb-2">
                                             <div class="form-group">
                                             <label id="phoneNumber" class="form-label font-weight-bold">
-                                            Phone Number
+                                            Nombor Telefon
                                             <span class="text-danger">*</span>
                                             </label>
                                             <div class="form-group">
@@ -233,13 +233,13 @@
                                 @if($company->get('isApproved'))
                                 <div class="mb-3 mt-3 ml-3">
                                     <button class="font-weight-bold btn btn-success rounded p-3 pull-right" form="company_validator" type="submit" value="Submit">
-                                    &nbsp;&nbsp;&nbsp;&nbsp;   Update &nbsp;&nbsp;&nbsp;&nbsp;
+                                    &nbsp;&nbsp;&nbsp;&nbsp;   Kemaskini &nbsp;&nbsp;&nbsp;&nbsp;
                                     </button>
                                 </div>
                                 @else
                                 <div class="mb-3 mt-3 ml-3">
                                     <button class="font-weight-bold btn btn-success rounded p-3 pull-right" form="company_validator" type="submit" value="Submit">
-                                    &nbsp;&nbsp;&nbsp;&nbsp;   Approve &nbsp;&nbsp;&nbsp;&nbsp;
+                                    &nbsp;&nbsp;&nbsp;&nbsp;   Lulus &nbsp;&nbsp;&nbsp;&nbsp;
                                     </button>
                                 </div>
                                 @endif
@@ -250,7 +250,7 @@
                                 <div class="card-header" data-bs-toggle="collapse" data-bs-target="#collapseApprove" aria-expanded="false"
                                     aria-controls="collapseApprove">
                                     <h4 class="card-title"> <i class="fa fa-angle-down"></i>
-                                        Add Company Member
+                                        Tambah Ahli Syarikat
                                     </h4>               
                                 </div>
                                 <div id="collapseApprove" class="collapse multi-collapse">
@@ -260,7 +260,7 @@
                                                 <div class="col-12 ">
                                                     <div class="border rounded bg-white col-md-auto">
                                                         <div class="box-title border-bottom p-3">
-                                                            <h6 class="m-0">Add Members</h6>
+                                                            <h6 class="m-0">Tambah Ahli</h6>
                                                         </div>
                                                         <div class="box-body p-3">
                                                             <table class="table table-bordered">
@@ -270,9 +270,9 @@
                                                                 <thead>
                                                                   <tr>
                                                                     <th scope="col">#</th>
-                                                                    <th scope="col">Name</th>
+                                                                    <th scope="col">Nama</th>
                                                                     <th scope="col">NRIC</th>
-                                                                    <th scope="col">Year</th>
+                                                                    <th scope="col">Tahun</th>
                                                                   </tr>
                                                                 </thead>
                                                                 <tbody>
@@ -286,7 +286,7 @@
                                                                     @endforeach
                                                                 </tbody>
                                                               </table>
-                                                              <button class="btn btn-info pull-right mt-4"  onclick="javascript: form.action='/addcompanymember';" type="submit">Submit</button>
+                                                              <button class="btn btn-info pull-right mt-4"  onclick="javascript: form.action='/addcompanymember';" type="submit">Hantar</button>
 
                                                         </div>
                                                     </div>
@@ -300,7 +300,7 @@
                             <div class="col-12 mt-3">
                                 <div class="border rounded bg-white col-md-auto">
                                     <div class="box-title border-bottom p-3">
-                                        <h6 class="m-0">Members List</h6>
+                                        <h6 class="m-0">Senarai Ahli</h6>
                                     </div>
                                    
                                     <div class="card-body">
@@ -321,7 +321,7 @@
                     <div class="col-12 ">
                         <div class="border rounded bg-white col-md-auto">
                             <div class="box-title border-bottom p-3">
-                                <h6 class="m-0">Roles</h6>
+                                <h6 class="m-0">Peranan</h6>
                             </div>
                             <div class="box-body p-3">
                                 <form action="/company/update/positions/{{ $company->get('_id') }}" method="post" enctype="multipart/form-data"  class="company_positions"  id="company_positions">   
@@ -335,10 +335,10 @@
                                             <input type="hidden"  name="year" value="{{$year}}">  
                                             <thead>
                                               <tr>
-                                                <th scope="col">Name</th>
+                                                <th scope="col">Nama</th>
                                                 <th scope="col">NRIC</th>
-                                                <th scope="col">Year</th>
-                                                <th scope="col">Role</th>
+                                                <th scope="col">Tahun</th>
+                                                <th scope="col">Peranan</th>
                                               </tr>
                                             </thead>
                                             <tbody>
@@ -360,7 +360,7 @@
                                                 @endforeach
                                             </tbody>
                                           </table>
-                                        <button class="btn btn-info pull-right mt-4" form="company_positions" type="submit">Update</button>
+                                        <button class="btn btn-info pull-right mt-4" form="company_positions" type="submit">Kemaskini</button>
                                     </div>
                                     <!-- End Input -->
                                 </div>
@@ -384,7 +384,7 @@
                     <div class="col-12 ">
                         <div class="border rounded bg-white col-md-auto">
                             <div class="box-title border-bottom p-3">
-                                <h6 class="m-0">File Upload</h6>
+                                <h6 class="m-0">Muat Naik Fail</h6>
                             </div>
                             <div class="box-body p-3">
                                 <form action="/company-uploads" method="post" enctype="multipart/form-data"  class="company_uploads"  id="company_uploads">   
@@ -394,10 +394,10 @@
                                     <div class="col-sm-12 mb-2">
                                         <div class="form-group">
                                             <div class="row">
-                                                <label class="control-label font-weight-bold col" for="field1"> File  
+                                                <label class="control-label font-weight-bold col" for="field1"> Fail  
                                                     <span class="text-danger">*</span>
                                                 </label>
-                                                <label class="control-label font-weight-bold col mr-5" for="field1"> Description  
+                                                <label class="control-label font-weight-bold col mr-5" for="field1"> Penerangan  
                                                     <span class="text-danger">*</span>
                                                 </label>
                                             </div>
@@ -405,13 +405,13 @@
                                                 <div class="entry input-group upload-input-group">
                                                     <input type="hidden"  name="id" value="{{$company->get('_id')}}">            
                                                     <input class="form-control" name="fields[]" type="file" accept="application/pdf" required>
-                                                    <input class="form-control ml-4 mr-2"   name="fields_desc[]" type="text" placeholder="Description" >
+                                                    <input class="form-control ml-4 mr-2"   name="fields_desc[]" type="text" placeholder="Penerangan" >
                                                     <button class="btn btn-upload btn-success btn-add" type="button">
                                                         <i class="fa fa-plus"></i>
                                                     </button>
                                                 </div>
                                             </div>
-                                            <button class="btn btn-info pull-right mt-4" form="company_uploads" type="submit">Upload</button>
+                                            <button class="btn btn-info pull-right mt-4" form="company_uploads" type="submit">Muat Naik</button>
                                         </div>
                                     </div>
                                     <!-- End Input -->
@@ -432,7 +432,7 @@
                     <div class="col-12 mt-3">
                         <div class="border rounded bg-white col-md-auto">
                             <div class="box-title border-bottom p-3">
-                                <h6 class="m-0">File List</h6>
+                                <h6 class="m-0">Senarai Fail</h6>
                             </div>
                            
                             <div class="card-body">
@@ -453,7 +453,7 @@
                     <div class="col-12">
                         <div class="border rounded bg-white col-md-auto">
                             <div class="box-title border-bottom p-3">
-                                <h6 class="m-0">Product Details</h6>
+                                <h6 class="m-0">Butiran Produk</h6>
                             </div>
                             <div class="box-body p-3">
                                 <form action="/company/create-product" method="post" enctype="multipart/form-data" class="form-horizontal" >   
@@ -463,12 +463,12 @@
                                         <div class="col-md-6 mb-3 mb-sm-6">
                                             <div class="form-group">
                                                 <label class="form-label font-weight-bold">
-                                                Product Name
+                                                    Nama Produk
                                                 <span class="text-danger">*</span>
                                                 </label>
                                                 <div class="product-controls">
                                                     <div class="product-entry input-group upload-input-group">
-                                                        <input type="text" class="form-control product" name="products" placeholder="Product Name" required>   
+                                                        <input type="text" class="form-control product" name="products" placeholder="Nama Produk" required>   
                                                         <input type="hidden"  name="id" value="{{$company->get('_id')}}">                     
                                                         <!-- <button class="btn btn-upload btn-success product-add" type="button">
                                                             <i class="fa fa-plus"></i>
@@ -482,12 +482,12 @@
                                         <div class="col-sm-6 mb-2">
                                             <div class="form-group">
                                                 <label  class="form-label font-weight-bold">
-                                                Brand
+                                                Jenama
                                                 <span class="text-danger">*</span>
                                                 </label>
                                                 <div class="product-controls">
                                                     <div class="product-entry input-group upload-input-group">
-                                                        <input type="text" class="form-control product" name="brand" placeholder="Brand" required>   
+                                                        <input type="text" class="form-control product" name="brand" placeholder="Jenama" required>   
                                                         <!-- <button class="btn btn-upload btn-success product-add" type="button">
                                                             <i class="fa fa-plus"></i>
                                                         </button> -->
@@ -502,15 +502,15 @@
                                         <div class="col-sm-12 mb-2">
                                             <div class="form-group">
                                                 <label id="description" class="form-label font-weight-bold">
-                                                Description
+                                                Penerangan
                                                 <span class="text-danger">*</span>
                                                 </label>
-                                                <textarea class="form-control product" rows=5  name="description" placeholder="Description Product" required></textarea>
+                                                <textarea class="form-control product" rows=5  name="description" placeholder="Penerangan Produk" required></textarea>
                                             </div> 
                                         </div>
                                         <div class="col-md-6 mb-3 mb-sm-6">
                                             <label id="address" class="form-label font-weight-bold">
-                                            Certificate (Optional)
+                                                Sijil (Pilihan)
                                             </label><br/>
                                             <!-- <input type="checkbox" name="sijil[]" value="Halal"> Halal <br/> -->
                                             <input type="checkbox" id="sijil-halal" name="sijil[]" value="Halal" onclick="myFunction1()"> Halal <br/>
@@ -527,14 +527,14 @@
                                         </div>
                                         <div class="col-md-6 mb-3 mb-sm-6" style="display:none" id="sijil_file">
                                             <label id="address" class="form-label font-weight-bold">
-                                            Proof of Certificate (Compile File .zip)
+                                                Bukti Sijil (Fail .zip Terkumpul)
                                             </label><br/>
                                             <input type="file" name="productSijil" onchange="readProductSijil(this);" accept="application/pdf" />  
                                         </div>
                                         <div class="col-md-6 mb-3 mb-sm-6">
                                             <div class="form-group">
                                                 <label id="email" class="form-label font-weight-bold">
-                                                Product Image
+                                                Gambar Produk
                                                 <span class="text-danger">*</span>
                                                 </label>
                                                 <div class="form-group">
@@ -549,7 +549,7 @@
                                             
                                         </div>
                                         <div class="col-md-12 mb-3 mb-sm-12">
-                                            <button class="btn btn-info pull-right mt-4">Submit</button>
+                                            <button class="btn btn-info pull-right mt-4">Hantar</button>
                                         </div>
                                         <!-- End Input -->                 
 
@@ -562,7 +562,7 @@
                     <div class="col-12 mt-3">
                         <div class="border rounded bg-white col-md-auto">
                             <div class="box-title border-bottom p-3">
-                                <h6 class="m-0">Product List</h6>
+                                <h6 class="m-0">Senarai Produk</h6>
                             </div>
                             <div class="card-body">
                                 <div class="row">
@@ -629,10 +629,10 @@
                 ajax: "{{ route('list.document',['private','company', $company->get('_id') ?? 'none']) }}",
                 columns: [
                     {data: 'DT_RowIndex', name: 'DT_RowIndex', title: "#", searchable: false, orderable: false},
-                    {data: 'name', name: 'DocumentName', title: "File Name"},
-                    {data: 'desc', name: 'desc', title: "Description"},
-                    {data: 'created_at.display', name: 'created_at', title: "Created On"},
-                    {data: 'action', name: 'action', title: "Action"}
+                    {data: 'name', name: 'DocumentName', title: "Nama Fail"},
+                    {data: 'desc', name: 'desc', title: "Penerangan"},
+                    {data: 'created_at.display', name: 'created_at', title: "Dibuat Pada"},
+                    {data: 'action', name: 'action', title: "Tindakan"}
                 ]
         });
 
@@ -643,13 +643,13 @@
                 ajax: "{{ route('company.product.list',[$company->get('_id') ?? 'none']) }}",
                 columns: [
                     {data: 'DT_RowIndex', name: 'DT_RowIndex', title: "#", searchable: false, orderable: false},
-                    {data: 'name', name: 'DocumentName', title: "Product Name"},
-                    {data: 'brand', name: 'brand', title: "Brand"},
-                    {data: 'description', name: 'DocumentDescription', title: "Description"},
-                    {data: 'sijil', name: 'DocumentSijil', title: "Certificate"},
-                    {data: 'productImg', name: 'Product', title: "Product"},
-                    {data: 'created_at.display', name: 'created_at', title: "Created On"},
-                    {data: 'action', name: 'action', title: "Action"}
+                    {data: 'name', name: 'DocumentName', title: "Nama Produk"},
+                    {data: 'brand', name: 'brand', title: "Jenama"},
+                    {data: 'description', name: 'DocumentDescription', title: "Penerangan"},
+                    {data: 'sijil', name: 'DocumentSijil', title: "Sijil"},
+                    {data: 'productImg', name: 'Product', title: "Produk"},
+                    {data: 'created_at.display', name: 'created_at', title: "Dibuat Pada"},
+                    {data: 'action', name: 'action', title: "Tindakan"}
                 ]
         });
 
@@ -660,12 +660,12 @@
                 ajax: "{{ route('company.members.list',[($company) ? $company->get('_id') : 0]) }}",
                 columns: [
                     {data: 'DT_RowIndex', name: 'DT_RowIndex', title: "#", searchable: false, orderable: false},
-                    {data: 'name', name: 'fullName', title: "Full Name"},
-                    {data: 'nric', name: 'nric', title: "Identity Number"},
-                    {data: 'role', name: 'role', title: "Position"},
-                    {data: 'state', name: 'state', title: "State"},
-                    {data: 'region', name: 'region', title: "District"},
-                    {data: 'action', name: 'action', title: "Action"},
+                    {data: 'name', name: 'fullName', title: "Nama Penuh"},
+                    {data: 'nric', name: 'nric', title: "NRIC"},
+                    {data: 'role', name: 'role', title: "Jawatan"},
+                    {data: 'state', name: 'state', title: "Negeri"},
+                    {data: 'region', name: 'region', title: "Daerah"},
+                    {data: 'action', name: 'action', title: "Tindakan"},
                     // {data: 'edit', name: 'edit', title: "Action"},
                 ]
                     });

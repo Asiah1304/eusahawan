@@ -14,7 +14,7 @@
                 <form id="form-filters" class="form form-horizontal form-bordered">
                     <div class="form-body">
                         <div class="form-group row mx-auto">
-                            <label class="col-sm-3 label-control" for="roles">School / Institution</label>
+                            <label class="col-sm-3 label-control" for="roles">Sekolah / Institusi</label>
                             <div class="col-sm-9">
                                 <div class="position-relative">
                                     <input type="text" class = "form-control">
@@ -24,7 +24,7 @@
                         <div class="row">
                             <div class="col-sm-12 mb-1">
                                 <button class="btn mt-1 btn-info float-right" onclick="saveFilter()"
-                                        type="button"><i class="la la-filter"></i> Apply
+                                        type="button"><i class="la la-filter"></i> Mohon
                                 </button>
                             </div>
                         </div>
@@ -34,7 +34,7 @@
         </div>
         <div class="card">
             <div class="card-header">
-                <h4 class="card-title">List</h4>
+                <h4 class="card-title">Senarai</h4>
             </div>
             <div class="card-body">
                 <div class="row">
@@ -69,12 +69,12 @@
                 ajax: "{{ route('myeusahawan.institution.active.list') }}",
                 columns: [
                     {data: 'DT_RowIndex', name: 'DT_RowIndex', title: "#", searchable: false, orderable: false},
-                    {data: 'name', name: 'name', title: "Name"},
-                    {data: 'type', name: 'type', title: "Type"},
-                    {data: 'postcode', name: 'postcode', title: "Postcode"},
-                    {data: 'region', name: 'region', title: "District"},
-                    {data: 'state', name: 'state', title: "State"},
-                    {data: 'action', name: 'action', title: "Action"}
+                    {data: 'name', name: 'name', title: "Nama"},
+                    {data: 'type', name: 'type', title: "Jenis"},
+                    {data: 'postcode', name: 'postcode', title: "Poskod"},
+                    {data: 'region', name: 'region', title: "Daerah"},
+                    {data: 'state', name: 'state', title: "Negeri"},
+                    {data: 'action', name: 'action', title: "Tindakan"}
                 ]
                     });
         });        

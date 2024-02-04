@@ -23,7 +23,7 @@
                             <div class="card mt-5 ">
                                 <div class="card-header">
                                     <h4 class="card-title" ></i> 
-                                        List Entrepreneurs
+                                        Senarai Usahawan
                                     </h4>
                                 </div>
                             <div >
@@ -67,13 +67,13 @@
                 ajax: "{{ route('myeusahawan.institution.supervisor.list',['entrepreneur']) }}",
                 columns: [
                     {data: 'DT_RowIndex', name: 'DT_RowIndex', title: "#", searchable: false, orderable: false},
-                    {data: 'name', name: 'fullName', title: "FullName"},
-                    {data: 'nric', name: 'nric', title: "Identity Number"},
-                    {data: 'email', name: 'email', title: "Email"},
-                    {data: 'phone', name: 'phone', title: "Phone Number"},
-                    {data: 'state', name: 'state', title: "State"},
-                    {data: 'region', name: 'region', title: "District"},
-                    {data: 'action', name: 'action', title: " Action"},
+                    {data: 'name', name: 'fullName', title: "Nama Penuh"},
+                    {data: 'nric', name: 'nric', title: "NRIC"},
+                    {data: 'email', name: 'email', title: "Emel"},
+                    {data: 'phone', name: 'phone', title: "Nombor Telefon"},
+                    {data: 'state', name: 'state', title: "Negeri"},
+                    {data: 'region', name: 'region', title: "Daerah"},
+                    {data: 'action', name: 'action', title: " Tindakan"},
 
 
                 ]

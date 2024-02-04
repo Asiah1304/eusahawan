@@ -2,7 +2,7 @@
 <!DOCTYPE html>
 <html>
 <head>
-    <title>Sign Up | BPU</title>
+    <title>Daftar | BPU</title>
     <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
     <link rel="shortcut icon" href="{{asset('/img/logo-pkink.png')}}"/>
     <!--Global styles -->
@@ -51,7 +51,7 @@ z-index: 999999">
                                 Bahagian Pembangunan Usahawan
                                 <br>
                                 <br>
-                                Sign Up
+                                Daftar
                                 </span>
                             </h3>
                         </div>
@@ -81,25 +81,25 @@ z-index: 999999">
                                             </div>
                                             
                                             <div class="col-sm-12">
-                                                <label for="email" class="col-form-label">Email *</label>
+                                                <label for="email" class="col-form-label">Emel *</label>
                                                 <div class="input-group input-group-prepend">
                                                     <span class="input-group-text border-right-0 rounded-left">
                                                         <i class="fa fa-envelope text-danger"></i>
                                                     </span>
-                                                    <input type="text" placeholder="Email Address"  name="email" id="email" class="form-control"/>
+                                                    <input type="text" placeholder="Alamat Emel"  name="email" id="email" class="form-control"/>
                                                 </div>
                                             </div>
                                             <div class="col-sm-12">
-                                                <label for="phoneNumber" class="col-form-label">Phone Number *</label>
+                                                <label for="phoneNumber" class="col-form-label">Nombor Telefon *</label>
                                                 <div class="input-group input-group-prepend">
                                                     <span class="input-group-text border-right-0 rounded-left">
                                                         <i class="fa fa-envelope text-danger"></i>
                                                     </span>
-                                                    <input type="text" placeholder="Phone Number"  name="phoneNumber" id="phoneNumber" class="form-control"/>
+                                                    <input type="text" placeholder="Nombor Telefon"  name="phoneNumber" id="phoneNumber" class="form-control"/>
                                                 </div>
                                             </div>
                                             <div class="col-sm-12">
-                                                <label for="roles" class="col-form-label">Category *</label>
+                                                <label for="roles" class="col-form-label">Kategori *</label>
                                                 <div class="input-group input-group-prepend">
                                                     <span class="input-group-text border-right-0 rounded-left">
                                                         <i class="fa fa-universal-access text-danger"></i>
@@ -112,23 +112,23 @@ z-index: 999999">
                                                 </div>
                                             </div>
                                             <div class="col-sm-12">
-                                                <label for="password" class="col-form-label text-sm-right">Password *</label>
+                                                <label for="password" class="col-form-label text-sm-right">Kata Laluan *</label>
                                                 <div class="input-group input-group-prepend">
                                                     <span class="input-group-text border-right-0 rounded-left">
                                                         <i class="fa fa-key text-danger"></i>
                                                     </span>
-                                                    <input type="password" placeholder="Password"  id="password" name="password" class="form-control" minlength="6"/>
+                                                    <input type="password" placeholder="Kata Laluan"  id="password" name="password" class="form-control" minlength="6"/>
                                                 </div>
                                             </div>
                                         </div>
                                         <div class="form-group row">
                                             <div class="col-sm-12">
-                                                <label for="confirmpassword" class="col-form-label">Confirm Password *</label>
+                                                <label for="confirmpassword" class="col-form-label">Sahkan Kata Laluan *</label>
                                                 <div class="input-group input-group-prepend">
                                                 <span class="input-group-text border-right-0 rounded-left">
                                                     <i class="fa fa-key text-danger"></i>
                                                 </span>
-                                                    <input type="password" placeholder="Confirm Password" name="confirmpassword" id="confirmpassword" class="form-control" />
+                                                    <input type="password" placeholder="Sahkan Kata Laluan" name="confirmpassword" id="confirmpassword" class="form-control" />
                                                 </div>
                                             </div>
                                         </div>
@@ -137,14 +137,14 @@ z-index: 999999">
                                         <div class="form-group">
                                             <div class="row">
                                                 <div class="col-lg-12">
-                                                    <input type="submit" value="Submit" class="btn bg-pkink text-white"/>
-                                                    <button type="reset" class="btn btn-warning">Reset</button>
+                                                    <input type="submit" value="Hantar" class="btn bg-pkink text-white"/>
+                                                    <button type="reset" class="btn btn-warning">Set Semula</button>
                                                 </div>
                                             </div>
                                         </div>
                                         <div class="form-group">
-                                            <label class="col-form-label">Already have an Account?</label>
-                                            <a href='/login' class="text-danger"><b>Login</b></a>
+                                            <label class="col-form-label">Sudah Memiliki Akaun?</label>
+                                            <a href='/login' class="text-danger"><b>Log Masuk</b></a>
                                         </div>
                                     </form>
                                     

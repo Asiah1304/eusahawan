@@ -11,7 +11,7 @@
         
         <div class="card">
             <div class="card-header">
-                <h4 class="card-title">List</h4>
+                <h4 class="card-title">Senarai</h4>
             </div>
             <div class="card-body">
                 <div class="row">
@@ -42,13 +42,13 @@
                 ajax: "{{ route('myeusahawan.user.list-users',['instructor']) }}",
                 columns: [
                     {data: 'DT_RowIndex', name: 'DT_RowIndex', title: "#", searchable: false, orderable: false},
-                    {data: 'fullName', name: 'fullName', title: "Name"},
-                    {data: 'institution', name: 'institution', title: "Institution"},
+                    {data: 'fullName', name: 'fullName', title: "Nama"},
+                    {data: 'institution', name: 'institution', title: "Institusi"},
                     {data: 'nric', name: 'nric', title: "NRIC"},
-                    {data: 'email', name: 'email', title: "Email"},                   
-                    {data: 'region', name: 'region', title: "District"},
-                    {data: 'state', name: 'state', title: "State"},
-                    {data: 'action', name: 'action', title: "Action"}
+                    {data: 'email', name: 'email', title: "Emel"},                   
+                    {data: 'region', name: 'region', title: "Daerah"},
+                    {data: 'state', name: 'state', title: "Negeri"},
+                    {data: 'action', name: 'action', title: "Tindakan"}
                 ]
                     });
         });        
