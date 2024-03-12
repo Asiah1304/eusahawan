@@ -700,18 +700,32 @@
             dom: 'lBfrtip',
             buttons: [{
                     extend: 'excel',
-
+                    exportOptions: {
+                        modifier: {
+                            selected: null
+                        }
+                    },
                     messageTop: "Nama Majlis : {{$event->get('name')}}" + "," + " Lokasi : {{$event->get('location')}}" + "," + " Tarikh Mula : {{$event->get('date_start')}}",
-                }, {
+                },
+                {
                     extend: 'pdf',
-
+                    orientation: 'landscape',
+                    exportOptions: {
+                        modifier: {
+                            selected: null
+                        }
+                    },
                     messageTop: "Nama Majlis : {{$event->get('name')}}" + "," + " Lokasi : {{$event->get('location')}}" + "," + " Tarikh Mula : {{$event->get('date_start')}}",
                 },
                 {
                     extend: 'print',
+                    exportOptions: {
+                        modifier: {
+                            selected: null
+                        }
+                    },
                     customize: function(win) {
-                        $(win.document.body)
-                            .css('font-size', '13pt')
+                        $(win.document.body).css('font-size', '13pt');
                     },
                     messageTop: "Nama Majlis : {{$event->get('name')}}" + "&nbsp &nbsp &nbsp &nbsp &nbsp" + "Lokasi : {{$event->get('location')}}" + "&nbsp &nbsp &nbsp &nbsp &nbsp" + "Tarikh Mula : {{$event->get('date_start')}}",
                 }
