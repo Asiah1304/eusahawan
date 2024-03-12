@@ -696,7 +696,7 @@
         var table = $('#table3').DataTable({
             paging: true,
             processing: true,
-            serverSide: true,
+            serverSide: false,
             dom: 'lBfrtip',
             buttons: [{
                     extend: 'excel',
