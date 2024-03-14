@@ -176,6 +176,29 @@
         var table = $('.table').DataTable({
             processing: true,
             serverSide: true,
+            dom: 'lBfrtip',
+            buttons: [{
+                    extend: 'excel',
+                    exportOptions: {
+                        orthogonal: 'export',
+                        modifier: {
+                            selected: null
+                        }
+                    },
+                    messageTop: "Senarai Usahawan",
+                },
+                {
+                    extend: 'pdf',
+                    orientation: 'landscape',
+                    exportOptions: {
+                        orthogonal: 'export',
+                        modifier: {
+                            selected: null
+                        }
+                    },
+                    messageTop: "Senarai Usahawan",
+                }
+            ],
             ajax: "{{ route('myeusahawan.user.list-users',['entrepreneur']) }}",
             columns: [{
                     data: 'DT_RowIndex',

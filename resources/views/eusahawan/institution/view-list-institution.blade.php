@@ -1,4 +1,3 @@
-
 @extends('layouts.template.base')
 @section('css')
 <link rel="stylesheet" type="text/css" href="{{asset('/app-assets/vendors/css/tables/datatable/datatables.min.css')}}">
@@ -11,103 +10,151 @@
         <div class="py-4">
             <div class="container">
                 <div class="col-md-12">
-         
-                <div class="border rounded bg-white mb-3" id="profile">
-                    <div class="box-title border-bottom p-3">
-                        <h6 class="m-0">Institusi</h6>
-                    </div>
-                    <div class="box-body p-3">
-                        <p class="text-center">
-                            Tambah Institusi Baru
-                        </p>
-                        <p class="text-center">
-                            <a  class="btn btn-labeled btn-info " type="button" data-toggle="tooltip" data-placement="top" title="Register" href="/mye-usahawan/register-institution">Tambah</a>
-                        </p> 
-                    </div>
-                </div>
-                {{-- @endif --}}
 
-                @if(!Auth::user()->institution)
+                    <div class="border rounded bg-white mb-3" id="profile">
+                        <div class="box-title border-bottom p-3">
+                            <h6 class="m-0">Institusi</h6>
+                        </div>
+                        <div class="box-body p-3">
+                            <p class="text-center">
+                                Tambah Institusi Baru
+                            </p>
+                            <p class="text-center">
+                                <a class="btn btn-labeled btn-info " type="button" data-toggle="tooltip" data-placement="top" title="Register" href="/mye-usahawan/register-institution">Tambah</a>
+                            </p>
+                        </div>
+                    </div>
+                    {{-- @endif --}}
 
-                <div class="container-fluid ">
-                    <div class="fade-in">        
-                        <div id="accordion-2" role="tablist" aria-multiselectable="true" class="o-accordion">
-                            <div class="card multi">
-                                <div class="card-header pull-left" >
-                                    <h4 class="card-title" > 
-                                        Senarai Institusi
-                                    </h4>
-                                </div>
-                                <div class="card-body accordion-body">
-                                    <div class="row">
-                                        <div class="col s12" style="overflow: auto">
-                                            <table id="table" class="table table-striped table-bordered dataTable no-footer" style="width: 100%;"></table>
+                    @if(!Auth::user()->institution)
+
+                    <div class="container-fluid ">
+                        <div class="fade-in">
+                            <div id="accordion-2" role="tablist" aria-multiselectable="true" class="o-accordion">
+                                <div class="card multi">
+                                    <div class="card-header pull-left">
+                                        <h4 class="card-title">
+                                            Senarai Institusi
+                                        </h4>
+                                    </div>
+                                    <div class="card-body accordion-body">
+                                        <div class="row">
+                                            <div class="col s12" style="overflow: auto">
+                                                <table id="table" class="table table-striped table-bordered dataTable no-footer" style="width: 100%;"></table>
+                                            </div>
                                         </div>
-                                    </div>  
+                                    </div>
                                 </div>
                             </div>
                         </div>
                     </div>
+
+
+                    @endif
                 </div>
-
-
-                @endif
             </div>
         </div>
     </div>
-</div>
-@endsection
+    @endsection
 
-@section('javascript')
-<script type="text/javascript" src="{{asset('/js/admire/jquery.min.js')}}"></script>
-<script src="{{asset('/app-assets/vendors/js/tables/datatable/datatables.min.js')}}"></script>
+    @section('javascript')
+    <script type="text/javascript" src="{{asset('/js/admire/jquery.min.js')}}"></script>
+    <script src="{{asset('/app-assets/vendors/js/tables/datatable/datatables.min.js')}}"></script>
 
-<script>
-   
-   $(document).ready(function() {
-      get_region();
+    <script>
+        $(document).ready(function() {
+            get_region();
 
-      $('#state').change(function(){
-         get_region();
-          
-      }); 
+            $('#state').change(function() {
+                get_region();
 
-      function get_region(){
-         var state = $('#state').val();
-            var $select = $('#region');
-            var option;
-            $select.empty();
-            $.get( "/get-region", { state_id : state} )
-               .done(function( data ) {
-                  for (var index in data) {
-                     $option = $("<option value='" + data[index]._id + "'>" + data[index].name + '</option>'); 
-                     $select.append($option);
-                  }
-               });
-      }
-      
+            });
 
- 
-
-   });
+            function get_region() {
+                var state = $('#state').val();
+                var $select = $('#region');
+                var option;
+                $select.empty();
+                $.get("/get-region", {
+                        state_id: state
+                    })
+                    .done(function(data) {
+                        for (var index in data) {
+                            $option = $("<option value='" + data[index]._id + "'>" + data[index].name + '</option>');
+                            $select.append($option);
+                        }
+                    });
+            }
 
 
-   $(function () {
-                var table = $('#table').DataTable({
+
+
+        });
+
+
+        $(function() {
+            var table = $('#table').DataTable({
                 processing: true,
                 serverSide: true,
+                dom: 'lBfrtip',
+                buttons: [{
+                        extend: 'excel',
+                        exportOptions: {
+                            orthogonal: 'export',
+                            modifier: {
+                                selected: null
+                            }
+                        },
+                        messageTop: "Senarai Institusi",
+                    },
+                    {
+                        extend: 'pdf',
+                        orientation: 'landscape',
+                        exportOptions: {
+                            orthogonal: 'export',
+                            modifier: {
+                                selected: null
+                            }
+                        },
+                        messageTop: "Senarai Institusi",
+                    }
+                ],
                 ajax: "{{ route('myeusahawan.institution.list-institution') }}",
-                columns: [
-                    {data: 'DT_RowIndex', name: 'DT_RowIndex', title: "#", searchable: false, orderable: false},
-                    {data: 'name', name: 'name', title: "Nama"},
-                    {data: 'type', name: 'type', title: "Jenis"},
-                    {data: 'state', name: 'state', title: "Negeri"},
-                    {data: 'region', name: 'region', title: "Daerah"},
-                    {data: 'action', name: 'action', title: "Tindakan"}
+                columns: [{
+                        data: 'DT_RowIndex',
+                        name: 'DT_RowIndex',
+                        title: "#",
+                        searchable: false,
+                        orderable: false
+                    },
+                    {
+                        data: 'name',
+                        name: 'name',
+                        title: "Nama"
+                    },
+                    {
+                        data: 'type',
+                        name: 'type',
+                        title: "Jenis"
+                    },
+                    {
+                        data: 'state',
+                        name: 'state',
+                        title: "Negeri"
+                    },
+                    {
+                        data: 'region',
+                        name: 'region',
+                        title: "Daerah"
+                    },
+                    {
+                        data: 'action',
+                        name: 'action',
+                        title: "Tindakan"
+                    }
                 ]
-                    });
-        });    
+            });
+        });
+    </script>
 
-</script>
-
-@endsection
+    @endsection

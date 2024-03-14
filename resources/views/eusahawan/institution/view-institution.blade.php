@@ -207,6 +207,29 @@
             ],
             processing: true,
             serverSide: true,
+            dom: 'lBfrtip',
+            buttons: [{
+                    extend: 'excel',
+                    exportOptions: {
+                        orthogonal: 'export',
+                        modifier: {
+                            selected: null
+                        }
+                    },
+                    messageTop: "Senarai Pelajar",
+                },
+                {
+                    extend: 'pdf',
+                    orientation: 'landscape',
+                    exportOptions: {
+                        orthogonal: 'export',
+                        modifier: {
+                            selected: null
+                        }
+                    },
+                    messageTop: "Senarai Pelajar",
+                }
+            ],
             ajax: "{{ route('myeusahawan.institution.students.list',[($institution) ? $institution->_id : 0]) }}",
             columns: [{
                     data: 'DT_RowIndex',
