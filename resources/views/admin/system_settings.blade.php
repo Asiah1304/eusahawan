@@ -141,11 +141,11 @@
                     <div class="modal-body">
                         <div class="form-group">
                             <label for="employeeName">Nama Pegawai</label>
-                            <input type="text" class="form-control" id="employeeName" name="employee_name" required>
+                            <input type="text" class="form-control" id="employeeName" name="employee_name" required oninput="this.value = this.value.toUpperCase()">
                         </div>
                         <div class="form-group">
                             <label for="employeePosition">Jawatan Pegawai</label>
-                            <input type="text" class="form-control" id="employeePosition" name="employee_position" required>
+                            <input type="text" class="form-control" id="employeePosition" name="employee_position" required oninput="this.value = this.value.toUpperCase()">
                         </div>
                     </div>
                     <div class="modal-footer">
@@ -170,7 +170,7 @@
                     <div class="modal-body">
                         <div class="form-group">
                             <label class="debug-url" data-error="wrong" data-success="right" for="defaultForm-email"></label>
-                            <input type="text" name="name" class="form-control validate" required>
+                            <input type="text" name="name" class="form-control validate" required oninput="this.value = this.value.toUpperCase()">
                             <input type="text" name="tableName" id='InputCategory' class="form-control validate" hidden>
                         </div>
                     </div>
@@ -206,7 +206,7 @@
                         </div>
                         <div class="form-group">
                             <label data-success="right" for="defaultForm-email">Daerah</label>
-                            <input type="text" name="name" class="form-control validate" required>
+                            <input type="text" name="name" class="form-control validate" required oninput="this.value = this.value.toUpperCase()">
                             <input type="text" name="tableName" id='InputCategory' value='Region' class="form-control validate" hidden>
                         </div>
                     </div>
@@ -233,7 +233,7 @@
                     <div class="modal-body">
                         <div class="form-group">
                             <label class="debug-url2" data-error="wrong" data-success="right" for="defaultForm-email"></label>
-                            <input type="text" name="name" class="form-control validate" required>
+                            <input type="text" name="name" class="form-control validate" required oninput="this.value = this.value.toUpperCase()">
                             <input type="text" name="tableName" id='InputCategory2' class="form-control validate" hidden>
                         </div>
 

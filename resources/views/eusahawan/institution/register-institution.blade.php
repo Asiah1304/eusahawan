@@ -27,11 +27,11 @@
                                     <div class="col-sm-12 mb-2">
                                         <div class="form-group">
                                             <label id="name" class="form-label font-weight-bold">
-                                             Nama Institusi
+                                                Nama Institusi
                                                 <span class="text-danger">*</span>
                                             </label>
                                             <div class="form-group">
-                                                <input type="text" class="form-control" name="name" id="name" value="">
+                                                <input type="text" class="form-control" name="name" id="name" value="" oninput="this.value = this.value.toUpperCase()">
                                             </div>
                                         </div>
                                     </div>
@@ -52,7 +52,7 @@
                                                     <option value="YIK">YIK</option>
                                                     <option value="Others">Lain-lain</option>
                                                 </select>
-                                                <input type="text" id="other_text" class="form-control" name="type" placeholder="Masukkan jenis institusi anda" required style='display:none' />
+                                                <input type="text" id="other_text" class="form-control" name="type" placeholder="Masukkan jenis institusi anda" required style='display:none' oninput="this.value = this.value.toUpperCase()" />
                                                 <script>
                                                     function checkvalue(val) {
                                                         if (val === "Others")
@@ -70,7 +70,7 @@
                                     <div class="col-sm-6 mb-2">
                                         <div class="form-group">
                                             <label id="postcode" class="form-label font-weight-bold">
-                                            Poskod
+                                                Poskod
                                                 <span class="text-danger">*</span>
                                             </label>
                                             <div class="form-group">

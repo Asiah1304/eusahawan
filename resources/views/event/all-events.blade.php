@@ -22,7 +22,7 @@
                         <div class="row">
                             <div class="col-md-12">
                                 <label class="m-t-20">Tajuk</label>
-                                <input type="text " class="form-control text-body title" placeholder="Music Awards" readonly>
+                                <input type="text " class="form-control text-body title" placeholder="Music Awards" readonly oninput="this.value = this.value.toUpperCase()">
                             </div>
                         </div>
 
@@ -59,7 +59,7 @@
                             <div class="col-md-12">
                                 <label class="m-t-20 mt-4" for="exampleFormControlTextarea">Lokasi</label>
                                 <div class="input-group clockpicker">
-                                    <input type="text" class="form-control b-r-0 text-body location" value="New York City" readonly>
+                                    <input type="text" class="form-control b-r-0 text-body location" value="New York City" readonly oninput="this.value = this.value.toUpperCase()">
                                     <span class="input-group-append">
                                         <span class="input-group-text">
                                             <i class="fa fa-crosshairs"></i>
@@ -74,13 +74,13 @@
                         @if (Auth::user()->role->name == 'teacher')
                         <label class="m-t-20">Nama Pendaftar</label>
                         <form class="search-area" action="#" method="post">
-                            <input type="text" class="form-control text-body username" placeholder="Nama Pendaftar" readonly>
+                            <input type="text" class="form-control text-body username" placeholder="Nama Pendaftar" readonly oninput="this.value = this.value.toUpperCase()">
                             <i class="fa fa-user"></i>
                         </form>
                         @else
                         <label class="m-t-20">Nama Peserta</label>
                         <form class="search-area" action="#" method="post">
-                            <input type="text" class="form-control text-body username" placeholder="Nama Peserta" readonly>
+                            <input type="text" class="form-control text-body username" placeholder="Nama Peserta" readonly oninput="this.value = this.value.toUpperCase()">
                             <i class="fa fa-user"></i>
                         </form>
                         @endif
@@ -90,7 +90,7 @@
                             <div class="col-md-12">
                                 <label class="m-t-20 mt-4" for="exampleFormControlTextarea">CAJ PENDAFTARAN</label>
                                 <div class="input-group clockpicker">
-                                    <input type="text" class="form-control b-r-0 text-body fee" value="Search location" readonly>
+                                    <input type="text" class="form-control b-r-0 text-body fee" value="Search location" readonly oninput="this.value = this.value.toUpperCase()">
                                     <span class="input-group-append">
                                         <span class="input-group-text">
                                             <i class="fa fa-money"></i>

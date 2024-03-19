@@ -17,7 +17,7 @@
                             <label class="col-sm-2 label-control" for="roles">Sekolah / Institusi</label>
                             <div class="col-sm-9">
                                 <div class="position-relative">
-                                    <input type="text" id="school_filter" class="form-control">
+                                    <input type="text" id="school_filter" class="form-control" oninput="this.value = this.value.toUpperCase()">
                                 </div>
                             </div>
                         </div>
@@ -25,7 +25,7 @@
                             <label class="col-sm-2 label-control" for="roles">Nama</label>
                             <div class="col-sm-9">
                                 <div class="position-relative">
-                                    <input type="text" id="student_filter" class="form-control">
+                                    <input type="text" id="student_filter" class="form-control" oninput="this.value = this.value.toUpperCase()">
                                 </div>
                             </div>
                         </div>
@@ -41,7 +41,7 @@
                             <label class="col-sm-2 label-control" for="roles">Kategori</label>
                             <div class="col-sm-9">
                                 <div class="position-relative">
-                                    <input type="text" id="student_filter" class="form-control">
+                                    <input type="text" id="student_filter" class="form-control" oninput="this.value = this.value.toUpperCase()">
                                 </div>
                             </div>
                         </div>

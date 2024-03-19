@@ -17,7 +17,7 @@
                             <label class="col-sm-3 label-control" for="roles">Sekolah / Institusi</label>
                             <div class="col-sm-9">
                                 <div class="position-relative">
-                                    <input type="text" class="form-control">
+                                    <input type="text" class="form-control" oninput="this.value = this.value.toUpperCase()">
                                 </div>
                             </div>
                         </div>

@@ -17,7 +17,7 @@
                             <label class="col-sm-3 label-control" for="company_registered">Syarikat Terdaftar</label>
                             <div class="col-sm-9">
                                 <div class="position-relative">
-                                    <input type="text" class="form-control" id="company_registered" name="company_registered">
+                                    <input type="text" class="form-control" id="company_registered" name="company_registered" oninput="this.value = this.value.toUpperCase()">
                                 </div>
                             </div>
                         </div>

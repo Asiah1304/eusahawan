@@ -52,7 +52,7 @@
                             <label class="col-sm-2 label-control" for="name">Nama Penuh</label>
                             <div class="col-sm-9">
                                 <div class="position-relative">
-                                    <input type="text" id="name" name="fullName" placeholder="Nama Penuh" class="form-control">
+                                    <input type="text" id="name" name="fullName" placeholder="Nama Penuh" class="form-control" oninput="this.value = this.value.toUpperCase()">
                                 </div>
                             </div>
                         </div>
@@ -193,11 +193,11 @@
                         <div class="modal-body">
                             <div class="form-group">
                                 <label class="debug-url" data-error="wrong" data-success="right" for="defaultForm-email">Nama Pelajar</label>
-                                <input type="text" name="fullName" class="form-control fullName">
+                                <input type="text" name="fullName" class="form-control fullName" oninput="this.value = this.value.toUpperCase()">
                             </div>
                             <div class="form-group">
                                 <label class="debug-url" data-error="wrong" data-success="right" for="defaultForm-email">Gred</label>
-                                <input type="text" name="name" class="form-control name">
+                                <input type="text" name="name" class="form-control name" >
                             </div>
                             <div class="form-group">
                                 <label data-success="right" for="defaultForm-email">Tahun</label>

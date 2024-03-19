@@ -31,7 +31,7 @@
                                                 <span class="text-danger">*</span>
                                             </label>
                                             <div class="form-group">
-                                                <input type="text" class="form-control" name="name" id="name" value="{{$institution->name}}">
+                                                <input type="text" class="form-control" name="name" id="name" value="{{$institution->name}}" oninput="this.value = this.value.toUpperCase()">
                                             </div>
                                         </div>
                                     </div>
