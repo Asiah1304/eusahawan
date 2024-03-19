@@ -279,7 +279,7 @@
     $(function() {
         var table1 = $('#table1').DataTable({
             processing: true,
-            serverSide: true,
+            serverSide: false,
             dom: 'lBfrtip',
             buttons: [{
                     extend: 'excel',

@@ -567,7 +567,7 @@
         var table = $('#table1').DataTable({
             paging: true,
             processing: true,
-            serverSide: true,
+            serverSide: false,
             dom: 'lBfrtip',
             buttons: [{
                     extend: 'excel',
@@ -628,7 +628,7 @@
         var table = $('#table2').DataTable({
             paging: true,
             processing: true,
-            serverSide: true,
+            serverSide: false,
             dom: 'lBfrtip',
             buttons: [{
                     extend: 'excel',

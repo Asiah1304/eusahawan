@@ -159,7 +159,7 @@
         function load_data(from_year = '', to_year = '') {
             table1 = $('#table-list-company').DataTable({
                 processing: true,
-                serverSide: true,
+                serverSide: false,
                 dom: 'lBfrtip',
                 buttons: [{
                         extend: 'excel',

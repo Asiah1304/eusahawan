@@ -92,7 +92,7 @@
 
             var table = $('#table2').DataTable({
                 processing: true,
-                serverSide: true,
+                serverSide: false,
                 dom: 'lBfrtip',
                 buttons: [{
                         extend: 'excel',
