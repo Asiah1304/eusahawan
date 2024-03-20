@@ -64,13 +64,14 @@ class AdminController extends Controller
 
     public function listPendingUser(){
 
-        $users = User::where('isApproved',0)->get();
+        $users = User::where('isActive',1)
+                        ->where('registerComplete',1)
+                        ->where('isApproved',0)->get();
 
         $usercollection = collect($users);
 
         $users= $usercollection->map(function($user) use ($usercollection){
                 $nricfile = collect(Upload::retrieve_file('users', $user->_id)->first());
-                info($user->_id);
             return [
                 'id' => $user->_id,
                 'fullName' => strtoupper($user->details->fullName),
