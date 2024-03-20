@@ -14,14 +14,14 @@
             <div class="alert alert-danger">
                 <ul>
                     @foreach ($errors->all() as $error)
-                        <li>{{ $error }}</li>
+                        <li>{{ strtoupper($error) }}</li>
                     @endforeach
                 </ul>
             </div>
         @endif
             <div class="card">
                 <div class="card-header">
-                    <div class="float-left"><strong>Muat naik dalam Pilihan Pelbagai</strong> </div>
+                    <div class="float-left"><strong>MUAT NAIK DALAM PILIHAN PELBAGAI</strong> </div>
                 </div>
                 <div class="card-body card-block">
                     <form action="general-uploads-event" method="post" enctype="multipart/form-data" class="form-horizontal">   
@@ -30,10 +30,10 @@
                         <div class="col-12 col-md-12">
                             <div class="control-group" id="fields">
                                 <div class="row">
-                                    <label class="control-label font-weight-bold col" for="field1"> Fail  
+                                    <label class="control-label font-weight-bold col" for="field1"> FAIL  
                                         <span class="text-danger">*</span>
                                     </label>
-                                    <label class="control-label font-weight-bold col mr-5" for="field1"> Penerangan  
+                                    <label class="control-label font-weight-bold col mr-5" for="field1"> PENERANGAN  
                                         <span class="text-danger">*</span>
                                     </label>
                                 </div>
@@ -52,25 +52,25 @@
                                 <label id="View By" class="form-label font-weight-bold">
                                 Akses Oleh
                                 </label><br/>
-                                <input type="checkbox" name="user[]" value="student"> Pelajar <br/>
-                                <input type="checkbox" name="user[]" value="entrepreneur"> Usahawan <br/>
-                                <input type="checkbox" name="user[]" value="teacher"> Guru <br/>
-                                <input type="checkbox" name="user[]" value="secretariat"> Sekretariat <br/><br/> 
+                                <input type="checkbox" name="user[]" value="student"> PELAJAR <br/>
+                                <input type="checkbox" name="user[]" value="entrepreneur"> USAHAWAN <br/>
+                                <input type="checkbox" name="user[]" value="teacher"> GURU <br/>
+                                <input type="checkbox" name="user[]" value="secretariat"> SEKRETERIAT <br/><br/> 
 
                                 <div class="form-group">
-                                    <label for="event" class="col-form-label">Majlis</label>
+                                    <label for="event" class="col-form-label">MAJLIS</label>
                                     <div class="input-group input-group-prepend">
                                         <select class="form-control" id="event" name="event">
                                                 <option value=""></option>
                                            
                                             @foreach ($events as $event)
-                                                <option value="{{ $event->_id }}">{{ ucfirst($event->name)}} ( {{ ucfirst($event->location)}} )</option>
+                                                <option value="{{ $event->_id }}">{{ strtoupper($event->name)}} ( {{ strtoupper($event->location)}} )</option>
                                             @endforeach
                                         </select>
                                     </div>
                                 </div>
                                 
-                                <button class="btn btn-info pull-right mt-4">Muat Naik</button>
+                                <button class="btn btn-info pull-right mt-4">MUAT NAIK</button>
                             </div>
                             
 
@@ -84,7 +84,7 @@
         @endcan
         <div class="card">
             <div class="card-header">
-                <h4 class="card-title">Senarai</h4>
+                <h4 class="card-title">SENARAI</h4>
             </div>
             <div class="card-body">
                 <div class="row">
@@ -119,13 +119,13 @@
                 ajax: "{{ route('list.document.event',['general','none','none']) }}",
                 columns: [
                     {data: 'DT_RowIndex', name: 'DT_RowIndex', title: "#", searchable: false, orderable: false},
-                    {data: 'name', name: 'DocumentName', title: "Nama Fail"},
-                    {data: 'event', name: 'EventName', title: "Nama Majlis"},
-                    {data: 'desc', name: 'desc', title: "Penerangan"},
+                    {data: 'name', name: 'DocumentName', title: "NAMA FAIL"},
+                    {data: 'event', name: 'EventName', title: "NAMA MAJLIS"},
+                    {data: 'desc', name: 'desc', title: "PENERANGAN"},
 
-                    {data: 'created_at.display', name: 'created_at', title: "Dibuat Pada"},
+                    {data: 'created_at.display', name: 'created_at', title: "DIBUAT PADA"},
 
-                    {data: 'action', name: 'action', title: "Tindakan"}
+                    {data: 'action', name: 'action', title: "TINDAKAN"}
                 ]
             });
           

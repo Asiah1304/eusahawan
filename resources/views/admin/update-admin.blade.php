@@ -33,7 +33,7 @@
                   <main class="col-md-8">
                      <div class="border rounded bg-white mb-3">
                         <div class="box-title border-bottom p-3">
-                           <h6 class="m-0">Profil Admin</h6>
+                           <h6 class="m-0">PROFIL ADMIN</h6>
                         </div>
                         <div class="box-body p-3">
                            @csrf
@@ -42,11 +42,11 @@
                               <div class="col-sm-6 mb-2">
                                  <div class="form-group">
                                     <label id="name" class="form-label font-weight-bold">
-                                       Nama Penuh
+                                       NAMA PENUH
                                        <span class="text-danger">*</span>
                                     </label>
                                     <div class="form-group">
-                                       <input type="text" class="form-control" name="name" id="name" value="{{$user->get('fullName')}}" placeholder="Nama Penuh" {{$action}} oninput="this.value = this.value.toUpperCase()">
+                                       <input type="text" class="form-control" name="name" id="name" value="{{$user->get('fullName')}}" placeholder="NAMA PENUH" {{$action}} oninput="this.value = this.value.toUpperCase()">
                                     </div>
                                  </div>
                               </div>
@@ -55,7 +55,7 @@
                               <div class="col-sm-6 mb-2">
                                  <div class="form-group">
                                     <label id="nric" class="form-label font-weight-bold">
-                                       NRIC
+                                       NO KP
                                        <span class="text-danger">*</span>
                                     </label>
                                     <div class="form-group">
@@ -71,7 +71,7 @@
                               <div class="col-md-6 mb-3 mb-sm-6">
                                  <div class="form-group">
                                     <label id="nameLabel" class="form-label font-weight-bold">
-                                       Kategori
+                                       KATEGORI
                                        <span class="text-danger">*</span>
                                     </label>
                                     <div class="form-group">
@@ -84,7 +84,7 @@
                               <div class="col-sm-6 mb-2">
                                  <div class="form-group">
                                     <label id="bod" class="form-label font-weight-bold">
-                                       Tarikh Lahir
+                                       TARIKH LAHIR
                                        <span class="text-danger">*</span>
                                     </label>
                                     <div class="form-group">
@@ -99,7 +99,7 @@
                               <div class="col-sm-6 mb-2">
                                  <div class="form-group">
                                     <label id="email" class="form-label font-weight-bold">
-                                       Alamat Emel
+                                       ALAMAT EMEL
                                        <span class="text-danger">*</span>
                                     </label>
                                     <div class="form-group">
@@ -112,7 +112,7 @@
                               <div class="col-sm-6 mb-2">
                                  <div class="form-group">
                                     <label id="phoneNumber" class="form-label font-weight-bold">
-                                       Nombor Telefon
+                                       NOMBOR TELEFON
                                        <span class="text-danger">*</span>
                                     </label>
                                     <div class="form-group">
@@ -128,7 +128,7 @@
                               <div class="col-sm-6 mb-2">
                                  <div class="form-group" {{($action == '') ? 'hidden' : ''}}>
                                     <label id="password" class="form-label font-weight-bold">
-                                       Kata Laluan
+                                       KATA LALUAN
                                     </label>
                                     <div class="form-group">
                                        <input type="password" class="form-control" name="password" id="password" value="" placeholder="Kata Laluan" required minlength="6">
@@ -140,7 +140,7 @@
                               <div class="col-sm-6 mb-2">
                                  <div class="form-group" {{($action == '') ? 'hidden' : ''}}>
                                     <label id="confirmpassword" class="form-label font-weight-bold">
-                                       Sahkan Kata Laluan
+                                       SAHKAN KATA LALUAN
                                     </label>
                                     <div class="form-group">
                                        <input class="form-control" type="password" name="confirmpassword" id="confirmpassword" value="" placeholder="Sahkan Kata Laluan" required>
@@ -155,7 +155,7 @@
                      </div>
                      <div class="mb-3 text-right">
                         <button class="font-weight-bold btn btn-success rounded p-3" form="update_user_form_validator" type="submit" value="Submit">
-                           &nbsp;&nbsp;&nbsp;&nbsp; Hantar &nbsp;&nbsp;&nbsp;&nbsp;
+                           &nbsp;&nbsp;&nbsp;&nbsp; HANTAR &nbsp;&nbsp;&nbsp;&nbsp;
 
                         </button>
                      </div>

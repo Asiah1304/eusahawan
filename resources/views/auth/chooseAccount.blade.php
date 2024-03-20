@@ -2,7 +2,7 @@
 <!DOCTYPE html>
 <html>
 <head>
-    <title>Log Masuk | BPU</title>
+    <title>LOG MASUK | BPU</title>
     <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
     <link rel="shortcut icon" href="{{asset('/img/logo-pkink.png')}}"/>
     <!--Global styles -->
@@ -47,10 +47,10 @@ z-index: 999999">
                                 <img src="{{asset('/img/logo-pkink.png')}}" alt="pkink logo" class="logo-img"> 
                                 <br>
                                 <span class="text-white">
-                                Bahagian Pembangunan Usahawan
+                                BAHAGIAN PEMBANGUNAN USAHAWAN
                                 <br>
                                 <br>
-                                Pilih Akaun untuk Log Masuk.
+                                PILIH AKAUN UNTUK LOG MASUK
                                 </span>
                             </h3>
                         </div>
@@ -59,14 +59,14 @@ z-index: 999999">
                                 @csrf
 
                                  <div class="form-group">
-                                    <label for="roles" class="col-form-label">Peranan *</label>
+                                    <label for="roles" class="col-form-label">PERANAN *</label>
                                     <div class="input-group input-group-prepend">
                                     <span class="input-group-text border-right-0 rounded-left">
                                         <i class="fa fa-universal-access text-danger"></i>
                                     </span>
                                         <select class="form-control" id="roles" name="roles">
                                             @foreach ($roles as $role)
-                                                <option value="{{ $role->_id }}">{{ ucfirst($role->name)}}</option>
+                                                <option value="{{ $role->_id }}">{{ strtoupper($role->name)}}</option>
                                             @endforeach
                                         </select>
                                     </div>

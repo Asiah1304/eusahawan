@@ -2,7 +2,7 @@
 <!DOCTYPE html>
 <html>
 <head>
-    <title>Daftar | BPU</title>
+    <title>DAFTAR | BPU</title>
     <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
     <link rel="shortcut icon" href="{{asset('/img/logo-pkink.png')}}"/>
     <!--Global styles -->
@@ -48,10 +48,10 @@ z-index: 999999">
                                 <img src="{{asset('/img/logo-pkink.png')}}" alt="pkink logo" class="logo-img"> 
                                 <br>
                                 <span class="text-white">
-                                Bahagian Pembangunan Usahawan
+                                BAHAGIAN PEMBANGUNAN USAHAWAN
                                 <br>
                                 <br>
-                                Daftar
+                                DAFTAR
                                 </span>
                             </h3>
                         </div>
@@ -72,16 +72,16 @@ z-index: 999999">
                                         @csrf
                                         <div class="form-group row" >
                                             <div class="col-sm-12" id="identity-form">
-                                                <label for="nric" class="col-form-label">NRIC *</label>
+                                                <label for="nric" class="col-form-label">NO KP *</label>
                                                 <div class="input-group input-group-prepend">
                                                     <span class="input-group-text border-right-0 rounded-left">
                                                         <i class="fa fa-credit-card text-danger"></i></span>
-                                                    <input type="text" class="form-control" id="nric" name="nric" placeholder="NRIC">
+                                                    <input type="text" class="form-control" id="nric" name="nric" placeholder="NO KP">
                                                 </div>
                                             </div>
                                             
                                             <div class="col-sm-12">
-                                                <label for="email" class="col-form-label">Emel *</label>
+                                                <label for="email" class="col-form-label">EMEL *</label>
                                                 <div class="input-group input-group-prepend">
                                                     <span class="input-group-text border-right-0 rounded-left">
                                                         <i class="fa fa-envelope text-danger"></i>
@@ -90,7 +90,7 @@ z-index: 999999">
                                                 </div>
                                             </div>
                                             <div class="col-sm-12">
-                                                <label for="phoneNumber" class="col-form-label">Nombor Telefon *</label>
+                                                <label for="phoneNumber" class="col-form-label">NOMBOR TELEFON *</label>
                                                 <div class="input-group input-group-prepend">
                                                     <span class="input-group-text border-right-0 rounded-left">
                                                         <i class="fa fa-envelope text-danger"></i>
@@ -99,20 +99,20 @@ z-index: 999999">
                                                 </div>
                                             </div>
                                             <div class="col-sm-12">
-                                                <label for="roles" class="col-form-label">Kategori *</label>
+                                                <label for="roles" class="col-form-label">KATEGORI *</label>
                                                 <div class="input-group input-group-prepend">
                                                     <span class="input-group-text border-right-0 rounded-left">
                                                         <i class="fa fa-universal-access text-danger"></i>
                                                     </span>
                                                     <select class="form-control" id="roles" name="roles">
                                                         @foreach ($roles as $role)
-                                                            <option value="{{ $role->_id }}">{{ ucfirst($role->name)}}</option>
+                                                            <option value="{{ $role->_id }}">{{ strtoupper($role->name)}}</option>
                                                         @endforeach
                                                     </select>
                                                 </div>
                                             </div>
                                             <div class="col-sm-12">
-                                                <label for="password" class="col-form-label text-sm-right">Kata Laluan *</label>
+                                                <label for="password" class="col-form-label text-sm-right">KATA LALUAN*</label>
                                                 <div class="input-group input-group-prepend">
                                                     <span class="input-group-text border-right-0 rounded-left">
                                                         <i class="fa fa-key text-danger"></i>
@@ -123,7 +123,7 @@ z-index: 999999">
                                         </div>
                                         <div class="form-group row">
                                             <div class="col-sm-12">
-                                                <label for="confirmpassword" class="col-form-label">Sahkan Kata Laluan *</label>
+                                                <label for="confirmpassword" class="col-form-label">SAHKAN KATA LALUAN *</label>
                                                 <div class="input-group input-group-prepend">
                                                 <span class="input-group-text border-right-0 rounded-left">
                                                     <i class="fa fa-key text-danger"></i>
@@ -138,13 +138,13 @@ z-index: 999999">
                                             <div class="row">
                                                 <div class="col-lg-12">
                                                     <input type="submit" value="Hantar" class="btn bg-pkink text-white"/>
-                                                    <button type="reset" class="btn btn-warning">Set Semula</button>
+                                                    <button type="reset" class="btn btn-warning">SET SEMULA</button>
                                                 </div>
                                             </div>
                                         </div>
                                         <div class="form-group">
-                                            <label class="col-form-label">Sudah Memiliki Akaun?</label>
-                                            <a href='/login' class="text-danger"><b>Log Masuk</b></a>
+                                            <label class="col-form-label">SUDAH MEMILIKI AKAUN?</label>
+                                            <a href='/login' class="text-danger"><b>LOG MASUK</b></a>
                                         </div>
                                     </form>
                                     

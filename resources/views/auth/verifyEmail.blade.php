@@ -2,7 +2,7 @@
 <!DOCTYPE html>
 <html>
 <head>
-    <title>Sahkan Emel | BPU</title>
+    <title>SAHKAN EMEL | BPU</title>
     <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
     <link rel="shortcut icon" href="{{asset('/img/logo-pkink.png')}}"/>
     <!--Global styles -->
@@ -47,20 +47,20 @@ z-index: 999999">
                                 <img src="{{asset('/img/logo-pkink.png')}}" alt="pkink logo" class="logo-img"> 
                                 <br>
                                 <span class="text-white">
-                                Bahagian Pembangunan Usahawan
+                                BAHAGIAN PEMBANGUNAN USAHAWAN
                                 <br>
                                 <br>
-                                Sahkan Emel
+                                SAHKAN EMEL
                                 </span>
                             </h3>
                         </div>
                         <div class="bg-white login_content login_border_radius">
                             
                         <br><br><br>
-                                <h4 class="text-center"> Sebuah emel pengesahan telah dihantar ke alamat emel anda.</h4>
+                                <h4 class="text-center"> SEBUAH EMEL PENGESAHAN TELAH DIHANTAR KEPADA ANDA.</h4>
                                 <br>
-                                <p class="text-center"> Sila sahkan emel anda untuk meneruskan log masuk.</p>
-                                <p class="text-center"> Terima kasih.</p>
+                                <p class="text-center"> SILA SAHKAN EMEL ANDA UNTUK LOG MASUK.</p>
+                                <p class="text-center"> TERIMA KASIH.</p>
                             
                         </div>
                     </div>

@@ -2,7 +2,7 @@
 <!DOCTYPE html>
 <html>
 <head>
-    <title>Lupa Kata Laluan | BPU</title>
+    <title>LUPA KATA LALUAN | BPU</title>
     <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
     <link rel="shortcut icon" href="{{asset('/img/logo-pkink.png')}}"/>
     <!--Global styles -->
@@ -49,10 +49,10 @@ z-index: 999999">
                                 <img src="{{asset('/img/logo-pkink.png')}}" alt="pkink logo" class="logo-img"> 
                                 <br>
                                 <span class="text-white">
-                                Bahagian Pembangunan Usahawan
+                                BAHAGIAN PEMBANGUNAN USAHAWAN
                                 <br>
                                 <br>
-                                Lupa Kata Laluan
+                                LUPA KATA LALUAN
                                 </span>
                             </h3>
                         </div>
@@ -60,15 +60,15 @@ z-index: 999999">
                             <form action="{{route('forgot.password.post')}}" id="login_validator" method="post" class="login_validator">
                                 @csrf
                                 <div class="form-group">
-                                    <label for="email" class="col-form-label"> NRIC</label>
+                                    <label for="email" class="col-form-label"> NO KP</label>
                                     <div class="input-group input-group-prepend">
                                         <span class="input-group-text border-right-0 rounded-left input_email"><i
                                                 class="fa fa-credit-card text-danger"></i></span>
-                                        <input type="text" class="form-control  form-control-md" id="nric" name="nric" placeholder="NRIC">
+                                        <input type="text" class="form-control  form-control-md" id="nric" name="nric" placeholder="NO KP">
                                     </div>
                                 </div>
                                 <div class="form-group">
-                                    <label for="roles" class="col-form-label">Kategori *</label>
+                                    <label for="roles" class="col-form-label">KATEGORI *</label>
                                     <div class="input-group input-group-prepend">
                                     <span class="input-group-text border-right-0 rounded-left">
                                         <i class="fa fa-universal-access text-danger"></i>
@@ -76,7 +76,7 @@ z-index: 999999">
                                         <select class="form-control" id="roles" name="roles">
                                             <option ></option>
                                             @foreach ($roles as $role)
-                                                <option value="{{ $role->_id }}">{{ ucfirst($role->name)}}</option>
+                                                <option value="{{ $role->_id }}">{{ strtoupper($role->name)}}</option>
                                             @endforeach
                                         </select>
                                     </div>

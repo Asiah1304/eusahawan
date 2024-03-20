@@ -11,8 +11,8 @@
     <div class="fade-in">
         <div class="card">
             <div class="card-header">
-                <h4 class="card-title">Senarai
-                <a  class="btn btn-labeled btn-success pull-right text-white" type="button"  data-placement="top" data-title="Admin" href="/admin-tools/create-admin">Cipta Admin</a>  
+                <h4 class="card-title">SENARAI
+                <a  class="btn btn-labeled btn-success pull-right text-white" type="button"  data-placement="top" data-title="Admin" href="/admin-tools/create-admin">CIPTA ADMIN</a>  
 
                 </h4>
 
@@ -50,9 +50,9 @@
                 ajax: "{{ route('admin.get.list.admin') }}",
                 columns: [
                     {data: 'DT_RowIndex', name: 'DT_RowIndex', title: "#", searchable: false, orderable: false},
-                    {data: 'fullName', name: 'fullName', title: "Nama"},
-                    {data: 'email', name: 'email', title: "Emel"},
-                    {data: 'action', name: 'action', title: "Tindakan"}
+                    {data: 'fullName', name: 'fullName', title: "NAMA"},
+                    {data: 'email', name: 'email', title: "EMEL"},
+                    {data: 'action', name: 'action', title: "TINDAKAN"}
                 ]
                     });
         });        

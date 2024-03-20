@@ -19,9 +19,9 @@
                 <div class="col-md-12">
                     <div class="border rounded bg-white mb-3" id="profile">
                         <div class="box-title border-bottom p-3">
-                            <h6 class="m-0">{{ Auth::user()->role->name == "teacher" ? "My Institution" : "Institution Details" }}</h6>
+                            <h6 class="m-0">{{ Auth::user()->role->name == "teacher" ? "INSTITUSI SAYA" : "BUTIRAN INSTITUSI" }}</h6>
                             @if($institution->status->isApproved == 1)
-                            <a class="btn btn-labeled btn-info pull-right text-white" type="button" data-toggle="tooltip" data-placement="top" title="Certificate">Download Certificates</a>
+                            <a class="btn btn-labeled btn-info pull-right text-white" type="button" data-toggle="tooltip" data-placement="top" title="Certificate">MUAT TURUN SIJIL</a>
                             @endif
                         </div>
                         <div class="box-body p-3">
@@ -31,7 +31,7 @@
                                 <div class="col-sm-12 mb-2">
                                     <div class="form-group">
                                         <label id="name" class="form-label font-weight-bold">
-                                            Nama Institusi
+                                            {{strtoupper("Nama Institusi")}}
                                             <span class="text-danger">*</span>
                                         </label>
                                         <div class="form-group">
@@ -46,7 +46,7 @@
                                 <div class="col-sm-6 mb-2">
                                     <div class="form-group">
                                         <label id="postcode" class="form-label font-weight-bold">
-                                            Jenis Institusi
+                                            {{strtoupper("Jenis Institusi")}}
                                             <span class="text-danger">*</span>
                                         </label>
                                         <div class="form-group">
@@ -59,7 +59,7 @@
                                 <div class="col-sm-6 mb-2">
                                     <div class="form-group">
                                         <label id="postcode" class="form-label font-weight-bold">
-                                            Postkod
+                                            {{strtoupper("Poskod")}}
                                             <span class="text-danger">*</span>
                                         </label>
                                         <div class="form-group">
@@ -74,7 +74,7 @@
                                 <div class="col-sm-12 mb-2">
                                     <div class="form-group">
                                         <label id="address" class="form-label font-weight-bold">
-                                            Alamat
+                                            {{strtoupper("Alamat")}}
                                             <span class="text-danger">*</span>
                                         </label>
                                         <div class="form-group">
@@ -102,7 +102,7 @@
                                 <div class="col-sm-6 mb-2">
                                     <div class="form-group">
                                         <label id="lblregion" class="form-label font-weight-bold">
-                                            Daerah
+                                            {{strtoupper("Daerah")}}
                                             <span class="text-danger">*</span>
                                         </label>
                                         <div class="form-group">
@@ -118,7 +118,7 @@
                                 <div class="col-sm-12 mb-2">
                                     <div class="form-group">
                                         <label id="nophone" class="form-label font-weight-bold">
-                                            Nombor Telefon Institusi
+                                            {{strtoupper("Nombor Telefon Institusi")}}
                                             <span class="text-danger">*</span>
                                         </label>
                                         <div class="form-group">
@@ -134,7 +134,7 @@
                         <div class="card col-sm-10">
                             <div class="card-header">
                                 <div class="form-group row justify-content-center">
-                                    <label for="year" class="col-form-label">Tapis mengikut Tahun</label>
+                                    <label for="year" class="col-form-label">{{strtoupper("Tapis mengikut Tahun")}}</label>
                                     <div class="col-sm-4">
                                         <input type="number" id="teacher_year_filter" class="form-control" value="{{ now()->year }}" min="1900" max="{{ now()->year }}" maxlength="4">
                                     </div>
@@ -145,7 +145,7 @@
                     <div class="card">
                         <div class="card-header">
                             <h4 class="card-title"></i>
-                                Senarai Guru dan Pelajar
+                                {{strtoupper("Senarai Guru dan Pelajar")}}
                             </h4>
                         </div>
                         <div>
@@ -216,7 +216,7 @@
                             selected: null
                         }
                     },
-                    messageTop: "Senarai Pelajar",
+                    messageTop: "SENARAI PELAJAR",
                 },
                 {
                     extend: 'pdf',
@@ -227,7 +227,7 @@
                             selected: null
                         }
                     },
-                    messageTop: "Senarai Pelajar",
+                    messageTop: "SENARAI PELAJAR",
                 }
             ],
             ajax: "{{ route('myeusahawan.institution.students.list',[($institution) ? $institution->_id : 0]) }}",
@@ -241,42 +241,42 @@
                 {
                     data: 'name',
                     name: 'fullName',
-                    title: "Nama Penuh"
+                    title: "NAMA PENUH"
                 },
                 {
                     data: 'nric',
                     name: 'nric',
-                    title: "NRIC"
+                    title: "NOKP"
                 },
                 {
                     data: 'year',
                     name: 'year',
-                    title: "Tahun"
+                    title: "TAHUN"
                 },
                 {
                     data: 'grade',
                     name: 'grade',
-                    title: "Gred"
+                    title: "TINGKATAN"
                 },
                 {
                     data: 'role',
                     name: 'role',
-                    title: " Kategori"
+                    title: "KATEGORI"
                 },
                 {
                     data: 'state',
                     name: 'state',
-                    title: "Negeri"
+                    title: "NEGERI"
                 },
                 {
                     data: 'region',
                     name: 'region',
-                    title: "Daerah"
+                    title: "DAERAH"
                 },
                 {
                     data: 'action',
                     name: 'action',
-                    title: "Tindakan"
+                    title: "TINDAKAN"
                 },
 
             ]

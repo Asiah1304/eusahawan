@@ -13,14 +13,14 @@
 
                     <div class="border rounded bg-white mb-3" id="profile">
                         <div class="box-title border-bottom p-3">
-                            <h6 class="m-0">Institusi</h6>
+                            <h6 class="m-0">{{strtoupper("Institusi")}}</h6>
                         </div>
                         <div class="box-body p-3">
                             <p class="text-center">
-                                Tambah Institusi Baru
+                                {{strtoupper("Tambah Institusi Baru")}}
                             </p>
                             <p class="text-center">
-                                <a class="btn btn-labeled btn-info " type="button" data-toggle="tooltip" data-placement="top" title="Register" href="/mye-usahawan/register-institution">Tambah</a>
+                                <a class="btn btn-labeled btn-info " type="button" data-toggle="tooltip" data-placement="top" title="Register" href="/mye-usahawan/register-institution">{{strtoupper("Tambah")}}</a>
                             </p>
                         </div>
                     </div>
@@ -34,7 +34,7 @@
                                 <div class="card multi">
                                     <div class="card-header pull-left">
                                         <h4 class="card-title">
-                                            Senarai Institusi
+                                            {{strtoupper("Senarai Institusi")}}
                                         </h4>
                                     </div>
                                     <div class="card-body accordion-body">
@@ -105,7 +105,7 @@
                                 selected: null
                             }
                         },
-                        messageTop: "Senarai Institusi",
+                        messageTop: "SENARAI INSTITUSI",
                     },
                     {
                         extend: 'pdf',
@@ -116,7 +116,7 @@
                                 selected: null
                             }
                         },
-                        messageTop: "Senarai Institusi",
+                        messageTop: "SENARAI INSTITUSI",
                     }
                 ],
                 ajax: "{{ route('myeusahawan.institution.list-institution') }}",
@@ -130,27 +130,27 @@
                     {
                         data: 'name',
                         name: 'name',
-                        title: "Nama"
+                        title: "NAMA"
                     },
                     {
                         data: 'type',
                         name: 'type',
-                        title: "Jenis"
+                        title: "JENIS"
                     },
                     {
                         data: 'state',
                         name: 'state',
-                        title: "Negeri"
+                        title: "NEGERI"
                     },
                     {
                         data: 'region',
                         name: 'region',
-                        title: "Daerah"
+                        title: "DAERAH"
                     },
                     {
                         data: 'action',
                         name: 'action',
-                        title: "Tindakan"
+                        title: "TINDAKAN"
                     }
                 ]
             });

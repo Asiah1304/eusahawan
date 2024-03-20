@@ -17,8 +17,8 @@
                         @csrf
                         <div class="border rounded bg-white mb-3" id="profile">
                             <div class="box-title border-bottom p-3">
-                                <h6 class="m-0">Borang Pendaftaran Institusi</h6>
-                                <p class="mb-0 mt-0 small">Informasi ini akan digunakan untuk mendaftarkan sekolah/institusi anda.
+                                <h6 class="m-0">BORANG PENDAFTARAN INSTITUSI</h6>
+                                <p class="mb-0 mt-0 small">{{strtoupper("Informasi ini akan digunakan untuk mendaftarkan sekolah/institusi anda.")}}
                                 </p>
                             </div>
                             <div class="box-body p-3">
@@ -27,7 +27,7 @@
                                     <div class="col-sm-12 mb-2">
                                         <div class="form-group">
                                             <label id="name" class="form-label font-weight-bold">
-                                                Nama Institusi
+                                                {{strtoupper("Nama Institusi")}}
                                                 <span class="text-danger">*</span>
                                             </label>
                                             <div class="form-group">
@@ -42,7 +42,7 @@
                                     <div class="col-sm-6 mb-2">
                                         <div class="form-group">
                                             <label id="postcode" class="form-label font-weight-bold">
-                                                Jenis Institusi
+                                                {{strtoupper("Jenis Institusi")}}
                                                 <span class="text-danger">*</span>
                                             </label>
                                             <div class="form-group">
@@ -50,9 +50,9 @@
                                                     <option value=""></option>
                                                     <option value="JPN">JPN</option>
                                                     <option value="YIK">YIK</option>
-                                                    <option value="Others">Lain-lain</option>
+                                                    <option value="Others">LAIN LAIN</option>
                                                 </select>
-                                                <input type="text" id="other_text" class="form-control" name="type" placeholder="Masukkan jenis institusi anda" required style='display:none' oninput="this.value = this.value.toUpperCase()" />
+                                                <input type="text" id="other_text" class="form-control" name="type" placeholder="MASUKKAN JENIS INSTITUSI ANDA" required style='display:none' oninput="this.value = this.value.toUpperCase()" />
                                                 <script>
                                                     function checkvalue(val) {
                                                         if (val === "Others")
@@ -70,7 +70,7 @@
                                     <div class="col-sm-6 mb-2">
                                         <div class="form-group">
                                             <label id="postcode" class="form-label font-weight-bold">
-                                                Poskod
+                                                {{strtoupper("Poskod")}}
                                                 <span class="text-danger">*</span>
                                             </label>
                                             <div class="form-group">
@@ -86,7 +86,7 @@
                                     <div class="col-sm-12 mb-2">
                                         <div class="form-group">
                                             <label id="address" class="form-label font-weight-bold">
-                                                Alamat
+                                                {{strtoupper("Alamat")}}
                                                 <span class="text-danger">*</span>
                                             </label>
                                             <div class="form-group">
@@ -101,14 +101,14 @@
                                     <div class="col-sm-6 mb-2">
                                         <div class="form-group">
                                             <label id="lblstate" class="form-label font-weight-bold">
-                                                Negeri
+                                                {{strtoupper("Negeri")}}
                                                 <span class="text-danger">*</span>
                                             </label>
                                             <div class="form-group">
                                                 <select class="form-control custom-select" id="state" name="state_id" required>
                                                     <option value=""></option>
                                                     @foreach ($states as $state)
-                                                    <option value="{{ $state->_id }}">{{ ucfirst($state->name)}}</option>
+                                                    <option value="{{ $state->_id }}">{{ strtoupper($state->name)}}</option>
                                                     @endforeach
                                                 </select>
                                             </div>
@@ -119,7 +119,7 @@
                                     <div class="col-sm-6 mb-2">
                                         <div class="form-group">
                                             <label id="lblregion" class="form-label font-weight-bold">
-                                                Daerah
+                                                {{strtoupper("Daerah")}}
                                                 <span class="text-danger">*</span>
                                             </label>
                                             <div class="form-group">
@@ -160,7 +160,7 @@
                         @endif
                         <div class="mb-3 text-right">
                             <button class="font-weight-bold btn btn-success rounded p-3" form="institution_validator" type="submit" value="Hantar">
-                                &nbsp;&nbsp;&nbsp;&nbsp; Hantar &nbsp;&nbsp;&nbsp;&nbsp;
+                                &nbsp;&nbsp;&nbsp;&nbsp; {{strtoupper("Hantar")}}&nbsp;&nbsp;&nbsp;&nbsp;
                             </button>
                         </div>
                     </form>

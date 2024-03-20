@@ -10,22 +10,22 @@
         <div class="card">
             <div class="card-header">
                 @if(Session::has('title'))
-                <h4>{{ Session::get('title') }}</h4>
+                <h4>{{ strtoupper(Session::get('title')) }}</h4>
                 @endif
             </div>
             <div class="card-body">
 
                 @if(Session::has('message'))
-                    <div class="alert alert-success" role="alert">{{ Session::get('message') }}</div>
+                    <div class="alert alert-success" role="alert">{{ strtoupper(Session::get('message')) }}</div>
                 @else
-                    <div class="alert alert-success" role="alert">Berjaya!</div>
+                    <div class="alert alert-success" role="alert">BERJAYA!</div>
                 @endif
                 
                 @if(Session::has('back'))
                     @if(Session::has('backParams'))
-                        <a href="{{ route( Session::get('back'), Session::get('backParams') ) }}" class="btn btn-lg btn-primary">Kembali</a>
+                        <a href="{{ route( Session::get('back'), Session::get('backParams') ) }}" class="btn btn-lg btn-primary">KEMBALI</a>
                     @else
-                        <a href="{{ route( Session::get('back') ) }}" class="btn btn-lg btn-primary">Kembali</a>
+                        <a href="{{ route( Session::get('back') ) }}" class="btn btn-lg btn-primary">KEMBALI</a>
                     @endif
                 @endif
 

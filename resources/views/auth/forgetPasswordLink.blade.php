@@ -2,7 +2,7 @@
 <!DOCTYPE html>
 <html>
 <head>
-    <title>Tetapkan Semula Kata Laluan | BPU</title>
+    <title>TETAPAN SEMULA KATA LALUAN | BPU</title>
     <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
     <link rel="shortcut icon" href="{{asset('/img/logo-pkink.png')}}"/>
     <!--Global styles -->
@@ -48,10 +48,10 @@ z-index: 999999">
                                 <img src="{{asset('/img/logo-pkink.png')}}" alt="pkink logo" class="logo-img"> 
                                 <br>
                                 <span class="text-white">
-                                Bahagian Pembangunan Usahawan
+                                BAHAGIAN PEMBANGUNAN USAHAWAN
                                 <br>
                                 <br>
-                                Tetapkan Semula Kata Laluan
+                                TETAPAN SEMULA KATA LALUAN
                                 </span>
                             </h3>
                         </div>
@@ -62,16 +62,16 @@ z-index: 999999">
 
                                 <div class="form-group">
                                     <div class="col-sm-12">
-                                        <label for="email" class="col-form-label"> NRIC *</label>
+                                        <label for="email" class="col-form-label"> NO KP *</label>
                                         <div class="input-group input-group-prepend">
                                             <span class="input-group-text border-right-0 rounded-left input_email"><i
                                                     class="fa fa-credit-card text-danger"></i></span>
-                                            <input type="text" class="form-control  form-control-md" id="nric" name="nric" placeholder="NRIC">
+                                            <input type="text" class="form-control  form-control-md" id="nric" name="nric" placeholder="NO KP">
                                         
                                         </div>
                                     </div>
                                     <div class="col-sm-12">
-                                        <label for="password" class="col-form-label text-sm-right">Kata Laluan *</label>
+                                        <label for="password" class="col-form-label text-sm-right">KATA LALUAN *</label>
                                         <div class="input-group input-group-prepend">
                                             <span class="input-group-text border-right-0 rounded-left">
                                                 <i class="fa fa-key text-danger"></i>
@@ -81,7 +81,7 @@ z-index: 999999">
                                         </div>
                                     </div>
                                     <div class="col-sm-12">
-                                        <label for="confirmpassword" class="col-form-label">Sahkan Kata Laluan *</label>
+                                        <label for="confirmpassword" class="col-form-label">SAHKAN KATA LALUAN *</label>
                                         <div class="input-group input-group-prepend">
                                         <span class="input-group-text border-right-0 rounded-left">
                                             <i class="fa fa-key text-danger"></i>

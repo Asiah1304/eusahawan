@@ -16,16 +16,16 @@
                     <!-- Has school registered -->
                     <div class="border rounded bg-white mb-3" id="profile">
                         <div class="box-title border-bottom p-3">
-                            <h6 class="m-0">Institusi Saya</h6>
+                            <h6 class="m-0">INSTITUSI SAYA</h6>
                             @if(Auth::user()->institution)
-                            <a class="btn btn-labeled btn-info pull-right text-white" type="button" data-toggle="tooltip" data-placement="top" title="Certificate">Muat Turun Sijil</a>
+                            <a class="btn btn-labeled btn-info pull-right text-white" type="button" data-toggle="tooltip" data-placement="top" title="Certificate">MUAT TURUN SIJIL</a>
                             @endif
                         </div>
                         <div class="box-body p-3">
                             <div class="card mt-5 ">
                                 <div class="card-header">
                                     <h4 class="card-title"></i>
-                                        Senarai Guru dan Pelajar
+                                        SENARAI GURU DAN PELAJAR
                                     </h4>
                                 </div>
                                 <div>
@@ -45,11 +45,11 @@
                     <!-- Dont have school registered -->
                     <div class="border rounded bg-white mb-3" id="profile">
                         <div class="box-title border-bottom p-3">
-                            <h6 class="m-0">Institusi Saya</h6>
+                            <h6 class="m-0">INSTITUSI SAYA</h6>
                         </div>
                         <div class="box-body p-3">
                             <p class="text-center">
-                                Anda belum mendaftar sebarang institusi lagi. Sila hubungi sekretariat anda.
+                                ANDA BELUM MENDAFTAR SEBARANG INSTITUSI LAGI. SILA HUBUNGI SEKRETERIAT ANDA.
                             </p>
                         </div>
                     </div>
@@ -102,7 +102,7 @@
                                 selected: null
                             }
                         },
-                        messageTop: "Senarai Pelajar",
+                        messageTop: "SENARAI PELAJAR",
                     },
                     {
                         extend: 'pdf',
@@ -113,7 +113,7 @@
                                 selected: null
                             }
                         },
-                        messageTop: "Senarai Pelajar",
+                        messageTop: "SENARAI PELAJAR",
                     }
                 ],
                 ajax: "{{ route('myeusahawan.institution.students.list',[($institution) ? $institution->_id : 0]) }}",
@@ -127,37 +127,37 @@
                     {
                         data: 'name',
                         name: 'fullName',
-                        title: "Nama Penuh"
+                        title: "NAMA PENUH"
                     },
                     {
                         data: 'nric',
                         name: 'nric',
-                        title: "NRIC"
+                        title: "NO KP"
                     },
                     {
                         data: 'role',
                         name: 'role',
-                        title: " Kategori"
+                        title: "KATEGORI"
                     },
                     {
                         data: 'email',
                         name: 'email',
-                        title: "Emel"
+                        title: "EMEL"
                     },
                     {
                         data: 'phone',
                         name: 'phone',
-                        title: "Nombor Telefon"
+                        title: "NOMBOR TELEFON"
                     },
                     {
                         data: 'state',
                         name: 'state',
-                        title: "Negeri"
+                        title: "NEGERI"
                     },
                     {
                         data: 'region',
                         name: 'region',
-                        title: "Daerah"
+                        title: "DAERAH"
                     },
 
                 ]

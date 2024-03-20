@@ -15,7 +15,7 @@
         <div class="col-lg mb-4">
             <div class="card">
                 <div class="card-header">
-                    <h4 class="card-title">Jenis Perbelanjaan Anggaran
+                    <h4 class="card-title">JENIS PERBELANJAAN ANGGARAN
                     <a  class="btn btn-labeled btn-success pull-right text-white" type="button"  data-placement="top" data-title="Budget Expenses Type" data-category="Budget Expenses Type"   data-toggle="modal" data-target="#confirm-add"  data-href="#">Tambah</a>  
                     </h4>
                 </div>
@@ -33,7 +33,7 @@
         <div class="col-lg mb-4">
                 <div class="card">
                     <div class="card-header">
-                        <h4 class="card-title">Alasan Pembayaran
+                        <h4 class="card-title">ALASAN PEMBAYARAN
                         <a  class="btn btn-labeled btn-success pull-right text-white" type="button"  data-placement="top" data-title="Payment Reason" data-category="Payment Reason"   data-toggle="modal" data-target="#confirm-add"  data-href="#">Tambah</a>  
 
                         </h4>
@@ -55,7 +55,7 @@
             <div class="modal-content">
             
                 <div class="modal-header">
-                <h4 class="modal-title" id="myModalLabel">Sahkan Padam</h4>
+                <h4 class="modal-title" id="myModalLabel">SAHKAN PADAM</h4>
                     <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
                 </div>
             
@@ -68,8 +68,8 @@
                 </div>
                 
                 <div class="modal-footer">
-                    <button type="button" class="btn btn-default" data-dismiss="modal">Batal</button>
-                    <button type="submit" form="modal_form" class="btn btn-success btn-ok text-white">Sahkan</button>
+                    <button type="button" class="btn btn-default" data-dismiss="modal">BATAL</button>
+                    <button type="submit" form="modal_form" class="btn btn-success btn-ok text-white">SAHKAN</button>
                 </div>
             </div>
         </form>
@@ -114,9 +114,9 @@
                 ajax: "{{ route('admin.finance.system.list',['Budget Expenses Type']) }}",
                 columns: [
                             {data: 'DT_RowIndex', name: 'DT_RowIndex', title: "#", searchable: false, orderable: false},
-                            {data: 'name', name: 'name', title: "Nama"},
-                            {data: 'created_at', name: 'created_at', title: "Dibuat Pada"},
-                            {data: 'action', name: 'action', title: "Tindakan"}
+                            {data: 'name', name: 'name', title: "NAMA"},
+                            {data: 'created_at', name: 'created_at', title: "DIBUAT PADA"},
+                            {data: 'action', name: 'action', title: "TINDAKAN"}
                         ]
                 });
 
@@ -127,9 +127,9 @@
                 ajax: "{{ route('admin.finance.system.list',['Payment Reason']) }}",
                 columns: [
                             {data: 'DT_RowIndex', name: 'DT_RowIndex', title: "#", searchable: false, orderable: false},
-                            {data: 'name', name: 'payment_reason', title: "Sebab Pembayaran"},
-                            {data: 'created_at', name: 'created_at', title: "Dibuat Pada"},
-                            {data: 'action', name: 'action', title: "Tindakan"}
+                            {data: 'name', name: 'payment_reason', title: "SEBAB PEMBAYARAN"},
+                            {data: 'created_at', name: 'created_at', title: "DIBUAT PADA"},
+                            {data: 'action', name: 'action', title: "TINDAKAN"}
                         ]
                 });
         });        
