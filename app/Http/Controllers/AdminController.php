@@ -70,11 +70,12 @@ class AdminController extends Controller
 
         $users= $usercollection->map(function($user) use ($usercollection){
                 $nricfile = collect(Upload::retrieve_file('users', $user->_id)->first());
+                info($user->_id);
             return [
                 'id' => $user->_id,
-                'fullName' => ucwords($user->details->fullName),
+                'fullName' => strtoupper($user->details->fullName),
                 'nric'=> $user->nric,
-                'roles' => ucwords($user->role->name),
+                'roles' => strtoupper($user->role->name),
                 'email' => $user->email,
                 'state' => collect($user->details->state)->get('name'),
                 'region'=> collect($user->details->region)->get('name'),
