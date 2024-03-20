@@ -247,7 +247,7 @@ class AdminController extends Controller
 
     public function listActiveInstitution(){
 
-        $institutions = Institution_status::where('isApproved',1)->get();
+        $institutions = Institution_status::where('isApproved',1)->orderBy('created_at', 'desc')->get();
 
         $institutecollection = collect($institutions);
         $institutions= $institutecollection->map(function($institute) use ($institutecollection){
