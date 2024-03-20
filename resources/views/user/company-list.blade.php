@@ -187,8 +187,7 @@
                     headers: {
                         'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
                     },
-                    url: '{{ route('
-                    company.list.approved ')}}',
+                    url: '{{route('company.list.approved')}}',
                     data: {
                         from_year: from_year,
                         to_year: to_year
