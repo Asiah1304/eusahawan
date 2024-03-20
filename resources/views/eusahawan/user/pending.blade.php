@@ -45,7 +45,7 @@
                                     <select name="roles" class="select2 form-control" multiple="multiple"
                                             id="roles">
                                             @foreach ($roles as $role)
-                                                <option value="{{ $role->name }}">{{ ucfirst($role->name)}}</option>
+                                                <option value="{{ $role->name }}">{{ strtoupper($role->name)}}</option>
                                             @endforeach
                                     </select>
                                 </div>

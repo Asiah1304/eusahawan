@@ -64,9 +64,7 @@ class AdminController extends Controller
 
     public function listPendingUser(){
 
-        $users = User::where('isActive',1)
-                        ->where('registerComplete',1)
-                        ->where('isApproved',0)->get();
+        $users = User::where('isApproved',0)->get();
 
         $usercollection = collect($users);
 
