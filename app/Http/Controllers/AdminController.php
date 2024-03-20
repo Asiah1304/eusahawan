@@ -249,7 +249,7 @@ class AdminController extends Controller
 
         $institutions = Institution_status::where('isApproved',1)->orderBy('created_at', 'desc')->get();
 
-        $institutecollection = collect($institutions);
+        $institutecollection = collect($institutions)->sortByDesc('created_at');
         $institutions= $institutecollection->map(function($institute) use ($institutecollection){
                     $data=
                     [
