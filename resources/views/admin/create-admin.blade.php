@@ -34,7 +34,7 @@
                   <main class="col-md-8">
                      <div class="border rounded bg-white mb-3">
                         <div class="box-title border-bottom p-3">
-                           <h6 class="m-0">Profil Admin</h6>
+                           <h6 class="m-0 uppercase">Profil Admin</h6>
                         </div>
                         <div class="box-body p-3">
                            @csrf
@@ -55,7 +55,7 @@
                               <!-- Input -->
                               <div class="col-sm-6 mb-2">
                                  <div class="form-group">
-                                    <label id="name" class="form-label font-weight-bold">
+                                    <label id="name" class="form-label font-weight-bold uppercase">
                                        Nama Penuh
                                        <span class="text-danger">*</span>
                                     </label>
@@ -68,7 +68,7 @@
                               <!-- Input -->
                               <div class="col-sm-6 mb-2">
                                  <div class="form-group">
-                                    <label id="nric" class="form-label font-weight-bold">
+                                    <label id="nric" class="form-label font-weight-bold uppercase">
                                        NRIC
                                        <span class="text-danger">*</span>
                                     </label>
@@ -84,7 +84,7 @@
                               <!-- Input -->
                               <div class="col-md-6 mb-3 mb-sm-6">
                                  <div class="form-group">
-                                    <label id="nameLabel" class="form-label font-weight-bold">
+                                    <label id="nameLabel" class="form-label font-weight-bold uppercase">
                                        Kategori
                                        <span class="text-danger">*</span>
                                     </label>
@@ -97,7 +97,7 @@
 
                               <div class="col-sm-6 mb-2">
                                  <div class="form-group">
-                                    <label id="bod" class="form-label font-weight-bold">
+                                    <label id="bod" class="form-label font-weight-bold uppercase">
                                        Tarikh Lahir
                                        <span class="text-danger">*</span>
                                     </label>
@@ -112,7 +112,7 @@
                               <!-- Input -->
                               <div class="col-sm-6 mb-2">
                                  <div class="form-group">
-                                    <label id="email" class="form-label font-weight-bold">
+                                    <label id="email" class="form-label font-weight-bold uppercase">
                                        Alamat Emel
                                        <span class="text-danger">*</span>
                                     </label>
@@ -125,7 +125,7 @@
                               <!-- Input -->
                               <div class="col-sm-6 mb-2">
                                  <div class="form-group">
-                                    <label id="phoneNumber" class="form-label font-weight-bold">
+                                    <label id="phoneNumber" class="form-label font-weight-bold uppercase">
                                        Nombor Telefon
                                        <span class="text-danger">*</span>
                                     </label>
@@ -141,7 +141,7 @@
                               <!-- Input -->
                               <div class="col-sm-6 mb-2">
                                  <div class="form-group">
-                                    <label id="password" class="form-label font-weight-bold">
+                                    <label id="password" class="form-label font-weight-bold uppercase">
                                        Kata Laluan
                                        <span class="text-danger">*</span>
                                     </label>
@@ -154,7 +154,7 @@
                               <!-- Input -->
                               <div class="col-sm-6 mb-2">
                                  <div class="form-group">
-                                    <label id="confirmpassword" class="form-label font-weight-bold">
+                                    <label id="confirmpassword" class="form-label font-weight-bold uppercase">
                                        Sahkan Kata Laluan
                                        <span class="text-danger">*</span>
                                     </label>
