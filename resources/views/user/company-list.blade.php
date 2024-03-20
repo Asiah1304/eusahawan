@@ -251,8 +251,7 @@
                     headers: {
                         'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
                     },
-                    url: '{{ route('
-                    company.list.pending ') }}',
+                    url: '{{route('company.list.pending')}}',
                     data: {
                         from_year: from_year,
                         to_year: to_year
