@@ -49,7 +49,7 @@ z-index: 999999">
                                 <img src="{{asset('/img/logo-pkink.png')}}" alt="pkink logo" class="logo-img"> 
                                 <br>
                                 <span class="text-white">
-                                BAHAGIAN PEMBANGUNAN USAHAWAN
+                                BAHAGIAN PEMBANGUNAN <br> USAHAWAN
                                 <br>
                                 <br>
                                 LUPA KATA LALUAN

@@ -47,10 +47,10 @@ z-index: 999999">
                                 <img src="{{asset('/img/logo-pkink.png')}}" alt="pkink logo" class="logo-img">
                                 <br>
                                 <span class="text-white">
-                                    Bahagian Pembangunan Usahawan
+                                    BAHAGIAN PEMBANGUNAN <br> USAHAWAN
                                     <br>
                                     <br>
-                                    Daftar Masuk Acara
+                                    DAFTAR MASUK ACARA
                                 </span>
                             </h3>
                         </div>
