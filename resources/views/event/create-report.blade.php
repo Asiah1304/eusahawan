@@ -536,9 +536,9 @@
 
             if (parseFloat(exUsed_val) > parseFloat(val)) {
                 var over = parseFloat(exUsed_val) - parseFloat(val);
-                $('#over-' + index).val(over);
+                $('#over_' + index).val(over);
             } else {
-                $('#over-' + index).val(0.00);
+                $('#over_' + index).val(0.00);
             }
         });
 
