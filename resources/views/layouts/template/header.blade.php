@@ -54,7 +54,7 @@
                 <?php $segments = ''; ?>
                 @php
                 $translations = [
-                'home' => 'LAMAN UTAMA'
+                'home' => 'LAMAN UTAMA',
                 'mye-usahawan' => 'E-USAHAWAN',
                 'user' => 'BUTIRAN PENGGUNA',
                 'institution' => 'BUTIRAN SEKOLAH',
