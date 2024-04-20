@@ -796,14 +796,14 @@ class CompanyController extends Controller
 
         $usercollection = $companyUser->map(function ($user) use ($companyUser) {
 
-            if (in_array($user->role->name, ["teacher"])) $rol = ucwords("Supervisor");
+            if (in_array($user->role->name, ["teacher"])) $rol = strtoupper("Supervisor");
             if (in_array($user->role->name, ["student"])) {
-                $rol = ($user->position && is_object($user->position) && property_exists($user->position, 'name')) ? ucwords($user->position->name) : "N/A";
+                $rol = ($user->position && is_object($user->position) && property_exists($user->position, 'name')) ? strtoupper($user->position->name) : "N/A";
             }
 
             $data = [
                 'id' => $user->user_id,
-                'name' => ucwords($user->user->details->fullName),
+                'name' => strtoupper($user->user->details->fullName),
                 'nric' => $user->user->nric,
                 'role' => $rol,
                 'state' => ($user->user->details && is_object($user->user->details->state)) ? $user->user->details->state->name : "N/A",

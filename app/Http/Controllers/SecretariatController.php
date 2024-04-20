@@ -66,7 +66,7 @@ class SecretariatController extends Controller
                     $data=array_merge($data,
                     [
                             'id' => $user->_id,
-                            'fullName' => ucwords($user->details->fullName),
+                            'fullName' => strtoupper($user->details->fullName),
                             'nric'=> $user->nric,
                             'email' => $user->email,
                             'state' => collect($user->details->state)->get('name'),
@@ -135,7 +135,7 @@ class SecretariatController extends Controller
                     $data=array_merge($data,
                     [
                             'id' => $user->_id,
-                            'fullName' => ucwords($user->details->fullName),
+                            'fullName' => strtoupper($user->details->fullName),
                             'nric'=> $user->nric,
                             'email' => $user->email,
                             'state' => collect($user->details->state)->get('name'),
@@ -187,7 +187,7 @@ class SecretariatController extends Controller
                     $data=
                     [
                             'id' => $institute->institution->_id,
-                            'name' => ucwords($institute->institution->name),
+                            'name' => strtoupper($institute->institution->name),
                             'type' => $institute->institution->type,
                             'createdBy' => $institute->user->details->fullName,
                             'postcode'=> $institute->institution->postcode,

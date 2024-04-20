@@ -115,11 +115,11 @@
                                        </label>
                                        @if (in_array(Auth::user()->role->name, ["admin", "teacher", "entrepreneur", "secretariat"]) || $user_->role->name=="student")
                                        <div class="form-group">
-                                          <input type="text" class="form-control" name="name" value="{{ ucwords($user->get('role')) }}" disabled>
+                                          <input type="text" class="form-control" name="name" value="{{ strtoupper($user->get('role')) }}" disabled>
                                        </div>
                                        {{-- @elseif (Auth::user()->role->name == "secretariat")
                                              <select class="form-group custom-select" id="category" name="roles_id" >
-                                                <option value={{ ucwords($user_->role->name) }}></option>
+                                                <option value={{ strtoupper($user_->role->name) }}></option>
                                        @if(count($roles) > 1)
                                        @foreach ($roles as $role)
                                        <option value="{{ $role->id }}" {{($role->id == $user->get('roles_id') ? 'selected' :'' )}}>{{ ucfirst($role->name)}}</option>

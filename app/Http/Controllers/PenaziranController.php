@@ -61,9 +61,9 @@ class PenaziranController extends Controller
             }
             return [
                 'id' => $attandee->_id,
-                'name' => ucwords($attandee->participant->details->fullName),
-                'nric' => ucwords($attandee->participant->nric),
-                'role' => ucwords($attandee->participant->role->name),
+                'name' => strtoupper($attandee->participant->details->fullName),
+                'nric' => strtoupper($attandee->participant->nric),
+                'role' => strtoupper($attandee->participant->role->name),
                 'phone' => $attandee->participant->details->phoneNumber,
                 'email' => $attandee->participant->email, 
                 'last_updated' => $last_updated,   
@@ -119,9 +119,9 @@ class PenaziranController extends Controller
             $events = $eventcollection->map(function($event) use ($eventcollection){
                 return [
                     'id' => $event->_id,
-                    'name' => ucwords($event->name),
+                    'name' => strtoupper($event->name),
                     'category' => ($event->category) ? $event->category->name : 'No Category',
-                    'type' => ($event->event_mode) ? ucwords($event->event_mode) : 'No Type',
+                    'type' => ($event->event_mode) ? strtoupper($event->event_mode) : 'No Type',
                     'location'  => $event->location, 
                     'start_date' => $event-> date_start->setTimezone(new DateTimeZone('Asia/Kuala_Lumpur'))->format('d/m/Y'),
                     'end_date' => $event-> date_end->setTimezone(new DateTimeZone('Asia/Kuala_Lumpur'))->format('d/m/Y'),             
@@ -204,10 +204,10 @@ class PenaziranController extends Controller
         $audits = $auditcollection->map(function($audit) use ($auditcollection){
             return [
                 'id' => $audit->auditee->_id,
-                'event_name'=> ucwords($audit->event->name),
-                'attandance_name' => ucwords($audit->auditee->participant->details->fullName),
-                'attandance_nric' => ucwords($audit->auditee->participant->nric),
-                'attandance_role' => ucwords($audit->auditee->participant->role->name)
+                'event_name'=> strtoupper($audit->event->name),
+                'attandance_name' => strtoupper($audit->auditee->participant->details->fullName),
+                'attandance_nric' => strtoupper($audit->auditee->participant->nric),
+                'attandance_role' => strtoupper($audit->auditee->participant->role->name)
             ];
         });
 
@@ -232,10 +232,10 @@ class PenaziranController extends Controller
                 $mark= $attandee->auditStatus->where('status','complete')->first();
                 return [
                     'id' => $attandee->_id,
-                    'event_name'=> ucwords($attandee->event->name),
-                    'auditor_name' => ucwords($mark->auditor->details->fullName),
-                    'auditor_nric' => ucwords($mark->auditor->nric),
-                    'auditor_role' => ucwords($mark->auditor->role->name)
+                    'event_name'=> strtoupper($attandee->event->name),
+                    'auditor_name' => strtoupper($mark->auditor->details->fullName),
+                    'auditor_nric' => strtoupper($mark->auditor->nric),
+                    'auditor_role' => strtoupper($mark->auditor->role->name)
                 ];
             } 
         })->filter();

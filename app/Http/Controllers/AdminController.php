@@ -145,7 +145,7 @@ class AdminController extends Controller
                     $data=array_merge($data,
                     [
                             'id' => $user->_id,
-                            'fullName' => ucwords($user->details->fullName),
+                            'fullName' => strtoupper($user->details->fullName),
                             'nric'=> $user->nric,
                             'email' => $user->email,
                             'state' => collect($user->details->state)->get('name'),
@@ -201,7 +201,7 @@ class AdminController extends Controller
                                                 $data=
                                                     [
                                                             'id' => $institute->_id,
-                                                            'name' => ucwords($institute->institution->name),
+                                                            'name' => strtoupper($institute->institution->name),
                                                             'type' => $institute->institution->type,
                                                             'createdBy' => $institute->user->details->fullName,
                                                             'postcode'=> $institute->institution->postcode,
@@ -254,7 +254,7 @@ class AdminController extends Controller
                     $data=
                     [
                             'id' => $institute->institution->_id,
-                            'name' => ucwords($institute->institution->name),
+                            'name' => strtoupper($institute->institution->name),
                             'type' => $institute->institution->type,
                             'createdBy' => $institute->user->details->fullName,
                             'postcode'=> $institute->institution->postcode,
@@ -314,7 +314,7 @@ class AdminController extends Controller
         else if($request->tableName == 'Region'){ 
             Region::create([
                 'state_id' => $request->state_id,
-                'name' => ucwords($request->name)
+                'name' => strtoupper($request->name)
             ]);
         }
         else if($request->tableName == 'Position') {
@@ -340,7 +340,7 @@ class AdminController extends Controller
             $data=
              [
                  'id' => $datum->_id,
-                 'name' => ucwords($datum->name),
+                 'name' => strtoupper($datum->name),
                  'tableName' => $tableName,
                  'created_at' => $datum->created_at->format('d/m/Y H:i:s A'),
               ]; 
@@ -398,7 +398,7 @@ class AdminController extends Controller
                     $data=array_merge($data,
                     [
                             'id' => $user->_id,
-                            'fullName' => ucwords($user->details->fullName),
+                            'fullName' => strtoupper($user->details->fullName),
                             'nric'=> $user->nric,
                             'email' => $user->email
                      ]);
@@ -503,7 +503,7 @@ class AdminController extends Controller
                      $data=
                      [
                              'id' => $datum->_id,
-                             'name' => ucwords($datum->name),
+                             'name' => strtoupper($datum->name),
                              'created_at' => $datum->created_at->format('d/m/Y H:i:s A'),
                       ];
                      return $data;

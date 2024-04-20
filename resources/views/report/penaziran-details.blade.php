@@ -31,7 +31,7 @@
                                             Nama :
                                             </label>
                                             <label class="form-label ml-5 pl-5">
-                                            {{ucwords($attandees[0]->auditee->participant->details->fullName)}}
+                                            {{strtoupper($attandees[0]->auditee->participant->details->fullName)}}
                                             </label>   
                                             <br>                                                
                                             <label for="nric" class="form-label font-weight-bold">
@@ -56,7 +56,7 @@
                                                 Nama Penaziran :
                                                 </label>
                                                 <label class="form-label ml-4 p-0">
-                                                    {{ucwords($attandee->auditor->details->fullName)}} 
+                                                    {{strtoupper($attandee->auditor->details->fullName)}} 
                                                 </label>
                                             </div>
                                         </div>
@@ -66,7 +66,7 @@
                                                 KategorI :
                                                 </label>
                                                 <label class="form-label ml-2 ">
-                                                    {{ucwords($attandee->auditor->role->name)}}
+                                                    {{strtoupper($attandee->auditor->role->name)}}
                                                 </label>
                                             </div>
                                         </div>

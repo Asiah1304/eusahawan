@@ -71,12 +71,12 @@ class EventController extends Controller
                 if (in_array($roles_user, $participants_roles) || in_array($student, $participants_roles))
                     return [
                         'id' => $status->event_id,
-                        'name' => ucwords($status->event->name),
-                        'create_by' => ucwords($status->pendingBy->details->fullName),
+                        'name' => strtoupper($status->event->name),
+                        'create_by' => strtoupper($status->pendingBy->details->fullName),
                         'start_date' => $status->event->date_start->setTimezone(new DateTimeZone('Asia/Kuala_Lumpur'))->format('d/m/Y'),
                         'end_date' => $status->event->date_end->setTimezone(new DateTimeZone('Asia/Kuala_Lumpur'))->format('d/m/Y'),
                         'category' => ($status->event->category) ? $status->event->category->name : 'No Category',
-                        'type' => ($status->event->event_mode) ? ucwords($status->event->event_mode) : 'No Type',
+                        'type' => ($status->event->event_mode) ? strtoupper($status->event->event_mode) : 'No Type',
                         'location'  => $status->event->location,
                         'banner'  => $status->event->bannerImg,
                         'logo'  => $status->event->logo,
@@ -102,12 +102,12 @@ class EventController extends Controller
                 if (in_array($roles_user, $participants_roles))
                     return [
                         'id' => $status->event_id,
-                        'name' => ucwords($status->event->name),
-                        'create_by' => ucwords($status->pendingBy->details->fullName),
+                        'name' => strtoupper($status->event->name),
+                        'create_by' => strtoupper($status->pendingBy->details->fullName),
                         'start_date' => $status->event->date_start->setTimezone(new DateTimeZone('Asia/Kuala_Lumpur'))->format('d/m/Y'),
                         'end_date' => $status->event->date_end->setTimezone(new DateTimeZone('Asia/Kuala_Lumpur'))->format('d/m/Y'),
                         'category' => ($status->event->category) ? $status->event->category->name : 'No Category',
-                        'type' => ($status->event->event_mode) ? ucwords($status->event->event_mode) : 'No Type',
+                        'type' => ($status->event->event_mode) ? strtoupper($status->event->event_mode) : 'No Type',
                         'location'  => $status->event->location,
                         'banner'  => $status->event->bannerImg,
                         'logo'  => $status->event->logo,
@@ -186,7 +186,7 @@ class EventController extends Controller
 
             return [
                 'id' => $status->event->_id,
-                'name' => ucwords($status->event->name),
+                'name' => strtoupper($status->event->name),
                 'create_by' => $status->pendingBy->details->fullName,
                 'category' => ($status->event->category) ? $status->event->category->name : 'No Category',
                 'type' => ($status->event->event_mode) ? $status->event->event_mode : 'No Type',
@@ -215,10 +215,10 @@ class EventController extends Controller
 
             return [
                 'id' => $status->event_id,
-                'name' => ucwords($status->event->name),
-                'create_by' => ucwords($status->pendingBy->details->fullName),
+                'name' => strtoupper($status->event->name),
+                'create_by' => strtoupper($status->pendingBy->details->fullName),
                 'category' => ($status->event->category) ? $status->event->category->name : 'No Category',
-                'type' => ($status->event->event_mode) ? ucwords($status->event->event_mode) : 'No Type',
+                'type' => ($status->event->event_mode) ? strtoupper($status->event->event_mode) : 'No Type',
                 'start_date' => $status->event->date_start->setTimezone(new DateTimeZone('Asia/Kuala_Lumpur'))->format('d/m/Y'),
                 'end_date' => $status->event->date_end->setTimezone(new DateTimeZone('Asia/Kuala_Lumpur'))->format('d/m/Y'),
                 'fee' => ($status->event->fee) > 0 ? 'RM ' . number_format($status->event->fee, 2) : 'Free',
@@ -250,13 +250,13 @@ class EventController extends Controller
 
             return [
                 'id' => $status->event_id,
-                'name' => ucwords($status->event->name),
-                'create_by' => ucwords($status->pendingBy->details->fullName),
-                'approve_by' => ucwords($status->approveBy->details->fullName),
+                'name' => strtoupper($status->event->name),
+                'create_by' => strtoupper($status->pendingBy->details->fullName),
+                'approve_by' => strtoupper($status->approveBy->details->fullName),
                 'start_date' => $status->event->date_start->setTimezone(new DateTimeZone('Asia/Kuala_Lumpur'))->format('d/m/Y'),
                 'end_date' => $status->event->date_end->setTimezone(new DateTimeZone('Asia/Kuala_Lumpur'))->format('d/m/Y'),
                 'category' => ($status->event->category) ? $status->event->category->name : 'No Category',
-                'type' => ($status->event->event_mode) ? ucwords($status->event->event_mode) : 'No Type',
+                'type' => ($status->event->event_mode) ? strtoupper($status->event->event_mode) : 'No Type',
                 'location'  => $status->event->location,
             ];
         });
@@ -281,13 +281,13 @@ class EventController extends Controller
         $events = $statuscollection->map(function ($status) use ($statuscollection) {
             return [
                 'id' => $status->event_id,
-                'name' => ucwords($status->event->name),
+                'name' => strtoupper($status->event->name),
                 'fee' => ($status->event->fee) > 0 ? 'RM ' . number_format($status->event->fee, 2) : 'Free',
-                'create_by' => ucwords($status->pendingBy->details->fullName),
-                'reject_by' => ($status->rejectBy) ? ucwords($status->rejectBy->details->fullName) : ucwords($status->pendingCancelBy->details->fullName),
+                'create_by' => strtoupper($status->pendingBy->details->fullName),
+                'reject_by' => ($status->rejectBy) ? strtoupper($status->rejectBy->details->fullName) : strtoupper($status->pendingCancelBy->details->fullName),
                 'category' => ($status->event->category) ? $status->event->category->name : 'No Category',
-                'type' => ($status->event->event_mode) ? ucwords($status->event->event_mode) : 'No Type',
-                'status' => ucwords($status->status),
+                'type' => ($status->event->event_mode) ? strtoupper($status->event->event_mode) : 'No Type',
+                'status' => strtoupper($status->status),
                 'location'  => $status->event->location,
             ];
         });
@@ -310,13 +310,13 @@ class EventController extends Controller
         $events = $statuscollection->map(function ($status) use ($statuscollection) {
             return [
                 'id' => $status->event_id,
-                'name' => ucwords($status->event->name),
+                'name' => strtoupper($status->event->name),
                 'fee' => ($status->event->fee) > 0 ? 'RM ' . number_format($status->event->fee, 2) : 'Free',
-                'create_by' => ucwords($status->pendingBy->details->fullName),
-                'reject_by' => ($status->rejectBy) ? ucwords($status->rejectBy->details->fullName) : ucwords($status->cancelBy->details->fullName),
+                'create_by' => strtoupper($status->pendingBy->details->fullName),
+                'reject_by' => ($status->rejectBy) ? strtoupper($status->rejectBy->details->fullName) : strtoupper($status->cancelBy->details->fullName),
                 'category' => ($status->event->category) ? $status->event->category->name : 'No Category',
-                'type' => ($status->event->event_mode) ? ucwords($status->event->event_mode) : 'No Type',
-                'status' => ucwords($status->status),
+                'type' => ($status->event->event_mode) ? strtoupper($status->event->event_mode) : 'No Type',
+                'status' => strtoupper($status->status),
                 'location'  => $status->event->location,
             ];
         });
@@ -346,13 +346,13 @@ class EventController extends Controller
         if ($action == 'forceClose') {
             Event_status::where('event_id', $event_id)->update([$action . '_by' => Auth::id(), 'force' => 'true', 'force_date' => Carbon::now()->toDateTimeString()]);
 
-            Notify::success("Event Successfully Updated!", ucwords($action), ["closeButton" => true]);
+            Notify::success("Event Successfully Updated!", strtoupper($action), ["closeButton" => true]);
             return redirect('/events/closed-events');
         } else {
             Event_status::where('event_id', $event_id)->update([$action . '_by' => Auth::id(), 'status' => $action]);
         }
 
-        Notify::success("Event Successfully Updated!", ucwords($action), ["closeButton" => true]);
+        Notify::success("Event Successfully Updated!", strtoupper($action), ["closeButton" => true]);
         return redirect('/events');
     }
 
@@ -381,14 +381,14 @@ class EventController extends Controller
 
             return [
                 'id' => $status->event_id,
-                'name' => ucwords($status->event->name),
+                'name' => strtoupper($status->event->name),
                 'anugerah' => ($status->event->isAward) ? 'Yes' : 'No',
-                'create_by' => ucwords($status->pendingBy->details->fullName),
-                'approve_by' => ucwords($status->approveBy->details->fullName),
+                'create_by' => strtoupper($status->pendingBy->details->fullName),
+                'approve_by' => strtoupper($status->approveBy->details->fullName),
                 'start_date' => $status->event->date_start->setTimezone(new DateTimeZone('Asia/Kuala_Lumpur'))->format('d/m/Y'),
                 'end_date' => $status->event->date_end->setTimezone(new DateTimeZone('Asia/Kuala_Lumpur'))->format('d/m/Y'),
                 'category' => ($status->event->category) ? $status->event->category->name : 'No Category',
-                'type' => ($status->event->event_mode) ? ucwords($status->event->event_mode) : 'No Type',
+                'type' => ($status->event->event_mode) ? strtoupper($status->event->event_mode) : 'No Type',
                 'location'  => $status->event->location,
             ];
         });
@@ -429,14 +429,14 @@ class EventController extends Controller
 
             return [
                 'id' => $status->event_id,
-                'name' => ucwords($status->event->name),
+                'name' => strtoupper($status->event->name),
                 'anugerah' => ($status->event->isAward) ? 'Yes' : 'No',
-                'create_by' => ucwords($status->pendingBy->details->fullName),
-                'approve_by' => ucwords($status->approveBy->details->fullName),
+                'create_by' => strtoupper($status->pendingBy->details->fullName),
+                'approve_by' => strtoupper($status->approveBy->details->fullName),
                 'start_date' => $status->event->date_start->format('d/m/Y'),
                 'end_date' => $status->event->date_end->format('d/m/Y'),
                 'category' => ($status->event->category) ? $status->event->category->name : 'No Category',
-                'type' => ($status->event->event_mode) ? ucwords($status->event->event_mode) : 'No Type',
+                'type' => ($status->event->event_mode) ? strtoupper($status->event->event_mode) : 'No Type',
                 'location'  => $status->event->location,
             ];
         });
@@ -503,9 +503,9 @@ class EventController extends Controller
             ])->count();
             return [
                 'id' => $penazir->user->_id,
-                'name' => ucwords($penazir->user->details->fullName),
-                'nric' => ucwords($penazir->user->nric),
-                'role' => ucwords($penazir->user->role->name),
+                'name' => strtoupper($penazir->user->details->fullName),
+                'nric' => strtoupper($penazir->user->nric),
+                'role' => strtoupper($penazir->user->role->name),
                 'phone' => $penazir->user->details->phoneNumber,
                 'email' => $penazir->user->email,
                 'status' => ($attendees_count == $completed_task) ? 'completed' : 'incomplete',
@@ -564,11 +564,11 @@ class EventController extends Controller
         $events = $eventcollection->map(function ($attendees) use ($eventcollection) {
             return [
                 'id' => $attendees->event_id,
-                'name' => ucwords($attendees->event->name),
+                'name' => strtoupper($attendees->event->name),
                 'start_date' => $attendees->event->date_start->setTimezone(new DateTimeZone('Asia/Kuala_Lumpur'))->format('d/m/Y '),
                 'end_date' => $attendees->event->date_end->setTimezone(new DateTimeZone('Asia/Kuala_Lumpur'))->format('d/m/Y '),
                 'category' => ($attendees->event->category) ? $attendees->event->category->name : 'No Category',
-                'type' => ($attendees->event->event_mode) ? ucwords($attendees->event->event_mode) : 'No Type',
+                'type' => ($attendees->event->event_mode) ? strtoupper($attendees->event->event_mode) : 'No Type',
                 'location'  => $attendees->event->location,
                 'banner'  => $attendees->event->bannerImg,
                 'logo'  => $attendees->event->logo,
@@ -668,11 +668,11 @@ class EventController extends Controller
 
                 [
                     'id' => $attendees->_id,
-                    'event' => ucwords($attendees->event->name),
+                    'event' => strtoupper($attendees->event->name),
                     'status' => $attendees->status,
-                    'name' => ucwords($attendees->participant->details->fullName),
+                    'name' => strtoupper($attendees->participant->details->fullName),
                     'nric' => $attendees->participant->nric,
-                    'role' => ucwords($attendees->participant->role->name),
+                    'role' => strtoupper($attendees->participant->role->name),
                     'phone' => $phone,
                     'email' => ($attendees->participant->email) ? $attendees->participant->email : "N/A",
                 ]
@@ -726,7 +726,7 @@ class EventController extends Controller
         }
 
         Event_attendees::find($attendees_id)->update(['status' => $action]);
-        Notify::success("Attendees Successfully Updated!", ucwords($action), ["closeButton" => true]);
+        Notify::success("Attendees Successfully Updated!", strtoupper($action), ["closeButton" => true]);
         return back();
     }
 
@@ -759,7 +759,7 @@ class EventController extends Controller
 
                 Event_attendees::find($attendees_id)->update(['status' => $action]);
             }
-            Notify::success("Attendees Successfully Updated!", ucwords($action), ["closeButton" => true]);
+            Notify::success("Attendees Successfully Updated!", strtoupper($action), ["closeButton" => true]);
             return back();
         } else {
             Notify::error("Please Select the Attendees", "Error", ["closeButton" => true]);
@@ -792,13 +792,13 @@ class EventController extends Controller
 
             return [
                 'id' => $status->event_id,
-                'name' => ucwords($status->event->name),
-                'create_by' => ucwords($status->pendingBy->details->fullName),
-                'approve_by' => ucwords($status->approveBy->details->fullName),
+                'name' => strtoupper($status->event->name),
+                'create_by' => strtoupper($status->pendingBy->details->fullName),
+                'approve_by' => strtoupper($status->approveBy->details->fullName),
                 'start_date' => $status->event->date_start->setTimezone(new DateTimeZone('Asia/Kuala_Lumpur'))->format('d/m/Y'),
                 'end_date' => $status->event->date_end->setTimezone(new DateTimeZone('Asia/Kuala_Lumpur'))->format('d/m/Y'),
                 'category' => ($status->event->category) ? $status->event->category->name : 'No Category',
-                'type' => ($status->event->event_mode) ? ucwords($status->event->event_mode) : 'No Type',
+                'type' => ($status->event->event_mode) ? strtoupper($status->event->event_mode) : 'No Type',
                 'location'  => $status->event->location,
             ];
         });
@@ -947,8 +947,8 @@ class EventController extends Controller
         $attendees = $participants_attend->map(function ($attendee) use ($participants_attend) {
             return [
                 'id' => $attendee->_id,
-                'role' => ucwords($attendee->participant->role->name),
-                'name' => ucwords($attendee->participant->details->fullName),
+                'role' => strtoupper($attendee->participant->role->name),
+                'name' => strtoupper($attendee->participant->details->fullName),
                 'nric' => $attendee->participant->nric,
                 'phone' => $attendee->participant->details->phoneNumber,
                 'email' => $attendee->participant->email,
@@ -977,8 +977,8 @@ class EventController extends Controller
         $attendees = $participants_attend->map(function ($attendee) use ($participants_attend) {
             return [
                 'id' => $attendee->_id,
-                'role' => ucwords($attendee->participant->role->name),
-                'name' => ucwords($attendee->participant->details->fullName),
+                'role' => strtoupper($attendee->participant->role->name),
+                'name' => strtoupper($attendee->participant->details->fullName),
                 'nric' => $attendee->participant->nric,
                 'phone' => $attendee->participant->details->phoneNumber,
                 'email' => $attendee->participant->email,
@@ -1009,9 +1009,9 @@ class EventController extends Controller
             return [
                 'id' => $registrant->_id,
                 'user_id' => $registrant->participant->_id,
-                'name' => ucwords($registrant->participant->details->fullName),
+                'name' => strtoupper($registrant->participant->details->fullName),
                 'nric' => $registrant->participant->nric,
-                'role' => ucwords($registrant->participant->role->name),
+                'role' => strtoupper($registrant->participant->role->name),
                 'phone' => $registrant->participant->details->phoneNumber,
                 'email' => $registrant->participant->email,
                 'status' => $attended ? 'attended' : 'not attended',
@@ -1127,12 +1127,12 @@ class EventController extends Controller
         $attendees = $participants_attendees->map(function ($attendee) use ($participants_attendees) {
             return [
                 'id' => $attendee->_id,
-                'role' => ucwords($attendee->participant->role->name),
-                'name' => ucwords($attendee->participant->details->fullName),
+                'role' => strtoupper($attendee->participant->role->name),
+                'name' => strtoupper($attendee->participant->details->fullName),
                 'nric' => $attendee->participant->nric,
                 'phone' => $attendee->participant->details->phoneNumber,
                 'email' => $attendee->participant->email,
-                'status' => ucwords($attendee->status),
+                'status' => strtoupper($attendee->status),
             ];
         });
 
@@ -1217,11 +1217,11 @@ class EventController extends Controller
         $events = $eventcollection->map(function ($attendees) {
             return [
                 'id' => $attendees->event_id,
-                'name' => ucwords($attendees->event->name),
+                'name' => strtoupper($attendees->event->name),
                 'start_date' => $attendees->event->date_start->setTimezone(new DateTimeZone('Asia/Kuala_Lumpur'))->format('d/m/Y '),
                 'end_date' => $attendees->event->date_end->setTimezone(new DateTimeZone('Asia/Kuala_Lumpur'))->format('d/m/Y '),
                 'category' => ($attendees->event->category) ? $attendees->event->category->name : 'No Category',
-                'type' => ($attendees->event->event_mode) ? ucwords($attendees->event->event_mode) : 'No Type',
+                'type' => ($attendees->event->event_mode) ? strtoupper($attendees->event->event_mode) : 'No Type',
                 'location' => $attendees->event->location,
                 'banner' => $attendees->event->bannerImg,
                 'logo' => $attendees->event->logo,

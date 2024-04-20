@@ -215,7 +215,7 @@ class InstitutionController extends Controller
                     $data=
                     [
                             'id' => $institute->institution->_id,
-                            'name' => ucwords($institute->institution->name),
+                            'name' => strtoupper($institute->institution->name),
                             'type' => $institute->institution->type,
                             'createdBy' => $institute->user->details->fullName,
                             'postcode'=> $institute->institution->postcode,
@@ -265,9 +265,9 @@ class InstitutionController extends Controller
 
             $data = [
                 'id' => $userarchive->_id,
-                'name' => ucwords($userarchive->user->details->fullName),
+                'name' => strtoupper($userarchive->user->details->fullName),
                 'nric' => $userarchive->user->nric,
-                'role' => ucwords($userarchive->user->role->name),
+                'role' => strtoupper($userarchive->user->role->name),
                 'year' => ($userarchive->year) ? $userarchive->year : "N/A",
                 'grade'=> ($userarchive->grade) ? $userarchive->grade->name : "N/A",
                 'state' => ($userarchive->user->details->state) ? $userarchive->user->details->state->name : "N/A",
@@ -319,7 +319,7 @@ class InstitutionController extends Controller
     //         if($user->mentee->role->name == $role)  
     //             return [
     //                 'id' => $user->mentee->_id,
-    //                 'name' => ucwords($user->mentee->details->fullName),
+    //                 'name' => strtoupper($user->mentee->details->fullName),
     //                 'nric' => $user->mentee->nric,
     //                 'phone' => $user->mentee->details->phoneNumber,
     //                 'email' => $user->mentee->email,   
@@ -364,7 +364,7 @@ class InstitutionController extends Controller
             if($user->role->name == $role)  
                 return [
                     'id' => $user->user->_id,
-                    'name' => ucwords($user->user->details->fullName),
+                    'name' => strtoupper($user->user->details->fullName),
                     'nric' => $user->user->nric,
                     'year' => $user->year,
                     'grade' => $user->grade->name,

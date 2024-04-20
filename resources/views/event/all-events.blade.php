@@ -321,7 +321,7 @@
                 var location = $(e.relatedTarget).data('location');
 
                 $('.title').attr('value', $(e.relatedTarget).data('title'));
-                $('.username').attr('value', '{{ ucwords(Auth::user()->details->fullName) }}');
+                $('.username').attr('value', '{{ strtoupper(Auth::user()->details->fullName) }}');
                 $('.date').attr('value', date);
                 $('.duration').attr('value', durationDay.toString() + ' Days');
                 $('.fee').attr('value', fee);

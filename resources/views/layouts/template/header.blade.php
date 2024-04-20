@@ -12,18 +12,18 @@
             <li class="c-header-nav-item dropdown"><a class="c-header-nav-link" data-toggle="dropdown" href="#" role="button" aria-haspopup="true" aria-expanded="false">
                     @if (!empty(Auth()->user()->details->profileImg))
                     @if (!empty(Auth()->user()->details->fullName))
-                    <div class="mr-3">{{ ucwords(Auth()->user()->details->fullName) }}
-                        ({{ ucwords(Auth()->user()->role->name) }})</div>
+                    <div class="mr-3">{{ strtoupper(Auth()->user()->details->fullName) }}
+                        ({{ strtoupper(Auth()->user()->role->name) }})</div>
                     @else
-                    <div class="mr-3">({{ ucwords(Auth()->user()->role->name) }})</div>
+                    <div class="mr-3">({{ strtoupper(Auth()->user()->role->name) }})</div>
                     @endif
                     <div class="c-avatar"><img class="c-avatar-img" src="{{ asset('storage/' . Auth()->user()->details->profileImg) }}" alt="{{ Auth()->user()->nric }}">
                         @else
                         @if (!empty(Auth()->user()->details->fullName))
-                        <div class="mr-3">{{ ucwords(Auth()->user()->details->fullName) }}
-                            ({{ ucwords(Auth()->user()->role->name) }})</div>
+                        <div class="mr-3">{{ strtoupper(Auth()->user()->details->fullName) }}
+                            ({{ strtoupper(Auth()->user()->role->name) }})</div>
                         @else
-                        <div class="mr-3">({{ ucwords(Auth()->user()->role->name) }})</div>
+                        <div class="mr-3">({{ strtoupper(Auth()->user()->role->name) }})</div>
                         @endif
                         <div class="c-avatar"><img class="c-avatar-img" src="{{ url('/assets/img/avatars/profile.png') }}" alt="{{ Auth()->user()->nric }}">
                             @endif
