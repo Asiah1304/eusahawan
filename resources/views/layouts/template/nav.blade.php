@@ -47,7 +47,7 @@ if (!function_exists('renderDropdown')) {
         <li class="c-sidebar-nav-item ">
             <a class="c-sidebar-nav-link " href="/events">
                 <i class="c-sidebar-nav-icon fa fa-joomla"></i>
-                Majlis
+                PROGRAM
                 <span class="badge badge-pill badge-warning" id="eventIcon" style="float:right;margin-top:-10px;"></span>
                 <script>
                     $(document).ready(function() {

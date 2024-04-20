@@ -19,7 +19,7 @@
             <div class="container">
                 <div class="rounded btn-group btn-group-toggle bg-white" data-toggle="buttons">
                     <button class="btn btn-ghost-primary" id="buttonEvent" onclick="showData(1)">
-                        Majlis
+                        PROGRAM
                     </button>
                     <button class="btn btn-ghost-primary" id="buttonPenaziran" onclick="showData(2)">
                         Penaziran
@@ -37,7 +37,7 @@
                     <div class="col-12">
                         <div class="border rounded bg-white col-md-auto">
                             <div class="box-title border-bottom p-3">
-                                <h6 class="m-0">Butiran Majlis</h6>
+                                <h6 class="m-0">BUTIRAN PROGRAM</h6>
                             </div>
                             <div class="box-body p-3">
                                 <div class="row">
@@ -186,7 +186,7 @@
                                     <div class="col-md-6 mb-3 mb-sm-6">
                                         <div class="form-group">
                                             <label for="event_mode" class="form-label font-weight-bold">
-                                                Mod Majlis
+                                                MOD PROGRAM
                                                 <span class="text-danger">*</span>
                                             </label>
                                             <div class="form-group">
@@ -271,7 +271,7 @@
                                     <div class="col-sm-6">
                                         <div class="form-group">
                                             <label class="checkbox-inline font-weight-bold">
-                                                Anugerah Majlis?
+                                                PENGANUGERAHAN DI DALAM PROGRAM?
                                                 <input type="checkbox" id="eventcheckbox" name='isAward' value="1" {{( $event->get('isAward') == 0 ? '' :'checked' )}} disabled>
                                             </label>
                                         </div>
@@ -572,11 +572,11 @@
             buttons: [{
                     extend: 'excel',
 
-                    messageTop: "Nama Majlis : {{$event->get('name')}}" + "," + " Lokasi : {{$event->get('location')}}" + "," + " Tarikh Mula : {{$event->get('date_start')}}",
+                    messageTop: "NAMA PROGRAM : {{$event->get('name')}}" + "," + " Lokasi : {{$event->get('location')}}" + "," + " Tarikh Mula : {{$event->get('date_start')}}",
                 }, {
                     extend: 'pdf',
 
-                    messageTop: "Nama Majlis : {{$event->get('name')}}" + "," + " Lokasi : {{$event->get('location')}}" + "," + " Tarikh Mula : {{$event->get('date_start')}}",
+                    messageTop: "NAMA PROGRAM : {{$event->get('name')}}" + "," + " Lokasi : {{$event->get('location')}}" + "," + " Tarikh Mula : {{$event->get('date_start')}}",
                 },
                 {
                     extend: 'print',
@@ -584,7 +584,7 @@
                         $(win.document.body)
                             .css('font-size', '13pt')
                     },
-                    messageTop: "Nama Majlis : {{$event->get('name')}}" + "&nbsp &nbsp &nbsp &nbsp &nbsp" + "Lokasi : {{$event->get('location')}}" + "&nbsp &nbsp &nbsp &nbsp &nbsp" + "Tarikh Mula : {{$event->get('date_start')}}",
+                    messageTop: "NAMA PROGRAM : {{$event->get('name')}}" + "&nbsp &nbsp &nbsp &nbsp &nbsp" + "Lokasi : {{$event->get('location')}}" + "&nbsp &nbsp &nbsp &nbsp &nbsp" + "Tarikh Mula : {{$event->get('date_start')}}",
                 }
             ],
             processing: true,
@@ -633,11 +633,11 @@
             buttons: [{
                     extend: 'excel',
 
-                    messageTop: "Nama Majlis : {{$event->get('name')}}" + "," + " Lokasi : {{$event->get('location')}}" + "," + " Tarikh Mula : {{$event->get('date_start')}}",
+                    messageTop: "NAMA PROGRAM : {{$event->get('name')}}" + "," + " Lokasi : {{$event->get('location')}}" + "," + " Tarikh Mula : {{$event->get('date_start')}}",
                 }, {
                     extend: 'pdf',
 
-                    messageTop: "Nama Majlis : {{$event->get('name')}}" + "," + " Lokasi : {{$event->get('location')}}" + "," + " Tarikh Mula : {{$event->get('date_start')}}",
+                    messageTop: "NAMA PROGRAM : {{$event->get('name')}}" + "," + " Lokasi : {{$event->get('location')}}" + "," + " Tarikh Mula : {{$event->get('date_start')}}",
                 },
                 {
                     extend: 'print',
@@ -645,7 +645,7 @@
                         $(win.document.body)
                             .css('font-size', '13pt')
                     },
-                    messageTop: "Nama Majlis : {{$event->get('name')}}" + "&nbsp &nbsp &nbsp &nbsp &nbsp" + "Lokasi : {{$event->get('location')}}" + "&nbsp &nbsp &nbsp &nbsp &nbsp" + "Tarikh Mula : {{$event->get('date_start')}}",
+                    messageTop: "NAMA PROGRAM : {{$event->get('name')}}" + "&nbsp &nbsp &nbsp &nbsp &nbsp" + "Lokasi : {{$event->get('location')}}" + "&nbsp &nbsp &nbsp &nbsp &nbsp" + "Tarikh Mula : {{$event->get('date_start')}}",
                 }
             ],
             processing: true,
@@ -706,7 +706,7 @@
                             selected: null
                         }
                     },
-                    messageTop: "Nama Majlis : {{$event->get('name')}}" + "," + " Lokasi : {{$event->get('location')}}" + "," + " Tarikh Mula : {{$event->get('date_start')}}",
+                    messageTop: "NAMA PROGRAM : {{$event->get('name')}}" + "," + " Lokasi : {{$event->get('location')}}" + "," + " Tarikh Mula : {{$event->get('date_start')}}",
                 },
                 {
                     extend: 'pdf',
@@ -717,7 +717,7 @@
                             selected: null
                         }
                     },
-                    messageTop: "Nama Majlis : {{$event->get('name')}}" + "," + " Lokasi : {{$event->get('location')}}" + "," + " Tarikh Mula : {{$event->get('date_start')}}",
+                    messageTop: "NAMA PROGRAM : {{$event->get('name')}}" + "," + " Lokasi : {{$event->get('location')}}" + "," + " Tarikh Mula : {{$event->get('date_start')}}",
                 }
             ],
             ajax: "{{ route('event.report.attendance.list',$event->get('_id')) }}",
@@ -746,7 +746,7 @@
                 {
                     data: 'institution',
                     name: 'institution',
-                    title: "Institusi"
+                    title: "SEKOLAH"
                 },
                 {
                     data: 'company',

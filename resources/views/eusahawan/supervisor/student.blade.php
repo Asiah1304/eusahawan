@@ -158,7 +158,7 @@
             <div class="card col-sm-10">
                 <div class="card-header">
                     <div class="form-group row justify-content-center">
-                        <label for="year" class="col-form-label">TAPIS MENGIKUT TAHUN</label>
+                        <label for="year" class="col-form-label">TAHUN</label>
                         <div class="col-sm-4">
                             <input type="number" id="student_year_filter" class="form-control" value="{{ now()->year }}" min="1900" max="{{ now()->year }}" maxlength="4">
                         </div>

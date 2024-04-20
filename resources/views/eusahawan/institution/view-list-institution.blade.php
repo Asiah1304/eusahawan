@@ -13,11 +13,11 @@
 
                     <div class="border rounded bg-white mb-3" id="profile">
                         <div class="box-title border-bottom p-3">
-                            <h6 class="m-0">{{strtoupper("Institusi")}}</h6>
+                            <h6 class="m-0">{{strtoupper("SEKOLAH")}}</h6>
                         </div>
                         <div class="box-body p-3">
                             <p class="text-center">
-                                {{strtoupper("Tambah Institusi Baru")}}
+                                {{strtoupper("Tambah SEKOLAH Baru")}}
                             </p>
                             <p class="text-center">
                                 <a class="btn btn-labeled btn-info " type="button" data-toggle="tooltip" data-placement="top" title="Register" href="/mye-usahawan/register-institution">{{strtoupper("Tambah")}}</a>
@@ -34,7 +34,7 @@
                                 <div class="card multi">
                                     <div class="card-header pull-left">
                                         <h4 class="card-title">
-                                            {{strtoupper("Senarai Institusi")}}
+                                            {{strtoupper("Senarai SEKOLAH")}}
                                         </h4>
                                     </div>
                                     <div class="card-body accordion-body">
@@ -105,7 +105,7 @@
                                 selected: null
                             }
                         },
-                        messageTop: "SENARAI INSTITUSI",
+                        messageTop: "SENARAI SEKOLAH",
                     },
                     {
                         extend: 'pdf',
@@ -116,7 +116,7 @@
                                 selected: null
                             }
                         },
-                        messageTop: "SENARAI INSTITUSI",
+                        messageTop: "SENARAI SEKOLAH",
                     }
                 ],
                 ajax: "{{ route('myeusahawan.institution.list-institution') }}",
@@ -135,7 +135,7 @@
                     {
                         data: 'type',
                         name: 'type',
-                        title: "JENIS"
+                        title: "KATEGORI SEKOLAH"
                     },
                     {
                         data: 'state',

@@ -14,7 +14,7 @@
             <div class="card multi">
                 <div class="card-header pull-left" >
                     <h4 class="card-title" > 
-                            Senarai Majlis
+                            SENARAI PROGRAM
                     </h4>
                 </div>
                 <div class="card-body accordion-body">
@@ -48,8 +48,8 @@
                     {data: 'type', name: 'company', title: "Jenis"},
                     {data: 'category', name: 'sector', title: "Kategori Program"},
                     {data: 'location', name: 'location', title: "Lokasi"},
-                    {data: 'start_date', name: 'year', title: "Majlis Mula"},
-                    {data: 'end_date', name: 'year', title: "Majlis Akhir"},
+                    {data: 'start_date', name: 'year', title: "TARIKH MULA"},
+                    {data: 'end_date', name: 'year', title: "TARIKH AKHIR"},
                     {data: 'action', name: 'action', title: "Tindakan"}
                 ]
                     });

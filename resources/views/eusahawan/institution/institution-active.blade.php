@@ -14,7 +14,7 @@
                 <form id="form-filters" class="form form-horizontal form-bordered">
                     <div class="form-body">
                         <div class="form-group row mx-auto">
-                            <label class="col-sm-3 label-control" for="roles">SEKOLAH / INSTITUSI</label>
+                            <label class="col-sm-3 label-control" for="roles">SEKOLAH</label>
                             <div class="col-sm-9">
                                 <div class="position-relative">
                                     <input type="text" class="form-control" oninput="this.value = this.value.toUpperCase()">
@@ -33,7 +33,7 @@
         </div>
         <div class="card">
             <div class="card-header">
-                <h4 class="card-title">SENARAI</h4>
+                <h4 class="card-title">SENARAI SEKOLAH BAHARU</h4>
             </div>
             <div class="card-body">
                 <div class="row">
@@ -74,7 +74,7 @@
                             selected: null
                         }
                     },
-                    messageTop: "SENARAI INSTITUSI",
+                    messageTop: "SENARAI SEKOLAH",
                 },
                 {
                     extend: 'pdf',
@@ -85,7 +85,7 @@
                             selected: null
                         }
                     },
-                    messageTop: "SENARAI INSTITUSI",
+                    messageTop: "SENARAI SEKOLAH",
                 }
             ],
             ajax: "{{ route('myeusahawan.institution.active.list') }}",
@@ -104,7 +104,7 @@
                 {
                     data: 'type',
                     name: 'type',
-                    title: "JENIS"
+                    title: "KATEGORI SEKOLAH"
                 },
                 {
                     data: 'postcode',

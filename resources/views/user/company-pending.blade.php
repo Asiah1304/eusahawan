@@ -24,7 +24,7 @@
                 </p>
                 <br>     
                 @else
-                <h2 class="text-center"> Institusi anda telah mendaftarkan sebuah syarikat untuk sesi ini.</h2>
+                <h2 class="text-center"> SEKOLAH anda telah mendaftarkan sebuah syarikat untuk sesi ini.</h2>
                 <br>
                 <p class="text-center">
                     Semak syarikat anda.
@@ -36,7 +36,7 @@
                 @endif
                 
                 @else
-                <h2 class="text-center"> Institusi anda tidak mempunyai syarikat untuk sesi ini.</h2>
+                <h2 class="text-center"> SEKOLAH anda tidak mempunyai syarikat untuk sesi ini.</h2>
                 <br>
                 <p class="text-center">
                 Anda boleh membuat syarikat baru.

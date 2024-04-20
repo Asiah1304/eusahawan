@@ -75,7 +75,7 @@
         <div class="card multi">
             <div class="card-header" data-bs-toggle="collapse" data-bs-target="#collapsePending" aria-expanded="false" aria-controls="collapsePending">
                 <h4 class="card-title"> <i class="fa fa-angle-down"></i>
-                    Senarai Syarikat Menunggu
+                    SENARAI SYARIKAT BAHARU
                 </h4>
             </div>
             <div id="collapsePending" class="collapse multi-collapse">

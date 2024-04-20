@@ -290,7 +290,7 @@
                                     @if(in_array($user->get('role'),['student','entrepreneur']))
                                     <div class="form-group">
                                        <label id="name" class="form-label">
-                                          Nama Institusi
+                                          NAMA SEKOLAH
                                        </label>
                                        <div class="form-group">
                                           <input type="text" class="form-control" name="institution_id" id="institution" value="{{$user->get('institution')}}" disabled title="{{$user->get('institution')}}">
@@ -309,7 +309,7 @@
 
                                     <div class="form-group">
                                        <label id="name" class="form-label">
-                                          Nama Institusi
+                                          NAMA SEKOLAH
                                        </label>
                                        <div class="form-group">
                                           <select class="form-control custom-select" id="institution" name="institution_id">
@@ -327,7 +327,7 @@
                                        <form>
                                           <div class="form-group">
                                              <label id="name" class="form-label">
-                                                Nama Institusi
+                                                NAMA SEKOLAH
                                              </label>
                                              @can('isTutor')
 

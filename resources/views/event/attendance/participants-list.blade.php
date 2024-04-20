@@ -73,7 +73,7 @@
             {
                 data: 'event',
                 name: 'name',
-                title: "Nama Majlis"
+                title: "NAMA PROGRAM"
             },
             {
                 data: 'date',

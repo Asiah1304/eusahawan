@@ -62,6 +62,7 @@
                 'admin' => 'BUTIRAN PENTADBIR',
                 'student' => 'PELAJAR',
                 'entrepreneur' => 'USAHAWAN',
+                'entrepreneurs' => 'USAHAWAN',
                 'teacher' => 'GURU',
                 'instructor' => 'PENGAJAR',
                 'secretariat' => 'SEKRETARIAT',

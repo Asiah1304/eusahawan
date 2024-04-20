@@ -34,14 +34,14 @@
                             <div class="border rounded bg-white col-md-auto">
                                 <div class="box-title border-bottom p-3">
                                     @csrf
-                                    <h6 class="m-0">Butiran Majlis</h6>
+                                    <h6 class="m-0">BUTIRAN PROGRAM</h6>
                                 </div>
                                 <div class="box-body p-3">
                                     <div class="row">
                                         <div class="col mb-3 mb-sm-6">
                                             <div class="form-group">
                                                 <label for="title" class="form-label font-weight-bold">
-                                                    Nama Majlis
+                                                    NAMA PROGRAM
                                                 </label>
                                                 <div class="form-group">
                                                     <span class="label label-default">{{$link->event_name}}</span>

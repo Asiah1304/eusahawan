@@ -17,10 +17,10 @@
                 @if($event->get('status') == 'approve')
                 <div class="rounded btn-group btn-group-toggle bg-white" data-toggle="buttons">
                     <button class="btn btn-ghost-primary" id="buttonEvent" onclick="showData(1)" >
-                    Majlis
+                    PROGRAM
                     </button>
                     <button class="btn btn-ghost-primary" id="buttonParticipants" onclick="showData(2)">
-                    Peserta
+                    PESERTA
                     </button>
                 </div>
                 @endif
@@ -180,7 +180,7 @@
                                         <div class="col-md-6 mb-3 mb-sm-6">
                                             <div class="form-group">
                                                 <label for="event_mode" class="form-label font-weight-bold">
-                                                Mod Majlis
+                                                MOD PROGRAM
                                                 <span class="text-danger">*</span>
                                                 </label>
                                                 <div class="form-group">
@@ -260,7 +260,7 @@
                                         <div class="col-sm-6">
                                             <div class="form-group">
                                                 <label class="checkbox-inline font-weight-bold">
-                                                Anugerah Majlis?
+                                                PENGANUGERAHAN DI DALAM PROGRAM?
                                                     <input type="checkbox" id="eventcheckbox" name='isAward' value="1"  {{( $event->get('isAward') == 0 ? '' :'checked' )}} disabled>
                                                 </label>
                                             </div>

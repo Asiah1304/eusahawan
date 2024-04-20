@@ -63,11 +63,11 @@
                                         <div class="col-sm-12 mb-2">
                                             <div class="form-group">
                                                 <label id="institution_id" class="form-label font-weight-bold">
-                                                    Institusi
+                                                    SEKOLAH
                                                     <span class="text-danger">*</span>
                                                 </label>
                                                 <div class="form-group">
-                                                    <input type="text" class="form-control" name="institution" id="institution" value="{{$institution->name}}" placeholder="Institusi" disabled>
+                                                    <input type="text" class="form-control" name="institution" id="institution" value="{{$institution->name}}" placeholder="SEKOLAH" disabled>
                                                 </div>
                                             </div>
                                         </div>

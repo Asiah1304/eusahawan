@@ -65,7 +65,7 @@
                         </div> -->
                         <div class="row">
                             <div class="col-sm-12 mb-1">
-                                <button class="btn mt-1 btn-info float-right" id="filterbtn" type="button"><i class="la la-filter"></i> Mohon
+                                <button class="btn mt-1 btn-info float-right" id="filterbtn" type="button"><i class="la la-filter"></i> CARI
                                 </button>
                             </div>
                         </div>
@@ -75,7 +75,7 @@
         </div>
         <div class="card">
             <div class="card-header">
-                <h4 class="card-title">Senarai Majlis Ditutup </h4>
+                <h4 class="card-title">SENARAI PROGRAM TELAH SELESAI </h4>
             </div>
             <div class="card-body">
                 <div class="row">
@@ -191,12 +191,12 @@
                 {
                     data: 'start_date',
                     name: 'start_date',
-                    title: "Majlis Mula"
+                    title: "TARIKH MULA PROGRAM"
                 },
                 {
                     data: 'end_date',
                     name: 'end_date',
-                    title: "Majlis Akhir"
+                    title: "TARIKH BERAKHIR PROGRAM"
                 },
                 // {data: 'type', name: 'type', title: "Type"},
                 {

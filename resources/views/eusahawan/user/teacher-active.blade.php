@@ -18,7 +18,7 @@
                 <form id="form-filters" class="form form-horizontal form-bordered">
                     <div class="form-body">
                         <div class="form-group row mx-auto">
-                            <label class="col-sm-2 label-control" for="roles">Sekolah / Institusi</label>
+                            <label class="col-sm-2 label-control" for="roles">SEKOLAH</label>
                             <div class="col-sm-9">
                                 <div class="position-relative">
                                     <input type="text" id="school_filter" class="form-control" oninput="this.value = this.value.toUpperCase()">
@@ -27,7 +27,7 @@
                         </div>
                         <div class="row">
                             <div class="col-sm-12 mb-1">
-                                <button class="btn mt-1 btn-info float-right" id="filterbtn" type="button"><i class="la la-filter"></i> Mohon
+                                <button class="btn mt-1 btn-info float-right" id="filterbtn" type="button"><i class="la la-filter"></i> CARI
                                 </button>
                             </div>
                         </div>
@@ -86,11 +86,11 @@
                             </div>
                         </div>
                         <div class="form-group row mx-auto">
-                            <label class="col-sm-2 label-control" for="institution">Institusi</label>
+                            <label class="col-sm-2 label-control" for="institution">SEKOLAH</label>
                             <div class="col-sm-9">
                                 <div class="position-relative">
                                     <select class="form-control" id="institution" name="institution_id">
-                                        <option value="" disabled selected>Pilih Institusi</option>
+                                        <option value="" disabled selected>PILIH SEKOLAH</option>
                                         @if(count($institutions) > 0)
                                         @foreach ($institutions as $institution)
                                         <option value="{{ $institution->institution->_id }}">{{ ucfirst($institution->institution->name)}}</option>
@@ -117,7 +117,7 @@
             <div class="card col-sm-10">
                 <div class="card-header">
                     <div class="form-group row justify-content-center">
-                        <label for="year" class="col-form-label">Tapis mengikut Tahun</label>
+                        <label for="year" class="col-form-label">TAHUN</label>
                         <div class="col-sm-4">
                             <input type="number" id="teacher_year_filter" class="form-control" value="{{ now()->year }}" min="1900" max="2300">
                         </div>
@@ -144,7 +144,7 @@
         <div class="card multi">
             <div class="card-header" data-bs-toggle="collapse" data-bs-target="#collapsePending" aria-expanded="false" aria-controls="collapsePending">
                 <h4 class="card-title"> <i class="fa fa-angle-down"></i>
-                    Senarai Guru Menunggu
+                    SENARAI GURU BAHARU
                 </h4>
             </div>
             <div id="collapsePending" class="collapse multi-collapse">
@@ -250,7 +250,7 @@
                 institution_id: {
                     validators: {
                         notEmpty: {
-                            message: 'Institusi diperlukan'
+                            message: 'SEKOLAH DIPERLUKAN'
                         }
                     }
                 },
@@ -319,7 +319,7 @@
                 {
                     data: 'institution',
                     name: 'institution',
-                    title: "Institusi"
+                    title: "SEKOLAH"
                 },
                 {
                     data: 'nric',
@@ -380,7 +380,7 @@
                 {
                     data: 'institution',
                     name: 'institution',
-                    title: "Institusi"
+                    title: "SEKOLAH"
                 },
                 {
                     data: 'nric',

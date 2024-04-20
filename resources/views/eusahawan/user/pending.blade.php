@@ -54,7 +54,7 @@
                         <div class="row">
                             <div class="col-sm-12 mb-1">
                                 <button class="btn mt-1 btn-info float-right" id='filterbtn' 
-                                        type="button"><i class="la la-filter"></i> Mohon
+                                        type="button"><i class="la la-filter"></i> CARI
                                 </button>
                             </div>
                         </div>
@@ -107,7 +107,7 @@
                     {data: 'roles', name: 'roles', title: "Kategori"},
                     {data: 'state', name: 'state', title: "Negeri"},
                     {data: 'region', name: 'region', title: "Daerah"},
-                    {data: 'icdoc', name: 'icdoc', title: "Dok IC"},
+                    {data: 'icdoc', name: 'icdoc', title: "DOKUMEN IC"},
                     {data: 'action', name: 'action', title: "Tindakan"}
                 ]
                     });

@@ -16,7 +16,7 @@
                     <!-- Has school registered -->
                     <div class="border rounded bg-white mb-3" id="profile">
                         <div class="box-title border-bottom p-3">
-                            <h6 class="m-0">INSTITUSI SAYA</h6>
+                            <h6 class="m-0">SEKOLAH</h6>
                             @if(Auth::user()->institution)
                             <a class="btn btn-labeled btn-info pull-right text-white" type="button" data-toggle="tooltip" data-placement="top" title="Certificate">MUAT TURUN SIJIL</a>
                             @endif
@@ -45,11 +45,11 @@
                     <!-- Dont have school registered -->
                     <div class="border rounded bg-white mb-3" id="profile">
                         <div class="box-title border-bottom p-3">
-                            <h6 class="m-0">INSTITUSI SAYA</h6>
+                            <h6 class="m-0">SEKOLAH</h6>
                         </div>
                         <div class="box-body p-3">
                             <p class="text-center">
-                                ANDA BELUM MENDAFTAR SEBARANG INSTITUSI LAGI. SILA HUBUNGI SEKRETERIAT ANDA.
+                                ANDA BELUM MENDAFTAR SEBARANG SEKOLAH LAGI. SILA HUBUNGI SEKRETERIAT ANDA.
                             </p>
                         </div>
                     </div>

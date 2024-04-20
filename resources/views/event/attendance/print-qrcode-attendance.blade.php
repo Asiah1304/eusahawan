@@ -14,7 +14,7 @@
             <h3 class="center">
                 <img src="{{public_path('logo-pkink.png')}}" alt="buipa logo" class="img" width="100" height="100"> 
                 <br>
-                KEHADIRAN MAJLIS BPU
+                KEHADIRAN PROGRAM BPU
             </h3>
         </div>
         <br><br>

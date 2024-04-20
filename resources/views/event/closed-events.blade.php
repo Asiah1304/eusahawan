@@ -10,7 +10,7 @@
     <div class="fade-in">
         <div class="card">
             <div class="card-header">
-                <h4 class="card-title">Senarai Acara Ditutup</h4>
+                <h4 class="card-title">SENARAI PROGRAM TELAH SELESAI</h4>
             </div>
             <div class="card-body">
                 <div class="row">
@@ -105,12 +105,12 @@
                 {
                     data: 'start_date',
                     name: 'start_date',
-                    title: "Majlis Mula"
+                    title: "PROGRAM MULA"
                 },
                 {
                     data: 'end_date',
                     name: 'end_date',
-                    title: "Majlis Tamat"
+                    title: "PROGRAM TAMAT"
                 },
                 {
                     data: 'action',

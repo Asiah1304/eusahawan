@@ -36,7 +36,7 @@
                     <div class="card-header" data-bs-toggle="collapse" data-bs-target="#pendingEvents" aria-expanded="false"
                         aria-controls="pendingEvents">
                         <h4 class="card-title"> <i class="fa fa-angle-down"></i>
-                            Senarai Acara Menunggu
+                            SENARAI PROGRAM BAHARU
                         </h4>
                     </div>
                     <div id="pendingEvents" class="collapse multi-collapse">
@@ -74,7 +74,7 @@
                     <div class="card-header mb-0" data-bs-toggle="collapse" data-bs-target="#pendingrejectEvents"
                         aria-expanded="false" aria-controls="pendingrejectEvents">
                         <h4 class="card-title"> <i class="fa fa-angle-down"></i>
-                            Senarai Acara Menunggu Penolakan/Batal
+                            SENARAI PROGRAM BAHARU DIBATALKAN
                         </h4>
                     </div>
                     <div id="pendingrejectEvents" class="collapse multi-collapse">
@@ -219,12 +219,12 @@
                     {
                         data: 'start_date',
                         name: 'start_date',
-                        title: "Majlis Mula"
+                        title: "TARIKH MULA PROGRAM"
                     },
                     {
                         data: 'end_date',
                         name: 'end_date',
-                        title: "Majlis Akhir"
+                        title: "TARIKH AKHIR PROGRAM"
                     },
                     {
                         data: 'fee',
@@ -288,12 +288,12 @@
                     {
                         data: 'start_date',
                         name: 'start_date',
-                        title: "Majlis Mula"
+                        title: "TARIKH MULA PROGRAM"
                     },
                     {
                         data: 'end_date',
                         name: 'end_date',
-                        title: "Majlis Akhir"
+                        title: "TARIKH AKHIR PROGRAM"
                     },
                     {
                         data: 'action',

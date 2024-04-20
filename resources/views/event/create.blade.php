@@ -24,7 +24,7 @@
 
                             <div class="border rounded bg-white col-md-auto">
                                 <div class="box-title border-bottom p-3">
-                                    <h6 class="m-0">Butiran Majlis</h6>
+                                    <h6 class="m-0">BUTIRAN PROGRAM</h6>
                                 </div>
                                 <div class="box-body p-3">
                                     <div class="row">
@@ -268,7 +268,7 @@
                                         <div class="col-sm-6">
                                             <div class="form-group">
                                                 <label class="checkbox-inline font-weight-bold">
-                                                    Anugerah Majlis?
+                                                    PENGANUGERAHAN DI DALAM PROGRAM?
                                                     <input type="checkbox" id="eventcheckbox" name='isAward' value="1" {{( $event->get('isAward') == 0 ? '' :'checked' )}}>
                                                 </label>
                                             </div>

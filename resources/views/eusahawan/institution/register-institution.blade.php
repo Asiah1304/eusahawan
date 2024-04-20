@@ -17,8 +17,8 @@
                         @csrf
                         <div class="border rounded bg-white mb-3" id="profile">
                             <div class="box-title border-bottom p-3">
-                                <h6 class="m-0">BORANG PENDAFTARAN INSTITUSI</h6>
-                                <p class="mb-0 mt-0 small">{{strtoupper("Informasi ini akan digunakan untuk mendaftarkan sekolah/institusi anda.")}}
+                                <h6 class="m-0">BORANG PENDAFTARAN SEKOLAH</h6>
+                                <p class="mb-0 mt-0 small">{{strtoupper("Informasi ini akan digunakan untuk mendaftarkan sekolah anda.")}}
                                 </p>
                             </div>
                             <div class="box-body p-3">
@@ -27,7 +27,7 @@
                                     <div class="col-sm-12 mb-2">
                                         <div class="form-group">
                                             <label id="name" class="form-label font-weight-bold">
-                                                {{strtoupper("Nama Institusi")}}
+                                                {{strtoupper("Nama SEKOLAH")}}
                                                 <span class="text-danger">*</span>
                                             </label>
                                             <div class="form-group">
@@ -42,7 +42,7 @@
                                     <div class="col-sm-6 mb-2">
                                         <div class="form-group">
                                             <label id="postcode" class="form-label font-weight-bold">
-                                                {{strtoupper("Jenis Institusi")}}
+                                                {{strtoupper("Jenis SEKOLAH")}}
                                                 <span class="text-danger">*</span>
                                             </label>
                                             <div class="form-group">
@@ -52,7 +52,7 @@
                                                     <option value="YIK">YIK</option>
                                                     <option value="Others">LAIN LAIN</option>
                                                 </select>
-                                                <input type="text" id="other_text" class="form-control" name="type" placeholder="MASUKKAN JENIS INSTITUSI ANDA" required style='display:none' oninput="this.value = this.value.toUpperCase()" />
+                                                <input type="text" id="other_text" class="form-control" name="type" placeholder="MASUKKAN JENIS SEKOLAH ANDA" required style='display:none' oninput="this.value = this.value.toUpperCase()" />
                                                 <script>
                                                     function checkvalue(val) {
                                                         if (val === "Others")
@@ -136,7 +136,7 @@
                                     <div class="col-sm-12 mb-2">
                                         <div class="form-group">
                                             <label id="nophone" class="form-label font-weight-bold">
-                                                Nombor Telefon Institusi
+                                                NOMBOR TELEFON SEKOLAH
                                                 <span class="text-danger">*</span>
                                             </label>
                                             <div class="form-group">

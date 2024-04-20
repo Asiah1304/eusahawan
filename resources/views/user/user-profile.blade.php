@@ -238,7 +238,7 @@
                               <div class="col">
                                  <div class="form-group">
                                     <label id="name" class="form-label">
-                                       Nama Institusi
+                                       NAMA SEKOLAH
                                     </label>
                                     @can('isUser')
                                     @if (!in_array(Auth::user()->role->name, ["teacher"]))

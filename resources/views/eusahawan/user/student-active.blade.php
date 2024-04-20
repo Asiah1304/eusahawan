@@ -14,7 +14,7 @@
                 <form id="form-filters" class="form form-horizontal form-bordered">
                     <div class="form-body">
                         <div class="form-group row mx-auto">
-                            <label class="col-sm-2 label-control" for="roles">Sekolah / Institusi</label>
+                            <label class="col-sm-2 label-control" for="roles">SEKOLAH</label>
                             <div class="col-sm-9">
                                 <div class="position-relative">
                                     <input type="text" id="school_filter" class="form-control" oninput="this.value = this.value.toUpperCase()">
@@ -138,7 +138,7 @@
                     {
                         data: 'institution',
                         name: 'institution',
-                        title: "Institusi"
+                        title: "SEKOLAH"
                     },
                     {
                         data: 'nric',

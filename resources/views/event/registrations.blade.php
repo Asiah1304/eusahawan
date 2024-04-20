@@ -14,7 +14,7 @@
                     <div class="card-header pull-left" data-bs-toggle="collapse" data-bs-target="#multiCollapseExample2"
                         aria-expanded="false" aria-controls="multiCollapseExample2">
                         <h4 class="card-title"> <i class="fa fa-angle-down"></i>
-                            Senarai Peserta Menunggu
+                            SENARAI PESERTA BAHARU
                         </h4>
                     </div>
                     <div class="collapse multi-collapse show" id="multiCollapseExample2">
@@ -148,7 +148,7 @@
                         orderable: false
                     },
                     {
-                        data: 'event',name: 'event', title: "Nama Majlis"
+                        data: 'event',name: 'event', title: "NAMA PROGRAM"
                     },
                     {
                         data: 'name',name: 'fullName', title: "Nama Peserta"
@@ -157,7 +157,7 @@
                         data: 'nric',name: 'nric', title: "NRIC"
                     },
                     {
-                        data: 'institution',name: 'institution', title: "Institusi"
+                        data: 'institution',name: 'institution', title: "SEKOLAH"
                     },
                     {
                         data: 'company',name: 'company', title: "Syarikat"
@@ -207,7 +207,7 @@
                         orderable: false
                     },
                     {
-                        data: 'event',name: 'event', title: "Nama Majlis"
+                        data: 'event',name: 'event', title: "NAMA PROGRAM"
                     },
                     {
                         data: 'name',name: 'fullName', title: "Nama Peserta"
@@ -216,7 +216,7 @@
                         data: 'nric',name: 'nric', title: "NRIC"
                     },
                     {
-                        data: 'institution',name: 'institution', title: "Institusi"
+                        data: 'institution',name: 'institution', title: "SEKOLAH"
                     },
                     {
                         data: 'role',name: 'role', title: " Kategori"
@@ -240,7 +240,7 @@
                         orderable: false
                     },
                     {
-                        data: 'event',name: 'event', title: "Nama Majlis"
+                        data: 'event',name: 'event', title: "NAMA PROGRAM"
                     },
                     {
                         data: 'name',name: 'fullName', title: "Nama Peserta"

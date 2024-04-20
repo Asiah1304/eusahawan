@@ -77,7 +77,7 @@
                 {
                     data: 'institution',
                     name: 'institution',
-                    title: "Institusi"
+                    title: "SEKOLAH"
                 },
                 {
                     data: 'nric',

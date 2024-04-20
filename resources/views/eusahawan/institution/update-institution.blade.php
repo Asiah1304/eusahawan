@@ -17,8 +17,8 @@
                         @csrf
                         <div class="border rounded bg-white mb-3" id="profile">
                             <div class="box-title border-bottom p-3">
-                                <h6 class="m-0">{{strtoupper("Borang Kemaskini Institusi")}}</h6>
-                                <p class="mb-0 mt-0 small">{{strtoupper("Informasi ini akan digunakan untuk mengemaskini maklumat sekolah/institusi.")}}
+                                <h6 class="m-0">{{strtoupper("Borang Kemaskini SEKOLAH")}}</h6>
+                                <p class="mb-0 mt-0 small">{{strtoupper("Informasi ini akan digunakan untuk mengemaskini maklumat sekolah.")}}
                                 </p>
                             </div>
                             <div class="box-body p-3">
@@ -27,7 +27,7 @@
                                     <div class="col-sm-12 mb-2">
                                         <div class="form-group">
                                             <label id="name" class="form-label font-weight-bold">
-                                                {{strtoupper("Nama Institusi")}}
+                                                {{strtoupper("Nama SEKOLAH")}}
                                                 <span class="text-danger">*</span>
                                             </label>
                                             <div class="form-group">
@@ -42,7 +42,7 @@
                                     <div class="col-sm-6 mb-2">
                                         <div class="form-group">
                                             <label id="postcode" class="form-label font-weight-bold">
-                                                {{strtoupper("Jenis Institusi")}}
+                                                {{strtoupper("Jenis SEKOLAH")}}
                                                 <span class="text-danger">*</span>
                                                 {{$institution->type}}
                                             </label>
@@ -126,7 +126,7 @@
                                     <div class="col-sm-12 mb-2">
                                         <div class="form-group">
                                             <label id="nophone" class="form-label font-weight-bold">
-                                                {{strtoupper("Nombor Telefon Institusi")}}
+                                                {{strtoupper("Nombor Telefon SEKOLAH")}}
                                                 <span class="text-danger">*</span>
                                             </label>
                                             <div class="form-group">

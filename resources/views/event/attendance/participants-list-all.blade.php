@@ -48,7 +48,7 @@
 
                 columns: [
                     {data: 'DT_RowIndex', name: 'DT_RowIndex', title: "#", searchable: false, orderable: false},
-                    {data: 'event', name: 'name', title: "Nama Majlis"},
+                    {data: 'event', name: 'name', title: "NAMA PROGRAM"},
                     {data: 'date', name: 'date_start', title: "Tarikh"},
                     {data: 'venue', name: 'venue', title: "Lokasi"},
                     {data: 'name', name: 'name', title: "Nama Peserta"},

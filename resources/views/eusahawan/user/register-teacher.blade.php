@@ -27,7 +27,7 @@
                                     <div class="col-sm-12 mb-2">
                                         <div class="form-group">
                                             <label id="name" class="form-label font-weight-bold">
-                                                Nama Institusi
+                                                NAMA SEKOLAH
                                                 <span class="text-danger">*</span>
                                             </label>
                                             <div class="form-group">
@@ -42,7 +42,7 @@
                                     <div class="col-sm-6 mb-2">
                                         <div class="form-group">
                                             <label id="postcode" class="form-label font-weight-bold">
-                                                Jenis Institusi
+                                                JENIS SEKOLAH
                                                 <span class="text-danger">*</span>
                                             </label>
                                             <div class="form-group">

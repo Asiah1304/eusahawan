@@ -11,7 +11,7 @@
     <div class="fade-in">
         <div class="card">
             <div class="card-header">
-                <h4 class="card-title">Senarai</h4>
+                <h4 class="card-title">SENARAI PROGRAM SEMASA</h4>
             </div>
             <div class="card-body">
                 <div class="row">
@@ -46,14 +46,14 @@
                 ajax: "{{ route('events.list.ongoing') }}",
                 columns: [
                     {data: 'DT_RowIndex', name: 'DT_RowIndex', title: "#", searchable: false, orderable: false},
-                    {data: 'name', name: 'fullName', title: "Majlis"},
+                    {data: 'name', name: 'fullName', title: "PROGRAM"},
                     {data: 'category', name: 'sector', title: "Kategori Program"},
                     {data: 'type', name: 'company', title: "Jenis"},
                     {data: 'location', name: 'location', title: "Lokasi"},
                     {data: 'create_by', name: 'year', title: "Dicipta Oleh"},
                     {data: 'approve_by', name: 'year', title: "Diluluskan Oleh"},
-                    {data: 'start_date', name: 'start_date', title: "Majlis Mula"},
-                    {data: 'end_date', name: 'end_date', title: "Majlis Akhir"},
+                    {data: 'start_date', name: 'start_date', title: "TARIKH MULA PROGRAM"},
+                    {data: 'end_date', name: 'end_date', title: "TARIKH AKHIR PROGRAM"},
                     {data: 'action', name: 'action', title: "Tindakan"}
                 ]
                     });

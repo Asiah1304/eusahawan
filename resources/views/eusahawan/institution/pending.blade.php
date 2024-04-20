@@ -19,7 +19,7 @@
         
             <div class="modal-body">
                 <p class="debug-url"></p>
-                <p>ANDA AKAN <a id='message'><a> INSTITUSI SECARA KEKAL, PROSEDUR INI TIDAK DAPAT DIBATALKAN.</p>
+                <p>ANDA AKAN <a id='message'><a> SEKOLAH SECARA KEKAL, PROSEDUR INI TIDAK DAPAT DIBATALKAN.</p>
                 <p>ADAKAH ANDA INGIN MENERUSKAN?</p>
                 
             </div>

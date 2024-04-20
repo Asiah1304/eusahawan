@@ -58,7 +58,7 @@
                                 <input type="checkbox" name="user[]" value="secretariat"> SEKRETERIAT <br/><br/> 
 
                                 <div class="form-group">
-                                    <label for="event" class="col-form-label">MAJLIS</label>
+                                    <label for="event" class="col-form-label">PROGRAM</label>
                                     <div class="input-group input-group-prepend">
                                         <select class="form-control" id="event" name="event">
                                                 <option value=""></option>
@@ -120,7 +120,7 @@
                 columns: [
                     {data: 'DT_RowIndex', name: 'DT_RowIndex', title: "#", searchable: false, orderable: false},
                     {data: 'name', name: 'DocumentName', title: "NAMA FAIL"},
-                    {data: 'event', name: 'EventName', title: "NAMA MAJLIS"},
+                    {data: 'event', name: 'EventName', title: "NAMA PROGRAM"},
                     {data: 'desc', name: 'desc', title: "PENERANGAN"},
 
                     {data: 'created_at.display', name: 'created_at', title: "DIBUAT PADA"},
