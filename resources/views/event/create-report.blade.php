@@ -540,6 +540,7 @@
             } else {
                 $('#over_' + index).val(0.00);
             }
+            calcTotal();
         });
 
 
