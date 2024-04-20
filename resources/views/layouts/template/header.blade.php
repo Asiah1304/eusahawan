@@ -67,6 +67,8 @@
                 'instructor' => 'PENGAJAR',
                 'secretariat' => 'SEKRETARIAT',
                 'events' => 'PROGRAM',
+                'ongoing-events' => 'PROGRAM BERJALAN',
+                'closed-events' => 'PROGRAM SELESAI',
                 'update-events' => 'KEMASKINI PROGRAM',
                 'view-events' => 'LIHAT PROGRAM',
                 'create-report' => 'BUAT LAPORAN',
@@ -85,7 +87,7 @@
                 @for ($i = 1; $i <= count(Request::segments()); $i++) <?php $segments .= '/' . Request::segment($i); ?> @if ($i < count(Request::segments())) @if (Request::segment($i)=='mye-usahawan' ) <li class="breadcrumb-item">{{ $translations['mye-usahawan'] }}</li>
                     @elseif(Request::segment($i - 1) == 'attendance-participants')
                     @else
-                    <li class="breadcrumb-item">{{ ucwords(str_replace('-', ' ', Request::segment($i))) }}</li>
+                    <li class="breadcrumb-item">{{ $translations(Request::segment($i)) }}</li>
                     @endif
                     @else
                     @if ($i > 1 && Request::segment($i - 1) == 'user')
