@@ -82,6 +82,7 @@
                 'supervision-entrepreneur' => 'PENYELIAAN USAHAWAN',
                 'create-attendance' => 'KEHADIRAN',
                 'review-report' => 'SEMAK LAPORAN',
+                'view-list-institution' => 'SENARAI SEKOLAH',
                 ];
                 @endphp
                 @for ($i = 1; $i <= count(Request::segments()); $i++) <?php $segments .= '/' . Request::segment($i); ?> @if ($i < count(Request::segments())) @if (Request::segment($i)=='mye-usahawan' ) <li class="breadcrumb-item">{{ $translations['mye-usahawan'] }}</li>
