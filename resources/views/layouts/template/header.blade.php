@@ -65,7 +65,7 @@
                 'teacher' => 'GURU',
                 'instructor' => 'PENGAJAR',
                 'secretariat' => 'SEKRETARIAT',
-                'events' => 'PROGRAM'
+                'events' => 'PROGRAM',
                 'update-events' => 'KEMASKINI PROGRAM',
                 'view-events' => 'LIHAT PROGRAM',
                 'create-report' => 'BUAT LAPORAN',
