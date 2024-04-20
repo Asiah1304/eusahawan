@@ -1,21 +1,4 @@
 <div class="c-wrapper">
-    @php
-    $segmentsTranslation = [
-    'update-events' => 'KEMASKINI ACARA',
-    'view-events' => 'LIHAT ACARA',
-    'create-report' => 'BUAT LAPORAN',
-    'attendance-links' => 'PAUTAN KEHADIRAN',
-    'attendance-all-participants' => 'KEHADIRAN SEMUA PESERTA',
-    'create-penaziran' => 'BUAT PENAZIRAN',
-    'list-participants' => 'SENARAI PESERTA',
-    'penaziran-details' => 'BUTIRAN PENAZIRAN',
-    'admin-setting' => 'TETAPAN ADMIN',
-    'supervision-student' => 'PENYELIAAN PELAJAR',
-    'supervision-entrepreneur' => 'PENYELIAAN USAHAWAN',
-    'create-attendance' => 'BUAT KEHADIRAN',
-    'review-report' => 'SEMAK LAPORAN',
-    ];
-    @endphp
     <header class="c-header c-header-light c-header-fixed c-header-with-subheader">
         @if (Auth()->user()->registerComplete && Auth()->user()->isApproved)
         <button class="c-header-toggler c-class-toggler d-lg-none mr-auto" type="button" data-target="#sidebar" data-class="c-sidebar-show">
@@ -67,35 +50,50 @@
         </ul>
         <div class="c-subheader px-3">
             <ol class="breadcrumb border-0 m-0">
-                <!-- <li class="breadcrumb-item"><a href="/">Home</a></li> -->
+                <!-- <li class="breadcrumb-item"><a href="/">Laman Utama</a></li> -->
                 <?php $segments = ''; ?>
-                @for ($i = 1; $i <= count(Request::segments()); $i++) <?php $segments .= '/' . Request::segment($i); ?> @if ($i < count(Request::segments())) @if (Request::segment($i)=='mye-usahawan' ) <li class="breadcrumb-item">E-USAHAWAN</li>
+                @php
+                $translations = [
+                'home' => 'LAMAN UTAMA'
+                'mye-usahawan' => 'E-USAHAWAN',
+                'user' => 'BUTIRAN PENGGUNA',
+                'institution' => 'BUTIRAN SEKOLAH',
+                'update-institution' => 'BUTIRAN SEKOLAH',
+                'admin' => 'BUTIRAN PENTADBIR',
+                'student' => 'PELAJAR',
+                'entrepreneur' => 'USAHAWAN',
+                'teacher' => 'GURU',
+                'instructor' => 'PENGAJAR',
+                'secretariat' => 'SEKRETARIAT',
+                'update-events' => 'KEMASKINI ACARA',
+                'view-events' => 'LIHAT ACARA',
+                'create-report' => 'BUAT LAPORAN',
+                'attendance-links' => 'PAUTAN KEHADIRAN',
+                'attendance-all-participants' => 'KEHADIRAN SEMUA PESERTA',
+                'create-penaziran' => 'BUAT PENAZIRAN',
+                'list-participants' => 'SENARAI PESERTA',
+                'penaziran-details' => 'BUTIRAN PENAZIRAN',
+                'admin-setting' => 'TETAPAN ADMIN',
+                'supervision-student' => 'PENYELIAAN PELAJAR',
+                'supervision-entrepreneur' => 'PENYELIAAN USAHAWAN',
+                'create-attendance' => 'BUAT KEHADIRAN',
+                'review-report' => 'SEMAK LAPORAN',
+                ];
+                @endphp
+                @for ($i = 1; $i <= count(Request::segments()); $i++) <?php $segments .= '/' . Request::segment($i); ?> @if ($i < count(Request::segments())) @if (Request::segment($i)=='mye-usahawan' ) <li class="breadcrumb-item">{{ $translations['mye-usahawan'] }}</li>
                     @elseif(Request::segment($i - 1) == 'attendance-participants')
                     @else
-                    <li class="breadcrumb-item">LAMAN UTAMA</li>
+                    <li class="breadcrumb-item">{{ strtoupper(str_replace('-', ' ', $translations[Request::segment($i)] ?? Request::segment($i))) }}</li>
                     @endif
                     @else
-                    @if ($i > 1 && Request::segment($i - 1) == 'user')
-                    <li class="breadcrumb-item active">BUTIRAN PENGGUNA</li>
-                    @elseif($i > 1 && in_array(Request::segment($i - 1), ['institution', 'update-institution']))
-                    <li class="breadcrumb-item active">BUTIRAN SEKOLAH</li>
-                    @elseif($i > 1 && in_array(Request::segment($i - 1), ['admin']))
-                    <li class="breadcrumb-item active">BUTIRAN PENTADBIR</li>
-                    @elseif($i > 1 && in_array(Request::segment($i - 1), ['student', 'entrepreneur', 'teacher', 'instructor', 'secretariat']))
-                    <li class="breadcrumb-item active">{{ ucwords(Request::segment($i - 1)) }} Butiran</li>
-                    @elseif(
-                    $i > 1 &&
-                    (in_array(Request::segment($i - 1), array_keys($segmentsTranslation)) ||
-                    Request::segment($i - 2) == 'attendance-participants'))
+                    @if ($i > 1 && array_key_exists(Request::segment($i - 1), $translations))
+                    <li class="breadcrumb-item active">{{ $translations[Request::segment($i - 1)] }}</li>
                     @else
-                    @php
-                    $currentSegment = Request::segment($i);
-                    $breadcrumbTitle = $segmentsTranslation[$currentSegment] ?? strtoupper(str_replace('-', ' ', $currentSegment));
-                    @endphp
-                    <li class="breadcrumb-item active">{{ $breadcrumbTitle }}</li>
+                    <li class="breadcrumb-item active">{{ strtoupper(str_replace('-', ' ', $translations[Request::segment($i)] ?? Request::segment($i))) }}</li>
                     @endif
                     @endif
                     @endfor
             </ol>
+
         </div>
     </header>
