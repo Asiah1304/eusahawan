@@ -392,123 +392,123 @@
                                                 <option disabled selected hidden>JENIS PERBELANJAAN</option>
                                                 @foreach ($expenses as $expense)
                                                 <option value="{{ $expense->_id }}" {{($expense->_id == $expensess['type'] ? 'selected' :'' )}}>{{ strtoupper($expense->name)}}</option>
+                                                @endforeach
+                                            </select>
+
+                                            <select name="reasons-type[]" class="form-control input-group-prepend col-sm-4 expenses" disabled>
+                                                <option disabled selected hidden>SEBAB PEMBAYARAN</option>
+                                                @foreach ($reasons as $reason)
+                                                <option value="{{ $reason->_id }}" {{($reason->_id == $expensess['reason'] ? 'selected' :'' )}}>{{ strtoupper($reason->name)}}</option>
+                                                @endforeach
+                                            </select>
+                                            <div class="input-group-prepend expenses">
+                                                <span class="input-group-text">RM </span>
+                                            </div>
+                                            <input class="form-control expenses" name="expenses-fee[]" id="fee-{{$index}}" type="number" step="0.01" value="{{$expensess['value']}}" disabled>
+                                        </div>
+                                        <div class="input-group col-sm-12">
+                                            <div class="col"></div>
+                                            <div class="col">
+                                                <label class="form-label font-weight-bold pull-right mt-2"> JUMLAH DIGUNAKAN
+                                                    <span class="text-danger">*</span> :
+                                                </label>
+                                            </div>
+                                            <div class="input-group-prepend mt-2">
+                                                <span class="input-group-text">RM </span>
+                                            </div>
+                                            <input class="form-control mt-2" name="expenses_used[]" id="exUsed_{{$index}}" type="number" step="0.01" required>
+                                        </div>
+                                        <div class="input-group col-sm-12">
+                                            <div class="col"></div>
+                                            <div class="col">
+                                                <label class="form-label font-weight-bold pull-right mt-2"> JUMLAH MELEBIHI BAJET :
+                                                </label>
+                                            </div>
+                                            <div class="input-group-prepend mt-2">
+                                                <span class="input-group-text">RM </span>
+                                            </div>
+                                            <input class="form-control mt-2" name="overBudget[]" id="over_{{$index}}" type="number" step="0.01" value="0" required>
+                                        </div>
+                                        <input type="hidden" name="expenses_id[]" value="{{$expensess['type']}}" />
+
                                         @endforeach
-                                        </select>
-
-                                        <select name="reasons-type[]" class="form-control input-group-prepend col-sm-4 expenses" disabled>
-                                            <option disabled selected hidden>SEBAB PEMBAYARAN</option>
-                                            @foreach ($reasons as $reason)
-                                            <option value="{{ $reason->_id }}" {{($reason->_id == $expensess['reason'] ? 'selected' :'' )}}>{{ strtoupper($reason->name)}}</option>
-                                            @endforeach
-                                        </select>
-                                        <div class="input-group-prepend expenses">
-                                            <span class="input-group-text">RM </span>
-                                        </div>
-                                        <input class="form-control expenses" name="expenses-fee[]" id="fee-{{$index}}" type="number" step="0.01" value="{{$expensess['value']}}" disabled>
+                                        @endif
                                     </div>
-                                    <div class="input-group col-sm-12">
-                                        <div class="col"></div>
-                                        <div class="col">
-                                            <label class="form-label font-weight-bold pull-right mt-2"> JUMLAH DIGUNAKAN
-                                                <span class="text-danger">*</span> :
-                                            </label>
+                                    @if($event->get('expenses'))
+                                    <div class="row">
+                                        <div class="input-group col-sm-12">
+                                            <div class="col"></div>
+                                            <div class="col"></div>
+                                            <div class="col-6 p-3" style="border-bottom: 3px solid;color: grey;"></div>
                                         </div>
-                                        <div class="input-group-prepend mt-2">
-                                            <span class="input-group-text">RM </span>
+                                        <div class="input-group col-sm-12">
+                                            <div class="col"></div>
+                                            <div class="col">
+                                                <label class="form-label font-weight-bold pull-right mt-2"> JUMLAH KESELURUHAN DIGUNAKAN
+                                                    <span class="text-danger">*</span> :
+                                                </label>
+                                            </div>
+                                            <div class="input-group-prepend mt-2">
+                                                <span class="input-group-text">RM </span>
+                                            </div>
+                                            <input class="form-control mt-2" id="total" type="number" step="0.01" placeholder="100.00" value="0">
                                         </div>
-                                        <input class="form-control mt-2" name="expenses_used[]" id="exUsed_{{$index}}" type="number" step="0.01" required>
-                                    </div>
-                                    <div class="input-group col-sm-12">
-                                        <div class="col"></div>
-                                        <div class="col">
-                                            <label class="form-label font-weight-bold pull-right mt-2"> JUMLAH MELEBIHI BAJET :
-                                            </label>
-                                        </div>
-                                        <div class="input-group-prepend mt-2">
-                                            <span class="input-group-text">RM </span>
-                                        </div>
-                                        <input class="form-control mt-2" name="overBudget[]" id="over_{{$index}}" type="number" step="0.01" value="0" required>
-                                    </div>
-                                    <input type="hidden" name="expenses_id[]" value="{{$expensess['type']}}" />
-
-                                    @endforeach
-                                    @endif
-                                </div>
-                                @if($event->get('expenses'))
-                                <div class="row">
-                                    <div class="input-group col-sm-12">
-                                        <div class="col"></div>
-                                        <div class="col"></div>
-                                        <div class="col-6 p-3" style="border-bottom: 3px solid;color: grey;"></div>
-                                    </div>
-                                    <div class="input-group col-sm-12">
-                                        <div class="col"></div>
-                                        <div class="col">
-                                            <label class="form-label font-weight-bold pull-right mt-2"> JUMLAH KESELURUHAN DIGUNAKAN
-                                                <span class="text-danger">*</span> :
-                                            </label>
-                                        </div>
-                                        <div class="input-group-prepend mt-2">
-                                            <span class="input-group-text">RM </span>
-                                        </div>
-                                        <input class="form-control mt-2" id="total" type="number" step="0.01" placeholder="100.00" value="0">
                                     </div>
                                 </div>
-                            </div>
-                            @endif
-                        </div>
-                    </div>
-            </div>
-            <input type="hidden" name="event_id" value="{{$event->get('_id')}}" />
-
-            <div class="mb-3 mt-3 ml-3" id="buttonFinish">
-                <button class="font-weight-bold btn btn-success rounded p-3 pull-right" form="allocation_budget" type="submit" value="SELESAI" {{(!$status_penaziran) ? 'disabled': ''}}>
-                    &nbsp;&nbsp;&nbsp;&nbsp; PROGRAM SELESAI &nbsp;&nbsp;&nbsp;&nbsp;
-                </button>
-            </div>
-            </form>
-        </div>
-    </div>
-
-    <div class="modal fade" id="assign-penazir" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true">
-        <div class="modal-dialog" role="document">
-            <form method="POST" class="modal_form" id="modal_form">
-                @csrf
-                <div class="modal-content">
-
-                    <div class="modal-header">
-                        <h4 class="modal-title" id="myModalLabel">GANTIKAN NAZIR</h4>
-                        <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
-                    </div>
-
-                    <div class="modal-body">
-                        <div class="form-group">
-                            <label class="debug-url" data-error="wrong" data-success="right" for="defaultForm-email">NAMA NAZIR</label>
-                            <input type="text" name="name" class="form-control name" disabled oninput="this.value = this.value.toUpperCase()">
-                        </div>
-                        <div class="form-group">
-                            <label data-success="right" for="defaultForm-email">NAZIR BAHARU</label>
-                            <select class="form-control custom-select" name="change_penazir_id" required>
-                                <option value=""></option>
-                                @foreach ($penazirs as $penazir)
-                                @if(!in_array($penazir->_id, $event->get('penazirs')->toArray()))
-                                <option value="{{ $penazir->_id }}">{{ strtoupper($penazir->details->fullName)}}</option>
                                 @endif
-                                @endforeach
-                            </select>
+                            </div>
                         </div>
                     </div>
+                    <input type="hidden" name="event_id" value="{{$event->get('_id')}}" />
 
-                    <div class="modal-footer">
-                        <input type="hidden" class="form-control penaziran" name="event_id" value="{{$event->get('_id')}}" readonly>
-                        <button type="button" class="btn btn-default" data-dismiss="modal">BATAL</button>
-                        <button type="submit" form="modal_form" class="btn btn-success btn-ok text-white">SAHKAN</button>
+                    <div class="mb-3 mt-3 ml-3" id="buttonFinish">
+                        <button class="font-weight-bold btn btn-success rounded p-3 pull-right" form="allocation_budget" type="submit" value="SELESAI" {{(!$status_penaziran) ? 'disabled': ''}}>
+                            &nbsp;&nbsp;&nbsp;&nbsp; PROGRAM SELESAI &nbsp;&nbsp;&nbsp;&nbsp;
+                        </button>
                     </div>
-                </div>
-            </form>
+                </form>
+            </div>
+        </div>
+
+        <div class="modal fade" id="assign-penazir" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true">
+            <div class="modal-dialog" role="document">
+                <form method="POST" class="modal_form" id="modal_form">
+                    @csrf
+                    <div class="modal-content">
+
+                        <div class="modal-header">
+                            <h4 class="modal-title" id="myModalLabel">GANTIKAN NAZIR</h4>
+                            <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+                        </div>
+
+                        <div class="modal-body">
+                            <div class="form-group">
+                                <label class="debug-url" data-error="wrong" data-success="right" for="defaultForm-email">NAMA NAZIR</label>
+                                <input type="text" name="name" class="form-control name" disabled oninput="this.value = this.value.toUpperCase()">
+                            </div>
+                            <div class="form-group">
+                                <label data-success="right" for="defaultForm-email">NAZIR BAHARU</label>
+                                <select class="form-control custom-select" name="change_penazir_id" required>
+                                    <option value=""></option>
+                                    @foreach ($penazirs as $penazir)
+                                    @if(!in_array($penazir->_id, $event->get('penazirs')->toArray()))
+                                    <option value="{{ $penazir->_id }}">{{ strtoupper($penazir->details->fullName)}}</option>
+                                    @endif
+                                    @endforeach
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="modal-footer">
+                            <input type="hidden" class="form-control penaziran" name="event_id" value="{{$event->get('_id')}}" readonly>
+                            <button type="button" class="btn btn-default" data-dismiss="modal">BATAL</button>
+                            <button type="submit" form="modal_form" class="btn btn-success btn-ok text-white">SAHKAN</button>
+                        </div>
+                    </div>
+                </form>
+            </div>
         </div>
     </div>
-</div>
 </div>
 @endsection
 
@@ -535,9 +535,10 @@
             var val = $('#fee-' + index).val();
 
             if (parseFloat(exUsed_val) > parseFloat(val)) {
-                $(this).val("");
+                var over = parseFloat(exUsed_val) > parseFloat(val);
+                $('#over-' + index).val(over);
             } else {
-                calcTotal();
+                $('#over-' + index).val(0.00);
             }
         });
 
@@ -547,9 +548,7 @@
             var total = 0.00;
             for (let i = 0; i < count; i++) {
                 var item = $('#exUsed_' + String(i)).val();
-                var item2 = $('#over_' + String(i)).val();
                 if (item != "") total += parseFloat(item);
-                if (item2 != "") total += parseFloat(item2);
             }
             $('#total').val(total);
         }
