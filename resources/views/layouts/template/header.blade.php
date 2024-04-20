@@ -60,12 +60,12 @@
                 'institution' => 'BUTIRAN SEKOLAH',
                 'update-institution' => 'BUTIRAN SEKOLAH',
                 'admin' => 'BUTIRAN PENTADBIR',
-                'student' => 'PELAJAR',
+                'students' => 'PELAJAR',
                 'entrepreneur' => 'USAHAWAN',
                 'entrepreneurs' => 'USAHAWAN',
-                'teacher' => 'GURU',
+                'teachers' => 'GURU',
                 'instructor' => 'PENGAJAR',
-                'secretariat' => 'SEKRETARIAT',
+                'secretariats' => 'SEKRETARIAT',
                 'events' => 'PROGRAM',
                 'ongoing-events' => 'PROGRAM BERJALAN',
                 'closed-events' => 'PROGRAM SELESAI',
@@ -83,6 +83,13 @@
                 'create-attendance' => 'KEHADIRAN',
                 'review-report' => 'SEMAK LAPORAN',
                 'view-list-institution' => 'SENARAI SEKOLAH',
+                'pending-institution' => 'SENARAI SEKOLAH BAHARU',
+                'pending-user' => 'PENGGUNA BAHARU',
+                'companies' => 'SENARAI SYARIKAT',
+                'reports' => 'LAPORAN',
+                'general-documents' => 'DOKUMEN',
+                'list-certificate-user' => 'SIJIL',
+                
                 ];
                 @endphp
                 @for ($i = 1; $i <= count(Request::segments()); $i++) <?php $segments .= '/' . Request::segment($i); ?> @if ($i < count(Request::segments())) @if (Request::segment($i)=='mye-usahawan' ) <li class="breadcrumb-item">{{ $translations['mye-usahawan'] }}</li>
