@@ -17,7 +17,7 @@
                         <!-- <div class="dropdown-menu dropdown-menu-right"><a class="dropdown-item" href="#">Action</a><a class="dropdown-item" href="#">Another action</a><a class="dropdown-item" href="#">Something else here</a></div> -->
                       </div>
                       <div class="text-value-lg">{{$users}}</div>
-                      <div>Ahli dalam talian</div>
+                      <div>PENGGUNA ATAS TALIAN</div>
                     </div>
                     <div class="c-chart-wrapper mt-3 mx-3" style="height:70px;">
                       <canvas class="chart" id="card-chart1" height="70"></canvas>
@@ -34,7 +34,7 @@
                         </svg>
                       </button>
                       <div class="text-value-lg">{{$entrepreneur}}</div>
-                      <div>Usahawan</div>
+                      <div>USAHAWAN</div>
                     </div>
                     <div class="c-chart-wrapper mt-3 mx-3" style="height:70px;">
                       <canvas class="chart" id="card-chart2" height="70"></canvas>
@@ -54,7 +54,7 @@
                         <!-- <div class="dropdown-menu dropdown-menu-right"><a class="dropdown-item" href="#">Action</a><a class="dropdown-item" href="#">Another action</a><a class="dropdown-item" href="#">Something else here</a></div> -->
                       </div>
                       <div class="text-value-lg">{{$events}}</div>
-                      <div>Program</div>
+                      <div>PROGRAM</div>
                     </div>
                     <div class="c-chart-wrapper mt-3" style="height:70px;">
                       <canvas class="chart" id="card-chart3" height="70"></canvas>
@@ -76,7 +76,7 @@
                         <!-- <div class="dropdown-menu dropdown-menu-right"><a class="dropdown-item" href="#">Action</a><a class="dropdown-item" href="#">Another action</a><a class="dropdown-item" href="#">Something else here</a></div> -->
                       </div>                      
                       <div class="text-value-lg">RM {{number_format($expenses, 2) }}</div>
-                      <div>Bajet </div>
+                      <div>BAJET </div>
                       
                     </div>
                     <div class="c-chart-wrapper mt-3 mx-3" style="height:70px;">
@@ -93,7 +93,7 @@
                 <div class="card-body">
                   <div class="row">
                     <div class="col-sm-5">
-                      <h4 class="card-title mb-0">Paparan Iklan</h4>
+                      <h4 class="card-title mb-0">PAPARAN IKLAN</h4>
                       <div class="small text-muted">{{Carbon\Carbon::now()->setTimezone('Asia/Kuala_Lumpur')->format('Y-m-d h:i:s')}}</div>
                     </div>
                     

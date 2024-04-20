@@ -38,11 +38,11 @@ if (!function_exists('renderDropdown')) {
     <li class="c-sidebar-nav-item">
         <a class="c-sidebar-nav-link" href="/home">
             <i class=" c-sidebar-nav-icon fa fa-dashboard"></i>
-            Papan Pemuka
+            LAMAN UTAMA
         </a>
     </li>
 
-    <li class="c-sidebar-nav-title">Majlis</li>
+    <li class="c-sidebar-nav-title">PROGRAM</li>
     @cannot('isSecretariatAndAdmin')
         <li class="c-sidebar-nav-item ">
             <a class="c-sidebar-nav-link " href="/events">
@@ -74,22 +74,22 @@ if (!function_exists('renderDropdown')) {
     @can('isSecretariatAndAdmin')
         <li class="c-sidebar-nav-item c-sidebar-nav-dropdown"><a class="c-sidebar-nav-link c-sidebar-nav-dropdown-toggle">
                 <i class=" c-sidebar-nav-icon fa fa-joomla"></i>
-                Majlis</a>
+                PROGRAM</a>
             <ul class="c-sidebar-nav-dropdown-items">
                 <li class="c-sidebar-nav-item"><a class="c-sidebar-nav-link" href="/events">
-                        <span class="c-sidebar-nav-icon"></span> Semua Majlis</a>
+                        <span class="c-sidebar-nav-icon"></span> SEMUA PROGRAM</a>
                 </li>
                 <li class="c-sidebar-nav-item"><a class="c-sidebar-nav-link" href="/events/ongoing-events">
-                        <span class="c-sidebar-nav-icon"></span> Majlis Sedang Berlangsung</a>
+                        <span class="c-sidebar-nav-icon"></span> PROGRAM SEMASA</a>
                 </li>
                 <li class="c-sidebar-nav-item"><a class="c-sidebar-nav-link" href="/events/closed-events">
-                        <span class="c-sidebar-nav-icon"></span> Majlis Ditutup</a>
+                        <span class="c-sidebar-nav-icon"></span> PROGRAM TELAH SELESAI</a>
                 </li>
             </ul>
         </li>
         <li class="c-sidebar-nav-item"><a class="c-sidebar-nav-link" href="/events/registrations">
                 <i class=" c-sidebar-nav-icon fa fa-registered"></i>
-                </svg> Pendaftaran</a>
+                </svg> PENDAFTARAN</a>
         </li>
     @endcan
 
@@ -97,36 +97,36 @@ if (!function_exists('renderDropdown')) {
         <li class="c-sidebar-nav-item">
             <a class="c-sidebar-nav-link" href="/events/my-events">
                 <i class=" c-sidebar-nav-icon fa fa-star"></i>
-                Majlis Saya
+                PROGRAM BERDAFTAR
         </li>
     @endcannot
     @canany(['isAdmin', 'isTutor'])
-        <li class="c-sidebar-nav-title">E-Usahawan Saya</li>
+        <li class="c-sidebar-nav-title">E-USAHAWAM</li>
 
         <li class="c-sidebar-nav-item c-sidebar-nav-dropdown"><a class="c-sidebar-nav-link c-sidebar-nav-dropdown-toggle">
                 <i class=" c-sidebar-nav-icon fa fa-institution"></i>
-                Institusi</a>
+                SEKOLAH</a>
             <ul class="c-sidebar-nav-dropdown-items">
                 @can('isSecretariat')
                     <!-- Teacher/Instructor/Secratariat -->
                     <li class="c-sidebar-nav-item"><a class="c-sidebar-nav-link" href="/mye-usahawan/view-list-institution">
-                            <span class="c-sidebar-nav-icon"></span>Senarai Institusi</a>
+                            <span class="c-sidebar-nav-icon"></span>SENARAI SEKOLAH</a>
                     </li>
                 @endcan
                 @can('isTeacher')
                     <!-- Teacher/Instructor/Secratariat -->
                     <li class="c-sidebar-nav-item"><a class="c-sidebar-nav-link"
                             href="/mye-usahawan/institution/{{ Auth::user()->institution->name }}">
-                            <span class="c-sidebar-nav-icon"></span>Institusi Saya</a>
+                            <span class="c-sidebar-nav-icon"></span>SEKOLAH</a>
                     </li>
                 @endcan
                 @can('isAdmin')
                     <!-- Admin -->
                     <li class="c-sidebar-nav-item"><a class="c-sidebar-nav-link" href="/mye-usahawan/view-list-institution">
-                            <span class="c-sidebar-nav-icon"></span> Institusi Aktif</a>
+                            <span class="c-sidebar-nav-icon"></span> SENARAI SEKOLAH</a>
                     </li>
                     <li class="c-sidebar-nav-item"><a class="c-sidebar-nav-link" href="/mye-usahawan/pending-institution">
-                            <span class="c-sidebar-nav-icon"></span> Institusi Menunggu</a>
+                            <span class="c-sidebar-nav-icon"></span> SEKOLAH BAHARU</a>
                     </li>
                 @endcan
             </ul>
@@ -136,15 +136,15 @@ if (!function_exists('renderDropdown')) {
                 <li class="c-sidebar-nav-item c-sidebar-nav-dropdown"><a
                         class="c-sidebar-nav-link c-sidebar-nav-dropdown-toggle">
                         <i class=" c-sidebar-nav-icon fa fa-users"></i>
-                        Guru/Penyelia</a>
+                        GURU/PENYELIA</a>
                     <ul class="c-sidebar-nav-dropdown-items">
                         <!-- Teacher/Instructor/Secratariat -->
                         <li class="c-sidebar-nav-item"><a class="c-sidebar-nav-link"
                                 href="/mye-usahawan/supervisor-user/student">
-                                <span class="c-sidebar-nav-icon"></span> Pelajar</a>
+                                <span class="c-sidebar-nav-icon"></span> PELAJAR</a>
                         </li>
                         {{-- <li class="c-sidebar-nav-item"><a class="c-sidebar-nav-link" href="/mye-usahawan/supervisor-user/entrepreneur">
-                                <span class="c-sidebar-nav-icon"></span> Usahawan</a>
+                                <span class="c-sidebar-nav-icon"></span> USAHAWAN</a>
                             </li> --}}
                     </ul>
                 </li>
@@ -155,45 +155,45 @@ if (!function_exists('renderDropdown')) {
             <li class="c-sidebar-nav-item c-sidebar-nav-dropdown"><a class="c-sidebar-nav-link c-sidebar-nav-dropdown-toggle"
                     href="#">
                     <i class=" c-sidebar-nav-icon fa fa-users"></i>
-                    Pengguna</a>
+                    PENGGUNA</a>
                 <ul class="c-sidebar-nav-dropdown-items">
 
                     @can('isSecretariatAndAdmin')
                         <li class="c-sidebar-nav-item"><a class="c-sidebar-nav-link" href="/mye-usahawan/pending-user">
-                                <span class="c-sidebar-nav-icon"><i></i></span> Pengguna Menunggu</a>
+                                <span class="c-sidebar-nav-icon"><i></i></span> PENGGUNA BAHARU</a>
                         </li>
                         @can('isAdmin')
                             <li class="c-sidebar-nav-item"><a class="c-sidebar-nav-link" href="/mye-usahawan/secretariats">
-                                    <span class="c-sidebar-nav-icon"></span> Sekretariat</a>
+                                    <span class="c-sidebar-nav-icon"></span> SEKRETERIAT</a>
                             </li>
                         @endcan
                         <li class="c-sidebar-nav-item"><a class="c-sidebar-nav-link" href="/mye-usahawan/students">
-                                <span class="c-sidebar-nav-icon"></span> Pelajar</a>
+                                <span class="c-sidebar-nav-icon"></span> PELAJAR</a>
                         </li>
                         <li class="c-sidebar-nav-item"><a class="c-sidebar-nav-link" href="/mye-usahawan/teachers">
-                                <span class="c-sidebar-nav-icon"></span> Guru</a>
+                                <span class="c-sidebar-nav-icon"></span> GURU</a>
                         </li>
                         <li class="c-sidebar-nav-item"><a class="c-sidebar-nav-link" href="/mye-usahawan/entrepreneurs">
-                                <span class="c-sidebar-nav-icon"></span> Usahawan</a>
+                                <span class="c-sidebar-nav-icon"></span> USAHAWAN</a>
                         </li>
                         {{-- <li class="c-sidebar-nav-item"><a class="c-sidebar-nav-link" href="/mye-usahawan/instructors">
-                        <span class="c-sidebar-nav-icon"></span> Pengajar</a>
+                        <span class="c-sidebar-nav-icon"></span> PENGAJAR</a>
                     </li>
                     <li class="c-sidebar-nav-item"><a class="c-sidebar-nav-link" href="/mye-usahawan/apprasers">
-                        <span class="c-sidebar-nav-icon"></span> Penilai</a>
+                        <span class="c-sidebar-nav-icon"></span> PENILAI</a>
                     </li> --}}
                     @endcan
 
 
                     {{-- @can('isSecretariat')
                     <li class="c-sidebar-nav-item"><a class="c-sidebar-nav-link" href="/mye-usahawan/sec/teachers">
-                        <span class="c-sidebar-nav-icon"></span> Guru</a>
+                        <span class="c-sidebar-nav-icon"></span> GURU</a>
                     </li>    
                     <li class="c-sidebar-nav-item"><a class="c-sidebar-nav-link" href="/mye-usahawan/sec/instructors">
-                        <span class="c-sidebar-nav-icon"></span> Pengajar</a>
+                        <span class="c-sidebar-nav-icon"></span> PENGAJAR</a>
                     </li>
                     <li class="c-sidebar-nav-item"><a class="c-sidebar-nav-link" href="/mye-usahawan/sec/apprasers">
-                        <span class="c-sidebar-nav-icon"></span> Penilai</a>
+                        <span class="c-sidebar-nav-icon"></span> PENILAI</a>
                     </li>
                     @endcan --}}
                 </ul>
@@ -203,32 +203,32 @@ if (!function_exists('renderDropdown')) {
             <li class="c-sidebar-nav-item c-sidebar-nav-dropdown"><a class="c-sidebar-nav-link c-sidebar-nav-dropdown-toggle"
                     href="#">
                     <i class=" c-sidebar-nav-icon fa fa-industry"></i>
-                    Syarikat</a>
+                    SYARIKAT</a>
                 <ul class="c-sidebar-nav-dropdown-items">
                     @can('isSecretariatAndAdmin')
                         <li class="c-sidebar-nav-item"><a class="c-sidebar-nav-link" href="/companies">
-                                <span class="c-sidebar-nav-icon"></span> Senarai Syarikat</a>
+                                <span class="c-sidebar-nav-icon"></span> SENARAI SYARIKAT</a>
                         </li>
                     @endcan
                     @can('isTeacher')
                         <li class="c-sidebar-nav-item"><a class="c-sidebar-nav-link" href="/institution-company">
-                                <span class="c-sidebar-nav-icon"></span>Syarikat Semasa</a>
+                                <span class="c-sidebar-nav-icon"></span>SYARIKAT SEMASA</a>
                         </li>
                         <li class="c-sidebar-nav-item"><a class="c-sidebar-nav-link" href="/companies">
-                                <span class="c-sidebar-nav-icon"></span>Senarai Syarikat</a>
+                                <span class="c-sidebar-nav-icon"></span>SENARAI SYARIKAT</a>
                         </li>
                     @endcan
                 </ul>
             </li>
         @endcan
     @endcanany
-    <li class="c-sidebar-nav-title">Laporan Saya</li>
+    <li class="c-sidebar-nav-title">LAPORAN</li>
     <!-- Student/Entrepreneur -->
     @if (Gate::check('isAdmin') || Gate::check('isUser'))
         <li class="c-sidebar-nav-item">
             <a class="c-sidebar-nav-link" href="/reports">
                 <i class=" c-sidebar-nav-icon fa fa-list-alt"></i>
-                Laporan
+                LAPORAN PENUH
             </a>
         </li>
     @endif
@@ -238,32 +238,32 @@ if (!function_exists('renderDropdown')) {
         <li class="c-sidebar-nav-item">
             <a class="c-sidebar-nav-link" href="/penazirans">
                 <i class=" c-sidebar-nav-icon fa fa-trophy"></i>
-                Penaziran
+                PENAZIRAN
             </a>
         </li>
     @endcan
 
-    <li class="c-sidebar-nav-title">Dokumen Saya</li>
+    <li class="c-sidebar-nav-title">DOKUMEN</li>
     <li class="c-sidebar-nav-item">
         <a class="c-sidebar-nav-link" href="/general-document">
             <i class=" c-sidebar-nav-icon fa fa-folder"></i>
-            Dokumen
+            MUAT NAIK DOKUMEN
         </a>
     </li>
     <li class="c-sidebar-nav-item">
         <a class="c-sidebar-nav-link" href="/list-certificate-user">
             <i class=" c-sidebar-nav-icon fa fa-certificate"></i>
-            Sijil-sijil
+            SIJIL
         </a>
     </li>
 
-    <li class="c-sidebar-nav-title">Tetapan</li>
+    <li class="c-sidebar-nav-title">TETAPAN</li>
     @can('isUser')
         @if (Auth::user()->role->name == 'entrepreneur')
             <li class="c-sidebar-nav-item">
                 <a class="c-sidebar-nav-link" href="/company">
                     <i class=" c-sidebar-nav-icon fa fa-industry"></i>
-                    Profil Syarikat
+                    PROFIL SYARIKAT
                 </a>
             </li>
         @endif
@@ -273,19 +273,19 @@ if (!function_exists('renderDropdown')) {
         <li class="c-sidebar-nav-item c-sidebar-nav-dropdown"><a class="c-sidebar-nav-link c-sidebar-nav-dropdown-toggle"
                 href="#">
                 <i class=" c-sidebar-nav-icon fa fa-gamepad"></i>
-                Alat Pentadbiran</a>
+                PENTADBIRAN</a>
             <ul class="c-sidebar-nav-dropdown-items">
                 <li class="c-sidebar-nav-item"><a class="c-sidebar-nav-link" href="/admin-tools/list-admin">
-                        <span class="c-sidebar-nav-icon"></span> Pengguna Pentadbir</a>
+                        <span class="c-sidebar-nav-icon"></span> PENGGUNA PENTADBIR</a>
                 </li>
                 <li class="c-sidebar-nav-item"><a class="c-sidebar-nav-link" href="/admin-tools/system-settings">
-                        <span class="c-sidebar-nav-icon"></span>Tetapan Sistem</a>
+                        <span class="c-sidebar-nav-icon"></span> TETAPAN SISTEM</a>
                 </li>
                 <li class="c-sidebar-nav-item"><a class="c-sidebar-nav-link" href="/admin-tools/finance-settings">
-                        <span class="c-sidebar-nav-icon"></span> Perakaunan</a>
+                        <span class="c-sidebar-nav-icon"></span> PERAKAUNAN</a>
                 </li>
                 <li class="c-sidebar-nav-item"><a class="c-sidebar-nav-link" href="/admin-tools/signboard-settings">
-                        <span class="c-sidebar-nav-icon"></span> Tetapan Papan Tanda</a>
+                        <span class="c-sidebar-nav-icon"></span> TETAPAN PAPAN TANDA</a>
                 </li>
             </ul>
         </li>
@@ -297,7 +297,7 @@ if (!function_exists('renderDropdown')) {
         <li class="c-sidebar-nav-item"><a class="c-sidebar-nav-link" href="{{ Route('account-setting') }}">
     @endif
     <i class=" c-sidebar-nav-icon fa fa-cogs"></i>
-    Tetapan Akaun
+    TETAPAN AKAUN
     </a>
     </li>
 </ul>
