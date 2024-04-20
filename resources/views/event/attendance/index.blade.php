@@ -11,7 +11,7 @@
     <div class="fade-in">
         <a  class="btn btn-labeled  btn-info  text-white mb-4" type="button" href="/events/create-attendance/{{$event->_id}}">
             <i class="fa fa-qrcode"></i>    
-            Hasilkan Kod QR
+            HASILKAN KOD QR
         </a>  
         <div class="card">
             <div class="card-header">
@@ -50,12 +50,12 @@
                 ajax: "{{ route('events.list.attendance.link',[$event->_id]) }}",
                 columns: [
                     {data: 'DT_RowIndex', name: 'DT_RowIndex', title: "#", searchable: false, orderable: false},
-                    {data: 'name', name: 'name', title: "Name"},
-                    {data: 'link', name: 'link', title: "Pautan"},
-                    {data: 'status', name: 'status', title: "Status"},
-                    {data: 'created_at', name: 'created_at', title: "Dicipta Pada"},
-                    {data: 'qrcode', name: 'qrcode', title: "Kod QR"},
-                    {data: 'action', name: 'action', title: "Senarai Kehadiran"}
+                    {data: 'name', name: 'name', title: "NAMA"},
+                    {data: 'link', name: 'link', title: "PAUTAN"},
+                    {data: 'status', name: 'status', title: "STATUS"},
+                    {data: 'created_at', name: 'created_at', title: "TARIKH DICIPTA"},
+                    {data: 'qrcode', name: 'qrcode', title: "KOD QR"},
+                    {data: 'action', name: 'action', title: "SENARAI KEHADIRAN"}
                 ]
                     });
         });        

@@ -38,47 +38,47 @@
         @elseif (Auth::user()->role->name == "secretariat")
         <div class="border rounded bg-white mb-3" id="profile">
             <div class="box-title border-bottom p-3">
-                <h6 class="m-0">Guru</h6>
+                <h6 class="m-0">GURU</h6>
             </div>
             <div class="box-body p-3">
-                <p class="text-center font-weight-bold">Tambah Guru Baru</p>
+                <p class="text-center font-weight-bold">TAMBAH GURU BAHARU</p>
                 <form id="register_valid_teacher" class="form form-horizontal form-bordered login_validator" action="/mye-usahawan/register/teacher" method="POST">
                     @csrf
                     <div class="form-body">
                         <div class="form-group row mx-auto">
-                            <label class="col-sm-2 label-control" for="name">Nama</label>
+                            <label class="col-sm-2 label-control" for="name">NAMA</label>
                             <div class="col-sm-9">
                                 <div class="position-relative">
-                                    <input type="text" id="name" name="fullName" placeholder="Nama Penuh" class="form-control" oninput="this.value = this.value.toUpperCase()">
+                                    <input type="text" id="name" name="fullName" placeholder="NAMA PENUH" class="form-control" oninput="this.value = this.value.toUpperCase()">
                                 </div>
                             </div>
                         </div>
                         <div class="form-group row mx-auto">
-                            <label class="col-sm-2 label-control" for="nric">NRIC</label>
+                            <label class="col-sm-2 label-control" for="nric">NO KAD PENGENALAN</label>
                             <div class="col-sm-9">
                                 <div class="position-relative">
-                                    <input type="text" id="nric" name="nric" placeholder="NRIC" class="form-control">
+                                    <input type="text" id="nric" name="nric" placeholder="NO KAD PENGENALAN" class="form-control">
                                 </div>
                             </div>
                         </div>
                         <div class="form-group row mx-auto">
-                            <label class="col-sm-2 label-control" for="phoneNumber">Nombor Telefon</label>
+                            <label class="col-sm-2 label-control" for="phoneNumber">NOMBOR TELEFON</label>
                             <div class="col-sm-9">
                                 <div class="position-relative">
-                                    <input type="text" placeholder="Nombor Telefon" name="phoneNumber" id="phoneNumber" class="form-control">
+                                    <input type="text" placeholder="NOMBOR TELEFON" name="phoneNumber" id="phoneNumber" class="form-control">
                                 </div>
                             </div>
                         </div>
                         <div class="form-group row mx-auto">
-                            <label class="col-sm-2 label-control" for="email">Emel</label>
+                            <label class="col-sm-2 label-control" for="email">EMEL</label>
                             <div class="col-sm-9">
                                 <div class="position-relative">
-                                    <input type="text" placeholder="Alamat Emel" name="email" id="email" class="form-control">
+                                    <input type="text" placeholder="ALAMAT EMEL" name="email" id="email" class="form-control">
                                 </div>
                             </div>
                         </div>
                         <div class="form-group row mx-auto">
-                            <label class="col-sm-2 label-control" for="year">Tahun</label>
+                            <label class="col-sm-2 label-control" for="year">TAHUN</label>
                             <div class="col-sm-9">
                                 <div class="position-relative">
                                     <input class="form-control year" name="year" type="number" id="yearpicker" value="{{ now()->year }}" min="1900" max="2300">
@@ -93,7 +93,7 @@
                                         <option value="" disabled selected>PILIH SEKOLAH</option>
                                         @if(count($institutions) > 0)
                                         @foreach ($institutions as $institution)
-                                        <option value="{{ $institution->institution->_id }}">{{ ucfirst($institution->institution->name)}}</option>
+                                        <option value="{{ $institution->institution->_id }}">{{ strtoupper($institution->institution->name)}}</option>
                                         @endforeach
                                         @endif
                                     </select>
@@ -103,8 +103,8 @@
 
                         <div class="row form-group">
                             <div class="col-sm-10 mb-1">
-                                <button class="btn mt-1 btn-info float-right" type="submit" value="Submit">
-                                    <i class="la la-filter"></i> Tambah Baru
+                                <button class="btn mt-1 btn-info float-right" type="submit" value="TAMBAH">
+                                    <i class="la la-filter"></i> TAMBAH
                                 </button>
                             </div>
                         </div>
@@ -128,7 +128,7 @@
         <div class="card multi">
             <div class="card-header" data-bs-toggle="collapse" data-bs-target="#collapseApprove" aria-expanded="false" aria-controls="collapseApprove">
                 <h4 class="card-title"> <i class="fa fa-angle-down"></i>
-                    Senarai Guru
+                    SENARAI GURU
                 </h4>
             </div>
             <div id="collapseApprove" class="collapse multi-collapse">
@@ -203,47 +203,47 @@
                 email: {
                     validators: {
                         notEmpty: {
-                            message: 'Alamat emel diperlukan'
+                            message: 'ALAMAT EMEL DIPERLUKAN'
                         },
                         regexp: {
                             regexp: /^\S+@\S{1,}\.\S{1,}$/,
-                            message: 'Input bukan alamat emel yang sah'
+                            message: 'INPUT BUKAN ALAMAT EMEL YANG SAH'
                         }
                     }
                 },
                 nric: {
                     validators: {
                         notEmpty: {
-                            message: 'Nombor Kad Pengenalan diperlukan'
+                            message: 'NOMBOR KAD PENGENALAN DIPERLUKAN'
                         },
                         regexp: {
                             regexp: /^\d{12}$/,
-                            message: 'Input bukan nombor Kad Pengenalan yang sah. Masukkan nombor Kad Pengenalan tanpa tanda -'
+                            message: 'INPUT BUKAN NOMBOR KAD PENGENALAN YANG SAH. MASUKKAN NOMBOR KAD PENGENALAN TANPA TANDA -'
                         }
                     }
                 },
                 check: {
                     validators: {
                         notEmpty: {
-                            message: 'Semak pada medan'
+                            message: 'SEMAK PADA MEDAN'
                         }
                     }
                 },
                 year: {
                     validators: {
                         notEmpty: {
-                            message: 'Tahun diperlukan'
+                            message: 'TAHUN DIPERLUKAN'
                         }
                     }
                 },
                 phoneNumber: {
                     validators: {
                         notEmpty: {
-                            message: 'Nombor telefon diperlukan'
+                            message: 'NOMBOR TELEFON DIPERLUKAN'
                         },
                         regexp: {
                             regexp: /^\d{10,12}$/,
-                            message: 'Input bukan nombor telefon yang sah. Sila masukkan nombor telefon tanpa tanda -'
+                            message: 'INPUT BUKAN NOMBOR TELEFON YANG SAH. SILA MASUKKAN NOMBOR TELEFON TANPA TANDA -'
                         }
                     }
                 },
@@ -289,7 +289,7 @@
                             selected: null
                         }
                     },
-                    messageTop: "Senarai Guru",
+                    messageTop: "SENARAI GURU",
                 },
                 {
                     extend: 'pdf',
@@ -300,7 +300,7 @@
                             selected: null
                         }
                     },
-                    messageTop: "Senarai Guru",
+                    messageTop: "SENARAI GURU",
                 }
             ],
             ajax: "{{ route('myeusahawan.user.list-users',['teacher']) }}",
@@ -314,7 +314,7 @@
                 {
                     data: 'fullName',
                     name: 'fullName',
-                    title: "Nama"
+                    title: "NAMA"
                 },
                 {
                     data: 'institution',
@@ -324,37 +324,37 @@
                 {
                     data: 'nric',
                     name: 'nric',
-                    title: "NRIC"
+                    title: "NO KP"
                 },
                 {
                     data: 'email',
                     name: 'email',
-                    title: "Emel"
+                    title: "EMEL"
                 },
                 {
                     data: 'phoneNumber',
                     name: 'phoneNumber',
-                    title: "Nombor Telefon"
+                    title: "NOMBOR TELEFON"
                 },
                 {
                     data: 'year',
                     name: 'year',
-                    title: "Tahun"
+                    title: "TAHUN"
                 },
                 {
                     data: 'region',
                     name: 'region',
-                    title: "Daerah"
+                    title: "DAERAH"
                 },
                 {
                     data: 'state',
                     name: 'state',
-                    title: "Negeri"
+                    title: "NEGERI"
                 },
                 {
                     data: 'action',
                     name: 'action',
-                    title: "Tindakan"
+                    title: "TINDAKAN"
                 }
             ]
         });
@@ -375,7 +375,7 @@
                 {
                     data: 'fullName',
                     name: 'fullName',
-                    title: "Name"
+                    title: "NAMA"
                 },
                 {
                     data: 'institution',
@@ -385,42 +385,42 @@
                 {
                     data: 'nric',
                     name: 'nric',
-                    title: "NRIC"
+                    title: "NO KP"
                 },
                 {
                     data: 'email',
                     name: 'email',
-                    title: "Emel"
+                    title: "EMEL"
                 },
                 {
                     data: 'phoneNumber',
                     name: 'phoneNumber',
-                    title: "Nombor Telefon"
+                    title: "NOMBOR TELEFON"
                 },
                 {
                     data: 'year',
                     name: 'year',
-                    title: "Tahun"
+                    title: "TAHUN"
                 },
                 {
                     data: 'region',
                     name: 'region',
-                    title: "Daerah"
+                    title: "DAERAH"
                 },
                 {
                     data: 'state',
                     name: 'state',
-                    title: "Negeri"
+                    title: "NEGERI"
                 },
                 {
                     data: 'icdoc',
                     name: 'icdoc',
-                    title: "Fail IC"
+                    title: "DOKUMEN IC"
                 },
                 {
                     data: 'action',
                     name: 'action',
-                    title: "Tindakan"
+                    title: "TINDAKAN"
                 }
             ]
         });

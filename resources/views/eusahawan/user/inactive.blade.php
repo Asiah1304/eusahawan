@@ -12,21 +12,21 @@
         <div class="modal-content">
 
             <div class="modal-header">
-                <h4 class="modal-title" id="myModalLabel">Sahkan Padam</h4>
+                <h4 class="modal-title" id="myModalLabel">SAHKAN PADAM</h4>
 
                 <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
             </div>
 
             <div class="modal-body">
                 <p class="debug-url"></p>
-                <p>Anda akan <a id='message'><a> pengguna secara kekal, Prosedur ini tidak boleh dibatalkan.</p>
-                <p>Adakah anda ingin meneruskan?</p>
+                <p>ANDA AKAN <a id='message'><a> PENGGUNA SECARA KEKAL, PROSEDUR INI TIDAK BOLEH DIBATALKAN.</p>
+                <p>ADAKAH ANDA INI MENERUSKAN?</p>
 
             </div>
 
             <div class="modal-footer">
-                <button type="button" class="btn btn-default" data-dismiss="modal">Batal</button>
-                <a class="btn btn-danger btn-ok">Teruskan</a>
+                <button type="button" class="btn btn-default" data-dismiss="modal">BATAL</button>
+                <a class="btn btn-danger btn-ok">TERUSKAN</a>
             </div>
         </div>
     </div>
@@ -39,12 +39,12 @@
                 <form id="form-filters" class="form form-horizontal form-bordered">
                     <div class="form-body">
                         <div class="form-group row mx-auto">
-                            <label class="col-sm-3 label-control" for="roles">Kategori Pengguna</label>
+                            <label class="col-sm-3 label-control" for="roles">KATEGORI PENGGUNA</label>
                             <div class="col-sm-9">
                                 <div class="position-relative">
                                     <select name="roles" class="select2 form-control" multiple="multiple" id="roles">
                                         @foreach ($roles as $role)
-                                        <option value="{{ $role->name }}">{{ ucfirst($role->name)}}</option>
+                                        <option value="{{ $role->name }}">{{ strtoupper($role->name)}}</option>
                                         @endforeach
                                     </select>
                                 </div>
@@ -62,7 +62,7 @@
         </div>
         <div class="card">
             <div class="card-header">
-                <h4 class="card-title">Senarai</h4>
+                <h4 class="card-title">SENARAI PENGGUNA TIDAK AKTIF</h4>
             </div>
             <div class="card-body">
                 <div class="row">
@@ -105,7 +105,7 @@
                             selected: null
                         }
                     },
-                    messageTop: "Senarai Pengguna Tidak Aktif",
+                    messageTop: "SENARAI PENGGUNA TIDAK AKTIF",
                 },
                 {
                     extend: 'pdf',
@@ -116,7 +116,7 @@
                             selected: null
                         }
                     },
-                    messageTop: "Senarai Pengguna Tidak Aktif",
+                    messageTop: "SENARAI PENGGUNA TIDAK AKTIF",
                 }
             ],
             ajax: "{{ route('myeusahawan.user.list-inactive-users') }}",
@@ -130,37 +130,37 @@
                 {
                     data: 'fullName',
                     name: 'fullName',
-                    title: "Nama"
+                    title: "NAMA"
                 },
                 {
                     data: 'nric',
                     name: 'nric',
-                    title: "NRIC"
+                    title: "NO KP"
                 },
                 {
                     data: 'email',
                     name: 'email',
-                    title: "Emel"
+                    title: "EMEL"
                 },
                 {
                     data: 'roles',
                     name: 'roles',
-                    title: "Kategori"
+                    title: "KATEGORI"
                 },
                 {
                     data: 'region',
                     name: 'region',
-                    title: "Daerah"
+                    title: "DAERAH"
                 },
                 {
                     data: 'state',
                     name: 'state',
-                    title: "Negeri"
+                    title: "NEGERI"
                 },
                 {
                     data: 'action',
                     name: 'action',
-                    title: "Tindakan"
+                    title: "TINDAKAN"
                 }
             ]
         });

@@ -23,32 +23,32 @@
                                 <div class="media">
                                     <img class="mr-3" src="{{asset('storage/' . $event['logo'])}}" alt="logo " height="50" layout="fixed-height">
                                     <div class="media-body">
-                                        <h3 class="mt-0">{{$event['name']}}</h3>
+                                        <h3 class="mt-0">{{strtoupper($event['name'])}}</h3>
                                     </div>
                                 </div>
                             </div>
 
                             <div class="event-card-img">
                                 <img class="img" src="{{asset('storage/' . $event['banner'])}}" alt="banner" height="320" layout="fixed-height">
-                                <h4>{{$event['name']}}</h4>
+                                <h4>{{strtoupper($event['name'])}}</h4>
                             </div>
 
                             <div class="card-body">
                                 <div class="row">
                                 <div class="col-auto">
-                                        <h5>Tarikh</h5>
+                                        <h5>TARIKH</h5>
                                         <p class="text-body">{{$event['start_date']}} - {{$event['end_date']}}</p>
                                     </div>
                                     <div class="col-auto">
-                                        <h5>Lokasi</h5>
+                                        <h5>LOKASI</h5>
                                         <p class="text-body">{{$event['location']}}</p>
                                     </div>
                                     <div class="col-auto">
-                                        <h5>Caj</h5>
+                                        <h5>YURAN</h5>
                                         @if($event['fee'] < 1)
-                                        <p class="text-danger">Percuma</p>
+                                        <p class="text-danger">PERCUMA</p>
                                         @else
-                                        <p class="text-body">Caj : RM {{number_format($event['fee'], 2) }}</p>
+                                        <p class="text-body">RM {{number_format($event['fee'], 2) }}</p>
                                         @endif
                                     </div>
                                 </div>
@@ -66,10 +66,10 @@
                             <br><br><br>
                             <h2 class="text-center"> :(</h2>
                             <br>
-                            <h2 class="text-center">Tidak ada PROGRAM yang anda ikuti masa ini</h2>
+                            <h2 class="text-center">TIDAK ADA PROGRAM YANG ADA IKUTI MASA INI</h2>
                             <br>
                             <p class="text-center">
-                            Anda dapat mengemaskini penyertaan pada halaman PROGRAM.
+                            ANDA BOLEH MENGEMASKINI PENYERTAAN PADA HALAMAN PENDAFTARAN PROGRAM.
                                
                             </p>
                             <br><br><br>

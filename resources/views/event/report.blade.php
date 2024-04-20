@@ -11,21 +11,21 @@
         <div class="modal-content">
         
             <div class="modal-header">
-                <h4 class="modal-title" id="myModalLabel">Sahkan Padam</h4>
+                <h4 class="modal-title" id="myModalLabel">SAHKAN PADAM</h4>
 
                 <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
             </div>
         
             <div class="modal-body">
                 <p class="debug-url"></p>
-                <p>Anda Akan <a id='message'><a> Pengguna secara kekal, prosedur ini tidak dapat dibatalkan.</p>
-                <p>Anda ingin meneruskan?</p>
+                <p>ANDA AKAN <a id='message'><a> PENGGUNA SECARA KEKAL, PROSEDUR INI TIDAK DAPAT DIBATALKAN.</p>
+                <p>ANDA INGIN TERUSKAN?</p>
                 
             </div>
             
             <div class="modal-footer">
-                <button type="button" class="btn btn-default" data-dismiss="modal">Batal</button>
-                <a class="btn btn-danger btn-ok">Padam</a>
+                <button type="button" class="btn btn-default" data-dismiss="modal">BATAL</button>
+                <a class="btn btn-danger btn-ok">TERUSKAN</a>
             </div>
         </div>
     </div>
@@ -34,7 +34,7 @@
     <div class="fade-in">
         <div class="card">
             <div class="card-header">
-                <h4 class="card-title">Senarai</h4>
+                <h4 class="card-title">SENARAI LAPORAN</h4>
             </div>
             <div class="card-body">
                 <div class="row">
@@ -64,11 +64,11 @@
                 ajax: "{{ route('event.list.report') }}",
                 columns: [
                     {data: 'DT_RowIndex', name: 'DT_RowIndex', title: "#", searchable: false, orderable: false},
-                    {data: 'fullName', name: 'fullName', title: "Tajuk"},
-                    {data: 'nric', name: 'nric', title: "Kategori Program"},
-                    {data: 'email', name: 'email', title: "Tarikh"},
-                    {data: 'roles', name: 'roles', title: "Mode"},
-                    {data: 'action', name: 'action', title: "Tindakan"}
+                    {data: 'fullName', name: 'fullName', title: "TAJUK"},
+                    {data: 'nric', name: 'nric', title: "KATEGORI PROGRAM"},
+                    {data: 'email', name: 'email', title: "TARIKH"},
+                    {data: 'roles', name: 'roles', title: "MOD"},
+                    {data: 'action', name: 'action', title: "TINDAKAN"}
                 ]
                     });
         });        

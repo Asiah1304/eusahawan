@@ -58,14 +58,14 @@ z-index: 999999">
                             <form action="{{route('events.attendance.post')}}" id="login_validator" method="post" class="login_validator">
                                 @csrf
                                 <div class="form-group">
-                                    <label for="nric" class="col-form-label"> NRIC</label>
+                                    <label for="nric" class="col-form-label"> NO KAD PENGENALAN</label>
                                     <div class="input-group input-group-prepend">
                                         <span class="input-group-text border-right-0 rounded-left input_email"><i class="fa fa-credit-card text-danger"></i></span>
-                                        <input type="text" class="form-control form-control-md" id="nric" name="nric" placeholder="NRIC">
+                                        <input type="text" class="form-control form-control-md" id="nric" name="nric" placeholder="NO KAD PENGENALAN">
                                     </div>
                                 </div>
                                 <div class="form-group">
-                                    <label for="roles" class="col-form-label">Kategori *</label>
+                                    <label for="roles" class="col-form-label">KATEGORI *</label>
                                     <div class="input-group input-group-prepend">
                                         <span class="input-group-text border-right-0 rounded-left">
                                             <i class="fa fa-universal-access text-danger"></i>
@@ -73,7 +73,7 @@ z-index: 999999">
                                         <select class="form-control" id="roles" name="roles">
                                             <option></option>
                                             @foreach ($roles as $role)
-                                            <option value="{{ $role->_id }}">{{ ucfirst($role->name)}}</option>
+                                            <option value="{{ $role->_id }}">{{ strtoupper($role->name)}}</option>
                                             @endforeach
                                         </select>
                                     </div>
@@ -84,7 +84,7 @@ z-index: 999999">
                                             <input type="hidden" name="event_id" value="{{$event_id}}">
                                             <input type="hidden" name="token" value="{{$token}}">
                                             <input type="hidden" name="qr_id" value="{{$qr_id}}">
-                                            <input type="submit" value="Log In" class="btn bg-pkink text-white btn-block login_button">
+                                            <input type="submit" value="DAFTAR PROGRAM" class="btn bg-pkink text-white btn-block login_button">
                                         </div>
                                     </div>
                                 </div>

@@ -20,12 +20,12 @@
                     @csrf
                     <div class="form-body">
                         <div class="form-group row mx-auto">
-                            <label class="col-sm-3 label-control" for="category">Kategori Program</label>
+                            <label class="col-sm-3 label-control" for="category">KATEGORI PROGRAM</label>
                             <!-- <div class="input-group input-group-prepend">
                                     <select class="form-control" id="category" name="category">
                                            
                                             @foreach($programs as $program)
-                                            <option value="{{ $program->name }}">{{ucfirst($program->name)}}</option>
+                                            <option value="{{ $program->name }}">{{strtoupper($program->name)}}</option>
                                             @endforeach
                                     </select>
                                     </d"form-groupiv> -->
@@ -38,7 +38,7 @@
                                         <!-- <option value="No Category">No Category</option> -->
 
                                         @foreach ($programs as $program)
-                                        <option value="{{ $program->name }}">{{ucfirst($program->name)}}</option>
+                                        <option value="{{ $program->name }}">{{strtoupper($program->name)}}</option>
                                         @endforeach
                                     </select>
                                 </div>
@@ -46,7 +46,7 @@
                             </div>
                         </div>
                         <div class="form-group row mx-auto">
-                            <label class="col-sm-3 label-control" for="date_start">Tarikh Mula</label>
+                            <label class="col-sm-3 label-control" for="date_start">TARIKH MULA</label>
                             <div class="col-sm-9">
                                 <div class="position-relative">
                                     <input class="form-control" name="date_start" type="text" id="date_start">
@@ -156,7 +156,7 @@
                             selected: null
                         }
                     },
-                    messageTop: "Senarai Program Telah Selesai",
+                    messageTop: "SENARAI PROGRAM TELAH SELESAI",
                 },
                 {
                     extend: 'pdf',
@@ -167,7 +167,7 @@
                             selected: null
                         }
                     },
-                    messageTop: "Senarai Program Telah Selesai",
+                    messageTop: "SENARAI PROGRAM TELAH SELESAI",
                 }
             ],
             ajax: "{{ route('event.list.finished') }}",
@@ -181,12 +181,12 @@
                 {
                     data: 'name',
                     name: 'name',
-                    title: "Nama"
+                    title: "NAMA"
                 },
                 {
                     data: 'category',
                     name: 'category',
-                    title: "Kategori Program"
+                    title: "KATEGORI PROGRAM"
                 },
                 {
                     data: 'start_date',
@@ -202,27 +202,27 @@
                 {
                     data: 'location',
                     name: 'location',
-                    title: "Lokasi"
+                    title: "LOKASI"
                 },
                 {
                     data: 'anugerah',
                     name: 'anugerah',
-                    title: "Anugerah"
+                    title: "ANUGERAH"
                 },
                 {
                     data: 'create_by',
                     name: 'create_by',
-                    title: "Dicipta Oleh"
+                    title: "DICIPTA OLEH"
                 },
                 {
                     data: 'approve_by',
                     name: 'approve_by',
-                    title: "Diluluskan Oleh"
+                    title: "DILULUSKAN OLEH"
                 },
                 {
                     data: 'action',
                     name: 'action',
-                    title: "Tindakan"
+                    title: "TINDAKAN"
                 }
             ]
         });

@@ -30,7 +30,7 @@
                         <div class="col-12 col-md-12">
                             <div class="control-group" id="fields">
                                 <div class="row">
-                                    <label class="control-label font-weight-bold col" for="field1"> FAIL  
+                                    <label class="control-label font-weight-bold col" for="field1"> DOKUMEN  
                                         <span class="text-danger">*</span>
                                     </label>
                                     <label class="control-label font-weight-bold col mr-5" for="field1"> PENERANGAN  
@@ -119,11 +119,11 @@
                 ajax: "{{ route('list.document.event',['general','none','none']) }}",
                 columns: [
                     {data: 'DT_RowIndex', name: 'DT_RowIndex', title: "#", searchable: false, orderable: false},
-                    {data: 'name', name: 'DocumentName', title: "NAMA FAIL"},
+                    {data: 'name', name: 'DocumentName', title: "NAMA DOKUMEN"},
                     {data: 'event', name: 'EventName', title: "NAMA PROGRAM"},
                     {data: 'desc', name: 'desc', title: "PENERANGAN"},
 
-                    {data: 'created_at.display', name: 'created_at', title: "DIBUAT PADA"},
+                    {data: 'created_at.display', name: 'created_at', title: "TARIKH"},
 
                     {data: 'action', name: 'action', title: "TINDAKAN"}
                 ]

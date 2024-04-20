@@ -22,16 +22,16 @@
                         PROGRAM
                     </button>
                     <button class="btn btn-ghost-primary" id="buttonPenaziran" onclick="showData(2)">
-                        Penaziran
+                        PENAZIRAN
                     </button>
                     <button class="btn btn-ghost-primary" id="buttonBudget" onclick="showData(3)">
-                        Pengeluaran Bajet
+                        PENGELUARAN BAJET
                     </button>
                     <button class="btn btn-ghost-primary" id="buttonAttendance" onclick="showData(4)">
-                        Ringkasan Kehadiran
+                        RINGKASAN KEHADIRAN
                     </button>
                 </div>
-                <button class="btn btn-info " onclick="Print()">Cetak</button>
+                <button class="btn btn-info " onclick="Print()">CETAK</button>
 
                 <div class="row" id="event">
                     <div class="col-12">
@@ -45,7 +45,7 @@
                                     <div class="col-md-6 mb-3 mb-sm-6">
                                         <div class="form-group">
                                             <label for="title" class="form-label font-weight-bold">
-                                                Tajuk
+                                                TAJUK
                                                 <span class="text-danger">*</span>
                                             </label>
                                             <div class="form-group">
@@ -58,10 +58,10 @@
                                     <div class="col-md-6 mb-3 mb-sm-6">
                                         <div class="form-group">
                                             <label for="seat" class="form-label font-weight-bold">
-                                                Bilangan Tempat Peserta
+                                                BILANGAN PENYERTAAN
                                                 <span class="text-danger">*</span>
                                             </label>
-                                            <input type="checkbox" id="unlimited" name="seats" value="-1" {{($event->get('seats') == -1) ? 'checked' : 'unchecked' }} disabled> Unlimited
+                                            <input type="checkbox" id="unlimited" name="seats" value="-1" {{($event->get('seats') == -1) ? 'checked' : 'unchecked' }} disabled> TIADA HAD
                                             <div class="form-group">
                                                 <input class="form-control" id="seat" name="seats" placeholder="100" value="{{($event->get('seats') == -1) ? 'Unlimited' : $event->get('seats') }}" readonly>
                                             </div>
@@ -74,14 +74,14 @@
                                     <div class="col-md-6 mb-3 mb-sm-6">
                                         <div class="form-group">
                                             <label id="lblsector" class="form-label font-weight-bold">
-                                                Kategori Program
+                                                KATEGORI PROGRAM
                                                 <span class="text-danger">*</span>
                                             </label>
                                             <div class="form-group">
                                                 <select class="select2 form-control" id="sector" name="system_settings_id" disabled>
                                                     <option value=""></option>
                                                     @foreach ($programs as $program)
-                                                    <option value="{{ $program->_id }}" {{($program->_id == $event->get('system_settings_id') ? 'selected' :'' )}}>{{ ucfirst($program->name)}}</option>
+                                                    <option value="{{ $program->_id }}" {{($program->_id == $event->get('system_settings_id') ? 'selected' :'' )}}>{{ strtoupper($program->name)}}</option>
                                                     @endforeach
                                                 </select>
                                             </div>
@@ -91,7 +91,7 @@
                                     <div class="col-sm-6 mb-2">
                                         <div class="form-group">
                                             <label id="established" class="form-label font-weight-bold">
-                                                Peserta
+                                                PESERTA
                                                 <span class="text-danger">*</span>
                                             </label>
                                             <div class="form-group">
@@ -102,18 +102,18 @@
                                                     @if(in_array($participant->_id, $event->get('participants')->toArray()))
 
                                                     <option value="{{ $participant->_id }}" selected>
-                                                        {{ ucfirst($participant->name)}}
+                                                        {{ strtoupper($participant->name)}}
                                                     </option>
                                                     @else
                                                     <option value="{{ $participant->_id }}">
-                                                        {{ ucfirst($participant->name)}}
+                                                        {{ strtoupper($participant->name)}}
                                                     </option>
                                                     @endif
                                                     @endforeach
                                                     @else
                                                     @foreach ($participants as $index => $participant)
                                                     <option value="{{ $participant->_id }}">
-                                                        {{ ucfirst($participant->name)}}
+                                                        {{ strtoupper($participant->name)}}
                                                     </option>
                                                     @endforeach
                                                     @endif
@@ -129,7 +129,7 @@
                                     <div class="col-md-6 mb-3 mb-sm-6">
                                         <div class="form-group">
                                             <label for="start_date" class="form-label font-weight-bold">
-                                                Tarikh Mula
+                                                TARIKH MULA
                                                 <span class="text-danger">*</span>
                                             </label>
                                             <div class="form-group">
@@ -141,7 +141,7 @@
                                     <div class="col-md-6 mb-3 mb-sm-6">
                                         <div class="form-group">
                                             <label for="end_date" class="form-label font-weight-bold">
-                                                Tarikh Tamat
+                                                TARIKH TAMAT
                                                 <span class="text-danger">*</span>
                                             </label>
                                             <div class="form-group">
@@ -155,7 +155,7 @@
                                     <div class="col-sm-6 mb-2">
                                         <div class="form-group">
                                             <label for="register_before" class="form-label font-weight-bold">
-                                                Pendaftaran Sebelum
+                                                TARIKH AKHIR PENDAFTARAN
                                                 <span class="text-danger">*</span>
                                             </label>
                                             <div class="form-group">
@@ -168,7 +168,7 @@
                                     <div class="col-sm-6 mb-2">
                                         <div class="form-group">
                                             <label for="fee" class="form-label font-weight-bold">
-                                                Caj Pendaftaran
+                                                YURAN PENDAFTARAN
                                                 <span class="text-danger">*</span>
                                             </label>
                                             <div class="input-group">
@@ -192,11 +192,11 @@
                                             <div class="form-group">
                                                 <div class="form-check form-check-inline">
                                                     <input class="form-check-input" type="radio" name="event_mode" id="event_mode1" value="physical" {{("physical" == $event->get('event_mode') ? 'checked' :'' )}} disabled>
-                                                    <label class="form-check-label" for="physical">Fizikal</label>
+                                                    <label class="form-check-label" for="physical">FIZIKAL</label>
                                                 </div>
                                                 <div class="form-check form-check-inline">
                                                     <input class="form-check-input" type="radio" name="event_mode" id="event_mode2" value="online" {{("online" == $event->get('event_mode') ? 'checked' :'' )}} disabled>
-                                                    <label class="form-check-label" for="online">Atas Talian </label>
+                                                    <label class="form-check-label" for="online">ATAS TALIAN </label>
                                                 </div>
                                             </div>
                                         </div>
@@ -205,7 +205,7 @@
                                     <div class="col-sm-6 mb-2">
                                         <div class="form-group">
                                             <label for="location" class="form-label font-weight-bold">
-                                                Lokasi/URL
+                                                LOKASI/URL
                                                 <span class="text-danger">*</span>
                                             </label>
                                             <div class="form-group">
@@ -220,7 +220,7 @@
                                     <div class="col-md-6 mb-3 mb-sm-6">
                                         <div class="form-group">
                                             <label id="email" class="form-label font-weight-bold">
-                                                Banner
+                                                BANNER
                                                 <span class="text-danger">*</span>
                                             </label>
                                             <div class="form-group">
@@ -238,7 +238,7 @@
                                     <div class="col-md-6 mb-3 mb-sm-6">
                                         <div class="form-group">
                                             <label id="email" class="form-label font-weight-bold">
-                                                Logo/Ikon
+                                                LOGO/IKON
                                                 <span class="text-danger">*</span>
                                             </label>
                                             <div class="form-group">
@@ -263,7 +263,7 @@
                     <div class="col-12 ">
                         <div class="border rounded bg-white col-md-auto mb-3 mt-3">
                             <div class="box-title border-bottom p-3">
-                                <h6 class="m-0">Butiran Anugerah</h6>
+                                <h6 class="m-0">BUTIRAN ANUGERAH</h6>
                             </div>
                             <div class="box-body p-3">
                                 <div class="row">
@@ -284,7 +284,7 @@
                                         <div class="col-sm-12">
                                             <div class="form-group">
                                                 <label class="form-label font-weight-bold">
-                                                    Senarai Penaziran
+                                                    SENARAI PENAZIRAN
                                                     <span class="text-danger">*</span>
                                                 </label>
                                                 <div class="penaziran-controls">
@@ -303,7 +303,7 @@
                                         <div class="col-sm-12">
                                             <div class="form-group">
                                                 <label class="form-label font-weight-bold">
-                                                    Penazir
+                                                    NAZIR
                                                     <span class="text-danger">*</span>
                                                 </label>
                                                 <div class="form-group">
@@ -314,17 +314,17 @@
                                                         @if(in_array($penazir->_id, $event->get('penazirs')->toArray()))
 
                                                         <option value="{{ $penazir->_id }}" selected>
-                                                            {{ ucfirst($penazir->details->fullName)}}
+                                                            {{ strtoupper($penazir->details->fullName)}}
                                                         </option>
                                                         @else
                                                         <option value="{{ $penazir->_id }}">
-                                                            {{ ucfirst($penazir->details->fullName)}}
+                                                            {{ strtoupper($penazir->details->fullName)}}
                                                         </option>
                                                         @endif
                                                         @endforeach
                                                         @else
                                                         @foreach ($penazirs as $penazir)
-                                                        <option value="{{ $penazir->_id }}">{{ ucfirst($penazir->details->fullName)}}</option>
+                                                        <option value="{{ $penazir->_id }}">{{ strtoupper($penazir->details->fullName)}}</option>
                                                         @endforeach
                                                         @endif
                                                     </select>
@@ -340,7 +340,7 @@
                     <div class="col-12 mt-3">
                         <div class="border rounded bg-white col-md-auto">
                             <div class="box-title border-bottom p-3">
-                                <h6 class="m-0">Senarai Maklumat Penazir</h6>
+                                <h6 class="m-0">SENARAI MAKLUMAT NAZIR</h6>
                             </div>
 
                             <div class="card-body ">
@@ -354,7 +354,7 @@
 
                         <div class="border rounded bg-white col-md-auto mt-4">
                             <div class="box-title border-bottom p-3">
-                                <h6 class="m-0">Senarai Maklumat Laporan Penaziran</h6>
+                                <h6 class="m-0">LAPORAN PENAZIRAN</h6>
                             </div>
 
                             <div class="card-body ">
@@ -375,18 +375,18 @@
                     <div class="col-12 ">
                         <div class="border rounded bg-white col-md-auto mb-3 mt-3">
                             <div class="box-title border-bottom p-3">
-                                <h6 class="m-0">Laporan Bajet</h6>
+                                <h6 class="m-0">LAPORAN BAJET</h6>
                             </div>
                             <div class="box-body p-3">
                                 <p class="mb-1">
 
                                     <br>
                                 <div class="row">
-                                    <label class="control-label col font-weight-bold" for="field1"> Jenis Perbelanjaan :
+                                    <label class="control-label col font-weight-bold" for="field1"> JENIS PERBELANJAAN :
                                     </label>
-                                    <label class="control-label col font-weight-bold" for="field1"> Sebab Pembayaran :
+                                    <label class="control-label col font-weight-bold" for="field1"> SEBAB PEMBAYARAN :
                                     </label>
-                                    <label class="control-label col font-weight-bold" for="field1"> Jumlah Bajet :
+                                    <label class="control-label col font-weight-bold" for="field1"> JUMLAH BAJET :
                                     </label>
                                 </div>
                                 <div class="row expenses-controls">
@@ -395,16 +395,16 @@
                                     @foreach( $event->get('expenses') as $index => $expensess)
                                     <div class="input-group mt-5 col-sm-12 expenses-entry">
                                         <select name="expenses-type[]" class="form-control input-group-prepend col-sm-4 expenses" disabled>
-                                            <option disabled selected hidden>Jenis Perbelanjaan</option>
+                                            <option disabled selected hidden>JENIS PERBELANJAAN</option>
                                             @foreach ($expenses as $expense)
-                                            <option value="{{ $expense->_id }}" {{($expense->_id == $expensess['type'] ? 'selected' :'' )}}>{{ ucfirst($expense->name)}}</option>
+                                            <option value="{{ $expense->_id }}" {{($expense->_id == $expensess['type'] ? 'selected' :'' )}}>{{ strtoupper($expense->name)}}</option>
                                             @endforeach
                                         </select>
 
                                         <select name="reasons-type[]" class="form-control input-group-prepend col-sm-4 expenses" disabled>
-                                            <option disabled selected hidden>Sebab Pembayaran</option>
+                                            <option disabled selected hidden>SEBAB PEMBAYARAN</option>
                                             @foreach ($reasons as $reason)
-                                            <option value="{{ $reason->_id }}" {{($reason->_id == $expensess['reason'] ? 'selected' :'' )}}>{{ ucfirst($reason->name)}}</option>
+                                            <option value="{{ $reason->_id }}" {{($reason->_id == $expensess['reason'] ? 'selected' :'' )}}>{{ strtoupper($reason->name)}}</option>
                                             @endforeach
                                         </select>
                                         <div class="input-group-prepend expenses">
@@ -415,7 +415,7 @@
                                     <div class="input-group col-sm-12">
                                         <div class="col"></div>
                                         <div class="col">
-                                            <label class="form-label font-weight-bold pull-right mt-2"> Jumlah Digunakan
+                                            <label class="form-label font-weight-bold pull-right mt-2"> JUMLAH DIGUNAKAN
                                                 <span class="text-danger">*</span> :
                                             </label>
                                         </div>
@@ -427,7 +427,7 @@
                                     <div class="input-group col-sm-12">
                                         <div class="col"></div>
                                         <div class="col">
-                                            <label class="form-label font-weight-bold pull-right mt-2"> Jumlah Melebihi Bajet :
+                                            <label class="form-label font-weight-bold pull-right mt-2"> JUMLAH MELEBIHI BAJET :
                                             </label>
                                         </div>
                                         <div class="input-group-prepend mt-2">
@@ -450,7 +450,7 @@
                                     <div class="input-group col-sm-12">
                                         <div class="col"></div>
                                         <div class="col">
-                                            <label class="form-label font-weight-bold pull-right mt-2"> Jumlah Keseluruhan Digunakan
+                                            <label class="form-label font-weight-bold pull-right mt-2"> JUMLAH KESELURUHAN DIGUNAKAN
                                                 <span class="text-danger">*</span> :
                                             </label>
                                         </div>
@@ -470,7 +470,7 @@
                     <div class="col-12 ">
                         <div class="border rounded bg-white col-md-auto mb-3 mt-3">
                             <div class="box-title border-bottom p-3">
-                                <h6 class="m-0">Laporan Kehadiran</h6>
+                                <h6 class="m-0">LAPORAN KEHADIRAN</h6>
                             </div>
                             <div class="box-body p-3">
                                 <div class="center">
@@ -490,9 +490,9 @@
                                     <h3 text-align:center class="m-0">{{$event->get('name')}}</h3>
                                     <h5 class="m-0">{{$event->get('location')}}</h5>
                                     <h5 class="m-0">{{$event->get('date_start')}}</h5></br>
-                                    <label class="control-label col font-weight-bold" for="field1"> Tempoh PROGRAM : {{$records->get('event_duration')}} Hari
+                                    <label class="control-label col font-weight-bold" for="field1"> TEMPOH PROGRAM : {{$records->get('event_duration')}} HARI
                                     </label>
-                                    <label class="control-label col font-weight-bold" for="field1"> Jumlah Peserta : {{$records->get('total_participant')}} Peserta
+                                    <label class="control-label col font-weight-bold" for="field1"> JUMLAH PESERTA : {{$records->get('total_participant')}} ORANG
                                     </label>
                                     <!-- </div> -->
                                 </div>
@@ -572,11 +572,11 @@
             buttons: [{
                     extend: 'excel',
 
-                    messageTop: "NAMA PROGRAM : {{$event->get('name')}}" + "," + " Lokasi : {{$event->get('location')}}" + "," + " Tarikh Mula : {{$event->get('date_start')}}",
+                    messageTop: "NAMA PROGRAM : {{$event->get('name')}}" + "," + " LOKASI : {{$event->get('location')}}" + "," + " TARIKH MULA : {{$event->get('date_start')}}",
                 }, {
                     extend: 'pdf',
 
-                    messageTop: "NAMA PROGRAM : {{$event->get('name')}}" + "," + " Lokasi : {{$event->get('location')}}" + "," + " Tarikh Mula : {{$event->get('date_start')}}",
+                    messageTop: "NAMA PROGRAM : {{$event->get('name')}}" + "," + " LOKASI : {{$event->get('location')}}" + "," + " TARIKH MULA : {{$event->get('date_start')}}",
                 },
                 {
                     extend: 'print',
@@ -584,7 +584,7 @@
                         $(win.document.body)
                             .css('font-size', '13pt')
                     },
-                    messageTop: "NAMA PROGRAM : {{$event->get('name')}}" + "&nbsp &nbsp &nbsp &nbsp &nbsp" + "Lokasi : {{$event->get('location')}}" + "&nbsp &nbsp &nbsp &nbsp &nbsp" + "Tarikh Mula : {{$event->get('date_start')}}",
+                    messageTop: "NAMA PROGRAM : {{$event->get('name')}}" + "&nbsp &nbsp &nbsp &nbsp &nbsp" + "LOKASI : {{$event->get('location')}}" + "&nbsp &nbsp &nbsp &nbsp &nbsp" + "TARIKH MULA : {{$event->get('date_start')}}",
                 }
             ],
             processing: true,
@@ -600,27 +600,27 @@
                 {
                     data: 'name',
                     name: 'name',
-                    title: "Nama"
+                    title: "NAMA"
                 },
                 {
                     data: 'nric',
                     name: 'nric',
-                    title: "NRIC"
+                    title: "NO KP"
                 },
                 {
                     data: 'role',
                     name: 'role',
-                    title: "Kategori"
+                    title: "KATEGORI"
                 },
                 {
                     data: 'email',
                     name: 'email',
-                    title: "Emel"
+                    title: "EMEL"
                 },
                 {
                     data: 'phone',
                     name: 'phone',
-                    title: "Nombor Telefon"
+                    title: "NO TELEFON"
                 },
             ]
         });
@@ -633,11 +633,11 @@
             buttons: [{
                     extend: 'excel',
 
-                    messageTop: "NAMA PROGRAM : {{$event->get('name')}}" + "," + " Lokasi : {{$event->get('location')}}" + "," + " Tarikh Mula : {{$event->get('date_start')}}",
+                    messageTop: "NAMA PROGRAM : {{$event->get('name')}}" + "," + " LOKASI : {{$event->get('location')}}" + "," + " TARIKH MULA : {{$event->get('date_start')}}",
                 }, {
                     extend: 'pdf',
 
-                    messageTop: "NAMA PROGRAM : {{$event->get('name')}}" + "," + " Lokasi : {{$event->get('location')}}" + "," + " Tarikh Mula : {{$event->get('date_start')}}",
+                    messageTop: "NAMA PROGRAM : {{$event->get('name')}}" + "," + " LOKASI : {{$event->get('location')}}" + "," + " TARIKH MULA : {{$event->get('date_start')}}",
                 },
                 {
                     extend: 'print',
@@ -645,7 +645,7 @@
                         $(win.document.body)
                             .css('font-size', '13pt')
                     },
-                    messageTop: "NAMA PROGRAM : {{$event->get('name')}}" + "&nbsp &nbsp &nbsp &nbsp &nbsp" + "Lokasi : {{$event->get('location')}}" + "&nbsp &nbsp &nbsp &nbsp &nbsp" + "Tarikh Mula : {{$event->get('date_start')}}",
+                    messageTop: "NAMA PROGRAM : {{$event->get('name')}}" + "&nbsp &nbsp &nbsp &nbsp &nbsp" + "LOKASI : {{$event->get('location')}}" + "&nbsp &nbsp &nbsp &nbsp &nbsp" + "TARIKH MULA : {{$event->get('date_start')}}",
                 }
             ],
             processing: true,
@@ -661,32 +661,32 @@
                 {
                     data: 'name',
                     name: 'name',
-                    title: "Nama"
+                    title: "NAMA"
                 },
                 {
                     data: 'nric',
                     name: 'nric',
-                    title: "NRIC"
+                    title: "NO KP"
                 },
                 {
                     data: 'role',
                     name: 'role',
-                    title: "Kategori"
+                    title: "KATEGORI"
                 },
                 {
                     data: 'email',
                     name: 'email',
-                    title: "Emel"
+                    title: "EMEL"
                 },
                 {
                     data: 'mark',
                     name: 'mark',
-                    title: "Markah Keseluruhan"
+                    title: "MARKAH"
                 },
                 {
                     data: 'action',
                     name: 'action',
-                    title: "Tindakan"
+                    title: "TINDAKAN"
                 },
 
             ]
@@ -706,7 +706,7 @@
                             selected: null
                         }
                     },
-                    messageTop: "NAMA PROGRAM : {{$event->get('name')}}" + "," + " Lokasi : {{$event->get('location')}}" + "," + " Tarikh Mula : {{$event->get('date_start')}}",
+                    messageTop: "NAMA PROGRAM : {{$event->get('name')}}" + "," + " LOKASI : {{$event->get('location')}}" + "," + " TARIKH : {{$event->get('date_start')}}",
                 },
                 {
                     extend: 'pdf',
@@ -717,7 +717,7 @@
                             selected: null
                         }
                     },
-                    messageTop: "NAMA PROGRAM : {{$event->get('name')}}" + "," + " Lokasi : {{$event->get('location')}}" + "," + " Tarikh Mula : {{$event->get('date_start')}}",
+                    messageTop: "NAMA PROGRAM : {{$event->get('name')}}" + "," + " LOKASI : {{$event->get('location')}}" + "," + " TARIKH : {{$event->get('date_start')}}",
                 }
             ],
             ajax: "{{ route('event.report.attendance.list',$event->get('_id')) }}",
@@ -731,17 +731,17 @@
                 {
                     data: 'name',
                     name: 'name',
-                    title: "Nama"
+                    title: "NAMA"
                 },
                 {
                     data: 'nric',
                     name: 'nric',
-                    title: "NRIC"
+                    title: "NO KP"
                 },
                 {
                     data: 'role',
                     name: 'role',
-                    title: "Kategori"
+                    title: "KATEGORI"
                 },
                 {
                     data: 'institution',
@@ -751,32 +751,32 @@
                 {
                     data: 'company',
                     name: 'company',
-                    title: "Syarikat"
+                    title: "SYARIKAT"
                 },
                 {
                     data: 'email',
                     name: 'email',
-                    title: "Emel"
+                    title: "EMEL"
                 },
                 {
                     data: 'phoneNumber',
                     name: 'phoneNumber',
-                    title: "Nombor Telefon"
+                    title: "NO TELEFON"
                 },
                 {
                     data: 'present',
                     name: 'present',
-                    title: "Jumlah Hadir"
+                    title: "JUMLAH HADIR"
                 },
                 {
                     data: 'absent',
                     name: 'absent',
-                    title: "Jumlah Tidak Hadir"
+                    title: "JUMLAH TIDAK HADIR"
                 },
                 {
                     data: 'sessionParticipated',
                     name: 'sessionParticipated',
-                    title: "Sesi Diambil Bahagian"
+                    title: "PENGLIBATAN SESI"
                 },
             ]
         });

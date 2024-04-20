@@ -58,9 +58,9 @@ z-index: 999999">
                         </div>
                         <div class="bg-white card-body">
                             <br><br><br>
-                            <h4 class="text-center"> Terima kasih kerana menyertai PROGRAM BPU</h4>
+                            <h4 class="text-center"> TERIMA KASIH KERANA MENYERTAI PROGRAM BPU</h4>
                             <br>
-                            <p class="text-center">{{$message}}</p>
+                            <p class="text-center">{{strtoupper($message)}}</p>
                         </div>
                     </div>
                 </div>

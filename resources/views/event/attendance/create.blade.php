@@ -11,7 +11,7 @@
             <div class="col">
                 <div class="card">
                     <div class="card-header">
-                        <h4>Daftar Kehadiran
+                        <h4>DAFTAR KEHADIRAN
                             <a class="btn btn-primary text-white pull-right" title="Print" type="button" href="/events/print-qrcode-attendance/{{$link->event_id}}">
                                 <i class="fa fa-print"></i>
                             </a>
@@ -50,7 +50,7 @@
 
                                             <div class="form-group">
                                                 <label for="title" class="form-label font-weight-bold">
-                                                    Sesi QR
+                                                    SESI QR
                                                 </label>
                                                 <div class="form-group">
                                                     <input type="text" class="label label-default" name="qr_session" value="{{$link->qr_session}}" oninput="this.value = this.value.toUpperCase()">
@@ -59,7 +59,7 @@
 
                                             <div class="form-group">
                                                 <label for="title" class="form-label font-weight-bold">
-                                                    Pautan QR dicipta pada
+                                                    TARIKH/MASA PAUTAN QR DICIPTA
                                                 </label>
                                                 <div class="form-group">
                                                     <input type="datetime" name="created_at" class="label label-default" value="{{$link->created_at->format('d/m/Y H:i A')}}">
@@ -69,7 +69,7 @@
                                             @if($link->expires_in > date('Y-m-d H:i:s') )
                                             <div class="form-group">
                                                 <label for="title" class="form-label font-weight-bold">
-                                                    Pautan QR tamat pada
+                                                    TARIKH/MASA PAUTAN QR TAMAT
                                                 </label>
                                                 <div class="form-group">
                                                     <input type="datetime" name="expires_in" class="label label-default" value="{{$link->expires_in->format('d/m/Y H:i A')}}">
@@ -79,13 +79,13 @@
 
                                             <div class="form-group">
                                                 <label for="title" class="form-label font-weight-bold">
-                                                    Status Pautan QR
+                                                    STATUS PAUTAN QR
                                                 </label>
                                                 <h4 class="form-group">
                                                     @if($link->expires_in > date('Y-m-d H:i:s') )
-                                                    <span class="badge  badge-success">Aktif</h3>
+                                                    <span class="badge  badge-success">AKTIF</h3>
                                                         @else
-                                                        <span class="badge  badge-danger">Tamat Tempoh</h3>
+                                                        <span class="badge  badge-danger">TAMAT TEMPOH</h3>
                                                             @endif
                                                 </h4>
                                             </div>
@@ -93,8 +93,8 @@
                                     </div>
                                 </div>
                                 <div class="mb-3 mt-3 text-right col-md-8 ml-3">
-                                    <button class="font-weight-bold btn btn-success rounded p-3" type="submit" value="Submit">
-                                        &nbsp;&nbsp;&nbsp;&nbsp; Kemaskini &nbsp;&nbsp;&nbsp;&nbsp;
+                                    <button class="font-weight-bold btn btn-success rounded p-3" type="submit" value="KEMASKINI">
+                                        &nbsp;&nbsp;&nbsp;&nbsp; KEMASKINI &nbsp;&nbsp;&nbsp;&nbsp;
 
                                     </button>
                                 </div>

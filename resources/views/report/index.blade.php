@@ -13,14 +13,14 @@
         <div class="py-4">
             <div class="border rounded bg-white col-md-auto mb-3 mt-3">
                 <div class="box-title border-bottom p-3">
-                    <h6 class="m-0">Lampiran Laporan</h6>
+                    <h6 class="m-0">LAMPIRAN LAPORAN</h6>
                 </div>
                 <div class="box-body p-3">
                     @if ($errors->any())
                     <div class="alert alert-danger">
                         <ul>
                             @foreach ($errors->all() as $error)
-                            <li>{{ $error }}</li>
+                            <li>{{ strtoupper($error) }}</li>
                             @endforeach
                         </ul>
                     </div>
@@ -31,10 +31,10 @@
                             <div class="col-12 col-md-12">
                                 <div class="control-group" id="fields">
                                     <div class="row">
-                                        <label class="control-label font-weight-bold col" for="field1"> Fail
+                                        <label class="control-label font-weight-bold col" for="field1"> DOKUMEN
                                             <span class="text-danger">*</span>
                                         </label>
-                                        <label class="control-label font-weight-bold col mr-5" for="field1"> Penerangan
+                                        <label class="control-label font-weight-bold col mr-5" for="field1"> PENERANGAN
                                             <span class="text-danger">*</span>
                                         </label>
                                     </div>
@@ -47,7 +47,7 @@
                                             </button>
                                         </div>
                                     </div>
-                                    <button class="btn btn-info pull-right mt-4">Muat naik</button>
+                                    <button class="btn btn-info pull-right mt-4">MUAT NAIK</button>
                                 </div>
                             </div>
                         </div>
@@ -56,7 +56,7 @@
             </div>
             <div class="border rounded bg-white col-md-auto mb-3 mt-3">
                 <div class="box-title border-bottom p-3">
-                    <h6 class="m-0">Muat naik Laporan</h6>
+                    <h6 class="m-0">LAPORAN</h6>
                 </div>
                 <div class="box-body p-3">
                     <div class="row">
@@ -96,22 +96,22 @@
                 {
                     data: 'name',
                     name: 'DocumentName',
-                    title: "Nama"
+                    title: "NAMA DOKUMEN"
                 },
                 {
                     data: 'desc',
                     name: 'desc',
-                    title: "Penerangan"
+                    title: "PENERANGAN"
                 },
                 {
                     data: 'created_at.display',
                     name: 'created_at',
-                    title: "Dicipta Pada"
+                    title: "DICIPTA PADA"
                 },
                 {
                     data: 'action',
                     name: 'action',
-                    title: "Tindakan"
+                    title: "TINDAKAN"
                 }
             ]
         });

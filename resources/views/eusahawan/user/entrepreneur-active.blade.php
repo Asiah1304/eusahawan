@@ -14,7 +14,7 @@
                 <form id="form-filters" class="form form-horizontal form-bordered">
                     <div class="form-body">
                         <div class="form-group row mx-auto">
-                            <label class="col-sm-3 label-control" for="company_registered">Syarikat Terdaftar</label>
+                            <label class="col-sm-3 label-control" for="company_registered">SYARIKAT TERDAFTAR</label>
                             <div class="col-sm-9">
                                 <div class="position-relative">
                                     <input type="text" class="form-control" id="company_registered" name="company_registered" oninput="this.value = this.value.toUpperCase()">
@@ -22,28 +22,28 @@
                             </div>
                         </div>
                         <div class="form-group row mx-auto">
-                            <label class="col-sm-3 label-control" for="sector">Sektor</label>
+                            <label class="col-sm-3 label-control" for="sector">SEKTOR</label>
                             <div class="col-sm-9">
                                 <select class="form-control" id="sector" name="sector">
-                                    <option value="">Pilih satu sektor</option>
+                                    <option value="">PILIH SATU SEKTOR</option>
                                     <!-- Options will be populated here -->
                                 </select>
                             </div>
                         </div>
                         <div class="form-group row mx-auto">
-                            <label class="col-sm-3 label-control" for="district">Daerah</label>
+                            <label class="col-sm-3 label-control" for="district">DAERAH</label>
                             <div class="col-sm-9">
                                 <select class="form-control" id="district" name="district">
-                                    <option value="">Pilih satu Daerah</option>
+                                    <option value="">PILIH SATU DAERAH</option>
                                     <!-- Options will be populated here -->
                                 </select>
                             </div>
                         </div>
                         <div class="form-group row mx-auto">
-                            <label class="col-sm-3 label-control" for="state">Negeri</label>
+                            <label class="col-sm-3 label-control" for="state">NEGERI</label>
                             <div class="col-sm-9">
                                 <select class="form-control" id="state" name="state">
-                                    <option value="">Pilih satu Negeri</option>
+                                    <option value="">PILIH SATU NEGERI</option>
                                     <!-- Options will be populated here -->
                                 </select>
                             </div>
@@ -60,7 +60,7 @@
         </div>
         <div class="card">
             <div class="card-header">
-                <h4 class="card-title">Senarai</h4>
+                <h4 class="card-title">SENARAI USAHAWAN</h4>
             </div>
             <div class="card-body">
                 <div class="row">
@@ -77,33 +77,33 @@
                 <div class="modal-content">
                 
                     <div class="modal-header">
-                    <h4 class="modal-title" id="myModalLabel">Tugaskan Penyeliaan Mentor</h4>
+                    <h4 class="modal-title" id="myModalLabel">TUGASKAN PENYELIAAN MENTOR</h4>
                         <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
                     </div>
                 
                     <div class="modal-body">
                         <div class="form-group">
-                            <label class="debug-url" data-error="wrong" data-success="right" for="defaultForm-email">Nama Mentor</label>
+                            <label class="debug-url" data-error="wrong" data-success="right" for="defaultForm-email">NAMA MENTOR</label>
                             <input type="text" name="mentor_name" class="form-control mentor_name" disabled >
                         </div> 
                         <div class="form-group">
-                            <label class="debug-url" data-error="wrong" data-success="right" for="defaultForm-email">Nama Pelajar</label>
+                            <label class="debug-url" data-error="wrong" data-success="right" for="defaultForm-email">NAMA PELAJAR</label>
                             <input type="text" name="name" class="form-control name" disabled >
                         </div> 
                         <div class="form-group">
-                        <label  data-success="right" for="defaultForm-email">Mentor</label>
+                        <label  data-success="right" for="defaultForm-email">MENTOR</label>
                             <select class="form-control custom-select" name="mentor_id" id="mentor" required>
                                 <option value=""></option>
                                 @foreach ($mentors as $mentor)
-                                    <option value="{{ $mentor->_id }}">{{ ucfirst($mentor->details->fullName)}}</option>
+                                    <option value="{{ $mentor->_id }}">{{ strtoupper($mentor->details->fullName)}}</option>
         @endforeach
         </select>
     </div>
 </div>
 
 <div class="modal-footer">
-    <button type="button" class="btn btn-default" data-dismiss="modal">Batal</button>
-    <button type="submit" form="modal_form" class="btn btn-success btn-ok text-white">Sahkan</button>
+    <button type="button" class="btn btn-default" data-dismiss="modal">BATAL</button>
+    <button type="submit" form="modal_form" class="btn btn-success btn-ok text-white">SAHKAN</button>
 </div>
 </div>
 </form>
@@ -185,7 +185,7 @@
                             selected: null
                         }
                     },
-                    messageTop: "Senarai Usahawan",
+                    messageTop: "SENARAI USAHAWAN",
                 },
                 {
                     extend: 'pdf',
@@ -196,7 +196,7 @@
                             selected: null
                         }
                     },
-                    messageTop: "Senarai Usahawan",
+                    messageTop: "SENARAI USAHAWAN",
                 }
             ],
             ajax: "{{ route('myeusahawan.user.list-users',['entrepreneur']) }}",
@@ -210,37 +210,37 @@
                 {
                     data: 'fullName',
                     name: 'fullName',
-                    title: "Nama"
+                    title: "NAMA"
                 },
                 {
                     data: 'company',
                     name: 'company',
-                    title: "Syarikat"
+                    title: "SYARIKAT"
                 },
                 {
                     data: 'sector',
                     name: 'sector',
-                    title: "Sektor"
+                    title: "SEKTOR"
                 },
                 {
                     data: 'region_company',
                     name: 'region_company',
-                    title: "Daerah"
+                    title: "DAERAH"
                 },
                 {
                     data: 'state_company',
                     name: 'state_company',
-                    title: "Negeri"
+                    title: "NEGERI"
                 },
                 {
                     data: 'created_at',
                     name: 'year',
-                    title: "Tahun Ditubuhkan"
+                    title: "TAHUN DITUBUHKAN"
                 },
                 {
                     data: 'action',
                     name: 'action',
-                    title: "Tindakan"
+                    title: "TINDAKAN"
                 }
             ]
         });

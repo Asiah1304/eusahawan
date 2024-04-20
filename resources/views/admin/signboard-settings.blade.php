@@ -14,7 +14,7 @@
         <div class="alert alert-danger">
             <ul>
                 @foreach ($errors->all() as $error)
-                <li>{{ $error }}</li>
+                <li>{{ strtoupper($error) }}</li>
                 @endforeach
             </ul>
         </div>
@@ -171,7 +171,7 @@
                 {
                     data: 'created_at.display',
                     name: 'created_at',
-                    title: "DIBUAT PADA"
+                    title: "TARIKH"
                 },
                 {
                     data: 'action',

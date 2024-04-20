@@ -155,27 +155,27 @@
                     {
                         data: 'name',
                         name: 'fullName',
-                        title: "Nama"
+                        title: "NAMA"
                     },
                     {
                         data: 'type',
                         name: 'company',
-                        title: "Jenis"
+                        title: "JENIS"
                     },
                     {
                         data: 'category',
                         name: 'sector',
-                        title: "Kategori Program"
+                        title: "KATEGORI PROGRAM"
                     },
                     {
                         data: 'create_by',
                         name: 'year',
-                        title: "Dicipta Oleh"
+                        title: "DICIPTA OLEH"
                     },
                     {
                         data: 'action',
                         name: 'action',
-                        title: "Tindakan"
+                        title: "TINDAKAN"
                     }
                 ]
             });
@@ -194,27 +194,27 @@
                     {
                         data: 'name',
                         name: 'fullName',
-                        title: "Nama"
+                        title: "NAMA"
                     },
                     {
                         data: 'anugerah',
                         name: 'anugerah',
-                        title: "Anugerah"
+                        title: "ANUGERAH"
                     },
                     {
                         data: 'category',
                         name: 'sector',
-                        title: "Kategori Program"
+                        title: "KATEGORI"
                     },
                     {
                         data: 'type',
                         name: 'type',
-                        title: "Jenis"
+                        title: "JENIS"
                     },
                     {
                         data: 'location',
                         name: 'location',
-                        title: "Lokasi"
+                        title: "LOKASI"
                     },
                     {
                         data: 'start_date',
@@ -224,22 +224,22 @@
                     {
                         data: 'end_date',
                         name: 'end_date',
-                        title: "TARIKH AKHIR PROGRAM"
+                        title: "TARIKH TAMAT PROGRAM"
                     },
                     {
                         data: 'fee',
                         name: 'fee',
-                        title: "Caj"
+                        title: "YURAN"
                     },
                     {
                         data: 'create_by',
                         name: 'create_by',
-                        title: "Dicipta Oleh"
+                        title: "DICIPTA OLEH"
                     },
                     {
                         data: 'action',
                         name: 'action',
-                        title: "Tindakan"
+                        title: "TINDAKAN"
                     }
                 ]
             });
@@ -258,32 +258,32 @@
                     {
                         data: 'name',
                         name: 'fullName',
-                        title: "Nama"
+                        title: "NAMA"
                     },
                     {
                         data: 'category',
                         name: 'sector',
-                        title: "Kategori Program"
+                        title: "KATEGORI PROGRAM"
                     },
                     {
                         data: 'type',
                         name: 'company',
-                        title: "Jenis"
+                        title: "JENIS"
                     },
                     {
                         data: 'location',
                         name: 'location',
-                        title: "Locasi"
+                        title: "LOKASI"
                     },
                     {
                         data: 'create_by',
                         name: 'year',
-                        title: "Dicipta Oleh"
+                        title: "DICIPTA OLEH"
                     },
                     {
                         data: 'approve_by',
                         name: 'year',
-                        title: "Diluluskan Oleh"
+                        title: "DILULUSKAN OLEH"
                     },
                     {
                         data: 'start_date',
@@ -293,12 +293,12 @@
                     {
                         data: 'end_date',
                         name: 'end_date',
-                        title: "TARIKH AKHIR PROGRAM"
+                        title: "TARIKH TAMAT PROGRAM"
                     },
                     {
                         data: 'action',
                         name: 'action',
-                        title: "Tindakan"
+                        title: "TINDAKAN"
                     }
                 ]
             });
@@ -317,47 +317,47 @@
                     {
                         data: 'name',
                         name: 'fullName',
-                        title: "Nama"
+                        title: "NAMA"
                     },
                     {
                         data: 'type',
                         name: 'type',
-                        title: "Jenis"
+                        title: "JENIS"
                     },
                     {
                         data: 'fee',
                         name: 'fee',
-                        title: "Caj"
+                        title: "YURAN"
                     },
                     {
                         data: 'category',
                         name: 'sector',
-                        title: "Kategori Program"
+                        title: "KATEGORI PROGRAM"
                     },
                     {
                         data: 'location',
                         name: 'location',
-                        title: "Lokasi"
+                        title: "LOKASI"
                     },
                     {
                         data: 'status',
                         name: 'fee',
-                        title: "Status"
+                        title: "STATUS"
                     },
                     {
                         data: 'create_by',
                         name: 'year',
-                        title: "Dicipta Oleh"
+                        title: "DICIPTA OLEH"
                     },
                     {
                         data: 'reject_by',
                         name: 'reject_by',
-                        title: "Ditolak/Dibatalkan Oleh"
+                        title: "DITOLAK/DIBATALKAN OLEH"
                     },
                     {
                         data: 'action',
                         name: 'action',
-                        title: "Tindakan"
+                        title: "TINDAKAN"
                     }
                 ]
             });
@@ -376,47 +376,47 @@
                     {
                         data: 'name',
                         name: 'fullName',
-                        title: "Nama"
+                        title: "NAMA"
                     },
                     {
                         data: 'type',
                         name: 'type',
-                        title: "Jenis"
+                        title: "JENIS"
                     },
                     {
                         data: 'fee',
                         name: 'fee',
-                        title: "Caj"
+                        title: "YURAN"
                     },
                     {
                         data: 'category',
                         name: 'sector',
-                        title: "Kategori Program"
+                        title: "KATEGORI PROGRAM"
                     },
                     {
                         data: 'location',
                         name: 'location',
-                        title: "Lokasi"
+                        title: "LOKASI"
                     },
                     {
                         data: 'status',
                         name: 'fee',
-                        title: "Status"
+                        title: "STATUS"
                     },
                     {
                         data: 'create_by',
                         name: 'year',
-                        title: "Dicipta Oleh"
+                        title: "DICIPTA OLEH"
                     },
                     {
                         data: 'reject_by',
                         name: 'reject_by',
-                        title: "Ditolak/Dibatalkan Oleh"
+                        title: "DITOLAK/DIBATALKAN OLEH"
                     },
                     {
                         data: 'action',
                         name: 'action',
-                        title: "Tindakan"
+                        title: "TINDAKAN"
                     }
                 ]
             });

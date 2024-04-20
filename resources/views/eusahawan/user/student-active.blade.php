@@ -22,7 +22,7 @@
                             </div>
                         </div>
                         <div class="form-group row mx-auto">
-                            <label class="col-sm-2 label-control" for="roles">Nama</label>
+                            <label class="col-sm-2 label-control" for="roles">NAMA</label>
                             <div class="col-sm-9">
                                 <div class="position-relative">
                                     <input type="text" id="student_filter" class="form-control" oninput="this.value = this.value.toUpperCase()">
@@ -30,7 +30,7 @@
                             </div>
                         </div>
                         <div class="form-group row mx-auto">
-                            <label class="col-sm-2 label-control" for="roles">Tahun</label>
+                            <label class="col-sm-2 label-control" for="roles">TAHUN</label>
                             <div class="col-sm-9">
                                 <div class="position-relative">
                                     <input type="text" id="student_filter" class="form-control">
@@ -38,10 +38,16 @@
                             </div>
                         </div>
                         <div class="form-group row mx-auto">
-                            <label class="col-sm-2 label-control" for="roles">Kategori</label>
+                            <label class="col-sm-2 label-control" for="roles">KATEGORI</label>
                             <div class="col-sm-9">
                                 <div class="position-relative">
-                                    <input type="text" id="student_filter" class="form-control" oninput="this.value = this.value.toUpperCase()">
+                                    <select class="form-control custom-select" id="student_filter" name="student_filter">
+                                        <option value=""></option>
+                                        <option value="JPN">JPN</option>
+                                        <option value="YIK">YIK</option>
+                                        <option value="Others">LAIN-LAIN</option>
+                                    </select>
+                                    <!-- <input type="text" id="student_filter" class="form-control" oninput="this.value = this.value.toUpperCase()"> -->
                                 </div>
                             </div>
                         </div>
@@ -52,7 +58,7 @@
 
         <div class="card">
             <div class="card-header">
-                <h4 class="card-title">Senarai Pelajar</h4>
+                <h4 class="card-title">SENARAI PELAJAR</h4>
             </div>
             <div class="card-body">
                 <div class="row">
@@ -108,7 +114,7 @@
                                 selected: null
                             }
                         },
-                        messageTop: "Senarai Pelajar",
+                        messageTop: "SENARAI PELAJAR",
                     },
                     {
                         extend: 'pdf',
@@ -119,7 +125,7 @@
                                 selected: null
                             }
                         },
-                        messageTop: "Senarai Pelajar",
+                        messageTop: "SENARAI PELAJAR",
                     }
                 ],
                 ajax: "{{ route('myeusahawan.user.list-users', ['student']) }}",
@@ -133,7 +139,7 @@
                     {
                         data: 'fullName',
                         name: 'fullName',
-                        title: "Nama"
+                        title: "NAMA"
                     },
                     {
                         data: 'institution',
@@ -143,32 +149,32 @@
                     {
                         data: 'nric',
                         name: 'nric',
-                        title: "NRIC"
+                        title: "NO KP"
                     },
                     {
                         data: 'email',
                         name: 'email',
-                        title: "Emel"
+                        title: "EMEL"
                     },
                     {
                         data: 'phoneNumber',
                         name: 'phoneNumber',
-                        title: "Nombor Telefon"
+                        title: "NOMBOR TELEFON"
                     },
                     {
                         data: 'region',
                         name: 'region',
-                        title: "Daerah"
+                        title: "DAERAH"
                     },
                     {
                         data: 'year',
                         name: 'year',
-                        title: "Tahun"
+                        title: "TAHUN"
                     },
                     {
                         data: 'action',
                         name: 'action',
-                        title: "Tindakan"
+                        title: "TINDAKAN"
                     }
                 ],
 

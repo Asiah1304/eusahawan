@@ -365,57 +365,57 @@
                 nric: {
                     validators: {
                         notEmpty: {
-                            message: 'Nombor Kad Pengenalan diperlukan'
+                            message: 'NOMBOR KAD PENGENALAN DIPERLUKAN'
                         },
                         regexp: {
                             regexp: /^\d{12}$/,
-                            message: 'Input bukan nombor Kad Pengenalan yang sah. Masukkan nombor Kad Pengenalan tanpa tanda -'
+                            message: 'INPUT BUKAN NOMBOR KAD PENGENALAN YANG SAH. MASUKKAN NOMBOR KAD PENGENALAN TANPA TANDA -'
                         }
                     }
                 },
                 check: {
                     validators: {
                         notEmpty: {
-                            message: 'Semak pada medan'
+                            message: 'SEMAK PADA MEDAN'
                         }
                     }
                 },
                 address: {
                     validators: {
                         notEmpty: {
-                            message: 'Alamat diperlukan'
+                            message: 'ALAMAT DIPERLUKAN'
                         }
                     }
                 },
                 year: {
                     validators: {
                         notEmpty: {
-                            message: 'Tahun diperlukan'
+                            message: 'TAHUN DIPERLUKAN'
                         }
                     }
                 },
                 state_id: {
                     validators: {
                         notEmpty: {
-                            message: 'Sila pilih sekurang-kurangnya satu negeri'
+                            message: 'SILA PILIH SEKURANG-KURANGNYA SATU NEGERI'
                         }
                     }
                 },
                 region_id: {
                     validators: {
                         notEmpty: {
-                            message: 'Sila pilih sekurang-kurangnya satu wilayah'
+                            message: 'SILA PILIH SEKURANG-KURANGNYA SATU WILAYAH'
                         }
                     }
                 },
                 postcode: {
                     validators: {
                         notEmpty: {
-                            message: 'Poskod diperlukan'
+                            message: 'POSKOD DIPERLUKAN'
                         },
                         regexp: {
                             regexp: /^\d{5}$/,
-                            message: 'Input bukan poskod yang sah.'
+                            message: 'INPUT BUKAN POSKOD YANG SAH'
                         }
                     }
                 },

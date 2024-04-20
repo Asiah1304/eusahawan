@@ -44,7 +44,7 @@
                                  <div class="alert alert-danger">
                                     <ul>
                                        @foreach ($errors->all() as $error)
-                                       <li>{{ $error }}</li>
+                                       <li>{{ strtoupper($error) }}</li>
                                        @endforeach
                                     </ul>
                                  </div>
@@ -155,11 +155,11 @@
                               <div class="col-sm-6 mb-2">
                                  <div class="form-group">
                                     <label id="confirmpassword" class="form-label font-weight-bold uppercase">
-                                       SAHKAN KATA LALUAN
+                                       PENGESAHAN KATA LALUAN
                                        <span class="text-danger">*</span>
                                     </label>
                                     <div class="form-group">
-                                       <input class="form-control" type="password" name="confirmpassword" id="confirmpassword" value="" placeholder="Sahkan Kata Laluan">
+                                       <input class="form-control" type="password" name="confirmpassword" id="confirmpassword" value="" placeholder="PENGESAHAN KATA LALUAN">
                                     </div>
                                  </div>
                               </div>
@@ -168,7 +168,7 @@
                         </div>
                      </div>
                      <div class="mb-3 text-right">
-                        <button class="font-weight-bold btn btn-success rounded p-3" form="user_form_validator" type="submit" value="Submit">
+                        <button class="font-weight-bold btn btn-success rounded p-3" form="user_form_validator" type="submit" value="KEMASKINI">
                            &nbsp;&nbsp;&nbsp;&nbsp; HANTAR &nbsp;&nbsp;&nbsp;&nbsp;
 
                         </button>

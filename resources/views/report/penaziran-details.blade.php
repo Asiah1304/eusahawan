@@ -21,21 +21,21 @@
                         
                         <div class="border rounded bg-white col-md-auto">
                             <div class="box-title border-bottom p-3">
-                                <h6 class="m-0">Butiran Peserta</h6>
+                                <h6 class="m-0">BUTIRAN PESERTA</h6>
                             </div>
                             <div class="box-body p-3 ">                                        
                                 <div class="column">
                                     <!-- Input -->
                                     <div class="col-md-6 m-0 p-0 mb-sm-6 ">
                                             <label for="name" class="form-label font-weight-bold">
-                                            Nama :
+                                            NAMA :
                                             </label>
                                             <label class="form-label ml-5 pl-5">
                                             {{strtoupper($attandees[0]->auditee->participant->details->fullName)}}
                                             </label>   
                                             <br>                                                
                                             <label for="nric" class="form-label font-weight-bold">
-                                            Nombor IC :
+                                            NOMBOR KAD PENGENALAN :
                                             </label>
                                             <label class="form-label ml-3 pl-2">
                                                     {{substr($attandees[0]->auditee->participant->nric,0,6)}}-{{substr($attandees[0]->auditee->participant->nric,6,2)}}-{{substr($attandees[0]->auditee->participant->nric,8,4) }}
@@ -44,7 +44,7 @@
                                 </div>
                             </div>
                             <div class="box-title border-bottom p-3">
-                                <h6 class="m-0">Butiran Pemarkah</h6>
+                                <h6 class="m-0">BUTIRAN PEMARKAHAN</h6>
                             </div>
                             @foreach($attandees as $no => $attandee)
                                 <div class="box-body p-3">                                        
@@ -53,7 +53,7 @@
                                         <div class="col-md-6 mb-0 mb-sm-6">
                                             <div class="form-group">
                                                 <label for="name" class="form-label font-weight-bold">
-                                                Nama Penaziran :
+                                                NAMA NAZIR :
                                                 </label>
                                                 <label class="form-label ml-4 p-0">
                                                     {{strtoupper($attandee->auditor->details->fullName)}} 
@@ -63,7 +63,7 @@
                                         <div class="col-md-6 mb-0 mb-sm-6">
                                             <div class="form-group">
                                                 <label for="nric" class="form-label font-weight-bold">
-                                                KategorI :
+                                                KATEGORI :
                                                 </label>
                                                 <label class="form-label ml-2 ">
                                                     {{strtoupper($attandee->auditor->role->name)}}
@@ -76,7 +76,7 @@
                                         <div class="col-md-6 mb-3 mb-sm-6">
                                             <div class="form-group">
                                                 <label class="form-label ml-3 font-weight-bold">
-                                                        Senarai Penaziran
+                                                        SENARAI PENAZIRAN
                                                 </label>
                                                 <div class="row penaziran-controls">
                                                     <div class="input-group col-sm-12">
@@ -94,7 +94,7 @@
                                         </div>
                                         <div class="col-md-6 mb-0 mb-sm-6">
                                             <label class="form-label ml-3 font-weight-bold">
-                                                    Lampiran Penaziran
+                                                    LAMPIRAN PENAZIRAN
                                             </label>
                                             <div class="col s12" style="overflow: auto">
                                                     <table id="table-{{$no}}" class="table table-striped table-bordered dataTable no-footer" style="width:100%;"></table>
@@ -152,8 +152,8 @@
                                 ajax: "{{ route('list.document.download',['private','audit_mark', $attandees[$i]->_id]) }}",
                                 columns: [
                                     {data: 'DT_RowIndex', name: 'DT_RowIndex', title: "#", searchable: false, orderable: false},
-                                    {data: 'name', name: 'name', title: "Nama Fail"},
-                                    {data: 'action', name: 'action', title: "Tindakan"}
+                                    {data: 'name', name: 'name', title: "NAMA DOKUMEN"},
+                                    {data: 'action', name: 'action', title: "TINDAKAN"}
                                 ]
              });
         <?php

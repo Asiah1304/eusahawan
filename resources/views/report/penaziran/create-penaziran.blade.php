@@ -18,7 +18,7 @@
                     <div class="alert alert-danger">
                         <ul>
                             @foreach ($errors->all() as $error)
-                                <li>{{ $error }}</li>
+                                <li>{{ strtoupper($error) }}</li>
                             @endforeach
                         </ul>
                     </div>
@@ -31,7 +31,7 @@
                                 
                                 <div class="border rounded bg-white col-md-auto">
                                     <div class="box-title border-bottom p-3">
-                                    <h6 class="m-0">Butiran Peserta</h6>
+                                    <h6 class="m-0">BUTIRAN PESERTA</h6>
                                     </div>
                                     <div class="box-body p-3">                                        
                                         <div class="row">
@@ -39,7 +39,7 @@
                                             <div class="col-md-6 mb-3 mb-sm-6">
                                                 <div class="form-group">
                                                     <label for="name" class="form-label font-weight-bold">
-                                                    Nama
+                                                    NAMA
                                                     <span class="text-danger">*</span>
                                                     </label>
                                                     <div class="form-group">
@@ -52,7 +52,7 @@
                                             <div class="col-md-6 mb-3 mb-sm-6">
                                                 <div class="form-group">
                                                     <label for="nric" class="form-label font-weight-bold">
-                                                    Nombor IC
+                                                    NOMBOR KAD PENGENALAN
                                                     <span class="text-danger">*</span>
                                                     </label>
                                                     <div class="form-group">
@@ -67,7 +67,7 @@
                                             <div class="col-md-6 mb-3 mb-sm-6">
                                                 <div class="form-group">
                                                     <label for="email" class="form-label font-weight-bold">
-                                                    Emel
+                                                    EMEL
                                                     <span class="text-danger">*</span>
                                                     </label>
                                                     <div class="form-group">
@@ -80,7 +80,7 @@
                                             <div class="col-md-6 mb-3 mb-sm-6">
                                                 <div class="form-group">
                                                     <label for="phone" class="form-label font-weight-bold">
-                                                    Nombor Telefon
+                                                    NOMBOR TELEFON
                                                     <span class="text-danger">*</span>
                                                     </label>
                                                     <div class="form-group">
@@ -94,7 +94,7 @@
                                 </div>
                                 <div class="border rounded bg-white col-md-auto mb-3 mt-3">
                                     <div class="box-title border-bottom p-3">
-                                    <h6 class="m-0">Butiran Pemarkah</h6>
+                                    <h6 class="m-0">BUTIRAN PEMARKAHAN</h6>
                                     </div>
                                     <div class="box-body p-3">
                                         <div id="penaziran_form">
@@ -102,7 +102,7 @@
                                                 <div class="col-sm-12">
                                                     <div class="form-group">
                                                         <label class="form-label font-weight-bold">
-                                                        Senarai Penaziran
+                                                        SENARAI PENAZIRAN
                                                         <span class="text-danger">*</span>
                                                         </label>
                                                         <div class="row penaziran-controls">
@@ -147,17 +147,17 @@
                                        @endif
                                 <div class="border rounded bg-white col-md-auto mb-3 mt-3">
                                     <div class="box-title border-bottom p-3">
-                                    <h6 class="m-0">Lampiran Penaziran</h6>
+                                    <h6 class="m-0">LAMPIRAN PENAZIRAN</h6>
                                     </div>
                                     <div class="box-body p-3">
                                         <div class="row form-group">
                                             <div class="col-12 col-md-12">
                                                 <div class="control-group">
                                                     <div class="row">
-                                                        <label class="control-label col" > Fail
+                                                        <label class="control-label col" > DOKUMEN
                                                         <span class="text-danger">*</span>
                                                         </label>
-                                                        <label class="control-label col mr-5"> Penerangan
+                                                        <label class="control-label col mr-5"> PENERANGAN
                                                         <span class="text-danger">*</span>
                                                         </label>
                                                     </div>
@@ -180,7 +180,7 @@
                                 </div>
                                 <div class="card">
                                     <div class="card-header">
-                                        <h4 class="card-title">Dokumen Telah Dimuat Naik</h4>
+                                        <h4 class="card-title">DOKUMEN TELAH DIMUAT NAIK</h4>
                                     </div>
                                     <div class="card-body">
                                         <div class="row">
@@ -191,14 +191,14 @@
                                     </div>
                                 </div>
                                 <div class="mb-3 mt-3 ml-3">
-                                    <button class="font-weight-bold btn btn-success rounded p-3 pull-right" id="send" form="penaziran_event_validator" type="submit" value="Submit">
-                                        &nbsp;&nbsp;&nbsp;&nbsp;  Hantar &nbsp;&nbsp;&nbsp;&nbsp;
+                                    <button class="font-weight-bold btn btn-success rounded p-3 pull-right" id="send" form="penaziran_event_validator" type="submit" value="KEMASKINI">
+                                        &nbsp;&nbsp;&nbsp;&nbsp;  HANTAR &nbsp;&nbsp;&nbsp;&nbsp;
                                     </button>
-                                    <button class="font-weight-bold btn btn-info rounded p-3 pull-right mr-3" id='save' form="penaziran_event_validator"  type="submit" value="Submit">
+                                    <button class="font-weight-bold btn btn-info rounded p-3 pull-right mr-3" id='save' form="penaziran_event_validator"  type="submit" value="KEMASKINI">
                                         &nbsp;&nbsp;&nbsp;
                                         <i class="fa fa-save"></i>
                                         &nbsp;  
-                                        Simpan &nbsp;&nbsp;&nbsp;&nbsp;
+                                        SIMPAN &nbsp;&nbsp;&nbsp;&nbsp;
                                     </button>
                                 </div>
 
@@ -262,10 +262,10 @@
                         ajax: "{{ route('list.document',['private','audit_mark',$audit->get('_id') ? $audit->get('_id') : 'none']) }}",
                         columns: [
                             {data: 'DT_RowIndex', name: 'DT_RowIndex', title: "#", searchable: false, orderable: false},
-                            {data: 'name', name: 'DocumentName', title: "Nama Fail"},
-                            {data: 'desc', name: 'desc', title: "Penerangan"},
-                            {data: 'created_at.display', name: 'created_at', title: "Dicipta Pada"},
-                            {data: 'action', name: 'action', title: "Tindakan"}
+                            {data: 'name', name: 'DocumentName', title: "NAMA DOKUMEN"},
+                            {data: 'desc', name: 'desc', title: "PENERANGAN"},
+                            {data: 'created_at.display', name: 'created_at', title: "DICIPTA PADA"},
+                            {data: 'action', name: 'action', title: "TINDAKAN"}
                         ]
                 });
 

@@ -47,14 +47,14 @@
                 columns: [
                     {data: 'DT_RowIndex', name: 'DT_RowIndex', title: "#", searchable: false, orderable: false},
                     {data: 'name', name: 'fullName', title: "PROGRAM"},
-                    {data: 'category', name: 'sector', title: "Kategori Program"},
-                    {data: 'type', name: 'company', title: "Jenis"},
-                    {data: 'location', name: 'location', title: "Lokasi"},
-                    {data: 'create_by', name: 'year', title: "Dicipta Oleh"},
-                    {data: 'approve_by', name: 'year', title: "Diluluskan Oleh"},
+                    {data: 'category', name: 'sector', title: "KATEGORI"},
+                    {data: 'type', name: 'company', title: "JENIS"},
+                    {data: 'location', name: 'location', title: "LOKASI"},
+                    {data: 'create_by', name: 'year', title: "DICIPTA OLEH"},
+                    {data: 'approve_by', name: 'year', title: "DILULUSKAN OLEH"},
                     {data: 'start_date', name: 'start_date', title: "TARIKH MULA PROGRAM"},
-                    {data: 'end_date', name: 'end_date', title: "TARIKH AKHIR PROGRAM"},
-                    {data: 'action', name: 'action', title: "Tindakan"}
+                    {data: 'end_date', name: 'end_date', title: "TARIKH TAMAT PROGRAM"},
+                    {data: 'action', name: 'action', title: "TINDAKAN"}
                 ]
                     });
         });        

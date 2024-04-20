@@ -311,7 +311,7 @@
                 {
                     data: 'created_at',
                     name: 'created_at',
-                    title: "DIBUAT PADA"
+                    title: "TARIKH"
                 },
                 {
                     data: 'action',
@@ -341,7 +341,7 @@
                 {
                     data: 'created_at',
                     name: 'created_at',
-                    title: "DIBUAT PADA"
+                    title: "TARIKH"
                 },
                 {
                     data: 'action',
@@ -371,7 +371,7 @@
                 {
                     data: 'created_at',
                     name: 'created_at',
-                    title: "DIBUAT PADA"
+                    title: "TARIKH"
                 },
                 {
                     data: 'action',
@@ -431,7 +431,7 @@
                 {
                     data: 'created_at',
                     name: 'created_at',
-                    title: "DIBUAT PADA"
+                    title: "TARIKH"
                 },
                 {
                     data: 'action',

@@ -34,16 +34,16 @@
                             <div id="pendinglist" >
                                 <div class="form-check">
                                     <input class="form-check-input" id="tick" type="checkbox" value="">
-                                    Tandakan Semua
+                                    TANDAKAN SEMUA
                                     </label>
                                 </div>
 
                                 <button class="btn btn-success  text-white mb-4 mr-0" type="submit">
-                                    Lulus
+                                    LULUS
                                 </button>
                                 <button class="btn btn-danger  text-white mb-4 mr-0" type="submit"
                                     onclick="javascript: form.action='/events/register-action/reject';">
-                                    Tolak
+                                    TOLAK
                                 </button>  
                             </div>  
                             {{-- @endif --}}
@@ -58,7 +58,7 @@
             <div class="card-header" data-bs-toggle="collapse" data-bs-target="#collapseApprove" aria-expanded="false"
                 aria-controls="collapseApprove">
                 <h4 class="card-title"> <i class="fa fa-angle-down"></i>
-                    Senarai Peserta Yang Diluluskan
+                    SENARAI PESERTA YANG DILULUSKAN PENDAFTARAN
                 </h4>
             </div>
             <div id="collapseApprove" class="collapse multi-collapse">
@@ -77,7 +77,7 @@
             <div class="card-header mb-0" data-bs-toggle="collapse" data-bs-target="#collapseReject" aria-expanded="false"
                 aria-controls="collapseReject">
                 <h4 class="card-title"> <i class="fa fa-angle-down"></i>
-                    Senarai Peserta Yang Ditolak
+                    SENARAI PESERTA YANG DITOLAK PENDAFTARAN
                 </h4>
             </div>
             <div id="collapseReject" class="collapse multi-collapse" role="tabpanel" aria-labelledby="headingReject">
@@ -151,28 +151,28 @@
                         data: 'event',name: 'event', title: "NAMA PROGRAM"
                     },
                     {
-                        data: 'name',name: 'fullName', title: "Nama Peserta"
+                        data: 'name',name: 'fullName', title: "NAMA PESERTA"
                     },
                     {
-                        data: 'nric',name: 'nric', title: "NRIC"
+                        data: 'nric',name: 'nric', title: "NO KP"
                     },
                     {
                         data: 'institution',name: 'institution', title: "SEKOLAH"
                     },
                     {
-                        data: 'company',name: 'company', title: "Syarikat"
+                        data: 'company',name: 'company', title: "SYARIKAT"
                     },
                     {
-                        data: 'role',name: 'role', title: " Kategori"
+                        data: 'role',name: 'role', title: "KATEGORI"
                     },
                     {
-                        data: 'email',name: 'email', title: "Emel"
+                        data: 'email',name: 'email', title: "EMEL"
                     },
                     {
-                        data: 'phone',name: 'phone', title: "Nombor Telefon"
+                        data: 'phone',name: 'phone', title: "NO TELEFON"
                     },
                     {
-                        data: 'action',name: 'action', title: "Tindakan"
+                        data: 'action',name: 'action', title: "TINDAKAN"
                     }
                 ],
             });
@@ -210,22 +210,22 @@
                         data: 'event',name: 'event', title: "NAMA PROGRAM"
                     },
                     {
-                        data: 'name',name: 'fullName', title: "Nama Peserta"
+                        data: 'name',name: 'fullName', title: "NAMA PESERTA"
                     },
                     {
-                        data: 'nric',name: 'nric', title: "NRIC"
+                        data: 'nric',name: 'nric', title: "NO KP"
                     },
                     {
                         data: 'institution',name: 'institution', title: "SEKOLAH"
                     },
                     {
-                        data: 'role',name: 'role', title: " Kategori"
+                        data: 'role',name: 'role', title: "KATEGORI"
                     },
                     {
-                        data: 'email',name: 'email', title: "Emel"
+                        data: 'email',name: 'email', title: "EMEL"
                     },
                     {
-                        data: 'phone',name: 'phone', title: "Nombor Telefon"
+                        data: 'phone',name: 'phone', title: "NOMBOR TELEFON"
                     },
                 ]
             });
@@ -243,20 +243,20 @@
                         data: 'event',name: 'event', title: "NAMA PROGRAM"
                     },
                     {
-                        data: 'name',name: 'fullName', title: "Nama Peserta"
+                        data: 'name',name: 'fullName', title: "NAMA PESERTA"
                     },
                     {
-                        data: 'nric',name: 'nric', title: "NRIC"
+                        data: 'nric',name: 'nric', title: "NO KP"
                     },
                     // {data: 'instituname: 'institu title: "Institution"},
                     {
-                        data: 'role',name: 'role', title: " Kategori"
+                        data: 'role',name: 'role', title: "KATEGORI"
                     },
                     {
-                        data: 'email',name: 'email', title: "Emel"
+                        data: 'email',name: 'email', title: "EMEL"
                     },
                     {
-                        data: 'phone',name: 'phone', title: "Nombor Telefon"
+                        data: 'phone',name: 'phone', title: "NO TELEFON"
                     },
                 ]
             });

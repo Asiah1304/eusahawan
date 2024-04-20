@@ -14,7 +14,7 @@
             <div class="card multi">
                 <div class="card-header pull-left" >
                     <h4 class="card-title" >
-                            Senarai Peserta
+                            SENARAI PESERTA
                     </h4>
                 </div>
                 <div class="card-body accordion-body">
@@ -44,13 +44,13 @@
                 ajax: "{{ route('event.penaziran.attendees.list',[$id]) }}",
                 columns: [
                     {data: 'DT_RowIndex', name: 'DT_RowIndex', title: "#", searchable: false, orderable: false},
-                    {data: 'name', name: 'name', title: "Nama"},
-                    {data: 'nric', name: 'nric', title: "NRIC"},
-                    {data: 'role', name: 'role', title: "Kategori"},
-                    {data: 'email', name: 'email', title: "Emel"},
-                    {data: 'phone', name: 'phone', title: "Nombor Telefon"},
-                    {data: 'last_updated', name: 'last_updated', title: "Terakhir Dikemaskini Pada"},
-                    {data: 'action', name: 'action', title: "Tindakan"}
+                    {data: 'name', name: 'name', title: "NAMA"},
+                    {data: 'nric', name: 'nric', title: "NO KP"},
+                    {data: 'role', name: 'role', title: "KATEGORI"},
+                    {data: 'email', name: 'email', title: "EMEL"},
+                    {data: 'phone', name: 'phone', title: "NO TELEFON"},
+                    {data: 'last_updated', name: 'last_updated', title: "TARIKH AKHIR KEMASKINI"},
+                    {data: 'action', name: 'action', title: "TINDAKAN"}
 
                 ]
                     });

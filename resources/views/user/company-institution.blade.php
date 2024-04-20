@@ -22,7 +22,7 @@
                     </button>
                     @if($company->get('isApproved'))
                     <button class="btn btn-ghost-primary" id="buttonFile" onclick="showData(2)">
-                        Fail
+                        DOKUMEN
                     </button>
                     <button class="btn btn-ghost-primary" id="buttonProduct" onclick="showData(3)">
                         Produk
@@ -141,7 +141,7 @@
                                                     <select class="form-control " id="state" name="state_id" required {{ $status }}>
                                                         <option value=""></option>
                                                         @foreach ($states as $state)
-                                                        <option value="{{ $state->_id }}" {{($state->_id == $company->get('state_id') ? 'selected' :'' )}}>{{ ucfirst($state->name)}}</option>
+                                                        <option value="{{ $state->_id }}" {{($state->_id == $company->get('state_id') ? 'selected' :'' )}}>{{ strtoupper($state->name)}}</option>
                                                         @endforeach
                                                     </select>
                                                 </div>
@@ -189,7 +189,7 @@
                                                     <select class="form-control " id="sector" name="system_settings_id" required {{ $status }}>
                                                         <option value=""></option>
                                                         @foreach ($sectors as $sector)
-                                                        <option value="{{ $sector->_id }}" {{( $sector->_id == $company->get('system_settings_id') ? 'selected' :'' )}}>{{ ucfirst($sector->name)}}</option>
+                                                        <option value="{{ $sector->_id }}" {{( $sector->_id == $company->get('system_settings_id') ? 'selected' :'' )}}>{{ strtoupper($sector->name)}}</option>
                                                         @endforeach
                                                     </select>
                                                 </div>
@@ -231,13 +231,13 @@
                             @if (in_array(Auth::user()->role->name, ["secretariat", "admin"]))
                             @if($company->get('isApproved'))
                             <div class="mb-3 mt-3 ml-3">
-                                <button class="font-weight-bold btn btn-success rounded p-3 pull-right" form="company_validator" type="submit" value="Submit">
+                                <button class="font-weight-bold btn btn-success rounded p-3 pull-right" form="company_validator" type="submit" value="KEMASKINI">
                                     &nbsp;&nbsp;&nbsp;&nbsp; Kemaskini &nbsp;&nbsp;&nbsp;&nbsp;
                                 </button>
                             </div>
                             @else
                             <div class="mb-3 mt-3 ml-3">
-                                <button class="font-weight-bold btn btn-success rounded p-3 pull-right" form="company_validator" type="submit" value="Submit">
+                                <button class="font-weight-bold btn btn-success rounded p-3 pull-right" form="company_validator" type="submit" value="KEMASKINI">
                                     &nbsp;&nbsp;&nbsp;&nbsp; Lulus &nbsp;&nbsp;&nbsp;&nbsp;
                                 </button>
                             </div>
@@ -367,7 +367,7 @@
                                 <div class="alert alert-danger">
                                     <ul>
                                         @foreach ($errors->all() as $error)
-                                        <li>{{ $error }}</li>
+                                        <li>{{ strtoupper($error) }}</li>
                                         @endforeach
                                     </ul>
                                 </div>
@@ -382,7 +382,7 @@
                     <div class="col-12 ">
                         <div class="border rounded bg-white col-md-auto">
                             <div class="box-title border-bottom p-3">
-                                <h6 class="m-0">Muat Naik Fail</h6>
+                                <h6 class="m-0">Muat Naik DOKUMEN</h6>
                             </div>
                             <div class="box-body p-3">
                                 <form action="/company-uploads" method="post" enctype="multipart/form-data" class="company_uploads" id="company_uploads">
@@ -392,7 +392,7 @@
                                         <div class="col-sm-12 mb-2">
                                             <div class="form-group">
                                                 <div class="row">
-                                                    <label class="control-label font-weight-bold col" for="field1"> Fail
+                                                    <label class="control-label font-weight-bold col" for="field1"> DOKUMEN
                                                         <span class="text-danger">*</span>
                                                     </label>
                                                     <label class="control-label font-weight-bold col mr-5" for="field1"> Penerangan
@@ -419,7 +419,7 @@
                                 <div class="alert alert-danger">
                                     <ul>
                                         @foreach ($errors->all() as $error)
-                                        <li>{{ $error }}</li>
+                                        <li>{{ strtoupper($error) }}</li>
                                         @endforeach
                                     </ul>
                                 </div>
@@ -430,7 +430,7 @@
                     <div class="col-12 mt-3">
                         <div class="border rounded bg-white col-md-auto">
                             <div class="box-title border-bottom p-3">
-                                <h6 class="m-0">Senarai Fail</h6>
+                                <h6 class="m-0">Senarai DOKUMEN</h6>
                             </div>
 
                             <div class="card-body">
@@ -525,7 +525,7 @@
                                         </div>
                                         <div class="col-md-6 mb-3 mb-sm-6" style="display:none" id="sijil_file">
                                             <label id="address" class="form-label font-weight-bold">
-                                                Bukti Sijil (Fail .zip Terkumpul)
+                                                Bukti Sijil (DOKUMEN .zip Terkumpul)
                                             </label><br />
                                             <input type="file" name="productSijil" onchange="readProductSijil(this);" accept="application/pdf" />
                                         </div>
@@ -634,7 +634,7 @@
                 {
                     data: 'name',
                     name: 'DocumentName',
-                    title: "Nama Fail"
+                    title: "Nama DOKUMEN"
                 },
                 {
                     data: 'desc',
@@ -644,7 +644,7 @@
                 {
                     data: 'created_at.display',
                     name: 'created_at',
-                    title: "Dibuat Pada"
+                    title: "TARIKH"
                 },
                 {
                     data: 'action',
@@ -694,7 +694,7 @@
                 {
                     data: 'created_at.display',
                     name: 'created_at',
-                    title: "Dibuat Pada"
+                    title: "TARIKH"
                 },
                 {
                     data: 'action',

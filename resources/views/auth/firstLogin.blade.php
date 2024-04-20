@@ -86,12 +86,12 @@ z-index: 999999">
                                         </div>
                                         <div class="form-group row">
                                             <div class="col-sm-12">
-                                                <label for="confirmpassword" class="col-form-label">SAHKAN KATA LALUAN *</label>
+                                                <label for="confirmpassword" class="col-form-label">PENGESAHAN KATA LALUAN *</label>
                                                 <div class="input-group input-group-prepend">
                                                 <span class="input-group-text border-right-0 rounded-left">
                                                     <i class="fa fa-key text-danger"></i>
                                                 </span>
-                                                    <input type="password" placeholder="Sahkan Kata Laluan" name="confirmpassword" id="confirmpassword1" class="form-control" />
+                                                    <input type="password" placeholder="PENGESAHAN KATA LALUAN" name="confirmpassword" id="confirmpassword1" class="form-control" />
                                                 </div>
                                             </div>
                                         </div>
@@ -100,7 +100,7 @@ z-index: 999999">
                                         <div class="form-group">
                                             <div class="row">
                                                 <div class="col-lg-12">
-                                                    <input type="submit" value="Submit" class="btn bg-pkink text-white"/>
+                                                    <input type="submit" value="KEMASKINI" class="btn bg-pkink text-white"/>
                                                     <button type="reset" class="btn btn-warning">TETAPKAN SEMULA</button>
                                                 </div>
                                             </div>

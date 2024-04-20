@@ -21,8 +21,8 @@
         <div class="card center">
             <div class="card-header">
                 <h2> KEHADIRAN <br>
-                     {{$event->name}}<br>
-                     {{$qrlink->qr_session}}
+                     {{strtoupper($event->name)}}<br>
+                     {{strtoupper($qrlink->qr_session)}}
                 </h2>
             </div>
             <div class="card-body">
@@ -36,7 +36,7 @@
         <br>
         <br>
         <p class="center">
-        Sila imbas menggunakan kamera atau pembaca kod QR anda
+        SILA IMBAS MENGGUNAKAN KAMERA ATAU PEMBACA KOD QR ANDA
         </p>
     </div>
 </body>

@@ -85,11 +85,35 @@
                 @for ($i = 1; $i <= count(Request::segments()); $i++) <?php $segments .= '/' . Request::segment($i); ?> @if ($i < count(Request::segments())) @if (Request::segment($i)=='mye-usahawan' ) <li class="breadcrumb-item">{{ $translations['mye-usahawan'] }}</li>
                     @elseif(Request::segment($i - 1) == 'attendance-participants')
                     @else
-                    <li class="breadcrumb-item">{{ strtoupper(str_replace('-', ' ', $translations[Request::segment($i)] ?? Request::segment($i))) }}</li>
+                    <li class="breadcrumb-item">{{ ucwords(str_replace('-', ' ', Request::segment($i))) }}</li>
                     @endif
                     @else
-                    @if ($i > 1 && array_key_exists(Request::segment($i - 1), $translations))
-                    <li class="breadcrumb-item active">{{ $translations[Request::segment($i - 1)] }}</li>
+                    @if ($i > 1 && Request::segment($i - 1) == 'user')
+                    <li class="breadcrumb-item active">BUTIRAN PENGGUNA</li>
+                    @elseif($i > 1 && in_array(Request::segment($i - 1), ['institution', 'update-institution']))
+                    <li class="breadcrumb-item active">BUTIRAN SEKOLAH</li>
+                    @elseif($i > 1 && in_array(Request::segment($i - 1), ['admin']))
+                    <li class="breadcrumb-item active">BUTIRAN PENTADBIR</li>
+                    @elseif($i > 1 && in_array(Request::segment($i - 1), ['student', 'entrepreneur', 'teacher', 'instructor', 'secretariat']))
+                    <li class="breadcrumb-item active">{{ $translations(Request::segment($i - 1)) }} Butiran</li>
+                    @elseif(
+                    $i > 1 &&
+                    (in_array(Request::segment($i - 1), [
+                    'update-events',
+                    'view-events',
+                    'create-report',
+                    'attendance-links',
+                    'attendance-all-participants',
+                    'create-penaziran',
+                    'list-participants',
+                    'penaziran-details',
+                    'admin-setting',
+                    'supervision-student',
+                    'supervision-entrepreneur',
+                    'create-attendance',
+                    'review-report',
+                    ]) ||
+                    Request::segment($i - 2) == 'attendance-participants'))
                     @else
                     <li class="breadcrumb-item active">{{ strtoupper(str_replace('-', ' ', $translations[Request::segment($i)] ?? Request::segment($i))) }}</li>
                     @endif

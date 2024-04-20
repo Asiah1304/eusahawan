@@ -11,65 +11,65 @@
         @if (Auth::user()->role->name == 'admin')
         <div class="border rounded bg-white mb-3" id="profile">
             <div class="box-title border-bottom p-3">
-                <h6 class="m-0">Sekretariat</h6>
+                <h6 class="m-0">SEKRETERIAT</h6>
             </div>
             <div class="box-body p-3">
-                <p class="text-center font-weight-bold">Tambah Sekretariat Baru</p>
+                <p class="text-center font-weight-bold">TAMBAH SEKRETERIAT BAHARU</p>
                 <form id="register_valid_secreteriat" class="form form-horizontal form-bordered login_validator" action="/mye-usahawan/register/secreteriat" method="POST">
                     @csrf
                     <div class="form-body">
                         <div class="form-group row mx-auto">
-                            <label class="col-sm-2 label-control" for="name">Nama</label>
+                            <label class="col-sm-2 label-control" for="name">NAMA</label>
                             <div class="col-sm-9">
                                 <div class="position-relative">
-                                    <input type="text" id="name" name="fullName" placeholder="Nama Penuh" class="form-control" oninput="this.value = this.value.toUpperCase()">
+                                    <input type="text" id="name" name="fullName" placeholder="NAMA PENUH" class="form-control" oninput="this.value = this.value.toUpperCase()">
                                 </div>
                             </div>
                         </div>
                         <div class="form-group row mx-auto">
-                            <label class="col-sm-2 label-control" for="nric">NRIC</label>
+                            <label class="col-sm-2 label-control" for="nric">NO KAD PENGENALAN</label>
                             <div class="col-sm-9">
                                 <div class="position-relative">
-                                    <input type="text" id="nric" name="nric" placeholder="NRIC" class="form-control">
+                                    <input type="text" id="nric" name="nric" placeholder="NO KAD PENGENALAN" class="form-control">
                                 </div>
                             </div>
                         </div>
                         <div class="form-group row mx-auto">
-                            <label class="col-sm-2 label-control" for="phoneNumber">Nombor Telefon</label>
+                            <label class="col-sm-2 label-control" for="phoneNumber">NOMBOR TELEFON</label>
                             <div class="col-sm-9">
                                 <div class="position-relative">
-                                    <input type="text" placeholder="Nombor Telefon" name="phoneNumber" id="phoneNumber" class="form-control">
+                                    <input type="text" placeholder="NOMBOR TELEFON" name="phoneNumber" id="phoneNumber" class="form-control">
                                 </div>
                             </div>
                         </div>
                         <div class="form-group row mx-auto">
-                            <label class="col-sm-2 label-control" for="email">Emel</label>
+                            <label class="col-sm-2 label-control" for="email">EMEL</label>
                             <div class="col-sm-9">
                                 <div class="position-relative">
-                                    <input type="text" placeholder="Alamat Emel" name="email" id="email" class="form-control">
+                                    <input type="text" placeholder="ALAMAT EMEL" name="email" id="email" class="form-control">
                                 </div>
                             </div>
                         </div>
                         <div class="form-group row mx-auto">
-                            <label class="col-sm-2 label-control" for="Password">Kata Laluan</label>
+                            <label class="col-sm-2 label-control" for="Password">KATA LALUAN</label>
                             <div class="col-sm-9">
                                 <div class="position-relative">
-                                    <input type="password" class="form-control" name="password" id="password" value="" placeholder="Kata Laluan" minlength="6">
+                                    <input type="password" class="form-control" name="password" id="password" value="" placeholder="KATA LALUAN" minlength="6">
                                 </div>
                             </div>
                         </div>
                         <div class="form-group row mx-auto">
-                            <label class="col-sm-2 label-control" for="confirmpassword">Sahkan Kata Laluan</label>
+                            <label class="col-sm-2 label-control" for="confirmpassword">PENGESAHAN KATA LALUAN</label>
                             <div class="col-sm-9">
                                 <div class="position-relative">
-                                    <input class="form-control" type="password" name="confirmpassword" id="confirmpassword" value="" placeholder="Sahkan Kata Laluan">
+                                    <input class="form-control" type="password" name="confirmpassword" id="confirmpassword" value="" placeholder="PENGESAHAN KATA LALUAN">
                                 </div>
                             </div>
                         </div>
                         <div class="row form-group">
                             <div class="col-sm-10 mb-1">
-                                <button class="btn mt-1 btn-info float-right" type="submit" value="Hantar">
-                                    <i class="la la-filter"></i> Tambah Baru
+                                <button class="btn mt-1 btn-info float-right" type="submit" value="HANTAR">
+                                    <i class="la la-filter"></i> TAMBAH BAHARU
                                 </button>
                             </div>
                         </div>
@@ -115,7 +115,7 @@
                             selected: null
                         }
                     },
-                    messageTop: "Senarai Sekreteriat",
+                    messageTop: "SENARAI SEKRETERIAT",
                 },
                 {
                     extend: 'pdf',
@@ -126,7 +126,7 @@
                             selected: null
                         }
                     },
-                    messageTop: "Senarai Sekreteriat",
+                    messageTop: "SENARAI SEKRETERIAT",
                 }
             ],
             ajax: "{{ route('myeusahawan.user.list-users', ['secretariat']) }}",
@@ -140,32 +140,32 @@
                 {
                     data: 'fullName',
                     name: 'fullName',
-                    title: "Nama"
+                    title: "NAMA"
                 },
                 {
                     data: 'nric',
                     name: 'nric',
-                    title: "NRIC"
+                    title: "NO KP"
                 },
                 {
                     data: 'email',
                     name: 'email',
-                    title: "Emel"
+                    title: "EMEL"
                 },
                 {
                     data: 'region',
                     name: 'region',
-                    title: "Daerah"
+                    title: "DAERAH"
                 },
                 {
                     data: 'state',
                     name: 'state',
-                    title: "Negeri"
+                    title: "NEGERI"
                 },
                 {
                     data: 'action',
                     name: 'action',
-                    title: "Tindakan"
+                    title: "TINDAKAN"
                 }
             ]
         });
