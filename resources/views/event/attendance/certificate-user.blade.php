@@ -66,10 +66,10 @@
                             <br><br><br>
                             <h2 class="text-center"> :(</h2>
                             <br>
-                            <h2 class="text-center">Tidak ada acara yang anda ikuti masa ini</h2>
+                            <h2 class="text-center">Tidak ada PROGRAM yang anda ikuti masa ini</h2>
                             <br>
                             <p class="text-center">
-                            Anda dapat mengemaskini penyertaan pada halaman acara.
+                            Anda dapat mengemaskini penyertaan pada halaman PROGRAM.
                                
                             </p>
                             <br><br><br>

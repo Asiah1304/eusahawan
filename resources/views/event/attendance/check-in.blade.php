@@ -50,7 +50,7 @@ z-index: 999999">
                                     BAHAGIAN PEMBANGUNAN <br> USAHAWAN
                                     <br>
                                     <br>
-                                    DAFTAR MASUK ACARA
+                                    DAFTAR MASUK PROGRAM
                                 </span>
                             </h3>
                         </div>

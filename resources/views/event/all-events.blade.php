@@ -10,7 +10,7 @@
     <div class="modal-dialog modal-dialog-centered">
         <div class="modal-content">
             <div class="modal-header">
-                <h2>Sahkan Pendaftaran Acara</h2>
+                <h2>SAHKAN PENDAFTARAN PROGRAM</h2>
                 <button type="button" class="close" data-dismiss="modal" aria-label="Close">
                     <span aria-hidden="true">&times;</span>
                 </button>
@@ -270,7 +270,7 @@
                 <br><br><br>
                 <h2 class="text-center"> :(</h2>
                 <br>
-                <h2 class="text-center">Tidak ada acara yang dapat anda ikuti pada masa ini</h2>
+                <h2 class="text-center">TIDAK ADA PROGRAM YANG DAPAT ANDA IKUTI BUAT MASA INI.</h2>
                 <br>
                 <br><br><br>
             </div>

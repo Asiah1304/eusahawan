@@ -490,7 +490,7 @@
                                     <h3 text-align:center class="m-0">{{$event->get('name')}}</h3>
                                     <h5 class="m-0">{{$event->get('location')}}</h5>
                                     <h5 class="m-0">{{$event->get('date_start')}}</h5></br>
-                                    <label class="control-label col font-weight-bold" for="field1"> Tempoh Acara : {{$records->get('event_duration')}} Hari
+                                    <label class="control-label col font-weight-bold" for="field1"> Tempoh PROGRAM : {{$records->get('event_duration')}} Hari
                                     </label>
                                     <label class="control-label col font-weight-bold" for="field1"> Jumlah Peserta : {{$records->get('total_participant')}} Peserta
                                     </label>

@@ -10,14 +10,14 @@
         <div class="fade-in">
             <a class="btn btn-labeled  btn-info  text-white mb-4" type="button" href="/create-events">
                 <i class="fa fa-plus"></i>
-                Event Baru
+                TAMBAH
             </a>
             <div id="accordion-2" role="tablist" aria-multiselectable="true" class="o-accordion">
                 <div class="card multi">
                     <div class="card-header pull-left" data-bs-toggle="collapse" data-bs-target="#draftEvents"
                         aria-expanded="false" aria-controls="draftEvents">
                         <h4 class="card-title"> <i class="fa fa-angle-down"></i>
-                            Senarai Acara Draf
+                            SENARAI DERAF PROGRAM
                         </h4>
                     </div>
                     <div class="collapse multi-collapse show" id="draftEvents">
@@ -55,7 +55,7 @@
                     <div class="card-header mb-0" data-bs-toggle="collapse" data-bs-target="#approveEvents"
                         aria-expanded="false" aria-controls="approveEvents">
                         <h4 class="card-title"> <i class="fa fa-angle-down"></i>
-                            Senarai Acara Diluluskan
+                            SENARAI PROGRAM DILULUSKAN
                         </h4>
                     </div>
                     <div id="approveEvents" class="collapse multi-collapse">
@@ -93,7 +93,7 @@
                     <div class="card-header mb-0" data-bs-toggle="collapse" data-bs-target="#rejectEvents"
                         aria-expanded="false" aria-controls="rejectEvents">
                         <h4 class="card-title"> <i class="fa fa-angle-down"></i>
-                            Senarai Acara Ditolak/Batal
+                            SENARAI PROGRAM DITOLAK/BATAL
                         </h4>
                     </div>
                     <div id="rejectEvents" class="collapse multi-collapse">

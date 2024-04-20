@@ -849,7 +849,7 @@
             {
                data: 'event_name',
                name: 'event_name',
-               title: "Nama Acara"
+               title: "NAMA PROGRAM"
             },
             {
                data: 'attandance_name',
@@ -888,7 +888,7 @@
             {
                data: 'event_name',
                name: 'event_name',
-               title: "Nama Acara"
+               title: "NAMA PROGRAM"
             },
             {
                data: 'auditor_name',

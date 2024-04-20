@@ -78,7 +78,7 @@ z-index: 999999">
                                 <div class="form-group">
                                     <div class="row">
                                         <div class="col-lg-12">
-                                            <input type="submit" value="Log Masuk" class="btn bg-pkink text-white btn-block login_button">
+                                            <input type="submit" value="LOG MASUK" class="btn bg-pkink text-white btn-block login_button">
                                         </div>
                                     </div>
                                 </div>

@@ -181,7 +181,7 @@
                                         <div class="col-md-6 mb-3 mb-sm-6">
                                             <div class="form-group">
                                                 <label for="event_mode" class="form-label font-weight-bold">
-                                                    Mod Acara
+                                                    MOD PROGRAM
                                                     <span class="text-danger">*</span>
                                                 </label>
                                                 <div class="form-group">

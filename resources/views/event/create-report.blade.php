@@ -343,7 +343,7 @@
                                 <div class="border-bottom p-3">
                                     1. Jika penaziran belum lengkap, pentadbir boleh menukar penazir kepada penazir lain
                                     <br>
-                                    2. Penazir perlu dilengkapkan terlebih dahulu sebelum melanjutkan untuk menamatkan acara
+                                    2. Penazir perlu dilengkapkan terlebih dahulu sebelum melanjutkan untuk menamatkan program
                                 </div>
                                 <div class="row mt-2">
                                     <div class="col s12" style="overflow: auto">
@@ -370,9 +370,9 @@
                                     <div class="border-bottom p-3">
                                         1. Jumlah yang digunakan mesti sentiasa di bawah jumlah bajet.
                                         <br>
-                                        2. Jika jumlah yang digunakan melebihi jumlah bajet, pentadbir boleh mengemaskini jumlah bajet, tetapi jumlah bajet dalam butiran acara harus kekal seperti yang ada.
+                                        2. Jika jumlah yang digunakan melebihi jumlah bajet, pentadbir boleh mengemaskini jumlah bajet, tetapi jumlah bajet dalam butiran program harus kekal seperti yang ada.
                                         <br>
-                                        3. Laporan Bajet harus dilengkapkan terlebih dahulu sebelum melanjutkan untuk menutup acara.
+                                        3. Laporan Bajet harus dilengkapkan terlebih dahulu sebelum melanjutkan untuk menutup program.
                                     </div>
                                     <br>
                                     <div class="row">
@@ -463,7 +463,7 @@
 
                     <div class="mb-3 mt-3 ml-3" id="buttonFinish">
                         <button class="font-weight-bold btn btn-success rounded p-3 pull-right" form="allocation_budget" type="submit" value="Submit" {{(!$status_penaziran) ? 'disabled': ''}}>
-                            &nbsp;&nbsp;&nbsp;&nbsp; Acara Selesai &nbsp;&nbsp;&nbsp;&nbsp;
+                            &nbsp;&nbsp;&nbsp;&nbsp; PROGRAM SELESAI &nbsp;&nbsp;&nbsp;&nbsp;
                         </button>
                     </div>
                 </form>

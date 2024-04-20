@@ -52,13 +52,13 @@ z-index: 999999">
                                 BAHAGIAN PEMBANGUNAN <br> USAHAWAN
                                 <br>
                                 <br>
-                                    DAFTAR MASUK ACARA
+                                    DAFTAR MASUK PROGRAM
                                 </span>
                             </h3>
                         </div>
                         <div class="bg-white card-body">
                             <br><br><br>
-                            <h4 class="text-center"> Terima kasih kerana menyertai Acara BPU</h4>
+                            <h4 class="text-center"> Terima kasih kerana menyertai PROGRAM BPU</h4>
                             <br>
                             <p class="text-center">{{$message}}</p>
                         </div>

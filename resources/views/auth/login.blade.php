@@ -78,7 +78,7 @@ z-index: 999999">
                                     <div class="row">
                                         <div class="col-lg-12">
                                             <input type="hidden" value="{{url()->previous()}}" name='previous'>
-                                            <input type="submit" value="Log Masuk" class="btn bg-pkink btn-block login_button text-white">
+                                            <input type="submit" value="LOG MASUK" class="btn bg-pkink btn-block login_button text-white">
                                         </div>
                                     </div>
                                 </div>
