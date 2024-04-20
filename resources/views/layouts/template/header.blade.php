@@ -65,18 +65,19 @@
                 'teacher' => 'GURU',
                 'instructor' => 'PENGAJAR',
                 'secretariat' => 'SEKRETARIAT',
-                'update-events' => 'KEMASKINI ACARA',
-                'view-events' => 'LIHAT ACARA',
+                'events' => 'PROGRAM'
+                'update-events' => 'KEMASKINI PROGRAM',
+                'view-events' => 'LIHAT PROGRAM',
                 'create-report' => 'BUAT LAPORAN',
                 'attendance-links' => 'PAUTAN KEHADIRAN',
                 'attendance-all-participants' => 'KEHADIRAN SEMUA PESERTA',
-                'create-penaziran' => 'BUAT PENAZIRAN',
+                'create-penaziran' => 'PENAZIRAN',
                 'list-participants' => 'SENARAI PESERTA',
                 'penaziran-details' => 'BUTIRAN PENAZIRAN',
                 'admin-setting' => 'TETAPAN ADMIN',
                 'supervision-student' => 'PENYELIAAN PELAJAR',
                 'supervision-entrepreneur' => 'PENYELIAAN USAHAWAN',
-                'create-attendance' => 'BUAT KEHADIRAN',
+                'create-attendance' => 'KEHADIRAN',
                 'review-report' => 'SEMAK LAPORAN',
                 ];
                 @endphp
