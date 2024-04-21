@@ -126,7 +126,7 @@ class ReportController extends Controller
             ->addIndexColumn()
             ->addColumn(
                 'action',
-                '<a  class="btn btn-labeled btn-info" type="button" data-toggle="tooltip" data-placement="top" title="View Details" href="/reports/view-marks-details/{{$attendees_id}}">
+                '<a  class="btn btn-labeled btn-info" type="button" data-toggle="tooltip" data-placement="top" title="LIHAT BUTIRAN" href="/reports/view-marks-details/{{$attendees_id}}">
             <i class="fa fa-eye"></i>
         </a>  
         '

@@ -231,10 +231,10 @@ class InstitutionController extends Controller
         ->addIndexColumn()
         ->addColumn('action','
         <div>
-        <a  class="btn btn-labeled btn-info" type="button" data-toggle="tooltip" data-placement="top" title="View" href="/mye-usahawan/institution/{{$name}}">
+        <a  class="btn btn-labeled btn-info" type="button" data-toggle="tooltip" data-placement="top" title="LIHAT" href="/mye-usahawan/institution/{{$name}}">
             <i class="fa fa-eye"></i>
         </a>
-        <a  class="btn btn-labeled btn-info" type="button" data-toggle="tooltip" data-placement="top" title="Edit" href="/mye-usahawan/update-institution/{{$id}}">
+        <a  class="btn btn-labeled btn-info" type="button" data-toggle="tooltip" data-placement="top" title="KEMASKINI" href="/mye-usahawan/update-institution/{{$id}}">
             <i class="fa fa-pencil-square-o"></i>
         </a>
         </div>')
@@ -288,7 +288,7 @@ class InstitutionController extends Controller
             ->escapeColumns([])
             ->addIndexColumn()
             ->addColumn('action','
-            <a  class="btn btn-labeled btn-info" type="button" data-toggle="tooltip" data-placement="top" title="View" href={{$link}}>
+            <a  class="btn btn-labeled btn-info" type="button" data-toggle="tooltip" data-placement="top" title="LIHAT" href={{$link}}>
                 <i class="fa fa-eye"></i>
             </a>
             ')
@@ -333,7 +333,7 @@ class InstitutionController extends Controller
     //     ->escapeColumns([])
     //     ->addIndexColumn()
     //     ->addColumn('action','
-    //     <a  class="btn btn-labeled btn-info" type="button" data-toggle="tooltip" data-placement="top" title="View" href="/mye-usahawan/supervision-'.$role.'/{{$id}}">
+    //     <a  class="btn btn-labeled btn-info" type="button" data-toggle="tooltip" data-placement="top" title="LIHAT" href="/mye-usahawan/supervision-'.$role.'/{{$id}}">
     //         <i class="fa fa-eye"></i>
     //     </a>
     //     ')
@@ -378,10 +378,10 @@ class InstitutionController extends Controller
         ->escapeColumns([])
         ->addIndexColumn()
         ->addColumn('action','
-        <a  class="btn btn-labeled btn-info" type="button" data-toggle="tooltip" data-placement="top" title="View" href="/mye-usahawan/supervision-'.$role.'/{{$id}}">
+        <a  class="btn btn-labeled btn-info" type="button" data-toggle="tooltip" data-placement="top" title="LIHAT" href="/mye-usahawan/supervision-'.$role.'/{{$id}}">
             <i class="fa fa-eye"></i>
         </a>
-        <a  class="btn btn-labeled btn-info" style="color:white" type="button" data-toggle="modal" id="update" data-target="#update-profile" title="Update">
+        <a  class="btn btn-labeled btn-info" style="color:white" type="button" data-toggle="modal" id="update" data-target="#update-profile" title="KEMASKINI">
             <i class="fa fa-plus-circle"></i>
         </a>
         ')

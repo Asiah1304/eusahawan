@@ -88,13 +88,13 @@ class AdminController extends Controller
         ->escapeColumns([])
         ->addIndexColumn()
         ->addColumn('action', '
-        <a  class="btn btn-labeled btn-success" type="button" data-toggle="tooltip" data-placement="top" title="Approve" href="/mye-usahawan/admin-action/approve/{{$id}}">
+        <a  class="btn btn-labeled btn-success" type="button" data-toggle="tooltip" data-placement="top" title="LULUS" href="/mye-usahawan/admin-action/approve/{{$id}}">
             <i class="fa fa-check" style="color:white;"></i>
         </a>  
-        <a  class="btn btn-labeled btn-warning" type="button"  data-placement="top" title="Reject"  data-title="Reject"   data-toggle="modal" data-target="#confirm-delete" data-value="{{$fullName}},{{$nric}}" data-href="/mye-usahawan/admin-action/reject/{{$id}}">
+        <a  class="btn btn-labeled btn-warning" type="button"  data-placement="top" title="TOLAK"  data-title="TOLAK"   data-toggle="modal" data-target="#confirm-delete" data-value="{{$fullName}},{{$nric}}" data-href="/mye-usahawan/admin-action/reject/{{$id}}">
             <i class="fa fa-remove" style="color:white;"></i>
         </a>  
-        <a  class="btn btn-labeled btn-danger" type="button"  data-placement="top" title="Cancel" data-title="Cancel"  data-toggle="modal" data-target="#confirm-delete" data-value="{{$fullName}},{{$nric}}" data-href="/mye-usahawan/admin-action/cancel/{{$id}}">
+        <a  class="btn btn-labeled btn-danger" type="button"  data-placement="top" title="BATAL" data-title="Cancel"  data-toggle="modal" data-target="#confirm-delete" data-value="{{$fullName}},{{$nric}}" data-href="/mye-usahawan/admin-action/cancel/{{$id}}">
             <i class="fa fa-trash" style="color:white;"></i>
         </a>
         ')->make(true);
@@ -164,21 +164,21 @@ class AdminController extends Controller
         ->escapeColumns([])
         ->addIndexColumn()
         ->addColumn('action','
-        <a  class="btn btn-labeled btn-info" type="button" data-toggle="tooltip" data-placement="top" title="View" href="/mye-usahawan/{{$role}}/{{$id}}">
+        <a  class="btn btn-labeled btn-info" type="button" data-toggle="tooltip" data-placement="top" title="LIHAT" href="/mye-usahawan/{{$role}}/{{$id}}">
             <i class="fa fa-eye"></i>
         </a>
         @if(in_array($role,["student","entrepreneur"]))
-        <a  class="btn btn-labeled btn-success text-white" type="button"  data-placement="top" data-title="Assign" data-toggle="modal" data-target="#assign-mentor" data-value="{{$fullName}}" data-id="{{$mentor_id}}" data-mentor="{{$mentor_name}}" data-href="/mye-usahawan/assign-supervision/{{$id}}">
+        <a  class="btn btn-labeled btn-success text-white" type="button"  data-placement="top" data-title="SERAH" data-toggle="modal" data-target="#assign-mentor" data-value="{{$fullName}}" data-id="{{$mentor_id}}" data-mentor="{{$mentor_name}}" data-href="/mye-usahawan/assign-supervision/{{$id}}">
             <i class="fa fa-user"></i>
         </a>  
         @endif
         @if($isBanned == 0)
-        <a  class="btn btn-labeled btn-success" type="button" data-toggle="tooltip" data-placement="top" title="Ban" href="/mye-usahawan/banned/{{$role}}/{{$id}}">
+        <a  class="btn btn-labeled btn-success" type="button" data-toggle="tooltip" data-placement="top" title="BAN" href="/mye-usahawan/banned/{{$role}}/{{$id}}">
             <i class="fa fa-unlock"></i>
         </a>
         @endif
         @if($isBanned == 1)
-        <a  class="btn btn-labeled btn-danger" type="button" data-toggle="tooltip" data-placement="top" title="Remove ban" href="/mye-usahawan/permitted/{{$role}}/{{$id}}">
+        <a  class="btn btn-labeled btn-danger" type="button" data-toggle="tooltip" data-placement="top" title="BATAL BAN" href="/mye-usahawan/permitted/{{$role}}/{{$id}}">
             <i class="fa fa-lock"></i>
         </a>
         @endif
@@ -216,13 +216,13 @@ class AdminController extends Controller
         ->escapeColumns([])
         ->addIndexColumn()
         ->addColumn('action', '
-        <a  class="btn btn-labeled btn-success" type="button" data-toggle="tooltip" data-placement="top" title="Approve" href="/mye-usahawan/admin-action/institute/approve/{{$id}}">
+        <a  class="btn btn-labeled btn-success" type="button" data-toggle="tooltip" data-placement="top" title="LULUS" href="/mye-usahawan/admin-action/institute/approve/{{$id}}">
             <i class="fa fa-check"></i>
         </a>  
-        <a  class="btn btn-labeled btn-warning" type="button"  data-placement="top" data-title="Reject"  data-toggle="modal" data-target="#confirm-delete" data-value="{{$name}}" data-href="/mye-usahawan/admin-action/institute/reject/{{$id}}">
+        <a  class="btn btn-labeled btn-warning" type="button"  data-placement="top" data-title="TOLAK"  data-toggle="modal" data-target="#confirm-delete" data-value="{{$name}}" data-href="/mye-usahawan/admin-action/institute/reject/{{$id}}">
             <i class="fa fa-remove"></i>
         </a>  
-        <a  class="btn btn-labeled btn-danger" type="button"  data-placement="top" data-title="Cancel" data-toggle="modal" data-target="#confirm-delete" data-value="{{$name}}" data-href="/mye-usahawan/admin-action/institute/cancel/{{$id}}">
+        <a  class="btn btn-labeled btn-danger" type="button"  data-placement="top" data-title="BATAL" data-toggle="modal" data-target="#confirm-delete" data-value="{{$name}}" data-href="/mye-usahawan/admin-action/institute/cancel/{{$id}}">
             <i class="fa fa-trash"></i>
         </a>
         ')->make(true);
@@ -269,7 +269,7 @@ class AdminController extends Controller
         ->escapeColumns([])
         ->addIndexColumn()
         ->addColumn('action','
-        <a  class="btn btn-labeled btn-info" type="button" data-toggle="tooltip" data-placement="top" title="View" href="/mye-usahawan/institution/{{$id}}">
+        <a  class="btn btn-labeled btn-info" type="button" data-toggle="tooltip" data-placement="top" title="LIHAT" href="/mye-usahawan/institution/{{$id}}">
             <i class="fa fa-eye"></i>
         </a>')
         ->make(true);
@@ -352,7 +352,7 @@ class AdminController extends Controller
         ->escapeColumns([])
         ->addIndexColumn()
         ->addColumn('action', '
-        <a  class="btn btn-labeled btn-danger" type="button"  data-placement="top" data-title="Cancel"  href="/admin-tools/delete-system-settings/'.$tableName.'/{{$id}}">
+        <a  class="btn btn-labeled btn-danger" type="button"  data-placement="top" data-title="BATAL"  href="/admin-tools/delete-system-settings/'.$tableName.'/{{$id}}">
             <i class="fa fa-trash"></i>
         </a>
         ')->make(true);
@@ -409,7 +409,7 @@ class AdminController extends Controller
         ->escapeColumns([])
         ->addIndexColumn()
         ->addColumn('action','
-        <a  class="btn btn-labeled btn-info" type="button" data-toggle="tooltip" data-placement="top" title="View" href="/admin-tools/admin/{{$id}}">
+        <a  class="btn btn-labeled btn-info" type="button" data-toggle="tooltip" data-placement="top" title="LIHAT" href="/admin-tools/admin/{{$id}}">
             <i class="fa fa-edit"></i>
         </a>')
         ->make(true);
@@ -513,7 +513,7 @@ class AdminController extends Controller
          ->escapeColumns([])
          ->addIndexColumn()
          ->addColumn('action', '
-         <a  class="btn btn-labeled btn-danger" type="button"  data-placement="top" data-title="Cancel"  href="/admin-tools/delete-system-settings/'.$tableName.'/{{$id}}">
+         <a  class="btn btn-labeled btn-danger" type="button"  data-placement="top" data-title="BATAL"  href="/admin-tools/delete-system-settings/'.$tableName.'/{{$id}}">
              <i class="fa fa-trash"></i>
          </a>
          ')->make(true);
@@ -591,7 +591,7 @@ class AdminController extends Controller
         ->escapeColumns([])
         ->addIndexColumn()
         ->addColumn('action', '
-        <a  class="btn btn-labeled btn-danger" type="button"  data-placement="top" data-title="Cancel"  href="/admin-tools/delete-signboard-settings/{{$_id}}">
+        <a  class="btn btn-labeled btn-danger" type="button"  data-placement="top" data-title="BATAL"  href="/admin-tools/delete-signboard-settings/{{$_id}}">
             <i class="fa fa-trash"></i>
         </a>
         ')->make(true);

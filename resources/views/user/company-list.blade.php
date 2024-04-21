@@ -20,7 +20,7 @@
                     ARKIB SYARIKAT
                 </p>
                 <p class="text-center">
-                    <a class="btn btn-labeled btn-info " type="button" data-toggle="tooltip" data-placement="top" title="Register" href="/company-archive">TAMBAH</a>
+                    <a class="btn btn-labeled btn-info " type="button" data-toggle="tooltip" data-placement="top" title="DAFTAR" href="/company-archive">TAMBAH</a>
                 </p>
             </div>
         </div>

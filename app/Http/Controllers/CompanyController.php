@@ -483,12 +483,12 @@ class CompanyController extends Controller
             ->addColumn('action', '
         @if($isApproved == 0)
         @if(strlen($ssmno)<1)
-        <a  class="btn btn-labeled btn-warning" type="button" data-toggle="tooltip" data-placement="top" title="Approve" href="/company-detail/{{$id}}">
+        <a  class="btn btn-labeled btn-warning" type="button" data-toggle="tooltip" data-placement="top" title="LULUS" href="/company-detail/{{$id}}">
         <i class="fa fa-check"></i>
         </a>
         @endif
         @else
-        <a  class="btn btn-labeled btn-info" type="button" data-toggle="tooltip" data-placement="top" title="View/Edit" href="/company-detail/{{$id}}">
+        <a  class="btn btn-labeled btn-info" type="button" data-toggle="tooltip" data-placement="top" title="LIHAT/KEMASKINI" href="/company-detail/{{$id}}">
         <i class="fa fa-pencil-square-o"></i>
         </a>
         @endif
@@ -553,18 +553,18 @@ class CompanyController extends Controller
         @if($isApproved == 0)
         @if(strlen($ssmno)<1)
         @can("isSecretariatAndAdmin")
-        <a  class="btn btn-labeled btn-warning" type="button" data-toggle="tooltip" data-placement="top" title="Approve" href="/company-detail/{{$id}}">
+        <a  class="btn btn-labeled btn-warning" type="button" data-toggle="tooltip" data-placement="top" title="LULUS" href="/company-detail/{{$id}}">
         <i class="fa fa-check"></i>
         </a>
         @endcan
         @can("isTeacher")
-        <a  class="btn btn-labeled btn-info" type="button" data-toggle="tooltip" data-placement="top" title="View/Edit" href="/company-detail/{{$id}}">
+        <a  class="btn btn-labeled btn-info" type="button" data-toggle="tooltip" data-placement="top" title="LIHAT/KEMASKINI" href="/company-detail/{{$id}}">
         <i class="fa fa-eye"></i>
         </a>
         @endcan
         @endif
         @else
-        <a  class="btn btn-labeled btn-info" type="button" data-toggle="tooltip" data-placement="top" title="View/Edit" href="/company-detail/{{$id}}">
+        <a  class="btn btn-labeled btn-info" type="button" data-toggle="tooltip" data-placement="top" title="LIHAT/KEMASKINI" href="/company-detail/{{$id}}">
         <i class="fa fa-pencil-square-o"></i>
         </a>
         @endif
@@ -613,12 +613,12 @@ class CompanyController extends Controller
                 ->addColumn('action', '
         @if($isActive == 0)
         @if(strlen($ssmno)<1)
-        <a  class="btn btn-labeled btn-warning" type="button" data-toggle="tooltip" data-placement="top" title="Approve" href="/company-detail/{{$id}}">
+        <a  class="btn btn-labeled btn-warning" type="button" data-toggle="tooltip" data-placement="top" title="LULUS" href="/company-detail/{{$id}}">
         <i class="fa fa-check"></i>
         </a>
         @endif
         @else
-        <a  class="btn btn-labeled btn-info" type="button" data-toggle="tooltip" data-placement="top" title="View/Edit" href="/company-detail/{{$id}}">
+        <a  class="btn btn-labeled btn-info" type="button" data-toggle="tooltip" data-placement="top" title="LIHAT/KEMASKINI" href="/company-detail/{{$id}}">
         <i class="fa fa-pencil-square-o"></i>
         </a>
         @endif
@@ -746,7 +746,7 @@ class CompanyController extends Controller
             ->addIndexColumn()
             ->addColumn('action', '
             @if($productSijil)
-            <a  class="btn btn-labeled btn-success" type="button" data-toggle="tooltip" data-placement="top" title="View Proof of Certificates" href="/company/download-sijil?path={{$productSijil}}" >
+            <a  class="btn btn-labeled btn-success" type="button" data-toggle="tooltip" data-placement="top" title="LIHAT BUKTI SIJIL" href="/company/download-sijil?path={{$productSijil}}" >
             <i class="fa fa-download"></i>
             </a>
             @endif
@@ -824,11 +824,11 @@ class CompanyController extends Controller
             ->escapeColumns([])
             ->addIndexColumn()
             ->addColumn('action', '
-            <a  class="btn btn-labeled btn-info" type="button" data-toggle="tooltip" data-placement="top" title="View" href={{$link}}>
+            <a  class="btn btn-labeled btn-info" type="button" data-toggle="tooltip" data-placement="top" title="LIHAT" href={{$link}}>
                 <i class="fa fa-eye"></i>
             </a>
             ')->addColumn('edit', '
-            <a  class="btn btn-labeled btn-info" type="button" data-toggle="tooltip" data-placement="top" title="Edit" href={{$link}}>
+            <a  class="btn btn-labeled btn-info" type="button" data-toggle="tooltip" data-placement="top" title="KEMASKINI" href={{$link}}>
                 <i class="fa fa-eye"></i>
             </a>
             ')

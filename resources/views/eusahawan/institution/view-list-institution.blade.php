@@ -20,7 +20,7 @@
                                 {{strtoupper("Tambah SEKOLAH Baru")}}
                             </p>
                             <p class="text-center">
-                                <a class="btn btn-labeled btn-info " type="button" data-toggle="tooltip" data-placement="top" title="Register" href="/mye-usahawan/register-institution">{{strtoupper("Tambah")}}</a>
+                                <a class="btn btn-labeled btn-info " type="button" data-toggle="tooltip" data-placement="top" title="TAMBAH" href="/mye-usahawan/register-institution">{{strtoupper("Tambah")}}</a>
                             </p>
                         </div>
                     </div>

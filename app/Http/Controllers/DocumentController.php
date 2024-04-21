@@ -152,7 +152,7 @@ class DocumentController extends Controller
             
         })
         ->addColumn('action','
-        <a  class="btn btn-labeled btn-success" type="button" data-toggle="tooltip" data-placement="top" title="View" href="/download/{{$path}}">
+        <a  class="btn btn-labeled btn-success" type="button" data-toggle="tooltip" data-placement="top" title="LIHAT" href="/download/{{$path}}">
             <i class="fa fa-download"></i>
         </a>
         @if(  $type=="general")
@@ -208,7 +208,7 @@ class DocumentController extends Controller
         ->escapeColumns([])
         ->addIndexColumn()
         ->addColumn('action','
-        <a  class="btn btn-labeled btn-success" type="button" data-toggle="tooltip" data-placement="top" title="View" href="/download/{{$path}}">
+        <a  class="btn btn-labeled btn-success" type="button" data-toggle="tooltip" data-placement="top" title="LIHAT" href="/download/{{$path}}">
             <i class="fa fa-download"></i>
         </a>
         @if(  $type=="general")
@@ -247,7 +247,7 @@ class DocumentController extends Controller
         ->escapeColumns([])
         ->addIndexColumn()
         ->addColumn('action','
-        <a  class="btn btn-labeled btn-success" type="button" data-toggle="tooltip" data-placement="top" title="View" href="/download/{{$path}}">
+        <a  class="btn btn-labeled btn-success" type="button" data-toggle="tooltip" data-placement="top" title="LIHAT" href="/download/{{$path}}">
             <i class="fa fa-download"></i>
         </a>        
         ')

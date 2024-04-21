@@ -198,10 +198,10 @@ class EventController extends Controller
             ->escapeColumns([])
             ->addIndexColumn()
             ->addColumn('action', '
-        <a  class="btn btn-labeled btn-info" type="button" data-toggle="tooltip" data-placement="top" title="Update" href="events/update-events/{{$id}}">
+        <a  class="btn btn-labeled btn-info" type="button" data-toggle="tooltip" data-placement="top" title="KEMASKINI" href="events/update-events/{{$id}}">
             <i class="fa fa-edit"></i>
         </a>
-        <a  class="btn btn-labeled btn-danger" type="button"  data-placement="top" title="Remove" href="events/delete-event/{{$id}}">
+        <a  class="btn btn-labeled btn-danger" type="button"  data-placement="top" title="BUANG" href="events/delete-event/{{$id}}">
             <i class="fa fa-trash"></i>
         </a>   
         ')
@@ -234,10 +234,10 @@ class EventController extends Controller
                 '<a href="/events/update-events/{{$id}}">{{$name}}</a>  '
             )
             ->addColumn('action', '
-        <a  class="btn btn-labeled btn-success" type="button" data-toggle="tooltip" data-placement="top" title="Approve" href="/events/event-action/approve/{{$id}}">
+        <a  class="btn btn-labeled btn-success" type="button" data-toggle="tooltip" data-placement="top" title="LULUS" href="/events/event-action/approve/{{$id}}">
             <i class="fa fa-check"></i>
         </a>  
-        <a  class="btn btn-labeled btn-warning" type="button"  data-placement="top" title="Reject" href="/events/event-action/reject/{{$id}}">
+        <a  class="btn btn-labeled btn-warning" type="button"  data-placement="top" title="TOLAK" href="/events/event-action/reject/{{$id}}">
             <i class="fa fa-close"></i>
         </a>  
         ')->make(true);
@@ -268,7 +268,7 @@ class EventController extends Controller
                 '<a href="/events/update-events/{{$id}}">{{$name}}</a>  '
             )
             ->addColumn('action', '
-        <a  class="btn btn-labeled btn-warning" type="button" data-toggle="tooltip" data-placement="top" title="Cancel"  href="/events/event-action/pending_cancel/{{$id}}">
+        <a  class="btn btn-labeled btn-warning" type="button" data-toggle="tooltip" data-placement="top" title="BATAL"  href="/events/event-action/pending_cancel/{{$id}}">
             <i class="fa fa-ban"></i>
         </a>    
         ')
@@ -295,10 +295,10 @@ class EventController extends Controller
             ->escapeColumns([])
             ->addIndexColumn()
             ->addColumn('action', '
-        <a  class="btn btn-labeled btn-success" type="button" data-toggle="tooltip" data-placement="top" title="Approve" href="/events/event-action/cancel/{{$id}}">
+        <a  class="btn btn-labeled btn-success" type="button" data-toggle="tooltip" data-placement="top" title="LULUS" href="/events/event-action/cancel/{{$id}}">
             <i class="fa fa-check"></i>
         </a>  
-        <a  class="btn btn-labeled btn-warning" type="button"  data-placement="top" title="Reject" href="/events/event-action/approve/{{$id}}">
+        <a  class="btn btn-labeled btn-warning" type="button"  data-placement="top" title="TOLAK" href="/events/event-action/approve/{{$id}}">
             <i class="fa fa-close"></i>
         </a>  
         ')
@@ -325,11 +325,11 @@ class EventController extends Controller
             ->addIndexColumn()
             ->addColumn('action', '
         @if($status == "Reject")
-        <a  class="btn btn-labeled btn-info" type="button" data-toggle="tooltip" data-placement="top" title="Update" href="events/update-events/{{$id}}">
+        <a  class="btn btn-labeled btn-info" type="button" data-toggle="tooltip" data-placement="top" title="KEMASKINI" href="events/update-events/{{$id}}">
             <i class="fa fa-edit"></i>
         </a> 
         @else
-        <a  class="btn btn-labeled btn-danger" type="button"  data-placement="top" title="Remove" href="events/delete-event/{{$id}}">
+        <a  class="btn btn-labeled btn-danger" type="button"  data-placement="top" title="BUANG" href="events/delete-event/{{$id}}">
             <i class="fa fa-trash"></i>
         </a>
         @endif
@@ -398,7 +398,7 @@ class EventController extends Controller
             ->addIndexColumn()
             ->addColumn(
                 'action',
-                '<a  class="btn btn-labeled btn-info" type="button" data-toggle="tooltip" data-placement="top" title="Create Report" href="/reports/review-report/{{$id}}">
+                '<a  class="btn btn-labeled btn-info" type="button" data-toggle="tooltip" data-placement="top" title="CIPTA LAPORAN" href="/reports/review-report/{{$id}}">
             <i class="fa fa-clipboard"></i>
         </a>  
         '
@@ -446,7 +446,7 @@ class EventController extends Controller
             ->addIndexColumn()
             ->addColumn(
                 'action',
-                '<a  class="btn btn-labeled btn-info" type="button" data-toggle="tooltip" data-placement="top" title="Create Report" href="/events/create-report/{{$id}}">
+                '<a  class="btn btn-labeled btn-info" type="button" data-toggle="tooltip" data-placement="top" title="CIPTA LAPORAN" href="/events/create-report/{{$id}}">
             <i class="fa fa-clipboard"></i>
         </a>
         </br>  
@@ -528,7 +528,7 @@ class EventController extends Controller
         ')
             ->addColumn('action', '
         @if($status == "incomplete")
-            <a  class="btn btn-labeled btn-success text-white" type="button"  data-placement="top" data-title="Assign" data-toggle="modal" data-target="#assign-penazir"  data-value="{{$name}}" data-href="/events/change-penazir/{{$id}}">
+            <a  class="btn btn-labeled btn-success text-white" type="button"  data-placement="top" data-title="LANTIK" data-toggle="modal" data-target="#assign-penazir"  data-value="{{$name}}" data-href="/events/change-penazir/{{$id}}">
                 <i class="fa fa-user"></i>
             </a> 
         @else
@@ -685,14 +685,14 @@ class EventController extends Controller
             ->addIndexColumn()
             ->addColumn('action', '
         @if($status == "pending")
-        <a  class="btn btn-labeled btn-primary btn-group-sm" type="button" data-toggle="tooltip" data-placement="top" title="View Receipt" href="/events/download-receipt/{{$id}}">
+        <a  class="btn btn-labeled btn-primary btn-group-sm" type="button" data-toggle="tooltip" data-placement="top" title="LIHAT RESIT" href="/events/download-receipt/{{$id}}">
             <i class="fa fa-xs fa-book" style="color:white"></i>
         </a>  
-        <a  class="btn btn-labeled btn-success btn-group-sm" type="button" data-toggle="tooltip" data-placement="top" title="Approve" href="/events/register-action/approve/{{$id}}">
+        <a  class="btn btn-labeled btn-success btn-group-sm" type="button" data-toggle="tooltip" data-placement="top" title="LULUS" href="/events/register-action/approve/{{$id}}">
             <i class="fa fa-xs fa-check" style="color:white"></i>
         </a>  
 
-        <a  class="btn btn-labeled btn-warning btn-group-sm" type="button"  data-placement="top" title="Reject" href="/events/register-action/reject/{{$id}}">
+        <a  class="btn btn-labeled btn-warning btn-group-sm" type="button"  data-placement="top" title="TOLAK" href="/events/register-action/reject/{{$id}}">
             <i class="fa fa-xs fa-close" style="color:white"></i>
         </a>
         @endif
@@ -808,15 +808,15 @@ class EventController extends Controller
             ->escapeColumns([])
             ->addIndexColumn()
             ->addColumn('action', '
-            <a  class="btn btn-labeled btn-success " type="button" data-toggle="tooltip" data-placement="top" title="Close Event"  href="/events/event-action/forceClose/{{$id}}">
+            <a  class="btn btn-labeled btn-success " type="button" data-toggle="tooltip" data-placement="top" title="PROGRAM SELESAI"  href="/events/event-action/forceClose/{{$id}}">
                 <i class="fa fa-check-square-o"></i>
             </a> 
             </br>
-            <a  class="btn btn-labeled btn-info mt-1 " type="button" data-toggle="tooltip" data-placement="top" title="Create Attendance"  href="/events/attendance-links/{{$id}}">
+            <a  class="btn btn-labeled btn-info mt-1 " type="button" data-toggle="tooltip" data-placement="top" title="CIPTA QR KEHADIRAN"  href="/events/attendance-links/{{$id}}">
                 <i class="fa fa-qrcode"></i>
             </a> 
             </br>
-            <a  class="btn btn-labeled btn-info mt-1" type="button" data-toggle="tooltip" data-placement="top" title="List All Attendance"  href="/events/attendance-all-participants/{{$id}}">
+            <a  class="btn btn-labeled btn-info mt-1" type="button" data-toggle="tooltip" data-placement="top" title="SENARAI KEHADIRAN"  href="/events/attendance-all-participants/{{$id}}">
                 <i class="fa fa-list-ol"></i>
             </a> 
                       
@@ -857,12 +857,12 @@ class EventController extends Controller
             ->escapeColumns([])
             ->addIndexColumn()
             ->addColumn('action', '
-        <a  class="btn btn-labeled btn-info" type="button" data-toggle="tooltip" data-placement="top" title="View attendance"  href="/events/attendance-participants/' . $event_id . '/{{$id}}">
+        <a  class="btn btn-labeled btn-info" type="button" data-toggle="tooltip" data-placement="top" title="LIHAT KEHADIRAN"  href="/events/attendance-participants/' . $event_id . '/{{$id}}">
             <i class="fa fa-list-ol"></i>
         </a>    
         ')
             ->addColumn('qrcode', '
-        <a  class="btn btn-labeled btn-info" type="button" data-toggle="tooltip" data-placement="top" title="View QRCode"  href="/events/attendance-link/{{$id}}">
+        <a  class="btn btn-labeled btn-info" type="button" data-toggle="tooltip" data-placement="top" title="LIHAT QRCODE"  href="/events/attendance-link/{{$id}}">
             <i class="fa fa-qrcode"></i>
         </a>    
         ')
@@ -1024,11 +1024,11 @@ class EventController extends Controller
             ->addIndexColumn()
             ->addColumn('action', '
         @if($status != "attended")
-            <a  class="btn btn-labeled btn-danger" type="button" data-toggle="tooltip" data-placement="top" title="Attend" href="/events/admin-attends/{{$qr}}/{{$user_id}}">
+            <a  class="btn btn-labeled btn-danger" type="button" data-toggle="tooltip" data-placement="top" title="HADIR" href="/events/admin-attends/{{$qr}}/{{$user_id}}">
                 <i class="fa fa-circle "></i>
             </a>
         @else
-            <a  class="btn btn-labeled btn-secondary" type="button" data-toggle="tooltip" data-placement="top" title="Attended" href="#" onclick="return false;">
+            <a  class="btn btn-labeled btn-secondary" type="button" data-toggle="tooltip" data-placement="top" title="TELAH HADIR" href="#" onclick="return false;">
                 <i class="fa fa-check-square-o "></i>
             </a>
         @endif

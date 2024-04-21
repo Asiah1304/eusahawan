@@ -388,25 +388,25 @@ class UserController extends Controller
         ->addColumn('action','
         @can("isSecretariatAndAdmin")
         @if($registerComplete==0)
-        <a  class="btn btn-labeled btn-info" type="button" data-toggle="tooltip" data-placement="top" title="In Progress" >
+        <a  class="btn btn-labeled btn-info" type="button" data-toggle="tooltip" data-placement="top" title="DALAM PROSES" >
         <i class="fa fa-spinner"></i>
         </a>
         @else
-        <a  class="btn btn-labeled btn-info" type="button" data-toggle="tooltip" data-placement="top" title="View/Edit" href="/mye-usahawan/{{$role}}/{{$id}}">
+        <a  class="btn btn-labeled btn-info" type="button" data-toggle="tooltip" data-placement="top" title="LIHAT/KEMASKINI" href="/mye-usahawan/{{$role}}/{{$id}}">
         <i class="fa fa-pencil-square-o"></i>
         </a>
         @if($isBanned == 0 && $isActive==1 && !$isApproved==0)
-        <a  class="btn btn-labeled btn-success" type="button" data-toggle="tooltip" data-placement="top" title="Ban" href="/mye-usahawan/banned/{{$role}}/{{$id}}">
+        <a  class="btn btn-labeled btn-success" type="button" data-toggle="tooltip" data-placement="top" title="BAN" href="/mye-usahawan/banned/{{$role}}/{{$id}}">
             <i class="fa fa-unlock"></i>
         </a>
         @endif
         @if($isBanned == 0 && $isApproved == 0)
-        <a  class="btn btn-labeled btn-warning" type="button" data-toggle="tooltip" data-placement="top" title="Approve" href="/mye-usahawan/approved/{{$role}}/{{$id}}">
+        <a  class="btn btn-labeled btn-warning" type="button" data-toggle="tooltip" data-placement="top" title="LULUS" href="/mye-usahawan/approved/{{$role}}/{{$id}}">
             <i class="fa fa-check"></i>
         </a>
         @endif
         @if($isBanned == 1)
-        <a  class="btn btn-labeled btn-danger" type="button" data-toggle="tooltip" data-placement="top" title="Remove ban" href="/mye-usahawan/permitted/{{$role}}/{{$id}}">
+        <a  class="btn btn-labeled btn-danger" type="button" data-toggle="tooltip" data-placement="top" title="BATAL BAN" href="/mye-usahawan/permitted/{{$role}}/{{$id}}">
             <i class="fa fa-lock"></i>
         </a>
         @endif
@@ -415,12 +415,12 @@ class UserController extends Controller
         @endcan
         @cannot("isSecretariatAndAdmin")
         @if($isBanned == 0)
-        <a  class="btn btn-labeled btn-success" type="button" data-toggle="tooltip" data-placement="top" title="Ban" href="/mye-usahawan/banned/{{$role}}/{{$id}}">
+        <a  class="btn btn-labeled btn-success" type="button" data-toggle="tooltip" data-placement="top" title="BAN" href="/mye-usahawan/banned/{{$role}}/{{$id}}">
             <i class="fa fa-unlock"></i>
         </a>
         @endif
         @if($isBanned == 1)
-        <a  class="btn btn-labeled btn-danger" type="button" data-toggle="tooltip" data-placement="top" title="Remove ban" href="/mye-usahawan/permitted/{{$role}}/{{$id}}">
+        <a  class="btn btn-labeled btn-danger" type="button" data-toggle="tooltip" data-placement="top" title="BATAL BAN" href="/mye-usahawan/permitted/{{$role}}/{{$id}}">
             <i class="fa fa-lock"></i>
         </a>
         @endif
@@ -512,22 +512,22 @@ class UserController extends Controller
         ->addColumn('action','
         @can("isSecretariatAndAdmin")
         @if($registerComplete==0)
-        <a  class="btn btn-labeled btn-info" type="button" data-toggle="tooltip" data-placement="top" title="In Progress" >
+        <a  class="btn btn-labeled btn-info" type="button" data-toggle="tooltip" data-placement="top" title="DALAM PROSES" >
         <i class="fa fa-spinner" style="color:white;"></i>
         </a>
         @else
         @if($isBanned == 0 && $isActive==1 && !$isApproved==0)
-        <a  class="btn btn-labeled btn-success" type="button" data-toggle="tooltip" data-placement="top" title="Ban" href="/mye-usahawan/banned/{{$role}}/{{$id}}">
+        <a  class="btn btn-labeled btn-success" type="button" data-toggle="tooltip" data-placement="top" title="BAN" href="/mye-usahawan/banned/{{$role}}/{{$id}}">
             <i class="fa fa-unlock" style="color:white;"></i>
         </a>
         @endif
         @if($isBanned == 0 && $isApproved == 0)
-        <a  class="btn btn-labeled btn-warning" type="button" data-toggle="tooltip" data-placement="top" title="Approve" href="/mye-usahawan/approved/{{$role}}/{{$id}}">
+        <a  class="btn btn-labeled btn-warning" type="button" data-toggle="tooltip" data-placement="top" title="LULUS" href="/mye-usahawan/approved/{{$role}}/{{$id}}">
             <i class="fa fa-check" style="color:white;"></i>
         </a>
         @endif
         @if($isBanned == 1)
-        <a  class="btn btn-labeled btn-danger" type="button" data-toggle="tooltip" data-placement="top" title="Remove ban" href="/mye-usahawan/permitted/{{$role}}/{{$id}}">
+        <a  class="btn btn-labeled btn-danger" type="button" data-toggle="tooltip" data-placement="top" title="BATAL BAN" href="/mye-usahawan/permitted/{{$role}}/{{$id}}">
             <i class="fa fa-lock" style="color:white;"></i>
         </a>
         @endif
@@ -535,18 +535,18 @@ class UserController extends Controller
       
         @endcan
         @if(in_array($role,["student"]))
-        <a  class="btn btn-labeled btn-success text-white" type="button"  data-placement="top" data-title="Assign" data-toggle="modal" data-target="#assign-mentor" data-value="{{$fullName}}" data-id="{{$mentor_id}}" data-mentor="{{$mentor_name}}" data-href="/mye-usahawan/assign-supervision/{{$id}}">
+        <a  class="btn btn-labeled btn-success text-white" type="button"  data-placement="top" data-title="LANTIK" data-toggle="modal" data-target="#assign-mentor" data-value="{{$fullName}}" data-id="{{$mentor_id}}" data-mentor="{{$mentor_name}}" data-href="/mye-usahawan/assign-supervision/{{$id}}">
             <i class="fa fa-user" style="color:white;"></i>
         </a>  
         @endif
         @cannot("isSecretariatAndAdmin")
         @if($isBanned == 0)
-        <a  class="btn btn-labeled btn-success" type="button" data-toggle="tooltip" data-placement="top" title="Ban" href="/mye-usahawan/banned/{{$role}}/{{$id}}">
+        <a  class="btn btn-labeled btn-success" type="button" data-toggle="tooltip" data-placement="top" title="BAN" href="/mye-usahawan/banned/{{$role}}/{{$id}}">
             <i class="fa fa-unlock" style="color:white;"></i>
         </a>
         @endif
         @if($isBanned == 1)
-        <a  class="btn btn-labeled btn-danger" type="button" data-toggle="tooltip" data-placement="top" title="Remove ban" href="/mye-usahawan/permitted/{{$role}}/{{$id}}">
+        <a  class="btn btn-labeled btn-danger" type="button" data-toggle="tooltip" data-placement="top" title="BATAL BAN" href="/mye-usahawan/permitted/{{$role}}/{{$id}}">
             <i class="fa fa-lock" style="color:white;"></i>
         </a>
         @endif
@@ -595,13 +595,13 @@ class UserController extends Controller
         ->escapeColumns([])
         ->addIndexColumn()
         ->addColumn('action', '
-        <a  class="btn btn-labeled btn-success" type="button" data-toggle="tooltip" data-placement="top" title="Approve" href="/mye-usahawan/admin-action/approve/{{$id}}">
+        <a  class="btn btn-labeled btn-success" type="button" data-toggle="tooltip" data-placement="top" title="LULUS" href="/mye-usahawan/admin-action/approve/{{$id}}">
             <i class="fa fa-check"></i>
         </a>  
-        <a  class="btn btn-labeled btn-warning" type="button"  data-placement="top" title="Reject"  data-title="Reject"   data-toggle="modal" data-target="#confirm-delete" data-value="{{$fullName}},{{$nric}}" data-href="/mye-usahawan/admin-action/reject/{{$id}}">
+        <a  class="btn btn-labeled btn-warning" type="button"  data-placement="top" title="TOLAK"  data-title="TOLAK"   data-toggle="modal" data-target="#confirm-delete" data-value="{{$fullName}},{{$nric}}" data-href="/mye-usahawan/admin-action/reject/{{$id}}">
             <i class="fa fa-remove"></i>
         </a>  
-        <a  class="btn btn-labeled btn-danger" type="button"  data-placement="top" title="Cancel" data-title="Cancel"  data-toggle="modal" data-target="#confirm-delete" data-value="{{$fullName}},{{$nric}}" data-href="/mye-usahawan/admin-action/cancel/{{$id}}">
+        <a  class="btn btn-labeled btn-danger" type="button"  data-placement="top" title="BATAL" data-title="BATAL"  data-toggle="modal" data-target="#confirm-delete" data-value="{{$fullName}},{{$nric}}" data-href="/mye-usahawan/admin-action/cancel/{{$id}}">
             <i class="fa fa-trash"></i>
         </a>
         ')->make(true);

@@ -77,11 +77,11 @@ class PenaziranController extends Controller
         ->addIndexColumn()
         ->addColumn('action', '
         @if($status != "complete")
-            <a  class="btn btn-labeled btn-info" type="button" data-toggle="tooltip" data-placement="top" title="Menazir" href="/penazirans/create-penaziran/{{$id}}">
+            <a  class="btn btn-labeled btn-info" type="button" data-toggle="tooltip" data-placement="top" title="MENAZIR" href="/penazirans/create-penaziran/{{$id}}">
                 <i class="fa fa-clipboard "></i>
             </a>
         @else
-            <a  class="btn btn-labeled btn-success" type="button" data-toggle="tooltip" data-placement="top" title="View" href="/penazirans/penaziran-details/{{$id}}">
+            <a  class="btn btn-labeled btn-success" type="button" data-toggle="tooltip" data-placement="top" title="LIHAT" href="/penazirans/penaziran-details/{{$id}}">
                 <i class="fa fa-eye "></i>
             </a>
         @endif
@@ -132,7 +132,7 @@ class PenaziranController extends Controller
             ->escapeColumns([])
             ->addIndexColumn()
             ->addColumn('action', '
-            <a  class="btn btn-labeled btn-info" type="button" data-toggle="tooltip" data-placement="top" title="Penazirans" href="/penazirans/list-participants/{{$id}}">
+            <a  class="btn btn-labeled btn-info" type="button" data-toggle="tooltip" data-placement="top" title="PENAZIRANS" href="/penazirans/list-participants/{{$id}}">
             <i class="fa fa-clipboard "></i>
             </a>  
             ')
@@ -215,7 +215,7 @@ class PenaziranController extends Controller
         ->escapeColumns([])
         ->addIndexColumn()
         ->addColumn('action', '
-        <a  class="btn btn-labeled btn-success" type="button" data-toggle="tooltip" data-placement="top" title="View" href="/mye-usahawan/penaziran-details/{{$id}}">
+        <a  class="btn btn-labeled btn-success" type="button" data-toggle="tooltip" data-placement="top" title="LIHAT" href="/mye-usahawan/penaziran-details/{{$id}}">
             <i class="fa fa-eye "></i>
         </a>
         ')
@@ -244,7 +244,7 @@ class PenaziranController extends Controller
         ->escapeColumns([])
         ->addIndexColumn()
         ->addColumn('action', '
-        <a  class="btn btn-labeled btn-success" type="button" data-toggle="tooltip" data-placement="top" title="View" href="/mye-usahawan/penaziran-details/{{$id}}">
+        <a  class="btn btn-labeled btn-success" type="button" data-toggle="tooltip" data-placement="top" title="LIHAT" href="/mye-usahawan/penaziran-details/{{$id}}">
             <i class="fa fa-eye "></i>
         </a>
         ')

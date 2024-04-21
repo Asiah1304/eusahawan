@@ -18,7 +18,7 @@
                         <div class="box-title border-bottom p-3">
                             <h6 class="m-0">SEKOLAH</h6>
                             @if(Auth::user()->institution)
-                            <a class="btn btn-labeled btn-info pull-right text-white" type="button" data-toggle="tooltip" data-placement="top" title="Certificate">MUAT TURUN SIJIL</a>
+                            <a class="btn btn-labeled btn-info pull-right text-white" type="button" data-toggle="tooltip" data-placement="top" title="SIJIL">MUAT TURUN SIJIL</a>
                             @endif
                         </div>
                         <div class="box-body p-3">

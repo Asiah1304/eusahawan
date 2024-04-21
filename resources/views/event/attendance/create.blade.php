@@ -12,7 +12,7 @@
                 <div class="card">
                     <div class="card-header">
                         <h4>DAFTAR KEHADIRAN
-                            <a class="btn btn-primary text-white pull-right" title="Print" type="button" href="/events/print-qrcode-attendance/{{$link->event_id}}">
+                            <a class="btn btn-primary text-white pull-right" title="CETAK" type="button" href="/events/print-qrcode-attendance/{{$link->event_id}}">
                                 <i class="fa fa-print"></i>
                             </a>
                         </h4>
