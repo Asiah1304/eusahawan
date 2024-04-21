@@ -412,7 +412,7 @@
                                         </div>
 
                                         <!-- End Input -->
-                                        <input type="hidden" id='status' name="status" value="BELUM LENGKAP" />
+                                        <inputty pe="hidden" id='status' name="status" value="pending" />
                                         <input type='hidden' name="event_id" value="{{$event->get('_id')}}" />
                                     </div>
                                 </div>
