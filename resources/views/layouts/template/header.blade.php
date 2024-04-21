@@ -91,6 +91,7 @@
                 'list-certificate-user' => 'SIJIL',
                 'admin-tools' => 'PENTADBIRAN',
                 'penazirans' => 'PENAZIRAN',
+                'update-qr-event' => 'KEMASKINI QR PROGRAM',
                 ];
                 @endphp
                 @for ($i = 1; $i <= count(Request::segments()); $i++) <?php $segments .= '/' . Request::segment($i); ?> @if ($i < count(Request::segments())) @if (Request::segment($i)=='mye-usahawan' ) <li class="breadcrumb-item">{{ $translations['mye-usahawan'] }}</li>
