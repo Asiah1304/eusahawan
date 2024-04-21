@@ -137,7 +137,7 @@ z-index: 999999">
                                         <div class="form-group">
                                             <div class="row">
                                                 <div class="col-lg-12">
-                                                    <input type="submit" value="Hantar" class="btn bg-pkink text-white"/>
+                                                    <input type="submit" value="HANTAR" class="btn bg-pkink text-white"/>
                                                     <button type="reset" class="btn btn-warning">SET SEMULA</button>
                                                 </div>
                                             </div>

@@ -159,7 +159,7 @@
                         </div>
                         @endif
                         <div class="mb-3 text-right">
-                            <button class="font-weight-bold btn btn-success rounded p-3" form="institution_validator" type="submit" value="Hantar">
+                            <button class="font-weight-bold btn btn-success rounded p-3" form="institution_validator" type="submit" value="HANTAR">
                                 &nbsp;&nbsp;&nbsp;&nbsp; {{strtoupper("Hantar")}}&nbsp;&nbsp;&nbsp;&nbsp;
                             </button>
                         </div>

@@ -144,7 +144,7 @@
 
                         <div class="row form-group">
                             <div class="col-sm-10 mb-1">
-                                <button class="btn mt-1 btn-info float-right" type="submit" value="Hantar">
+                                <button class="btn mt-1 btn-info float-right" type="submit" value="HANTAR">
                                     <i class="la la-filter"></i> HANTAR
                                 </button>
                             </div>
