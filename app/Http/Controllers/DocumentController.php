@@ -57,23 +57,29 @@ class DocumentController extends Controller
         Event::find($event_id)->update([$type =>'eventImg/'.$filename]);       
     }
 
-    public function downloadFile(Request $request){
-        $folder =  explode("_",$request->path);
-        if ($folder[0]=='general'){
-            $type = 'general';
-        } else if ($folder[0] == 'company' || $folder[0] == 'nric' || $folder[0] == 'penaziran' || $folder[0] == 'report' ) {
-            $type = 'private';
-        } else {
-            $type = 'public';
-        }
+    public function downloadFile(Request $request)
+    {
+        // Extract the first part of the path to use as the type (e.g., "private")
+        $path_parts = explode("/", $request->path); // Split the full path by "/"
+        $type = $path_parts[0]; // The first part indicates the type: "private", "public", "general", etc.
+
+        // Extract the folder and the filename from the path
+        $folder_and_filename = explode("_", end($path_parts)); // Split the last segment by "_" to extract folder and file name details
+
+        // Log the request path for debugging
         info($request->path);
-        $download_path = $type.'/'.$folder[0].'/'.$request->path;
-        
+
+        // Construct the download path with the full original file name
+        $download_path = $type . '/' . $folder_and_filename[0] . '/' . end($path_parts);
+
+        // Retrieve the file from storage
         $file = Storage::disk('local')->get($download_path);
-         
+
+        // Return the file with the appropriate headers
         return Response($file)
-                ->header('Content-Type', 'application/octet-stream');
+            ->header('Content-Type', 'application/octet-stream');
     }
+
 
     public function uploadFileEvent(Request $request){
         if(Auth::user()->role->name =='admin' && $request->type == 'general')
