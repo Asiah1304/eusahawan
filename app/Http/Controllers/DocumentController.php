@@ -62,7 +62,7 @@ class DocumentController extends Controller
         info('lalu sini pun tidakkkkk, macam mana hahaha');
         $folder =  explode("_",$request->path);
         info($folder);
-        $download_path = $type.'/'.$folder[0].'/'.$request->path;
+        $download_path = $request->path;
         info($download_path);
         $file = Storage::disk('local')->get($download_path);
         info($file); 
