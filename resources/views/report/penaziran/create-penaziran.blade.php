@@ -179,7 +179,7 @@
                                         </div>
                                         <!-- End Input -->
                                         <!-- Input -->
-                                        <div class="col-md-6 mb-3 mb-sm-6">
+                                        <!-- <div class="col-md-6 mb-3 mb-sm-6">
                                             <div class="form-group">
                                                 <label for="region" class="form-label font-weight-bold">
                                                     DAERAH
@@ -187,12 +187,12 @@
                                                 </label>
                                                 <input class="form-control" id="region" value="{{$attandee->participant->company->region->name ?? 'NULL'}}" readonly>
                                             </div>
-                                        </div>
+                                        </div> -->
                                         <!-- End Input -->
                                     </div>
                                     <div class="row">
                                         <!-- Input -->
-                                        <div class="col-md-6 mb-3 mb-sm-6">
+                                        <!-- <div class="col-md-6 mb-3 mb-sm-6">
                                             <div class="form-group">
                                                 <label for="product_name" class="form-label font-weight-bold">
                                                     JENIS PRODUK
@@ -200,10 +200,10 @@
                                                 </label>
                                                 <input class="form-control" id="product_name" value="{{ $attandee->participant->company->product->name ?? 'NULL' }}" readonly>
                                             </div>
-                                        </div>
+                                        </div> -->
                                         <!-- End Input -->
                                         <!-- Input -->
-                                        <div class="col-md-6 mb-3 mb-sm-6">
+                                        <!-- <div class="col-md-6 mb-3 mb-sm-6">
                                             <div class="form-group">
                                                 <label for="product_brand" class="form-label font-weight-bold">
                                                     JENAMA PRODUK
@@ -211,7 +211,7 @@
                                                 </label>
                                                 <input class="form-control" id="product_brand" value="{{$attandee->participant->company->product->brand ?? 'NULL'}}" readonly>
                                             </div>
-                                        </div>
+                                        </div> -->
                                         <!-- End Input -->
                                     </div>
                                     <div class="row">
