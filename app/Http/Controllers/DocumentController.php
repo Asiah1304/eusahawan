@@ -57,12 +57,12 @@ class DocumentController extends Controller
         Event::find($event_id)->update([$type =>'eventImg/'.$filename]);       
     }
 
-    public function downloadFile($type,$path){
+    public function downloadFile($type, Request $request){
      
         info('lalu sini pun tidakkkkk, macam mana hahaha');
-        $folder =  explode("_",$path);
+        $folder =  explode("_",$request->path);
         info($folder);
-        $download_path = $type.'/'.$folder[0].'/'.$path;
+        $download_path = $type.'/'.$folder[0].'/'.$request->path;
         info($download_path);
         $file = Storage::disk('local')->get($download_path);
         info($file); 
@@ -152,7 +152,7 @@ class DocumentController extends Controller
             
         })
         ->addColumn('action','
-        <a  class="btn btn-labeled btn-success" type="button" data-toggle="tooltip" data-placement="top" title="LIHAT" href="/download/{{$path}}">
+        <a  class="btn btn-labeled btn-success" type="button" data-toggle="tooltip" data-placement="top" title="LIHAT" href="/download?path={{$path}}">
             <i class="fa fa-download"></i>
         </a>
         @if(  $type=="general")
@@ -208,7 +208,7 @@ class DocumentController extends Controller
         ->escapeColumns([])
         ->addIndexColumn()
         ->addColumn('action','
-        <a  class="btn btn-labeled btn-success" type="button" data-toggle="tooltip" data-placement="top" title="LIHAT" href="/download/{{$path}}">
+        <a  class="btn btn-labeled btn-success" type="button" data-toggle="tooltip" data-placement="top" title="LIHAT" href="/download?path={{$path}}">
             <i class="fa fa-download"></i>
         </a>
         @if(  $type=="general")
@@ -247,7 +247,7 @@ class DocumentController extends Controller
         ->escapeColumns([])
         ->addIndexColumn()
         ->addColumn('action','
-        <a  class="btn btn-labeled btn-success" type="button" data-toggle="tooltip" data-placement="top" title="LIHAT" href="/download/{{$path}}">
+        <a  class="btn btn-labeled btn-success" type="button" data-toggle="tooltip" data-placement="top" title="LIHAT" href="/download?path={{$path}}">
             <i class="fa fa-download"></i>
         </a>        
         ')

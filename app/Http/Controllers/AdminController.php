@@ -80,7 +80,7 @@ class AdminController extends Controller
                 'email' => $user->email,
                 'state' => collect($user->details->state)->get('name'),
                 'region'=> collect($user->details->region)->get('name'),
-                'icdoc' => (count($nricfile)!=0) ? '<a href="/download/'.$nricfile->get("path").'">'.$nricfile->get("name").'</a>' : "N/A"
+                'icdoc' => (count($nricfile)!=0) ? '<a href="/download?path=$nricfile->get("path")">'.$nricfile->get("name").'</a>' : "N/A"
             ];
             
         }); 
