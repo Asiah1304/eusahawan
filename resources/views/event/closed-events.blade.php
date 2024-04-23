@@ -10,7 +10,7 @@
     <div class="fade-in">
         <div class="card">
             <div class="card-header">
-                <h4 class="card-title">SENARAI PROGRAM TELAH SELESAI</h4>
+                <h4 class="card-title">SENARAI PROGRAM TELAH SELESAI TANPA LAPORAN</h4>
             </div>
             <div class="card-body">
                 <div class="row">
@@ -45,7 +45,7 @@
                             selected: null
                         }
                     },
-                    messageTop: "SENARAI PROGRAM TELAH SELESAI",
+                    messageTop: "SENARAI PROGRAM TELAH SELESAI TANPA LAPORAN",
                 },
                 {
                     extend: 'pdf',
@@ -56,7 +56,7 @@
                             selected: null
                         }
                     },
-                    messageTop: "SENARAI PROGRAM TELAH SELESAI",
+                    messageTop: "SENARAI PROGRAM TELAH SELESAI TANPA LAPORAN",
                 }
             ],
             ajax: "{{ route('event.list.closed') }}",
