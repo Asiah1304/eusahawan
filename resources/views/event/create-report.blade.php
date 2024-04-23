@@ -249,6 +249,22 @@
                                     </div>
                                     <!-- End Input -->
                                 </div>
+                                <div class="row">
+                                    <!-- Input -->
+                                    <div class="col-md-6 mb-3 mb-sm-6">
+                                        <div class="form-group">
+                                            <label for="uploadImage" class="form-label font-weight-bold">
+                                                GAMBAR PROGRAM
+                                                <span class="text-danger">*</span>
+                                            </label>
+                                            <input type="file" id="uploadImage" class="form-control-file" onchange="previewImage();" accept="image/*">
+                                            <div class="p-3 d-flex align-items-center">
+                                                <img id="event_img" class="img-fluid" src="{{asset('img/banner.jpg')}}" alt="Banner Image" width="400" height="320">
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <!-- End Input -->
+                                </div>
                             </div>
                         </div>
                     </div>
@@ -651,6 +667,21 @@
             $("#buttonFinish").show();
 
 
+        }
+    }
+
+    function previewImage() {
+        var file = document.getElementById("uploadImage").files[0];
+        var reader = new FileReader();
+
+        reader.onloadend = function() {
+            document.getElementById("bannerimg").src = reader.result;
+        }
+
+        if (file) {
+            reader.readAsDataURL(file);
+        } else {
+            document.getElementById("bannerimg").src = "{{asset('img/banner.jpg')}}";
         }
     }
 </script>
