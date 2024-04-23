@@ -137,7 +137,7 @@
                                 </div>
                             </div>
                             @if ($attandee->participant->company->region->name)
-                            
+                            {{$attandee->participant->company->region->name}}
                             @endif
                             <input type="hidden" name="auditor_id" value="{{Auth::id()}}">
                             <input type='hidden' id='status' name="status" value='complete'>
