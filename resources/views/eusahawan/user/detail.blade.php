@@ -267,7 +267,7 @@
                                           <span class="text-danger">*</span>
                                        </label>
                                        <div class="form-group input-group mb-3">
-                                          <a href="/download?path={{$nric_file->get('path')}}">{{$nric_file->get('name')}}</a>
+                                          <a href="/download/{{$nric_file->get('path')}}">{{$nric_file->get('name')}}</a>
                                        </div>
                                     </div>
                                  </div>

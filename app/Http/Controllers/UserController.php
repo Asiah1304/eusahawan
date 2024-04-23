@@ -494,7 +494,7 @@ class UserController extends Controller
                             'isApproved' => $user->isApproved,
                             'isActive' => $user->isActive,
                             'registerComplete' => $user->registerComplete,
-                            'icdoc' => (count($nricfile)!=0) ?  '<a href="/download?path=$nricfile->get("path")">' . $nricfile->get("name") . '</a>' : "N/A"
+                            'icdoc' => (count($nricfile)!=0) ? '<a href="/download/'.$nricfile->get("path").'">'.$nricfile->get("name").'</a>' : "N/A"
 
                      ]);
 
