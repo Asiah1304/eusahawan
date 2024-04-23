@@ -57,29 +57,18 @@ class DocumentController extends Controller
         Event::find($event_id)->update([$type =>'eventImg/'.$filename]);       
     }
 
-    public function downloadFile($path)
-    {
-        $path = urldecode($path); // Decode URL-encoded characters
-        info('Decoded path: ' . $path);
-
-        $folder = explode("_", $path);
+    public function downloadFile($type,$path){
+     
+        info('lalu sini pun tidakkkkk, macam mana hahaha');
+        $folder =  explode("_",$path);
         info($folder);
-
-        // Assuming $type is previously defined or determined from $path
-        $type = $this->determineType($path); // Implement this method based on your application's logic
-        $download_path = $type . '/' . $folder[0] . '/' . $path;
-        info('Download path: ' . $download_path);
-
-        try {
-            $file = Storage::disk('local')->get($download_path);
-            info('File content retrieved successfully.');
-            return response($file)->header('Content-Type', 'application/octet-stream');
-        } catch (\Exception $e) {
-            info('Error retrieving file: ' . $e->getMessage());
-            return response()->json(['error' => 'File not found'], 404);
-        }
+        $download_path = $type.'/'.$folder[0].'/'.$path;
+        info($download_path);
+        $file = Storage::disk('local')->get($download_path);
+        info($file); 
+        return Response($file)
+                ->header('Content-Type', 'application/octet-stream');
     }
-
 
     public function uploadFileEvent(Request $request){
         if(Auth::user()->role->name =='admin' && $request->type == 'general')

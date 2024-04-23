@@ -110,7 +110,7 @@ class Document_upload extends Model
 
         // Generate filename
         $filename = (in_array($folder, ['nric'])) ? explode("/", $path)[1] . '_' . $refer_id . '.' . $extension
-            : explode("/", $path)[1] . '_' . Carbon::now()->format("m-d-Y H:i:s.u") . '.' . $extension;
+            : explode("/", $path)[1] . '_' . Carbon::now()->format("m-d-Y_H:i:s.u") . '.' . $extension;
 
         // Store the file
         $storage = Storage::disk('local')->putFileAs($path, $file, $filename);
