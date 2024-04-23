@@ -251,7 +251,7 @@
                                 </div>
                                 <div class="row">
                                     <!-- Input -->
-                                    <div class="col-md-6 mb-3 mb-sm-6">
+                                    <div class="col-12">
                                         <div class="form-group">
                                             <label for="uploadImage" class="form-label font-weight-bold">
                                                 GAMBAR PROGRAM
