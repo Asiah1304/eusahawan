@@ -234,7 +234,7 @@
                                                     LAPORAN LAWATAN
                                                     <span class="text-danger">*</span>
                                                 </label>
-                                                <textarea class="form-control" id="report_visit" readonly></textarea>
+                                                <textarea class="form-control" id="report_visit"></textarea>
                                             </div>
                                         </div>
                                         <!-- End Input -->
