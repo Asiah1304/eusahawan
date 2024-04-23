@@ -414,45 +414,49 @@ class EventController extends Controller
 
     public function listClosedEvent()
     {
-        $string_todayDate = Carbon::now()->toDateString();
-        $todayDate = Carbon::parse($string_todayDate);
+        // Get today's date in string format, then parse it for comparison.
+        $todayDate = Carbon::now()->startOfDay();
 
-        $statuscollection = collect(Event_status::where('force', 'true')->orWhere(function ($query) use ($todayDate) {
-            $query->where('status', 'approve')->whereHas('event', function ($q) use ($todayDate) {
-                return $q->where('date_end', '<', $todayDate);
+        // Fetch event statuses with either a 'force' status of true, or an approved status with an end date before today
+        // Exclude any status with 'finish'.
+        $statusCollection = Event_status::where('force', 'true')
+        ->orWhere(function ($query) use ($todayDate) {
+            $query->where('status', 'approve')
+            ->whereHas('event', function ($q) use ($todayDate) {
+                $q->where('date_end', '<', $todayDate);
             });
-        })->get());
+        })
+            ->where('status', '!=', 'finish')
+            ->get();
 
-
-
-        $events = $statuscollection->map(function ($status) use ($statuscollection) {
-
+        // Transform each status into an array with event details.
+        $events = $statusCollection->map(function ($status) {
             return [
                 'id' => $status->event_id,
                 'name' => strtoupper($status->event->name),
-                'anugerah' => ($status->event->isAward) ? 'Yes' : 'No',
+                'anugerah' => $status->event->isAward ? 'Yes' : 'No',
                 'create_by' => strtoupper($status->pendingBy->details->fullName),
                 'approve_by' => strtoupper($status->approveBy->details->fullName),
                 'start_date' => $status->event->date_start->format('d/m/Y'),
                 'end_date' => $status->event->date_end->format('d/m/Y'),
-                'category' => ($status->event->category) ? $status->event->category->name : 'No Category',
-                'type' => ($status->event->event_mode) ? strtoupper($status->event->event_mode) : 'No Type',
+                'category' => $status->event->category ? $status->event->category->name : 'No Category',
+                'type' => $status->event->event_mode ? strtoupper($status->event->event_mode) : 'No Type',
                 'location'  => $status->event->location,
             ];
         });
 
+        // Use DataTables to format and provide the events data.
         return DataTables::of($events)
             ->escapeColumns([])
             ->addIndexColumn()
-            ->addColumn(
-                'action',
-                '<a  class="btn btn-labeled btn-info" type="button" data-toggle="tooltip" data-placement="top" title="CIPTA LAPORAN" href="/events/create-report/{{$id}}">
-            <i class="fa fa-clipboard"></i>
-        </a>
-        </br>  
-        '
-            )->make(true);
+            ->addColumn('action', function ($row) {
+                return '<a class="btn btn-labeled btn-info" type="button" data-toggle="tooltip" data-placement="top" title="CIPTA LAPORAN" href="/events/create-report/' . $row['id'] . '">
+                        <i class="fa fa-clipboard"></i>
+                    </a>';
+            })
+            ->make(true);
     }
+
 
     public function createReport($id)
     {
