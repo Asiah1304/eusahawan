@@ -69,6 +69,8 @@ class DocumentController extends Controller
         // Construct the download path with the full original file name
         $download_path = $type . '/' . $folder_and_filename[0] . '/' . end($path_parts);
 
+        info($download_path);
+
         // Retrieve the file from storage
         $file = Storage::disk('local')->get($download_path);
 
