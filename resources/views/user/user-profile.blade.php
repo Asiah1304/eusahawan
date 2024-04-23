@@ -215,7 +215,7 @@
                                           @if(!(Auth::user()->isApproved && Auth::user()->registerComplete))
                                           <input type="file" class="form-control-file" id="uploadNRIC" name="uploadNRIC" {{(count($nric_file)>0) ? '' : 'required'}}>
                                           @endif
-                                          <a href="/download/{{$nric_file->get('path')}}">{{$nric_file->get('name')}}</a>
+                                          <a href="/download?path={{$nric_file->get('path')}}">{{$nric_file->get('name')}}</a>
                                        </div>
                                     </div>
                                  </div>
