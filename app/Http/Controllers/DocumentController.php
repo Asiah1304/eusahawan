@@ -66,15 +66,14 @@ class DocumentController extends Controller
         // Extract the folder and the filename from the path
         $folder_and_filename = explode("_", end($path_parts)); // Split the last segment by "_" to extract folder and file name details
 
-        // Log the request path for debugging
-        info($request->path);
-
         // Construct the download path with the full original file name
         $download_path = $type . '/' . $folder_and_filename[0] . '/' . end($path_parts);
 
         // Retrieve the file from storage
         $file = Storage::disk('local')->get($download_path);
 
+        // Log the request path for debugging
+        info($file);
         // Return the file with the appropriate headers
         return Response($file)
             ->header('Content-Type', 'application/octet-stream');
