@@ -322,7 +322,7 @@
                                     </div>
                                 </div>
                             </div>
-
+                            @endif
                             <input type="hidden" name="auditor_id" value="{{Auth::id()}}">
                             <input type='hidden' id='status' name="status" value='complete'>
                             <input type='hidden' name="type" value='private'>
