@@ -136,8 +136,193 @@
                                     </div>
                                 </div>
                             </div>
-                            @if ($attandee->participant->company->region->name)
-                            {{$attandee->participant->company->region->name}}
+                            @if ($attandee->participant->company)
+                            <div class=" border rounded bg-white col-md-auto">
+                                <div class="box-title border-bottom p-3">
+                                    <h6 class="m-0">LAWATAN NAZIRAN PEMBANGUNAN USAHAWAN</h6>
+                                </div>
+                                <div class="box-body p-3">
+                                    <div class="row">
+                                        <!-- Input -->
+                                        <div class="col-md-6 mb-3 mb-sm-6">
+                                            <div class="form-group">
+                                                <label for="name" class="form-label font-weight-bold">
+                                                    NAMA USAHAWAN
+                                                    <span class="text-danger">*</span>
+                                                </label>
+                                                <input class="form-control " id="name" value="{{$attandee->participant->details->fullName}}" readonly>
+                                            </div>
+                                        </div>
+                                        <!-- End Input -->
+                                        <!-- Input -->
+                                        <div class="col-md-6 mb-3 mb-sm-6">
+                                            <div class="form-group">
+                                                <label for="company_name" class="form-label font-weight-bold">
+                                                    NAMA SYARIKAT
+                                                    <span class="text-danger">*</span>
+                                                </label>
+                                                <input class="form-control" id="company_name" value="{{$attandee->participant->company->name}}" readonly>
+                                            </div>
+                                        </div>
+                                        <!-- End Input -->
+                                    </div>
+                                    <div class="row">
+                                        <!-- Input -->
+                                        <div class="col-md-6 mb-3 mb-sm-6">
+                                            <div class="form-group">
+                                                <label for="address" class="form-label font-weight-bold">
+                                                    ALAMAT
+                                                    <span class="text-danger">*</span>
+                                                </label>
+                                                <input class="form-control " id="address" value="{{$attandee->participant->company->address}}" readonly>
+                                            </div>
+                                        </div>
+                                        <!-- End Input -->
+                                        <!-- Input -->
+                                        <div class="col-md-6 mb-3 mb-sm-6">
+                                            <div class="form-group">
+                                                <label for="region" class="form-label font-weight-bold">
+                                                    DAERAH
+                                                    <span class="text-danger">*</span>
+                                                </label>
+                                                <input class="form-control" id="region" value="{{$attandee->participant->company->region->name }}" readonly>
+                                            </div>
+                                        </div>
+                                        <!-- End Input -->
+                                    </div>
+                                    <div class="row">
+                                        <!-- Input -->
+                                        <div class="col-md-6 mb-3 mb-sm-6">
+                                            <div class="form-group">
+                                                <label for="product_name" class="form-label font-weight-bold">
+                                                    JENIS PRODUK
+                                                    <span class="text-danger">*</span>
+                                                </label>
+                                                <input class="form-control" id="product_name" value="{{ optional($attandee->participant->company->product)->name ?? 'NULL' }}" readonly>
+
+                                            </div>
+                                        </div>
+                                        <!-- End Input -->
+                                        <!-- Input -->
+                                        <div class="col-md-6 mb-3 mb-sm-6">
+                                            <div class="form-group">
+                                                <label for="product_brand" class="form-label font-weight-bold">
+                                                    JENAMA PRODUK
+                                                    <span class="text-danger">*</span>
+                                                </label>
+                                                <input class="form-control" id="product_brand" value="{{ optional($attandee->participant->company->product)->brand ?? 'NULL' }}" readonly>
+                                            </div>
+                                        </div>
+                                        <!-- End Input -->
+                                    </div>
+                                    <div class="row">
+                                        <!-- Input -->
+                                        <div class="col-md-6 mb-3 mb-sm-6">
+                                            <div class="form-group">
+                                                <label for="visit_date" class="form-label font-weight-bold">
+                                                    TARIKH LAWATAN
+                                                    <span class="text-danger">*</span>
+                                                </label>
+                                                <input class="form-control" id="visitDate" type="date" value="">
+                                            </div>
+                                        </div>
+                                        <!-- End Input -->
+                                        <!-- Input -->
+                                        <div class="col-md-6 mb-3 mb-sm-6">
+                                            <div class="form-group">
+                                                <label for="report_visit" class="form-label font-weight-bold">
+                                                    LAPORAN LAWATAN
+                                                    <span class="text-danger">*</span>
+                                                </label>
+                                                <textarea class="form-control" id="report_visit" readonly></textarea>
+                                            </div>
+                                        </div>
+                                        <!-- End Input -->
+                                    </div>
+                                    <div class="row">
+                                        <!-- Input -->
+                                        <div class="col-md-6 mb-3 mb-sm-6">
+                                            <div class="form-group">
+                                                <label for="photo_visit" class="form-label font-weight-bold">
+                                                    GAMBAR SEMASA LAWATAN
+                                                    <span class="text-danger">*</span>
+                                                </label>
+                                                <input class="form-control" id="photo_visit" type="file" accept="image/*" multiple aria-label="MUATNAIK GAMBAR LAWATAN">
+                                            </div>
+                                        </div>
+                                        <!-- End Input -->
+                                        <!-- Input -->
+                                        <div class="col-md-6 mb-3 mb-sm-6">
+                                            <div class="form-group">
+                                                <label for="csrRecipient" class="form-label font-weight-bold">
+                                                    ADAKAH PENERIMA SUMBANGAN TANGGUNGJAWAB SOSIAL KORPORAT PKINK?
+                                                    <span class="text-danger">*</span>
+                                                </label>
+                                                <div>
+                                                    <div class="form-check">
+                                                        <input class="form-check-input" type="radio" name="csrRecipient" id="csrRecipientYes" value="Ya" {{$attandee->participant->csrRecipient ? 'checked' : ''}}>
+                                                        <label class="form-check-label" for="csrRecipientYes">
+                                                            Ya
+                                                        </label>
+                                                    </div>
+                                                    <div class="form-check">
+                                                        <input class="form-check-input" type="radio" name="csrRecipient" id="csrRecipientNo" value="Tidak" {{!$attandee->participant->csrRecipient ? 'checked' : ''}}>
+                                                        <label class="form-check-label" for="csrRecipientNo">
+                                                            Tidak
+                                                        </label>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <!-- End Input -->
+                                    </div>
+                                    <div class="row">
+                                        <!-- Input -->
+                                        <div class="col-md-6 mb-3 mb-sm-6">
+                                            <div class="form-group">
+                                                <label for="csrAmount" class="form-label font-weight-bold">
+                                                    JUMLAH SUMBANGAN (JIKA YA)
+                                                </label>
+                                                <input class="form-control" id="csrAmount" type="number" value="">
+                                            </div>
+                                        </div>
+
+                                        <!-- End Input -->
+                                        <!-- Input -->
+                                        <div class="col-md-6 mb-3 mb-sm-6">
+                                            <div class="form-group">
+                                                <label for="equipmentList" class="form-label font-weight-bold">
+                                                    SENARAI PERALATAN YANG DITERIMA
+                                                </label>
+                                                <textarea class="form-control" id="equipmentList"></textarea>
+                                            </div>
+                                        </div>
+
+                                        <!-- End Input -->
+                                        <!-- Input -->
+                                        <div class="col-md-6 mb-3 mb-sm-6">
+                                            <div class="form-group">
+                                                <label for="yearReceived" class="form-label font-weight-bold">
+                                                    TAHUN TERIMA SUMBANGAN
+                                                </label>
+                                                <input class="form-control" type="number" id="yearReceived" min="1900" max="2099" step="1" value="">
+                                            </div>
+                                        </div>
+
+                                        <!-- End Input -->
+                                        <!-- Input -->
+                                        <div class="col-md-6 mb-3 mb-sm-6">
+                                            <div class="form-group">
+                                                <label for="remarks" class="form-label font-weight-bold">
+                                                    CATATAN
+                                                </label>
+                                                <textarea class="form-control" id="remarks"></textarea>
+                                            </div>
+                                        </div>
+                                        <!-- End Input -->
+                                    </div>
+                                </div>
+                            </div>
                             @endif
                             <input type="hidden" name="auditor_id" value="{{Auth::id()}}">
                             <input type='hidden' id='status' name="status" value='complete'>
