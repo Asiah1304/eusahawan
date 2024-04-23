@@ -136,7 +136,7 @@
                                     </div>
                                 </div>
                             </div>
-                            @if ($attandee->participant->company->region)
+                            @if ($attandee->participant->company->region->name)
                             <div class=" border rounded bg-white col-md-auto">
                                 <div class="box-title border-bottom p-3">
                                     <h6 class="m-0">LAWATAN NAZIRAN PEMBANGUNAN USAHAWAN</h6>
