@@ -66,10 +66,11 @@ class DocumentController extends Controller
         } else {
             $type = 'public';
         }
+        info($request->path);
         $download_path = $type.'/'.$folder[0].'/'.$request->path;
-        info($download_path);
+        
         $file = Storage::disk('local')->get($download_path);
-        info($file); 
+         
         return Response($file)
                 ->header('Content-Type', 'application/octet-stream');
     }
