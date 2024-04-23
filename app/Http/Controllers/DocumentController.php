@@ -58,8 +58,16 @@ class DocumentController extends Controller
     }
 
     public function downloadFile(Request $request){
-     
-        $download_path = $request->path;
+        $folder =  explode("_",$request->path);
+        if ($folder[0]=='general'){
+            $type = 'general';
+        } else if ($folder[0] == 'company' || $folder[0] == 'nric' || $folder[0] == 'penaziran' || $folder[0] == 'report' ) {
+            $type = 'private';
+        } else {
+            $type = 'public';
+        }
+        $download_path = $type.'/'.$folder[0].'/'.$request->path;
+        info($download_path);
         $file = Storage::disk('local')->get($download_path);
         info($file); 
         return Response($file)
