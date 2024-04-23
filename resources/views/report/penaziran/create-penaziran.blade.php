@@ -185,7 +185,7 @@
                                                     DAERAH
                                                     <span class="text-danger">*</span>
                                                 </label>
-                                                <input class="form-control" id="region" value="{{$attandee->participant->company->region->name}}" readonly>
+                                                <input class="form-control" id="region" value="{{$attandee->participant->company->region->name ?? 'NULL'}}" readonly>
                                             </div>
                                         </div>
                                         <!-- End Input -->
