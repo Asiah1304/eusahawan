@@ -57,7 +57,7 @@ class DocumentController extends Controller
         Event::find($event_id)->update([$type =>'eventImg/'.$filename]);       
     }
 
-    public function downloadFile($type, Request $request){
+    public function downloadFile(Request $request){
      
         info('lalu sini pun tidakkkkk, macam mana hahaha');
         $folder =  explode("_",$request->path);
