@@ -257,9 +257,9 @@
                                                 GAMBAR PROGRAM
                                                 <span class="text-danger">*</span>
                                             </label>
-                                            <input type="file" id="uploadImage" class="form-control-file" onchange="previewImage();" accept="image/*">
-                                            <div class="p-3 d-flex align-items-center">
-                                                <img id="event_img" class="img-fluid" src="{{asset('img/banner.jpg')}}" alt="Banner Image" width="400" height="320">
+                                            <input type="file" id="uploadImage" class="form-control-file" onchange="previewImages();" multiple accept="image/*">
+                                            <div class="p-3 d-flex flex-wrap align-items-center" id="imagePreviewArea">
+                                                <img src="{{asset('img/banner.jpg')}}" class="img-fluid" style="width: 400px; height: 320px;" alt="Default Banner">
                                             </div>
                                         </div>
                                     </div>
@@ -670,18 +670,25 @@
         }
     }
 
-    function previewImage() {
-        var file = document.getElementById("uploadImage").files[0];
-        var reader = new FileReader();
+    function previewImages() {
+        var files = document.getElementById("uploadImage").files;
+        var previewArea = document.getElementById("imagePreviewArea");
+        previewArea.innerHTML = ''; // Clear existing images
 
-        reader.onloadend = function() {
-            document.getElementById("bannerimg").src = reader.result;
-        }
-
-        if (file) {
-            reader.readAsDataURL(file);
-        } else {
-            document.getElementById("bannerimg").src = "{{asset('img/banner.jpg')}}";
+        if (files) {
+            Array.from(files).forEach(file => {
+                var reader = new FileReader();
+                reader.onloadend = function() {
+                    var img = document.createElement('img');
+                    img.src = reader.result;
+                    img.classList.add('img-fluid');
+                    img.style.width = '400px';
+                    img.style.height = '320px';
+                    img.style.margin = '5px';
+                    previewArea.appendChild(img);
+                }
+                reader.readAsDataURL(file);
+            });
         }
     }
 </script>
