@@ -77,7 +77,6 @@ class DocumentController extends Controller
             ->header('Content-Type', 'application/octet-stream')
             ->header('Content-Disposition', 'attachment; filename="' . basename($filename) . '"');
     }
-    }
 
 
     public function uploadFileEvent(Request $request){
