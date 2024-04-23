@@ -75,7 +75,7 @@ class DocumentController extends Controller
         // Return the file with the appropriate headers
         return response($file, 200)
             ->header('Content-Type', 'application/octet-stream')
-            ->header('Content-Disposition', 'attachment; filename="' . basename($filename) . '"');
+            ->header('Content-Disposition', 'attachment; filename="' . basename(end($path_parts)) . '"');
     }
 
 
