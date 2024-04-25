@@ -212,7 +212,7 @@ class InstitutionController extends Controller
 
     public function listInstitution()
     {
-        $institutions = Institution_status::where('isApproved', 1)->get();
+        $institutions = Institution_status::where('isApproved', 1)->orderBy('created_at', 'desc')->get();
 
         $institutecollection = collect($institutions);
         $institutions = $institutecollection->map(function ($institute) use ($institutecollection) {
@@ -225,7 +225,6 @@ class InstitutionController extends Controller
                     'postcode' => $institute->institution->postcode,
                     'state' => collect($institute->institution->state)->get('name'),
                     'region' => collect($institute->institution->region)->get('name'),
-                    'created_at' => $institute->institution->created_at->format('Y-m-d H:i:s'),
                 ];
             return $data;
         });
