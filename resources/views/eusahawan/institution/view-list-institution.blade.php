@@ -151,18 +151,8 @@
                         data: 'action',
                         name: 'action',
                         title: "TINDAKAN"
-                    },
-                    {
-                        data: 'created_at',
-                        name: 'created_at',
-                        title: "Created At",
-                        visible: false,
-                        searchable: false
                     }
-                ],
-                order: [
-                    [7, 'desc']
-                ],
+                ]
             });
         });
     </script>
