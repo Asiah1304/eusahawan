@@ -125,16 +125,18 @@
                     data: 'action',
                     name: 'action',
                     title: "TINDAKAN"
+                },
+                {
+                    data: 'created_at',
+                    name: 'created_at',
+                    title: "Created At",
+                    visible: false,
+                    searchable: false
                 }
             ],
             order: [
-                [8, 'desc']
-            ], // Set ordering to `created_at` at index 7
-            columnDefs: [{
-                "targets": [8], // Hiding `created_at`
-                "visible": false,
-                "searchable": false
-            }]
+                [7, 'desc']
+            ], 
         });
     });
 </script>
