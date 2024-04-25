@@ -125,9 +125,9 @@ if (!function_exists('renderDropdown')) {
                     <li class="c-sidebar-nav-item"><a class="c-sidebar-nav-link" href="/mye-usahawan/view-list-institution">
                             <span class="c-sidebar-nav-icon"></span> SENARAI SEKOLAH</a>
                     </li>
-                    <li class="c-sidebar-nav-item"><a class="c-sidebar-nav-link" href="/mye-usahawan/pending-institution">
+                    <!-- <li class="c-sidebar-nav-item"><a class="c-sidebar-nav-link" href="/mye-usahawan/pending-institution">
                             <span class="c-sidebar-nav-icon"></span> SEKOLAH BAHARU</a>
-                    </li>
+                    </li> -->
                 @endcan
             </ul>
         </li>
