@@ -94,7 +94,7 @@
                     name: 'DT_RowIndex',
                     title: "#",
                     searchable: false,
-                    orderable: true
+                    orderable: false,
                 },
                 {
                     data: 'name',
@@ -126,7 +126,15 @@
                     name: 'action',
                     title: "TINDAKAN"
                 }
-            ]
+            ],
+            order: [
+                [8, 'desc']
+            ], // Set ordering to `created_at` at index 7
+            columnDefs: [{
+                "targets": [8], // Hiding `created_at`
+                "visible": false,
+                "searchable": false
+            }]
         });
     });
 </script>

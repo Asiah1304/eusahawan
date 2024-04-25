@@ -46,17 +46,17 @@ class AdminController extends Controller
 
         if ($action == 'approve'){
             User::where('_id',$user_id)->update(['isApproved'=> 1]);
-            Notify::success("Successfully approve user.", "Success",["closeButton" => true]);
+            Notify::success("BERJAYA MELULUSKAN PENGGUNA.", "BERJAYA",["closeButton" => true]);
 
         } 
         else if($action == 'reject'){
             User::where('_id',$user_id)->update(['isApproved'=> 1,'registerComplete'=> 0]);
-            Notify::success("Successfully reject user.", "Success",["closeButton" => true]);
+            Notify::success("BERJAYA MENOLAK PENGGUNA.", "BERJAYA",["closeButton" => true]);
 
         } 
         else if($action == 'cancel') {
             User::deleteRecord($user_id);
-            Notify::success("Successfully cancel user.", "Success",["closeButton" => true]);
+            Notify::success("BERJAYA MEMBATALKAN PENGGUNA.", "BERJAYA",["closeButton" => true]);
         }
 
         return redirect('/mye-usahawan/pending-user');
@@ -231,7 +231,7 @@ class AdminController extends Controller
 
     public function assignSupervision(Request $request, $id){
         if(Supervision::where("mentee_id",$id)->first()){
-            Notify::error("User already been assigned mentor.", "Fail",["closeButton" => true]);
+            Notify::error("PENGGUNA TELAH MEMPUNYAI MENTOR.", "GAGAL",["closeButton" => true]);
             return back();
         }
 
@@ -239,7 +239,7 @@ class AdminController extends Controller
             "mentor_id" => $request->mentor_id,
             "mentee_id" => $id
         ]);
-        Notify::success("Successfully assign mentor.", "Success",["closeButton" => true]);
+        Notify::success("BERJAYA MELANTIK MENTOR.", "BERJAYA",["closeButton" => true]);
 
         return back();
 
@@ -259,7 +259,8 @@ class AdminController extends Controller
                             'createdBy' => $institute->user->details->fullName,
                             'postcode'=> $institute->institution->postcode,
                             'state' => collect($institute->institution->state)->get('name'),
-                            'region'=> collect($institute->institution->region)->get('name')
+                            'region'=> collect($institute->institution->region)->get('name'),
+                            'created_at' => $institute->institution->created_at->format('Y-m-d H:i:s'),
                      ];
                     return $data;
                             
@@ -272,8 +273,7 @@ class AdminController extends Controller
         <a  class="btn btn-labeled btn-info" type="button" data-toggle="tooltip" data-placement="top" title="LIHAT" href="/mye-usahawan/institution/{{$id}}">
             <i class="fa fa-eye"></i>
         </a>')
-        ->make(true);
-        
+        ->make(true);  
 
     }
 
@@ -281,15 +281,15 @@ class AdminController extends Controller
 
         if ($action == 'approve'){
             Institution_status::find($id)->update(['isApproved'=> 1]);
-            Notify::success("Successfully approve .", "Success",["closeButton" => true]);
+            Notify::success("SEKOLAH BERJAYA DILULUSKAN.", "BERJAYA",["closeButton" => true]);
         } 
         else if($action == 'reject'){
             Institution_status::find($id)->update(['isApproved'=> -1]);
-            Notify::success("Successfully reject institution.", "Success",["closeButton" => true]);
+            Notify::success("SEKOLAH BERJAYA DITOLAK.", "BERJAYA",["closeButton" => true]);
         } 
         else if($action == 'cancel') {
             Institution_status::deleteRecord($id);
-            Notify::success("Successfully cancel institution.", "Success",["closeButton" => true]);
+            Notify::success("SEKOLAH BERJAYA DIBATALKAN", "BERJAYA",["closeButton" => true]);
 
         }
         return redirect("mye-usahawan/pending-institution");
@@ -322,7 +322,7 @@ class AdminController extends Controller
         }
         else System_settings::create($data);
 
-        Notify::success("Successfully create item in " . strtolower($request->tableName) . ".", "Success",["closeButton" => true]);
+        Notify::success("BERJAYA MENCIPTA ITEM " . strtolower($request->tableName) . ".", "BERJAYA",["closeButton" => true]);
 
         return redirect('admin-tools/system-settings');
     }
@@ -376,8 +376,8 @@ class AdminController extends Controller
             System_settings::find($id)->delete();
         }
 
-        Notify::error($message, "Delete", ["closeButton" => true]);
-        return back()->with('message', "Delete Successful");
+        Notify::error($message, "PADAM", ["closeButton" => true]);
+        return back()->with('message', "BERJAYA PADAM.");
     }
 
 
@@ -446,14 +446,14 @@ class AdminController extends Controller
         Details::create(array_merge(['user_id'=>$user['_id']],$admin_details));
         if($request->file('profileImg')) $this->filetransfer->upload_profileImg($request->file('profileImg'),$user['_id']);
 
-        Notify::success("Successfully create new admin.", "Success",["closeButton" => true]);
+        Notify::success("BERJAYA MENAMBAH PENTADBIR.", "BERJAYA",["closeButton" => true]);
 
         return redirect('/admin-tools/list-admin');
 
 
         }
         else{
-            Notify::error("Error create new admin", "Error",["closeButton" => true]);
+            Notify::error("RALAT MENAMBAH PENTADBIR", "RALAT",["closeButton" => true]);
             return redirect('/admin-tools/list-admin');
 
         }
@@ -563,7 +563,7 @@ class AdminController extends Controller
             }
         }
 
-        Notify::success("Successfully create new notification.", "Success",["closeButton" => true]);
+        Notify::success("BERJAYA MENAMBAH NOTIFIKASI.", "BERJAYA",["closeButton" => true]);
 
         return redirect('admin-tools/signboard-settings');
     }
@@ -603,7 +603,7 @@ class AdminController extends Controller
     {
         Notice::find($id)->delete();
         // $status = Notice::deleteSignboardSettings($id);
-        Notify::success("Event Successfully Deleted!", "Delete",["closeButton" => true]);
+        Notify::success("NOTIS BERJAYA DIPADAM!", "PADAM",["closeButton" => true]);
         return redirect()->route('admin.settings.signboard');
         
         // Notify::error("Delete item in " . strtolower($id) . ".", "Delete",["closeButton" => true]);
