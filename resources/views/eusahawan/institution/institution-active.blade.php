@@ -94,7 +94,7 @@
                     name: 'DT_RowIndex',
                     title: "#",
                     searchable: false,
-                    orderable: false
+                    orderable: true
                 },
                 {
                     data: 'name',
