@@ -93,6 +93,8 @@
                 'penazirans' => 'PENAZIRAN',
                 'update-qr-event' => 'KEMASKINI QR PROGRAM',
                 'attendance-participants' => 'SENARAI KEHADIRAN',
+                'company-detail' => 'BUTIRAN SYARIKAT',
+                'supervisor-user' => 'PENGGUNA PENYELIA',
                 ];
                 @endphp
                 @for ($i = 1; $i <= count(Request::segments()); $i++) <?php $segments .= '/' . Request::segment($i); ?> @if ($i < count(Request::segments())) @if (Request::segment($i)=='mye-usahawan' ) <li class="breadcrumb-item">{{ $translations['mye-usahawan'] }}</li>
