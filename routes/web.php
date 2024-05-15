@@ -26,6 +26,8 @@ use App\Http\Controllers\PenaziranController;
 use App\Http\Middleware\AuthLock;
 use Illuminate\Support\Facades\Auth;
 
+use Illuminate\Support\Facades\Mail;
+
 /*
 |--------------------------------------------------------------------------
 | Web Routes
@@ -36,6 +38,19 @@ use Illuminate\Support\Facades\Auth;
 | contains the "web" middleware group. Now create something great!
 |
 */
+
+Route::get('/send-test-email', function () {
+    $toEmail = 'recipient@example.com'; // Change to the recipient's email address
+    $details = ['title' => 'Test Email from Laravel', 'body' => 'This is a test email sent from Laravel!'];
+
+    Mail::raw("{$details['title']} - {$details['body']}", function ($message) use ($toEmail) {
+        $message->to($toEmail)
+        ->subject('Laravel SMTP Test Email');
+        $message->from(env('MAIL_FROM_ADDRESS'), env('MAIL_FROM_NAME'));
+    });
+
+    return 'Email has been sent!';
+});
 
 Route::get('/', function () {
     return redirect('login');
@@ -130,6 +145,7 @@ Route::middleware(['auth', 'auth.lock'])->group(function () {
             Route::get('/ongoing-events', [EventController::class, 'ongoingEvent'])->name('events.ongoing');
             Route::get('/closed-events', [EventController::class, 'closedEvent'])->name('events.closed');
             Route::post('/event-summary', [EventController::class, 'finishedEvent'])->name('events.finished');
+            Route::post('/save-report-images', [EventController::class, 'saveReportImages'])->name('events.save.images');
             /***************QR LINK */
             Route::get('/attendance-links/{event_id}', [EventController::class, 'attendanceLink'])->name('events.attendance.link');
             Route::get('/attendance-forceClose/{event_id}', [EventController::class, 'attendanceLink'])->name('events.attendance.force');
