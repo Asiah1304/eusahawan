@@ -40,7 +40,7 @@ use Illuminate\Support\Facades\Mail;
 */
 
 Route::get('/send-test-email', function () {
-    $toEmail = 'recipient@example.com'; // Change to the recipient's email address
+    $toEmail = 'hajaribrahim9a@gmail.com'; // Change to the recipient's email address
     $details = ['title' => 'Test Email from Laravel', 'body' => 'This is a test email sent from Laravel!'];
 
     Mail::raw("{$details['title']} - {$details['body']}", function ($message) use ($toEmail) {
