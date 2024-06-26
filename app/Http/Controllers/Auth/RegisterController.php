@@ -64,14 +64,14 @@ class RegisterController extends Controller
                     'lockout_time' => 0,
                     'password' => Hash::make($data['password'])
                 ]);
-                Notify::success("Successfully create user. Please verify your email.", "Success", ["closeButton" => true]);
+                Notify::success("BERJAYA TAMBAH PENGGUNA. SILA SAHKAN EMEL..", "BERJAYA", ["closeButton" => true]);
                 return $user->_id;
             } else {
-                Notify::error("The registration is unsuccessful!", "Error", ["closeButton" => true]);
+                Notify::error("PENDAFTARAN TIDAK BERJAYA!", "RALAT", ["closeButton" => true]);
                 return false;
             }
         } else {
-            Notify::error("User already exist!", "Error", ["closeButton" => true]);
+            Notify::error("PENGGUNA TELAH WUJUD!", "RALAT", ["closeButton" => true]);
             return false;
         }
     }
@@ -171,11 +171,11 @@ class RegisterController extends Controller
 
             ]);
 
-            // Notify::success("Successfully create user. Email verification was sent.", "Success",["closeButton" => true]);
+            // Notify::success("Successfully create user. Email verification was sent.", "BERJAYA",["closeButton" => true]);
             return redirect("/verify-email/$user->_id");
             //  return redirect("/mye-usahawan/teachers");
         } else {
-            Notify::error("User already exist!", "Error", ["closeButton" => true]);
+            Notify::error("PENGGUNA TELAH WUJUD!", "RALAT", ["closeButton" => true]);
             return redirect("/mye-usahawan/teachers");
         }
     }
@@ -237,10 +237,10 @@ class RegisterController extends Controller
                 'grade_id' => $data['grade_id'],
             ]);
 
-            Notify::success("Successfully create user", "Success", ["closeButton" => true]);
+            Notify::success("BERJAYA TAMBAH PENGGUNA", "BERJAYA", ["closeButton" => true]);
             return redirect("/mye-usahawan/supervisor-user/student");
         } else {
-            Notify::error("User already exist!", "Error", ["closeButton" => true]);
+            Notify::error("PENGGUNA TELAH WUJUD!", "RALAT", ["closeButton" => true]);
             return redirect("/mye-usahawan/supervisor-user/student");
         }
     }
@@ -273,7 +273,7 @@ class RegisterController extends Controller
 
             return redirect("/verify-email/$user->_id");
         } else {
-            Notify::error("User already exist!", "Error", ["closeButton" => true]);
+            Notify::error("PENGGUNA TELAH WUJUD!", "RALAT", ["closeButton" => true]);
             return redirect("/mye-usahawan/secretariats");
         }
 
@@ -308,7 +308,7 @@ class RegisterController extends Controller
 
         //     return redirect("/verify-email/$user->_id");
         // } else {
-        //     Notify::error("User already exist!", "Error", ["closeButton" => true]);
+        //     Notify::error("User already exist!", "RALAT", ["closeButton" => true]);
         //     return redirect("/mye-usahawan/secretariats");
         // }
     }

@@ -32,7 +32,7 @@ class VerifyEmailController extends Controller
             if(Auth::user()->role->name == "secretariat" || Auth::user()->role->name == "admin"){
               if($user){
                 $this->sendVerifyEmail($user->email,$user->roles_id);
-                Notify::success("Successfully create user. Email verification was sent.", "Success",["closeButton" => true]);
+                Notify::success("BERJAYA TAMBAH PENGGUNA. EMEL PENGESAHAN TELAH DIHANTAR.", "BERJAYA",["closeButton" => true]);
                 return redirect("/mye-usahawan/teachers");
             }  
             }
@@ -114,7 +114,7 @@ class VerifyEmailController extends Controller
                     'role_id' => $updateUser['role_id']
                     ])->delete();
     
-                Notify::success("Successfully Verify your Email.", "Success",["closeButton" => true]);
+                Notify::success("BERJAYA MENGESAHKAN EMEL.", "BERJAYA",["closeButton" => true]);
                 return redirect('/login');
             } else {
                 DB::table('verify_emails')->where([
@@ -122,12 +122,12 @@ class VerifyEmailController extends Controller
                     'role_id' => $updateUser['role_id']
                     ])->delete();
     
-                Notify::success("Successfully Verify your Email.", "Success",["closeButton" => true]);
+                Notify::success("BERJAYA MENGESAHKAN EMEL.", "BERJAYA",["closeButton" => true]);
                 return redirect('/firstlogin');
             }
         }
         else{
-            Notify::error("Error in Verify Email. Please contact admin.", "Error",["closeButton" => true]);
+            Notify::error("RALAT UNTUK PENGESAHAN EMEL. SILA HUBUNGI PENTADBIR.", "RALAT",["closeButton" => true]);
         }
 
         return redirect()->back();

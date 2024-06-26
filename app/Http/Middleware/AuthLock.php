@@ -29,7 +29,7 @@ class AuthLock
         if(Auth::user()->isBanned == 1){
             Auth::logout();
             Session::flush(); 
-            Notify::error("Your account was banned.", "BANNED",["closeButton" => true]);
+            Notify::error("AKAUN TELAH DI BAN.", "BAN",["closeButton" => true]);
             return redirect('login');
         }
         

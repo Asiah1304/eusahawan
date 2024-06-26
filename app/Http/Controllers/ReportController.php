@@ -53,9 +53,9 @@ class ReportController extends Controller
                 $desc = ($description[$index]) ? $description[$index] : '-';
                 Upload::upload_file('report_user', Auth::id(), 'private', 'report', $file, $desc);
             }
-            Notify::success("Upload Reports Success.", "Report", ["closeButton" => true]);
+            Notify::success("MUAT NAIK LAPORAN BERJAYA.", "LAPORAN", ["closeButton" => true]);
         } catch (Throwable $e) {
-            Notify::error("Upload Report Failed.", "Report", ["closeButton" => true]);
+            Notify::error("MUAT NAIK LAPORAN BERJAYA.", "LAPORAN", ["closeButton" => true]);
         }
         return redirect('/reports');
     }

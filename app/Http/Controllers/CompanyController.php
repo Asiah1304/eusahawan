@@ -74,11 +74,11 @@ class CompanyController extends Controller
         if (in_array($user->role->name, ["teacher"])) {
             $currentCompany = $user->institution->companies->where('year', Carbon::now()->year)->first();
             if (!$currentCompany) {
-                Notify::error("Your institution doesn't have company yet.", "Alert", ["closeButton" => true]);
+                Notify::error("SEKOLAH BELUM ADA SYARIKAT LAGI.", "AMARAN", ["closeButton" => true]);
                 return redirect('/company-pending');
             } else {
                 if (!$currentCompany->isApproved) {
-                    Notify::error("Company currently pending at secretariat approval", "Alert", ["closeButton" => true]);
+                    Notify::error("SYARIKAT MASIH TERTUNDA DI PERINGKAT SEKRETERIAT.", "AMARAN", ["closeButton" => true]);
                     return redirect('/company-pending');
                 } else {
                     $currentInstitutionMembers = User_archive::where(['institution_id' => $user->institution_id, 'year' => Carbon::now()->year])->orderBy('roles_id', 'desc')->get();
@@ -149,21 +149,21 @@ class CompanyController extends Controller
             );
             //    dd(url()->previous());
             // if($user->institution->companies->whereIn('year',[(int)$year])->count()>0) {
-            //     Notify::error("You already submitted/registered company for $year", "Error",["closeButton" => true]);
+            //     Notify::error("You already submitted/registered company for $year", "RALAT",["closeButton" => true]);
             //     return back();
             // } 
             if ((int)$year == Carbon::now()->year || (int)$year > Carbon::now()->year) {
-                Notify::error("You cannot register session $year as archive", "Error", ["closeButton" => true]);
+                Notify::error("ANDA TIDAK BOLEH MENDAFTAR TAHUN $year SEBAGAI ARKIB", "RALAT", ["closeButton" => true]);
                 return back();
             } else {
                 $currentCompany = $user->institution->companies->where('year', (int)$year)->first();
                 if (!$currentCompany) {
                     //     $companydetails= Company::where(['institution_id'=>$user->institution->_id, 'year'=>(int)$year])->update(array_merge($company, $data, ['year'=>(int)$year]));
-                    //     Notify::success("Successfully update company details.", "Success",["closeButton" => true]);
+                    //     Notify::success("Successfully update company details.", "BERJAYA",["closeButton" => true]);
                     // } else {
                     $companydetails = Company::create(array_merge($company, $data, ['year' => (int)$year]));
                     // $user->institution->update(['company_id' => $companydetails->_id]);
-                    Notify::success("Successfully created company archive", "Success", ["closeButton" => true]);
+                    Notify::success("BERJAYA TAMBAH SYARIKAT SEBAGAI ARKIB.", "BERJAYA", ["closeButton" => true]);
                     return redirect('/companies');
                 }
             }
@@ -197,11 +197,11 @@ class CompanyController extends Controller
             );
             //    dd(url()->previous());
             // if($user->institution->companies->whereIn('year',[(int)$year])->count()>0) {
-            //     Notify::error("You already submitted/registered company for $year", "Error",["closeButton" => true]);
+            //     Notify::error("You already submitted/registered company for $year", "RALAT",["closeButton" => true]);
             //     return back();
             // } 
             if ((int)$year == Carbon::now()->year || (int)$year > Carbon::now()->year) {
-                Notify::error("You cannot register session $year as archive", "Error", ["closeButton" => true]);
+                Notify::error("ANDA TIDAK BOLEH MENDAFTAR TAHUN $year SEBAGAI ARKIB", "RALAT", ["closeButton" => true]);
                 return back();
             } else {
                 $currentCompany = $user->institution->companies->where('_id', $company_id)->first();
@@ -212,16 +212,16 @@ class CompanyController extends Controller
                         foreach ($companies as $c) {
                             if ($year == $c->year) {
                                 $companydetails = $currentCompany;
-                                Notify::error("The company for session $year already registered.", "Error", ["closeButton" => true]);
+                                Notify::error("SYARIKAT BAGI TAHUN $year TELAH BERDAFTAR.", "RALAT", ["closeButton" => true]);
                                 return redirect()->back();
                             }
                         }
                         $companydetails = Company::where('_id', $company_id)->update(array_merge($company, $data, ['year' => (int)$year]));
-                        Notify::success("Successfully update company details.", "Success", ["closeButton" => true]);
+                        Notify::success("BERJAYA KEMASKINI BUTIRAN SYARIKAT.", "BERJAYA", ["closeButton" => true]);
                         return redirect()->back();
                     } else {
                         $companydetails = Company::where('_id', $company_id)->update(array_merge($company, $data, ['year' => (int)$year]));
-                        Notify::success("Successfully update company details.", "Success", ["closeButton" => true]);
+                        Notify::success("BERJAYA KEMASKINI BUTIRAN SYARIKAT.", "BERJAYA", ["closeButton" => true]);
                         return redirect()->back();
                     }
                 }
@@ -264,15 +264,15 @@ class CompanyController extends Controller
             $currentCompany = $user->institution->companies->where('year', Carbon::now()->year)->first();
             if ((int)$year != Carbon::now()->year) {
                 $companydetails = $currentCompany;
-                Notify::error("Invalid Establishment Date", "Error", ["closeButton" => true]);
+                Notify::error("TAHUN PERTUBUHAN TIDAK SAH.", "RALAT", ["closeButton" => true]);
             } else {
                 if ($currentCompany) {
                     $companydetails = Company::where(['institution_id' => $user->institution->_id, '_id' => $currentCompany->_id])->update(array_merge($company, $data, ['year' => (int)$year]));
-                    Notify::success("Successfully update company details.", "Success", ["closeButton" => true]);
+                    Notify::success("BERJAYA KEMASKINI BUTIRAN SYARIKAT.", "BERJAYA", ["closeButton" => true]);
                 } else {
                     $companydetails = Company::create(array_merge($company, $data, ['year' => (int)$year]));
                     // $user->institution->update(['company_id' => $companydetails->_id]);
-                    Notify::success("Successfully create company details.", "Success", ["closeButton" => true]);
+                    Notify::success("BERJAYA KEMASKINI BUTIRAN SYARIKAT.", "BERJAYA", ["closeButton" => true]);
                     return redirect('/company-pending')->with("company", $companydetails);
                 }
             }
@@ -301,11 +301,11 @@ class CompanyController extends Controller
 
             if (Company::where(['user_id' => Auth::id()])->first()) {
                 $companydetails = Company::where(['user_id' => Auth::id()])->update($company);
-                Notify::success("Successfully update company detai.", "Success", ["closeButton" => true]);
+                Notify::success("BERJAYA KEMASKINI BUTIRAN SYARIKAT.", "BERJAYA", ["closeButton" => true]);
             } else {
                 $companydetails = Company::create(array_merge($data, $company, ['year' => (int)$year]));
                 $userUpdate = User::findOrFail(Auth::user()->_id)->update(['company_id' => $companydetails->_id]);
-                Notify::success("Successfully create company details.", "Success", ["closeButton" => true]);
+                Notify::success("BERJAYA KEMASKINI BUTIRAN SYARIKAT.", "BERJAYA", ["closeButton" => true]);
             }
         }
 
@@ -342,16 +342,16 @@ class CompanyController extends Controller
 
             if ((int)$year == (int)$com->year) {
                 $companydetails = $com->update(array_merge($company, $data, ['year' => (int)$year]));
-                Notify::success("Successfully update company details.", "Success", ["closeButton" => true]);
+                Notify::success("BERJAYA KEMASKINI BUTIRAN SYARIKAT.", "BERJAYA", ["closeButton" => true]);
                 return redirect()->back()->with("company", $companydetails);
             } else {
                 $companydetails = $com;
-                Notify::error("You cannot change the company year", "Error", ["closeButton" => true]);
+                Notify::error("ANDA TIDAK BOLEH MENUKAR TAHUN SYARIKAT.", "RALAT", ["closeButton" => true]);
                 return redirect()->back()->with("company", $companydetails);
             }
         } else {
             $companydetails = $com->update($company);
-            Notify::success("Successfully update company details.", "Success", ["closeButton" => true]);
+            Notify::success("BERJAYA KEMASKINI BUTIRAN SYARIKAT.", "BERJAYA", ["closeButton" => true]);
             return redirect()->back()->with("company", $companydetails);
         }
     }
@@ -371,10 +371,10 @@ class CompanyController extends Controller
                 User::where(['_id' => $id, 'institution_id' => $data['institution_id'], 'company_id' => $company_id])->first()->update(['positions_id' => $data['position_id'][$key]]);
                 User_archive::where(['user_id' => $id, 'company_id' => $company_id])->first()->update(['positions_id' => $data['position_id'][$key]]);
             }
-            Notify::success("Successfully update company position.", "Success", ["closeButton" => true]);
+            Notify::success("BERJAYA KEMASKINI BUTIRAN JAWATAN SYARIKAT.", "BERJAYA", ["closeButton" => true]);
             return redirect()->back();
         } else {
-            Notify::error("Company position update unsuccessfull", "Error", ["closeButton" => true]);
+            Notify::error("GAGAL KEMASKINI BUTIRAN JAWATAN SYARIKAT.", "RALAT", ["closeButton" => true]);
             return redirect()->back();
         }
     }
@@ -644,7 +644,7 @@ class CompanyController extends Controller
 
         $validator = Validator::make($request->all(), $validationRules);
         if ($validator->fails()) {
-            Notify::error("Failed upload files.", "Failed", ["closeButton" => true]);
+            Notify::error("GAGAL MUAT NAIK DOKUMEN.", "GAGAL", ["closeButton" => true]);
             return back()->withErrors($validator);
         }
 
@@ -654,7 +654,7 @@ class CompanyController extends Controller
             $desc = ($description[$index]) ? $description[$index] : '-';
             Upload::upload_file('company', $request->id, 'private', 'company', $file, $desc);
         }
-        Notify::success("Successfully upload files.", "Success", ["closeButton" => true]);
+        Notify::success("BERJAYA MUAT NAIK DOKUMEN.", "BERJAYA", ["closeButton" => true]);
 
         return back();
     }
@@ -708,7 +708,7 @@ class CompanyController extends Controller
 
 
 
-        Notify::success("Successfully create product.", "Success", ["closeButton" => true]);
+        Notify::success("BERJAYA TAMBAH PRODUK.", "BERJAYA", ["closeButton" => true]);
         return back();
     }
 
@@ -769,7 +769,7 @@ class CompanyController extends Controller
         if (Storage::exists($product_path)) Storage::delete($product_path);
         if (Storage::exists($sijil_path)) Storage::delete($sijil_path);
         $product->delete();
-        Notify::error("Successfully delete item in products.", "Delete", ["closeButton" => true]);
+        Notify::error("BERJAYA PADAM PRODUK.", "PADAM", ["closeButton" => true]);
         return back();
     }
 
@@ -781,7 +781,7 @@ class CompanyController extends Controller
             return Response($file)
                 ->header('Content-Type', 'application/zip');
         } else {
-            Notify::error("File not available", "Error", ["closeButton" => true]);
+            Notify::error("FAIL TIDAK TERSEDIA.", "RALAT", ["closeButton" => true]);
             return back();
         }
     }
@@ -868,10 +868,10 @@ class CompanyController extends Controller
             }
             User_archive::where(['institution_id' => $institution_id, 'year' => (int)$year])->whereNotIn('user_id', $user_id)->update(['company_id' => ""]);
             User::where(['institution_id' => $institution_id, 'year' => (int)$year])->whereNotIn('_id', $user_id)->update(['company_id' => ""]);
-            Notify::success("Successfully added", "Success", ["closeButton" => true]);
+            Notify::success("BERJAYA DITAMBAH.", "BERJAYA", ["closeButton" => true]);
             return back();
         } else {
-            Notify::error("No user selected", "Error", ["closeButton" => true]);
+            Notify::error("TIADA PENGGUNA DIPILIH.", "RALAT", ["closeButton" => true]);
             return back();
         }
     }

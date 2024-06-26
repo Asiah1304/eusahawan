@@ -66,7 +66,7 @@ class UserController extends Controller
             if(!Auth::user()->role->name=="teacher"){
               if (!$status || !$isApproved){
                 $timeline = Carbon::now()->diffForHumans(Auth::user()->updated_at);
-                Notify::error("Account currently pending at admin approval", "Alert",["closeButton" => true]);
+                Notify::error("AKAUN TERTANGGUH PADA PENGESAHAN PENTADBIR", "AMARAN",["closeButton" => true]);
                 $timeline1 = "dfd";
                 return redirect('account-pending');
             }
@@ -74,12 +74,12 @@ class UserController extends Controller
                 if (!$status){
                     $timeline = Carbon::now()->diffForHumans(Auth::user()->updated_at);
                     $timeline1 = "dfd";
-                    Notify::error("Account details not complete. Please update your account", "Alert",["closeButton" => true]);
+                    Notify::error("BUTIRAN AKAUN TIDAK LENGKAP. SILA LENGKAPKAN.", "AMARAN",["closeButton" => true]);
                     return redirect('account-pending');
                 }
                 if (!$isApproved){
                     $timeline = Carbon::now()->diffForHumans(Auth::user()->updated_at);
-                    Notify::error("Account currently pending at secretariat approval", "Alert",["closeButton" => true]);
+                    Notify::error("AKAUN TERTANGGUH PADA PENGESAHAN SEKRETERIAT.", "AMARAN",["closeButton" => true]);
                     return redirect('account-pending');
 
                 }
@@ -143,8 +143,8 @@ class UserController extends Controller
                                             ->with('mentor', $mentorcollection)
                                             ->withSuccess('You have signed-in');
         }
-        Notify::error("You are not allowed to access.", "Alert",["closeButton" => true]);
-        return redirect("login")->withSuccess('You are not allowed to access');
+        Notify::error("TIADA AKSES KEBENARAN.", "AMARAN",["closeButton" => true]);
+        return redirect("login")->withSuccess('TIADA AKSES KEBENARAN.');
     } 
 
     public function updateProfile(Request $request, $id){
@@ -178,7 +178,7 @@ class UserController extends Controller
         $user = User::where('_id',$id)->firstOrFail();
         if(!$user->registerComplete){
             $results = User::updateUser($request,$id);
-            Notify::success("Successfully submit your profile. Please wait for admin approval.", "Success",["closeButton" => true]);
+            Notify::success("BERJAYA MENGEMASKINI PROFIL. SILA TUNGGU PENGESAHAN PENTADBIR.", "BERJAYA",["closeButton" => true]);
             return redirect('account-pending');
         }
 
@@ -190,12 +190,12 @@ class UserController extends Controller
             //     $user->update(["mentor_id" =>$data_mentor["mentor_id"]]);           
             // }
             $results = User::updateUser($request,$id);
-            Notify::success("Successfully update user profile.", "Success",["closeButton" => true]);
+            Notify::success("BERJAYA MENGEMASKINI PROFIL.", "BERJAYA",["closeButton" => true]);
             return redirect()->back();    
         }
 
         $results = User::updateUser($request,$id);
-        Notify::success("Successfully submit your updated profile. Please wait for admin approval.", "Success",["closeButton" => true]);
+        Notify::success("BERJAYA MENGEMASKINI PROFIL. SILA TUNGGU PENGESAHAN PENTADBIR.", "BERJAYA",["closeButton" => true]);
         return redirect('account-pending');
     
     }
@@ -268,7 +268,7 @@ class UserController extends Controller
         
         $user = User::findOrFail($id);
         $user->update(["isBanned" => 1]);
-        Notify::success("Successfully banned user account.", "Success",["closeButton" => true]);
+        Notify::success("BERJAYA BAN PENGGUNA.", "BERJAYA",["closeButton" => true]);
         return redirect()->back();
                                             
     }
@@ -277,7 +277,7 @@ class UserController extends Controller
         
         $user = User::findOrFail($id);
         $user->update(["isBanned" =>0]);
-        Notify::success("Successfully permitted user account.", "Success",["closeButton" => true]);
+        Notify::success("BERJAYA MENGESAHKAN PENGGUNA.", "BERJAYA",["closeButton" => true]);
         return redirect()->back();
                                             
     }
@@ -286,7 +286,7 @@ class UserController extends Controller
     public function userActivated($id){
         $user = User::findOrFail($id);
         $user->update(["isActive" =>1]);
-        Notify::success("Successfully approve user account.", "Success",["closeButton" => true]);
+        Notify::success("BERJAYA MENGESAHKAN PENGGUNA.", "BERJAYA",["closeButton" => true]);
         return redirect()->back();
     }
 
@@ -294,7 +294,7 @@ class UserController extends Controller
         
         $user = User::findOrFail($id);
         $user->update(["isApproved" =>1]);
-        Notify::success("Successfully approve user account.", "Success",["closeButton" => true]);
+        Notify::success("BERJAYA MENGESAHKAN PENGGUNA.", "BERJAYA",["closeButton" => true]);
         return redirect()->back();
                                             
     }
@@ -310,12 +310,12 @@ class UserController extends Controller
         $user->update(["institution_id" =>$data["institution_id"]]);
 
         if(Auth::user()->role->name == 'admin' || Auth::user()->role->name == 'secretariat'){
-            Notify::success("Successfully update institution.", "Success",["closeButton" => true]);
+            Notify::success("BERJAYA MENGEMASKINI SEKOLAH.", "BERJAYA",["closeButton" => true]);
             return redirect()->back();
         }
         else{
             
-            Notify::success("Successfully update your institution.", "Success",["closeButton" => true]);
+            Notify::success("BERJAYA MENGEMASKINI SEKOLAH.", "BERJAYA",["closeButton" => true]);
             return redirect('mye-usahawan/view-list-institution');
         }
     }

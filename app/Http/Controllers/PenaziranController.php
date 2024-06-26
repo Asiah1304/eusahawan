@@ -143,8 +143,8 @@ class PenaziranController extends Controller
     public function createAttendessMark(Request $request){
 
         if(!in_array($request->status,['complete','draft'])){
-            Notify::error("Unrecognize Action Method.", "Failed",["closeButton" => true]);
-            return back()->withErrors('Unrecognize Action Method.');
+            Notify::error("TINDAKAN TIDAK SAH.", "GAGAL",["closeButton" => true]);
+            return back()->withErrors("TINDAKAN TIDAK SAH.");
         }
 
         $audit_mark = $request->validate([
@@ -159,11 +159,11 @@ class PenaziranController extends Controller
         if($request->has('audit_id')) {
             $audit_mark_id=$request->audit_id;
             Audit_mark::find($request->audit_id)->update($audit_mark);
-            Notify::success("Update Penaziran Success.", "Penaziran",["closeButton" => true]);
+            Notify::success("BERJAYA KEMASKINI PENAZIRAN.", "PENAZIRAN",["closeButton" => true]);
         }
         else {
             $audit_mark_id= Audit_mark::create($audit_mark)['_id'];
-            Notify::success("Create Penaziran Success.", "Penaziran",["closeButton" => true]);
+            Notify::success("BERJAYA TAMBAH PENAZIRAN.", "PENAZIRAN",["closeButton" => true]);
         }
         //document upload refer Model
         if($request->has('penaziran_doc')){

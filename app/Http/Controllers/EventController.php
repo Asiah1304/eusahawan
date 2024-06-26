@@ -172,10 +172,8 @@ class EventController extends Controller
 
     public function createEvent(Request $request)
     {
-
-
         if ($request->status) $results = Event::createEvent($request);
-        Notify::success("Event Successfully Created!", "Create Event", ["closeButton" => true]);
+        Notify::success("PROGRAM BERJAYA DITAMBAH!", "TAMBAH PROGRAM", ["closeButton" => true]);
         return redirect('/events');
     }
 
@@ -340,19 +338,19 @@ class EventController extends Controller
     public function eventAction($action, $event_id)
     {
         if (!in_array($action, ['approve', 'reject', 'finish', 'pending_cancel', 'cancel', 'forceClose'])) {
-            Notify::error("Unrecognize Action Method.", "Failed", ["closeButton" => true]);
-            return back()->withErrors('Unrecognize Action Method.');
+            Notify::error("TINDAKAN TIDAK DAPAT DIKENALPASTI.", "GAGAL", ["closeButton" => true]);
+            return back()->withErrors('TINDAKAN TIDAK DAPAT DIKENALPASTI.');
         }
         if ($action == 'forceClose') {
             Event_status::where('event_id', $event_id)->update([$action . '_by' => Auth::id(), 'force' => 'true', 'force_date' => Carbon::now()->toDateTimeString()]);
 
-            Notify::success("Event Successfully Updated!", strtoupper($action), ["closeButton" => true]);
+            Notify::success("PROGRAM BERJAYA DIKEMASKINI!", strtoupper($action), ["closeButton" => true]);
             return redirect('/events/closed-events');
         } else {
             Event_status::where('event_id', $event_id)->update([$action . '_by' => Auth::id(), 'status' => $action]);
         }
 
-        Notify::success("Event Successfully Updated!", strtoupper($action), ["closeButton" => true]);
+        Notify::success("PROGRAM BERJAYA DIKEMASKINI!", strtoupper($action), ["closeButton" => true]);
         return redirect('/events');
     }
 
@@ -360,11 +358,11 @@ class EventController extends Controller
     {
         $status = Event::deleteEvent($event_id);
         if ($status) {
-            Notify::success("Event Successfully Deleted!", "Delete", ["closeButton" => true]);
+            Notify::success("PROGRAM BERJAYA DIPADAM!", "PADAM", ["closeButton" => true]);
             return back();
         } else {
-            Notify::error("Event not Found.", "Failed", ["closeButton" => true]);
-            return back()->withErrors('Unrecognize Action Method.');
+            Notify::error("PROGRAM TIDAK DIJUMPAI.", "GAGAL", ["closeButton" => true]);
+            return back()->withErrors("TINDAKAN TIDAK SAH.");
         }
     }
     /*********************FINISHED EVENT****************************** */
@@ -557,7 +555,7 @@ class EventController extends Controller
 
 
 
-        Notify::success("Penazir Event Successfully Change!", "Event", ["closeButton" => true]);
+        Notify::success("PENAZIR PROGRAM BERJAYA DITUKAR!", "PROGRAM", ["closeButton" => true]);
 
         return back();
     }
@@ -599,11 +597,11 @@ class EventController extends Controller
         }
 
         $participated = Event_attendees::where(['user_id' => $user_id, 'event_id' => $event_id])->first();
-        if ($participated) Notify::error("User already on List Registered", "Registered", ["closeButton" => true]);
+        if ($participated) Notify::error("PENGGUNA TELAH ADA DALAM SENARAI BERDAFTAR", "PENDAFTARAN", ["closeButton" => true]);
         else {
             $registered = Event_attendees::create(['event_id' => $event_id, "user_id" => $user_id, 'isPresent' => 0, 'status' => 'pending', 'receipt_file' => isset($receiptPath) ? $receiptPath : null]);
-            if ($registered) Notify::success("Event Successfully Registered!", "Register", ["closeButton" => true]);
-            else  Notify::error("Failed to Registered! Please Contact Admin.", "Register", ["closeButton" => true]);
+            if ($registered) Notify::success("PROGRAM BERJAYA DIDAFTARKAN!", "PENDAFTARAN", ["closeButton" => true]);
+            else  Notify::error("GAGAL MENDAFTAR. SILA HUBUNGI PENTADBIR.", "PENDAFTARAN", ["closeButton" => true]);
         }
 
         return back();
@@ -622,11 +620,11 @@ class EventController extends Controller
             }
 
             $participated = Event_attendees::where(['user_id' => $user, 'event_id' => $event_id])->first();
-            if ($participated) Notify::error("User already on List Registered", "Registered", ["closeButton" => true]);
+            if ($participated) Notify::error("PENGGUNA BERADA DALAM SENARAI PENDAFTARAN.", "BERDAFTAR", ["closeButton" => true]);
             else {
                 $registered = Event_attendees::create(['event_id' => $event_id, "user_id" => $user, 'isPresent' => 0, 'status' => 'pending', 'receipt_file' => isset($receiptPath) ? $receiptPath : null,]);
-                if ($registered) Notify::success("Event Successfully Registered!", "Register", ["closeButton" => true]);
-                else  Notify::error("Failed to Registered! Please Contact Admin.", "Register", ["closeButton" => true]);
+                if ($registered) Notify::success("PROGRAM BERJAYA DIDAFTARKAN!", "PENDAFTARAN", ["closeButton" => true]);
+                else  Notify::error("GAGAL MENDAFTAR. SILA HUBUNGI PENDTADBIR.", "PENDAFTARAN", ["closeButton" => true]);
             }
         }
 
@@ -639,8 +637,8 @@ class EventController extends Controller
     public function approvalAttendees($action)
     {
         if (!in_array($action, ['pending', 'approve', 'reject'])) {
-            Notify::error("Unrecognize Action Method.", "Failed", ["closeButton" => true]);
-            return back()->withErrors('Unrecognize Action Method.');
+            Notify::error("TINDAKAN TIDAK SAH.", "GAGAL", ["closeButton" => true]);
+            return back()->withErrors('TINDAKAN TIDAK SAH.');
         }
 
         $attendeescollection = collect(Event_attendees::where(['status' => $action])->get());
@@ -711,8 +709,8 @@ class EventController extends Controller
     public function registerAction($action, $attendees_id)
     {
         if (!in_array($action, ['approve', 'reject'])) {
-            Notify::error("Unrecognize Action Method.", "Failed", ["closeButton" => true]);
-            return back()->withErrors('Unrecognize Action Method.');
+            Notify::error("TINDAKAN TIDAK SAH.", "GAGAL", ["closeButton" => true]);
+            return back()->withErrors('TINDAKAN TIDAK SAH.');
         }
 
         if ($action == 'approve') {
@@ -724,13 +722,13 @@ class EventController extends Controller
             ])->count();
             $left = $seats - $taken;
             if ($left <= 0) {
-                Notify::error("No Seats Left for this Event.", "Failed", ["closeButton" => true]);
-                return back()->withErrors('No Seats Left.');
+                Notify::error("TIADA KEKOSONGAN PENDAFTARAN.", "GAGAL", ["closeButton" => true]);
+                return back()->withErrors('TIADA KEKOSONGAN PENDAFTARAN.');
             }
         }
 
         Event_attendees::find($attendees_id)->update(['status' => $action]);
-        Notify::success("Attendees Successfully Updated!", strtoupper($action), ["closeButton" => true]);
+        Notify::success("KEHADIRAN BERJAYA DIKEMASKINI!", strtoupper($action), ["closeButton" => true]);
         return back();
     }
 
@@ -739,8 +737,8 @@ class EventController extends Controller
     public function registerActionPost($action, Request $request)
     {
         if (!in_array($action, ['approve', 'reject'])) {
-            Notify::error("Unrecognize Action Method.", "Failed", ["closeButton" => true]);
-            return back()->withErrors('Unrecognize Action Method.');
+            Notify::error("TINDAKAN TIDAK SAH.", "GAGAL", ["closeButton" => true]);
+            return back()->withErrors('TINDAKAN TIDAK SAH.');
         }
 
         $attendees_ids = $request->input('user_id');
@@ -756,17 +754,17 @@ class EventController extends Controller
                     ])->count();
                     $left = $seats - $taken;
                     if ($left <= 0) {
-                        Notify::error("No Seats Left for this Event.", "Failed", ["closeButton" => true]);
-                        return back()->withErrors('No Seats Left.');
+                        Notify::error("TIADA KEKOSANGAN PENDAFTARAN.", "GAGAL", ["closeButton" => true]);
+                        return back()->withErrors('TIADA KEKOSONGAN PENDAFTARAM.');
                     }
                 }
 
                 Event_attendees::find($attendees_id)->update(['status' => $action]);
             }
-            Notify::success("Attendees Successfully Updated!", strtoupper($action), ["closeButton" => true]);
+            Notify::success("KEHADIRAN BERJAYA DIKEMASKINI!", strtoupper($action), ["closeButton" => true]);
             return back();
         } else {
-            Notify::error("Please Select the Attendees", "Error", ["closeButton" => true]);
+            Notify::error("SILA PILIH PESERTA", "RALAT", ["closeButton" => true]);
             return back();
         }
     }
@@ -879,7 +877,7 @@ class EventController extends Controller
         $event = Event::where('_id', $event_id)->firstOrFail();
 
         if (empty($event)) {
-            Notify::error("Event Not Found ! Please Contact Admin.", "Attendance", ["closeButton" => true]);
+            Notify::error("PROGRAM TIDAK DIJUMPAI! SILA HUBUNGI PENTADBIR.", "KEHADIRAN", ["closeButton" => true]);
             return back();
         } else {
 
@@ -888,7 +886,7 @@ class EventController extends Controller
 
 
             if ($today_date > $end_date) {
-                Notify::error("Event is Already Expired !", "Attendance", ["closeButton" => true]);
+                Notify::error("PROGRAM TELAH TAMAT!", "KEHADIRAN", ["closeButton" => true]);
                 return back();
             }
 
@@ -915,7 +913,7 @@ class EventController extends Controller
         $event = Event::where('_id', $qr_link->event_id)->firstOrFail();
 
         if (empty($event) && empty($qr_link)) {
-            Notify::error("Event Not Found ! Please Contact Admin.", "Attendance", ["closeButton" => true]);
+            Notify::error("PROGRAM TIDAK DIJUMPAI! SILA HUBUNGI PENTADBIR.", "KEHADIRAN", ["closeButton" => true]);
             return back();
         } else {
 
@@ -924,7 +922,7 @@ class EventController extends Controller
 
 
             if ($today_date > $end_date) {
-                Notify::error("Event is Already Expired !", "Attendance", ["closeButton" => true]);
+                Notify::error("PROGRAM TELAH TAMAT!", "KEHADIRAN", ["closeButton" => true]);
                 return back();
             }
 
@@ -1048,7 +1046,7 @@ class EventController extends Controller
             ->first();
 
         if (empty($qrcode)) {
-            return back()->with('message', Notify::error("Event QRCode/Link is Expired!", "Attendance", ["closeButton" => true]));
+            return back()->with('message', Notify::error("KOD QR TELAH TAMAT TEMPOH!", "KEHADIRAN", ["closeButton" => true]));
         }
 
         $participated = Event_attendees::where([
@@ -1058,7 +1056,7 @@ class EventController extends Controller
         ])->first();
 
         if (empty($participated)) {
-            return back()->with('message', Notify::error("User Not Participate In Event !", "Attendance", ["closeButton" => true]));
+            return back()->with('message', Notify::error("PENGGUNA TIDAK MENDAFTAR DAALAM PROGRAM!", "KEHADIRAN", ["closeButton" => true]));
         }
 
         $attended = Attendance::where([
@@ -1077,7 +1075,7 @@ class EventController extends Controller
             ]);
         }
 
-        return back()->with('message', Notify::success("Your Attended Is Recorded, Thank You !", "Attendance", ["closeButton" => true]));
+        return back()->with('message', Notify::success("KEHADIRAN TELAH DIREKODKAN. TERIMA KASIH!", "KEHADIRAN", ["closeButton" => true]));
     }
 
 
@@ -1116,11 +1114,13 @@ class EventController extends Controller
                     'finish_by' => Auth::id()
                 ]);
             Event_summary::create($request->all());
-            Notify::success("Event Finished Successfully!", "Close Event", ["closeButton" => true]);
+
+            if ($request->reportImg)  DocumentController::upload_eventImg('reportImg', $request->reportImg, $request->event_id);
+            Notify::success("PROGRAM BERJAYA DISELESAIKAN!", "TUTUP PROGRAM", ["closeButton" => true]);
 
             return redirect('/reports');
         } catch (Throwable $e) {
-            Notify::error("Failed To Update Event!", "Close Event", ["closeButton" => true]);
+            Notify::error("GAGAL MENGEMASKINI PROGRAM!", "TUTUP PROGRAM", ["closeButton" => true]);
             return redirect('/events/closed-events');
         }
     }
@@ -1261,8 +1261,19 @@ class EventController extends Controller
             $filePath = storage_path('app/' . $attendee->receipt_file);
             return response()->download($filePath);
         } else {
-            Notify::error("File not available", "Error", ["closeButton" => true]);
+            Notify::error("FAIL TIDAK TERSEDIA", "RALAT", ["closeButton" => true]);
             return back();
         }
+    }
+
+    public function saveReportImages(Request $request)
+    {
+        if ($request->hasFile('reportImg')) {
+            foreach ($request->file('reportImg') as $file) {
+                DocumentController::upload_eventImg('reportImg', $file, $request->event_id);
+            }
+        }
+
+        return back()->with('success', 'Images saved successfully!');
     }
 }

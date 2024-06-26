@@ -246,7 +246,7 @@ class SecretariatController extends Controller
         
         $user = User::findOrFail($id);
         $user->update(["isBanned" => 1]);
-        Notify::success("Successfully banned user account.", "Success",["closeButton" => true]);
+        Notify::success("BERJAYA BAN PENGGUNA.", "BERJAYA",["closeButton" => true]);
         return redirect()->back();
                                             
     }
@@ -255,7 +255,7 @@ class SecretariatController extends Controller
         
         $user = User::findOrFail($id);
         $user->update(["isBanned" =>0]);
-        Notify::success("Successfully permitted user account.", "Success",["closeButton" => true]);
+        Notify::success("BERJAYA MENGESAHKAN PENGGUNA.", "BERJAYA",["closeButton" => true]);
         return redirect()->back();
                                             
     }

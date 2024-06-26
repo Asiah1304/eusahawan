@@ -64,7 +64,7 @@ class CreateInstitutionCommand extends Command
 
             $check_name = Institution::where('name', $validatedData['name'])->where('region_id', $validatedData['region_id'])->get();
             if (count($check_name) != 0) {
-                Notify::error("The same institution name has already been created", "Alert", ["closeButton" => true]);
+                Notify::error("NAMA SEKOLAH YANG SAMA TELAH DITAMBAH", "AMARAN", ["closeButton" => true]);
                 continue;
             }
 
@@ -78,7 +78,7 @@ class CreateInstitutionCommand extends Command
                     'isApproved' => 1
                 ]);
 
-                Notify::success("Successfully registered your institution.", "Success", ["closeButton" => true]);
+                Notify::success("BERJAYA DAFTAR SEKOLAH!", "BERJAYA", ["closeButton" => true]);
             }
         }
     }
