@@ -249,22 +249,24 @@
                                     </div>
                                     <!-- End Input -->
                                 </div>
-                                <div class="row">
-                                    <!-- Input -->
-                                    <div class="col-12">
-                                        <div class="form-group">
-                                            <label for="uploadImage" class="form-label font-weight-bold">
-                                                GAMBAR PROGRAM
-                                                <span class="text-danger">*</span>
-                                            </label>
-                                            <input type="file" id="uploadImage" class="form-control-file" onchange="previewImages();" multiple accept="image/*">
-                                            <div class="p-3 d-flex flex-wrap align-items-center" id="imagePreviewArea">
-                                                <img src="{{asset('img/banner.jpg')}}" class="img-fluid" style="width: 400px; height: 320px;" alt="Default Banner">
+                                <form method="post" action="events/save-report-images" enctype="multipart/form-data">
+                                    @csrf <!-- Ensure CSRF token is included for Laravel forms -->
+                                    <div class="row">
+                                        <div class="col-12">
+                                            <div class="form-group">
+                                                <label for="uploadImage" class="form-label font-weight-bold">
+                                                    GAMBAR PROGRAM
+                                                </label>
+                                                <input type="file" id="uploadImage" name="reportImg[]" class="form-control-file" onchange="previewImages();" multiple accept="image/*">
+                                                <div class="p-3 d-flex flex-wrap align-items-center" id="imagePreviewArea">
+                                                    <img src="{{ asset('img/banner.jpg') }}" class="img-fluid" style="width: 400px; height: 320px;" alt="Default Banner">
+                                                </div>
+                                                <button type="submit" class="btn btn-primary">Save Images</button>
                                             </div>
                                         </div>
                                     </div>
-                                    <!-- End Input -->
-                                </div>
+                                </form>
+
                             </div>
                         </div>
                     </div>

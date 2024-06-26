@@ -54,7 +54,15 @@ class DocumentController extends Controller
             $filename
         );
 
-        Event::find($event_id)->update([$type =>'eventImg/'.$filename]);       
+        if ($type == "reportImg") {
+            $event = Event::find($event_id);
+            $currentImages = $event->$type ? json_decode($event->$type) : [];
+            $currentImages[] = 'eventImg/' . $filename;
+            $event->update([$type => json_encode($currentImages)]);
+        } else {
+            Event::find($event_id)->update([$type => 'eventImg/' . $filename]);
+        }
+               
     }
 
     public function downloadFile(Request $request)
@@ -266,7 +274,7 @@ class DocumentController extends Controller
 
     public function deleteDocumentById($id){
         if(Upload::find($id)->exists()) Upload::find($id)->delete();
-        Notify::error("Successfully delete file.", "Delete",["closeButton" => true]);
+        Notify::error("BERJAYA PADAM FAIL.", "PADAM",["closeButton" => true]);
 
 
         return back();
