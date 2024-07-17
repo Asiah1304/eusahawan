@@ -352,7 +352,7 @@ class UserController extends Controller
                         $data['company'] = ($user->company) ? $user->company->name :'No Company Name' ;
                         $data['sector'] = ($user->company) ? $user->company->sector->name :'No Sector' ;
                         $data['state_company'] = ($user->company) ? $user->company->state->name :'No State' ;
-                        $data['region_company'] = ($user->company) ? $user->company->region->name :'No Region' ;
+                        $data['region_company'] = ($user->company && $user->company->region) ? $user->company->region->name : 'No Region';
                         $data['created_at'] = ($user->company) ? $user->company->dateEstablished : 0000;
 
                     }
