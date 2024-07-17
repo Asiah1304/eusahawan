@@ -536,7 +536,7 @@ class CompanyController extends Controller
                 'company' => ($company) ? $company->name : 'No Company Name',
                 'sector' => ($company) ? $company->sector->name : 'No Sector',
                 'state_company' => ($company) ? $company->state->name : 'No State',
-                'region_company' => ($company) ? $company->region->name : 'No Region',
+                'region_company' => ($company && $company->region) ? $company->region->name : 'No Region',
                 'created_at' => ($company) ? $company->dateEstablished : 0000,
                 'isApproved' => ($company) ? $company->isApproved : 0,
                 'institution' => ($company->institution) ? $company->institution->name :  UserDetails::where('user_id', $company->user_id)->first()->fullName,
