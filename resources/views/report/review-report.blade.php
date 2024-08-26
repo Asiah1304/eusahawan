@@ -549,14 +549,10 @@
             var total = 0.00;
             for (let i = 0; i < count; i++) {
                 var item = $('#exUsed_' + String(i)).val();
-                var item2 = $('#over_' + String(i)).val();
                 if (item != "") total += parseFloat(item);
-                if (item2 != "") total += parseFloat(item2);
             }
-            $('#total').val(total.toFixed(2));
+            $('#total').val(total);
         }
-
-
 
         $('#assign-penazir').on('show.bs.modal', function(e) {
             var name = $(e.relatedTarget).data('value');
