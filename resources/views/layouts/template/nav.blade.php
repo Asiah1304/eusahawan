@@ -101,7 +101,7 @@ if (!function_exists('renderDropdown')) {
         </li>
     @endcannot
     @canany(['isAdmin', 'isTutor'])
-        <li class="c-sidebar-nav-title">E-USAHAWAM</li>
+        <li class="c-sidebar-nav-title">E-USAHAWAN</li>
 
         <li class="c-sidebar-nav-item c-sidebar-nav-dropdown"><a class="c-sidebar-nav-link c-sidebar-nav-dropdown-toggle">
                 <i class=" c-sidebar-nav-icon fa fa-institution"></i>
