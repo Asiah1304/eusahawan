@@ -35,7 +35,7 @@
     <div class="fade-in">
         <div class="card">
             <div class="card-header">
-                <h4 class="card-title">SENARAI</h4>
+                <h4 class="card-title">SENARAI SEKOLAH BAHARU</h4>
             </div>
             <div class="card-body">
                 <div class="row">
