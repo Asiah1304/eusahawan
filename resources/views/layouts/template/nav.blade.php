@@ -235,7 +235,7 @@ if (!function_exists('renderDropdown')) {
 
     @if (Gate::check('isSecretariatAndAdmin'))
     <li class="c-sidebar-nav-item">
-        <a class="c-sidebar-nav-link" href="/reports-sekolah">
+        <a class="c-sidebar-nav-link" href="/reports/sekolah">
             <i class=" c-sidebar-nav-icon fa fa-list-alt"></i>
             LAPORAN SEKOLAH
         </a>
