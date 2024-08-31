@@ -103,23 +103,43 @@ class AdminController extends Controller
     public function listAllUser()
     {
 
-        $users = User::where('isActive', 1)
-        ->where('registerComplete', 1)
-        ->where('isApproved', 1)->get();
+        $users = User::where([
+                'isApproved' => 1,
+                'registerComplete' => 1
+            ])
+            ->get();
 
         $usercollection = collect($users);
-
         $users = $usercollection->map(function ($user) use ($usercollection) {
-            return [
-                'id' => $user->_id,
-                'fullName' => strtoupper($user->details->fullName),
-                'nric' => $user->nric,
-                'roles' => strtoupper($user->role->name),
-                'email' => $user->email,
-                'state' => collect($user->details->state)->get('name'),
-                'region' => collect($user->details->region)->get('name'),
-            ];
+            $data = array();
+            if (in_array($user->role->name, array('student', 'teacher', 'instructor'), true)) {
+                $data['institution'] = ($user->institution) ? $user->institution->name : 'Not Assigned';
+            } else if ($user->role->name == 'entrepreneur') {
+                $data['company'] = ($user->company) ? $user->company->name : 'No Company Name';
+                $data['sector'] = ($user->company) ? $user->company->sector->name : 'No Sector';
+                $data['state_company'] = ($user->company) ? $user->company->state->name : 'No State';
+                $data['region_company'] = ($user->company) ? $user->company->region->name : 'No Region';
+                $data['created_at'] = ($user->company) ? $user->company->dateEstablished : 0000;
+            }
+
+            $data = array_merge(
+                $data,
+                [
+                    'id' => $user->_id,
+                    'fullName' => strtoupper($user->details->fullName),
+                    'nric' => $user->nric,
+                    'email' => $user->email,
+                    'state' => collect($user->details->state)->get('name'),
+                    'region' => collect($user->details->region)->get('name'),
+                    'role' => $user->role->name,
+                    'isBanned' => $user->isBanned,
+                    'mentor_id' => ($user->mentor_id) ? $user->mentor_id : '',
+                    'mentor_name' => ($user->mentor_id) ? $user->mentor->details->fullName : ''
+                ]
+            );
+            return $data;
         });
+        
         return DataTables::of($users)
             ->escapeColumns([])
             ->addIndexColumn()
@@ -127,7 +147,8 @@ class AdminController extends Controller
         <a  class="btn btn-labeled btn-info" type="button" data-toggle="tooltip" data-placement="top" title="LIHAT" href="/mye-usahawan/{{$role}}/{{$id}}">
             <i class="fa fa-eye"></i>
         </a>
-        ')->make(true);
+        ')
+            ->make(true);
     }
 
     //****************Active Users Action*****************************/
