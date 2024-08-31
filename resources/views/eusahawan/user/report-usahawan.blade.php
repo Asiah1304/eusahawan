@@ -180,31 +180,31 @@
         //     });
         // });
 
-        $('#filterbtn').click(function() {
-            // const monthYear = $('#dateEstablished').val().split('/');
-            // const month = monthYear[0];
-            // const year = monthYear[1];
+        // $('#filterbtn').click(function() {
+        //     // const monthYear = $('#dateEstablished').val().split('/');
+        //     // const month = monthYear[0];
+        //     // const year = monthYear[1];
 
-            const filter = [
-                $('#sector').val(),
-                // month ? month : '',
-                // year ? year : '',
-                $('#district').val(),
-                $('#umur').val(),
-                $('#jantina').val()
-            ];
+        //     const filter = [
+        //         $('#sector').val(),
+        //         // month ? month : '',
+        //         // year ? year : '',
+        //         $('#district').val(),
+        //         $('#umur').val(),
+        //         $('#jantina').val()
+        //     ];
 
-            var table = $('#table').DataTable();
-            for (let i = 0; i < filter.length; i++) {
-                table.column(i + 1).search(filter[i]).draw(); // Adjusted column index
-            }
-        });
+        //     var table = $('#table').DataTable();
+        //     for (let i = 0; i < filter.length; i++) {
+        //         table.column(i + 1).search(filter[i]).draw(); // Adjusted column index
+        //     }
+        // });
     });
 
     $(function() {
-        var table = $('.table').DataTable({
+        var table = $('#table').DataTable({
             processing: true,
-            serverSide: false,
+            serverSide: true, // Set to true if you're using server-side processing
             dom: 'lBfrtip',
             buttons: [{
                     extend: 'excel',
@@ -228,7 +228,17 @@
                     messageTop: "SENARAI USAHAWAN",
                 }
             ],
-            ajax: "{{ route('myeusahawan.user.list-usahawan',['entrepreneur']) }}",
+            ajax: {
+                url: "{{ route('myeusahawan.user.list-usahawan', ['entrepreneur']) }}",
+                type: 'GET',
+                data: function(d) {
+                    d.sector = $('#sector').val();
+                    d.dateEstablished = $('#dateEstablished').val();
+                    d.district = $('#district').val();
+                    d.umur = $('#umur').val();
+                    d.jantina = $('#jantina').val();
+                }
+            },
             columns: [{
                     data: 'DT_RowIndex',
                     name: 'DT_RowIndex',
@@ -285,6 +295,11 @@
                     title: "TINDAKAN"
                 }
             ]
+        });
+
+        // Attach filter event to the search button
+        $('#filterbtn').click(function() {
+            table.ajax.reload(); // Reload the table data based on the new filters
         });
     });
 </script>

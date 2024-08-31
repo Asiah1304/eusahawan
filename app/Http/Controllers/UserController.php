@@ -435,34 +435,51 @@ class UserController extends Controller
             ->make(true);
     }
 
-    public function listUsahawan($role)
+    public function listUsahawan(Request $request, $role)
     {
-        $users = User::whereHas('role', function ($q) use ($role) {
+        // Start building the query
+        $query = User::whereHas('role', function ($q) use ($role) {
             $q->where('name', $role);
         })
-            ->where([
-                'isApproved' => 1,
-                'registerComplete' => 1
-            ])
-            ->get();
+        ->where('isApproved', 1)
+        ->where('registerComplete', 1);
 
+        // Apply filters if present
+        if ($request->has('sector') && $request->sector != '') {
+            $query->whereHas('company', function ($q) use ($request) {
+                $q->where('sector', $request->sector);
+            });
+        }
 
+        if ($request->has('district') && $request->district != '') {
+            $query->whereHas('details', function ($q) use ($request) {
+                $q->where('region', $request->district);
+            });
+        }
 
+        if ($request->has('umur') && $request->umur != '') {
+            $query->whereRaw('TIMESTAMPDIFF(YEAR, STR_TO_DATE(CONCAT(SUBSTR(nric, 1, 6)), "%y%m%d"), CURDATE()) = ?', [$request->umur]);
+        }
+
+        if ($request->has('jantina') && $request->jantina != '') {
+            $query->whereRaw('SUBSTR(nric, -1) % 2 = ?', [$request->jantina == 'L' ? 1 : 0]);
+        }
+
+        if ($request->has('dateEstablished') && $request->dateEstablished != '') {
+            $dateParts = explode('/', $request->dateEstablished);
+            $month = $dateParts[0];
+            $year = $dateParts[1];
+
+            $query->whereHas('company', function ($q) use ($month, $year) {
+                $q->whereMonth('dateEstablished', $month)
+                    ->whereYear('dateEstablished', $year);
+            });
+        }
+
+        // Get the filtered results
+        $users = $query->get();
         $usercollection = collect($users);
         $users = $usercollection->map(function ($user) use ($usercollection) {
-
-            // Calculate age (umur)
-            $nric = $user->nric;
-            $birthYear = substr($nric, 0, 2);
-            $currentYear = date('Y') % 100;
-            $centuryPrefix = ($birthYear > $currentYear) ? '19' : '20';
-            $birthYearFull = $centuryPrefix . $birthYear;
-            $age = date('Y') - $birthYearFull;
-
-            // Determine gender (jantina)
-            $lastDigit = substr($nric, -1);
-            $gender = (intval($lastDigit) % 2 == 0) ? 'P' : 'L';
-
 
             $data = array();
                 $data['company'] = ($user->company) ? $user->company->name : 'No Company Name';
@@ -479,8 +496,8 @@ class UserController extends Controller
                     'nric' => $user->nric,
                     'email' => $user->email,
                     'phoneNumber' => ($user->phoneNumber) ? $user->phoneNumber : "N/A",
-                    'umur' => $age,
-                    'jantina' => $gender,
+                    'umur' => $user->calculateAge(),
+                    'jantina' => $user->calculateGender(),
                     'year' => ($user->year) ? $user->year : "N/A",
                     'state' => ($user->details->state) ? collect($user->details->state)->get('name') : "N/A",
                     'region' => ($user->details->region) ? collect($user->details->region)->get('name') : "N/A",

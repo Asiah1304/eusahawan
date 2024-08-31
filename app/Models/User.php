@@ -212,8 +212,25 @@ class User extends Authenticatable
       
         return true;
     }
-    
 
+    public function calculateAge()
+    {
+        $birthYear = substr($this->nric, 0, 2);
+        $birthMonth = substr($this->nric, 2, 2);
+        $birthDay = substr($this->nric, 4, 2);
+
+        $centuryPrefix = $birthYear > date('y') ? '19' : '20';
+        $fullBirthYear = $centuryPrefix . $birthYear;
+
+        $dob = Carbon::create($fullBirthYear, $birthMonth, $birthDay);
+
+        return $dob->age;
+    }
+
+    public function calculateGender()
+    {
+        $lastDigit = substr($this->nric, -1);
+        return (intval($lastDigit) % 2 == 0) ? 'P' : 'L';
+    }
     
-   
 }
