@@ -619,8 +619,8 @@ class UserController extends Controller
 
     public function listEvent($id)
     {
-        // Fetch all event attendances for the user
-        $eventAttendances = Event_attendance::where('user_id', $id)->with('event')->get();
+        // Fetch all event attendances for the user, including related event and qr data
+        $eventAttendances = Event_attendance::where('user_id', $id)->with(['event', 'qr'])->get();
 
         // Map the data for DataTables
         $events = $eventAttendances->map(function ($attendance) {
@@ -628,7 +628,7 @@ class UserController extends Controller
                 'id' => $attendance->event->_id,
                 'name' => $attendance->event->name,
                 'kategori' => $attendance->event->kategori,
-                'sesi' => $attendance->qr->qr_session,
+                'sesi' => $attendance->qr->qr_session ?? 'N/A', // Handle null qr relationship
                 'start_date' => $attendance->event->start_date->format('Y-m-d'),
                 'year' => $attendance->event->start_date->format('Y'),
             ];
@@ -639,4 +639,5 @@ class UserController extends Controller
             ->addIndexColumn()
             ->make(true);
     }
+
 }
