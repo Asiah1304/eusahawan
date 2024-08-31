@@ -949,6 +949,11 @@
                title: "KATEGORI"
             },
             {
+               data: 'sesi',
+               name: 'sesi',
+               title: "SESI"
+            },
+            {
                data: 'start_date',
                name: 'start_date',
                title: "TARIKH"
