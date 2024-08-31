@@ -616,4 +616,27 @@ class UserController extends Controller
     //     return redirect('/home');
     //     // ->with('success', 'All good!');
     // }   
+
+    public function listEvent($id)
+    {
+        // Fetch all event attendances for the user
+        $eventAttendances = Event_attendance::where('user_id', $id)->with('event')->get();
+
+        // Map the data for DataTables
+        $events = $eventAttendances->map(function ($attendance) {
+            return [
+                'id' => $attendance->event->_id,
+                'name' => $attendance->event->name,
+                'kategori' => $attendance->event->kategori,
+                'sesi' => $attendance->qr->qr_session,
+                'start_date' => $attendance->event->start_date->format('Y-m-d'),
+                'year' => $attendance->event->start_date->format('Y'),
+            ];
+        });
+
+        // Return the data to DataTables
+        return DataTables::of($events)
+            ->addIndexColumn()
+            ->make(true);
+    }
 }

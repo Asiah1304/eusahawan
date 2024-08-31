@@ -651,6 +651,19 @@
                </div>
             </div>
          </div>
+
+         <div class="box-title border-bottom p-3">
+            <h6 class="m-0">PROGRAM</h6>
+            <p class="mb-0 mt-0 small">SENARAI PROGRAM DIHADIRI
+            </p>
+         </div>
+         <div class="box-body p-3">
+            <div class="row">
+               <div class="col s12" style="overflow: auto">
+                  <table id="table-event" class="table table-striped table-bordered dataTable no-footer" style="width:100%;"></table>
+               </div>
+            </div>
+         </div>
       </div>
 
       @if(in_array($user->get('role'),['student','entrepreneur', 'secretariat']))
@@ -909,6 +922,61 @@
                data: 'action',
                name: 'action',
                title: "TINDAKAN"
+            }
+         ]
+      });
+
+      var table3 = $('#table-event').DataTable({
+         processing: true,
+         serverSide: true,
+         ajax: {
+            url: "{{ route('list.event', $user->_id) }}", // Pass the user ID
+            type: 'GET'
+         },
+         columns: [{
+               data: 'DT_RowIndex',
+               name: 'DT_RowIndex',
+               title: "#"
+            },
+            {
+               data: 'name',
+               name: 'name',
+               title: "NAMA PROGRAM"
+            },
+            {
+               data: 'kategori',
+               name: 'kategori',
+               title: "KATEGORI"
+            },
+            {
+               data: 'start_date',
+               name: 'start_date',
+               title: "TARIKH"
+            },
+            {
+               data: 'year',
+               name: 'year',
+               title: "TAHUN"
+            }
+         ],
+         dom: 'Bfrtip', // Add this line to include the Buttons extension
+         buttons: [{
+               extend: 'excelHtml5',
+               title: 'Senarai Program Yang Telah Dihadiri',
+               text: 'Excel',
+               exportOptions: {
+                  columns: ':visible' // Export only visible columns
+               }
+            },
+            {
+               extend: 'pdfHtml5',
+               title: 'Senarai Program Yang Telah Dihadiri',
+               orientation: 'landscape',
+               pageSize: 'A4',
+               text: 'PDF',
+               exportOptions: {
+                  columns: ':visible' // Export only visible columns
+               }
             }
          ]
       });

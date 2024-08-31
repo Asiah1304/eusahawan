@@ -120,6 +120,8 @@ Route::middleware(['auth', 'auth.lock'])->group(function () {
     Route::get('/list-document-event/{type}/{refer}/{id}', [DocumentController::class, 'listDocumentEvent'])->name('list.document.event');
     Route::get('/list-document-download/{type}/{refer}/{id}', [DocumentController::class, 'listDocumentDownload'])->name('list.document.download');
 
+    Route::get('/list-event/{id}', [UserController::class, 'listEvent'])->name('list.event');
+
     Route::get('/events', [EventController::class, 'index'])->name('get.list.events');
 
     Route::prefix('/reports')->middleware('can:isUserAndAdmin')->group(function () {
