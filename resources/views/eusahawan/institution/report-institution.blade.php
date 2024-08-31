@@ -96,24 +96,38 @@
             dom: 'lBfrtip',
             buttons: [{
                     extend: 'excel',
-                    exportOptions: {
-                        orthogonal: 'export',
-                        modifier: {
-                            selected: null
-                        }
-                    },
-                    messageTop: "SENARAI SEKOLAH",
+                    text: 'Export Excel',
+                    action: function(e, dt, button, config) {
+                        dt.one('preXhr', function(e, s, data) {
+                            // Remove the pagination limit
+                            data.start = 0;
+                            data.length = -1;
+                        }).one('xhr', function(e, s, json, xhr) {
+                            // Re-enable paging and refresh table
+                            dt.ajax.reload();
+                        });
+
+                        // Execute the original button action
+                        $.fn.dataTable.ext.buttons.excelHtml5.action.call(this, e, dt, button, config);
+                    }
                 },
                 {
                     extend: 'pdf',
+                    text: 'Export PDF',
                     orientation: 'landscape',
-                    exportOptions: {
-                        orthogonal: 'export',
-                        modifier: {
-                            selected: null
-                        }
-                    },
-                    messageTop: "SENARAI SEKOLAH",
+                    action: function(e, dt, button, config) {
+                        dt.one('preXhr', function(e, s, data) {
+                            // Remove the pagination limit
+                            data.start = 0;
+                            data.length = -1;
+                        }).one('xhr', function(e, s, json, xhr) {
+                            // Re-enable paging and refresh table
+                            dt.ajax.reload();
+                        });
+
+                        // Execute the original button action
+                        $.fn.dataTable.ext.buttons.pdfHtml5.action.call(this, e, dt, button, config);
+                    }
                 }
             ],
             ajax: {
