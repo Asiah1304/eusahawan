@@ -296,7 +296,7 @@ class AdminController extends Controller
         // Apply district filter if provided
         if (!empty($district)) {
             $query->whereHas('institution', function ($q) use ($district) {
-                $q->where('region', $district);
+                $q->where('region_id', $district);
             });
         }
 
