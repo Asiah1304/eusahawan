@@ -154,7 +154,8 @@
                         orthogonal: 'export',
                         modifier: {
                             selected: null
-                        }
+                        },
+                        columns: ':visible'
                     },
                     messageTop: "SENARAI PROGRAM TELAH SELESAI",
                 },
@@ -165,7 +166,8 @@
                         orthogonal: 'export',
                         modifier: {
                             selected: null
-                        }
+                        },
+                        columns: ':visible'
                     },
                     messageTop: "SENARAI PROGRAM TELAH SELESAI",
                 }
@@ -198,7 +200,6 @@
                     name: 'end_date',
                     title: "TARIKH BERAKHIR PROGRAM"
                 },
-                // {data: 'type', name: 'type', title: "Type"},
                 {
                     data: 'location',
                     name: 'location',
@@ -223,8 +224,30 @@
                     data: 'action',
                     name: 'action',
                     title: "TINDAKAN"
+                },
+                {
+                    data: 'registrants',
+                    name: 'registrants',
+                    title: "JUMLAH PENDAFTARAN",
+                    visible: false
+                },
+                {
+                    data: 'attendees',
+                    name: 'attendees',
+                    title: "JUMLAH KEHADIRAN",
+                    visible: false
+                },
+                {
+                    data: 'expenses',
+                    name: 'expenses',
+                    title: "JUMLAH PERBELANJAAN",
+                    visible: false
                 }
-            ]
+            ],
+            columnDefs: [{
+                targets: [10, 11, 12], // Indexes of registrants, attendees, expenses columns
+                visible: false // Hide in the table view
+            }]
         });
     });
 </script>

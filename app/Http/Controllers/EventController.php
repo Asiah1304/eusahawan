@@ -388,6 +388,9 @@ class EventController extends Controller
                 'category' => ($status->event->category) ? $status->event->category->name : 'No Category',
                 'type' => ($status->event->event_mode) ? strtoupper($status->event->event_mode) : 'No Type',
                 'location'  => $status->event->location,
+                'registrants' => $status->event->participants->count(),  
+                'attendees' => $status->event->attendees->count(),  
+                'expenses' => $status->event->expenses->sum('expenses'),
             ];
         });
 
@@ -396,7 +399,7 @@ class EventController extends Controller
             ->addIndexColumn()
             ->addColumn(
                 'action',
-                '<a  class="btn btn-labeled btn-info" type="button" data-toggle="tooltip" data-placement="top" title="CIPTA LAPORAN" href="/reports/review-report/{{$id}}">
+                '<a  class="btn btn-labeled btn-info" type="button" data-toggle="tooltip" data-placement="top" title="LIHAT LAPORAN PROGRAM" href="/reports/review-report/{{$id}}">
             <i class="fa fa-clipboard"></i>
         </a>  
         '
