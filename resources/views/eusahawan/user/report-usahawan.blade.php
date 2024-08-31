@@ -158,27 +158,27 @@
     });
 
     $(document).ready(function() {
-        $("#dateEstablished").datepicker({
-            changeMonth: true,
-            changeYear: true,
-            showButtonPanel: true,
-            dateFormat: 'mm/yy',
-            onClose: function(dateText, inst) {
-                var month = $("#ui-datepicker-div .ui-datepicker-month :selected").val();
-                var year = $("#ui-datepicker-div .ui-datepicker-year :selected").val();
-                $(this).val($.datepicker.formatDate('mm/yy', new Date(year, month, 1)));
-            }
-        });
+        // $("#dateEstablished").datepicker({
+        //     changeMonth: true,
+        //     changeYear: true,
+        //     showButtonPanel: true,
+        //     dateFormat: 'mm/yy',
+        //     onClose: function(dateText, inst) {
+        //         var month = $("#ui-datepicker-div .ui-datepicker-month :selected").val();
+        //         var year = $("#ui-datepicker-div .ui-datepicker-year :selected").val();
+        //         $(this).val($.datepicker.formatDate('mm/yy', new Date(year, month, 1)));
+        //     }
+        // });
 
-        // Set the default behavior for month/year selection
-        $("#dateEstablished").focus(function() {
-            $(".ui-datepicker-calendar").hide();
-            $("#ui-datepicker-div").position({
-                my: "center top",
-                at: "center bottom",
-                of: $(this)
-            });
-        });
+        // // Set the default behavior for month/year selection
+        // $("#dateEstablished").focus(function() {
+        //     $(".ui-datepicker-calendar").hide();
+        //     $("#ui-datepicker-div").position({
+        //         my: "center top",
+        //         at: "center bottom",
+        //         of: $(this)
+        //     });
+        // });
 
         $('#filterbtn').click(function() {
             const monthYear = $('#dateEstablished').val().split('/');
