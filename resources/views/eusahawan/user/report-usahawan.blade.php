@@ -135,7 +135,6 @@
     document.addEventListener('DOMContentLoaded', function() {
         loadDropdown('sector', '/sectors');
         loadDropdown('district', '/districts');
-        loadDropdown('state', '/states');
     });
 
     function loadDropdown(id, apiUrl) {
@@ -155,15 +154,6 @@
     });
 
     $(document).ready(function() {
-        // $('#assign-mentor').on('show.bs.modal', function(e) {
-        //     var name = $(e.relatedTarget).data('value');
-        //     var mentor_name = $(e.relatedTarget).data('mentor');
-        //     $('.name').val(name);
-        //     $('.mentor_name').val(mentor_name);
-
-        //     $(this).find('#modal_form').attr('action', $(e.relatedTarget).data('href'));
-        // });
-
         $("#dateEstablished").datepicker({
             changeMonth: true,
             changeYear: true,
@@ -172,7 +162,7 @@
             onClose: function(dateText, inst) {
                 var month = $("#ui-datepicker-div .ui-datepicker-month :selected").val();
                 var year = $("#ui-datepicker-div .ui-datepicker-year :selected").val();
-                $(this).val($.datepicker.formatDate('MM yy', new Date(year, month, 1)));
+                $(this).val($.datepicker.formatDate('mm/yy', new Date(year, month, 1)));
             }
         });
 
@@ -187,7 +177,7 @@
         });
 
         $('#filterbtn').click(function() {
-            const monthYear = $('#dateEstablished').val().split(' ');
+            const monthYear = $('#dateEstablished').val().split('/');
             const month = monthYear[0];
             const year = monthYear[1];
 
@@ -202,10 +192,9 @@
 
             var table = $('#table').DataTable();
             for (let i = 0; i < filter.length; i++) {
-                table.column(i + 2).search(filter[i]).draw();
+                table.column(i + 1).search(filter[i]).draw(); // Adjusted column index
             }
         });
-
     });
 
     $(function() {
