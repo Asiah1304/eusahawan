@@ -7,30 +7,6 @@
 @endsection
 
 @section('content')
-<div class="modal fade" id="confirm-delete" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true">
-    <div class="modal-dialog">
-        <div class="modal-content">
-
-            <div class="modal-header">
-                <h4 class="modal-title" id="myModalLabel">SAHKAN PADAM</h4>
-
-                <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
-            </div>
-
-            <div class="modal-body">
-                <p class="debug-url"></p>
-                <p>ANDA AKAN <a id='message'><a> PENGGUNA SECARA KEKAL, PROSEDUR INI TIDAK BOLEH DIBATALKAN.</p>
-                <p>ADAKAH ANDA INI MENERUSKAN?</p>
-
-            </div>
-
-            <div class="modal-footer">
-                <button type="button" class="btn btn-default" data-dismiss="modal">BATAL</button>
-                <a class="btn btn-danger btn-ok">TERUSKAN</a>
-            </div>
-        </div>
-    </div>
-</div>
 
 <div class="container-fluid ">
     <div class="fade-in">
@@ -62,7 +38,7 @@
         </div>
         <div class="card">
             <div class="card-header">
-                <h4 class="card-title">SENARAI PENGGUNA YANG MENUNGGU KELULUSAN</h4>
+                <h4 class="card-title">SENARAI PESERTA</h4>
             </div>
             <div class="card-body">
                 <div class="row">
@@ -96,7 +72,7 @@
         var table = $('.table').DataTable({
             processing: true,
             serverSide: true,
-            ajax: "{{ route('myeusahawan.user-pending') }}",
+            ajax: "{{ route('myeusahawan.user-all') }}",
             columns: [{
                     data: 'DT_RowIndex',
                     name: 'DT_RowIndex',
@@ -133,11 +109,6 @@
                     data: 'region',
                     name: 'region',
                     title: "DAERAH"
-                },
-                {
-                    data: 'icdoc',
-                    name: 'icdoc',
-                    title: "DOKUMEN IC"
                 },
                 {
                     data: 'action',
