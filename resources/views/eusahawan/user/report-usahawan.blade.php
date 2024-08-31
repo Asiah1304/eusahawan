@@ -14,14 +14,6 @@
                 <form id="form-filters" class="form form-horizontal form-bordered">
                     <div class="form-body">
                         <div class="form-group row mx-auto">
-                            <label class="col-sm-3 label-control" for="company_registered">SYARIKAT TERDAFTAR</label>
-                            <div class="col-sm-9">
-                                <div class="position-relative">
-                                    <input type="text" class="form-control" id="company_registered" name="company_registered" oninput="this.value = this.value.toUpperCase()">
-                                </div>
-                            </div>
-                        </div>
-                        <div class="form-group row mx-auto">
                             <label class="col-sm-3 label-control" for="sector">SEKTOR</label>
                             <div class="col-sm-9">
                                 <select class="form-control" id="sector" name="sector">
@@ -30,6 +22,15 @@
                                 </select>
                             </div>
                         </div>
+                        <div class="form-group row mx-auto">
+                            <label class="col-sm-3 label-control" for="dateEstablished">TARIKH DAFTAR PERNIAGAAN</label>
+                            <div class="col-sm-9">
+                                <div class="position-relative">
+                                    <input type="text" class="form-control" id="dateEstablished" name="dateEstablished" placeholder="MM/YYYY">
+                                </div>
+                            </div>
+                        </div>
+
                         <div class="form-group row mx-auto">
                             <label class="col-sm-3 label-control" for="district">DAERAH</label>
                             <div class="col-sm-9">
@@ -40,11 +41,20 @@
                             </div>
                         </div>
                         <div class="form-group row mx-auto">
-                            <label class="col-sm-3 label-control" for="state">NEGERI</label>
+                            <label class="col-sm-3 label-control" for="umur">UMUR</label>
                             <div class="col-sm-9">
-                                <select class="form-control" id="state" name="state">
-                                    <option value="">PILIH SATU NEGERI</option>
-                                    <!-- Options will be populated here -->
+                                <div class="position-relative">
+                                    <input type="number" class="form-control" id="umur" name="umur">
+                                </div>
+                            </div>
+                        </div>
+                        <div class="form-group row mx-auto">
+                            <label class="col-sm-3 label-control" for="jantina">JANTINA</label>
+                            <div class="col-sm-9">
+                                <select class="form-control" id="jantina" name="jantina">
+                                    <option value="">PILIH JANTINA</option>
+                                    <option value="L">LELAKI</option>
+                                    <option value="P">PEREMPUAN</option>
                                 </select>
                             </div>
                         </div>
@@ -154,20 +164,46 @@
         //     $(this).find('#modal_form').attr('action', $(e.relatedTarget).data('href'));
         // });
 
+        $("#dateEstablished").datepicker({
+            changeMonth: true,
+            changeYear: true,
+            showButtonPanel: true,
+            dateFormat: 'mm/yy',
+            onClose: function(dateText, inst) {
+                var month = $("#ui-datepicker-div .ui-datepicker-month :selected").val();
+                var year = $("#ui-datepicker-div .ui-datepicker-year :selected").val();
+                $(this).val($.datepicker.formatDate('MM yy', new Date(year, month, 1)));
+            }
+        });
+
+        // Set the default behavior for month/year selection
+        $("#dateEstablished").focus(function() {
+            $(".ui-datepicker-calendar").hide();
+            $("#ui-datepicker-div").position({
+                my: "center top",
+                at: "center bottom",
+                of: $(this)
+            });
+        });
+
         $('#filterbtn').click(function() {
+            const monthYear = $('#dateEstablished').val().split(' ');
+            const month = monthYear[0];
+            const year = monthYear[1];
+
             const filter = [
-                $('#company_registered').val(),
                 $('#sector').val(),
-                $('#region').val(),
-                $("#state").val()
+                month ? month : '',
+                year ? year : '',
+                $('#district').val(),
+                $('#umur').val(),
+                $('#jantina').val()
             ];
-            console.log(filter);
-            var table = $('.table').DataTable();
+
+            var table = $('#table').DataTable();
             for (let i = 0; i < filter.length; i++) {
-                // if(filter[i] != "") 
                 table.column(i + 2).search(filter[i]).draw();
             }
-
         });
 
     });
@@ -199,7 +235,7 @@
                     messageTop: "SENARAI USAHAWAN",
                 }
             ],
-            ajax: "{{ route('myeusahawan.user.list-users',['entrepreneur']) }}",
+            ajax: "{{ route('myeusahawan.user.list-usahawan',['entrepreneur']) }}",
             columns: [{
                     data: 'DT_RowIndex',
                     name: 'DT_RowIndex',
@@ -211,6 +247,16 @@
                     data: 'fullName',
                     name: 'fullName',
                     title: "NAMA"
+                },
+                {
+                    data: 'umur',
+                    name: 'umur',
+                    title: "UMUR"
+                },
+                {
+                    data: 'jantina',
+                    name: 'jantina',
+                    title: "JANTINA"
                 },
                 {
                     data: 'company',
@@ -235,7 +281,10 @@
                 {
                     data: 'created_at',
                     name: 'year',
-                    title: "TAHUN DITUBUHKAN"
+                    title: "TAHUN DITUBUHKAN",
+                    render: function(data, type, row) {
+                        return moment(data).format('MM/YYYY'); // Assuming `created_at` contains the full date
+                    }
                 },
                 {
                     data: 'action',

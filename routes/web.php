@@ -270,6 +270,7 @@ Route::middleware(['auth', 'auth.lock'])->group(function () {
             Route::get('/list-active-institution', [AdminController::class, 'listActiveInstitution'])->name('myeusahawan.institution.active.list');
             Route::get('/report-institution', [AdminController::class, 'reportInstitution'])->name('myeusahawan.institution.report.list');
             Route::get('/list-active-user/{category}', [UserController::class, 'listUsers'])->name('myeusahawan.user.list-users');
+            Route::get('/list-active-usahawan/{category}', [UserController::class, 'listUsahawan'])->name('myeusahawan.user.list-usahawan');
             Route::get('/list-pending-user/{category}', [UserController::class, 'listPendingUsers'])->name('myeusahawan.user.list-pending-users');
             Route::get('/list-banned-user/{category}', [UserController::class, 'listBannedUsers'])->name('myeusahawan.user.list-banned-users');
             Route::get('/user/{id}', [UserController::class, 'userDetail'])->name('view.user.detail');
