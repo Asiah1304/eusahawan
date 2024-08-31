@@ -100,6 +100,36 @@ class AdminController extends Controller
         ')->make(true);
     }
 
+    public function listAllUser()
+    {
+
+        $users = User::where('isActive', 1)
+        ->where('registerComplete', 1)
+        ->where('isApproved', 1)->get();
+
+        $usercollection = collect($users);
+
+        $users = $usercollection->map(function ($user) use ($usercollection) {
+            return [
+                'id' => $user->_id,
+                'fullName' => strtoupper($user->details->fullName),
+                'nric' => $user->nric,
+                'roles' => strtoupper($user->role->name),
+                'email' => $user->email,
+                'state' => collect($user->details->state)->get('name'),
+                'region' => collect($user->details->region)->get('name'),
+            ];
+        });
+        return DataTables::of($users)
+            ->escapeColumns([])
+            ->addIndexColumn()
+            ->addColumn('action', '
+        <a  class="btn btn-labeled btn-info" type="button" data-toggle="tooltip" data-placement="top" title="LIHAT" href="/mye-usahawan/{{$role}}/{{$id}}">
+            <i class="fa fa-eye"></i>
+        </a>
+        ')->make(true);
+    }
+
     //****************Active Users Action*****************************/
     public function activeUsers(){
         $route_name = Route::currentRouteName(); 

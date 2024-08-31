@@ -180,4 +180,9 @@ class ReportController extends Controller
     {
         return view('eusahawan.institution.report-institution');
     }
+
+    public function indexUser()
+    {
+        return view('eusahawan.user.report-user')->with('roles', Roles::where('name', '<>', 'admin')->get());
+    }
 }
