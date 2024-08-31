@@ -629,8 +629,8 @@ class UserController extends Controller
                 'name' => $attendance->event->name,
                 'kategori' => $attendance->event->kategori,
                 'sesi' => $attendance->qr->qr_session ?? 'N/A', // Handle null qr relationship
-                'start_date' => $attendance->event->start_date->format('Y-m-d'),
-                'year' => $attendance->event->start_date->format('Y'),
+                'start_date' => $attendance->event->date_start->format('Y-m-d'),
+                'year' => $attendance->event->date_start->format('Y'),
             ];
         });
 
