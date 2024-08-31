@@ -181,14 +181,14 @@
         // });
 
         $('#filterbtn').click(function() {
-            const monthYear = $('#dateEstablished').val().split('/');
-            const month = monthYear[0];
-            const year = monthYear[1];
+            // const monthYear = $('#dateEstablished').val().split('/');
+            // const month = monthYear[0];
+            // const year = monthYear[1];
 
             const filter = [
                 $('#sector').val(),
-                month ? month : '',
-                year ? year : '',
+                // month ? month : '',
+                // year ? year : '',
                 $('#district').val(),
                 $('#umur').val(),
                 $('#jantina').val()
