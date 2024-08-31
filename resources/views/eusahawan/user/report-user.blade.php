@@ -96,8 +96,8 @@
                     title: "EMEL"
                 },
                 {
-                    data: 'roles',
-                    name: 'roles',
+                    data: 'role',
+                    name: 'role',
                     title: "KATEGORI"
                 },
                 {
