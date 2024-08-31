@@ -79,7 +79,7 @@
             .then(data => {
                 const select = document.getElementById(id);
                 data.forEach(item => {
-                    select.options[select.options.length] = new Option(item.name, item.name);
+                    select.options[select.options.length] = new Option(item.id, item.name);
                 });
             })
             .catch(error => console.error('Error:', error));
@@ -96,38 +96,24 @@
             dom: 'lBfrtip',
             buttons: [{
                     extend: 'excel',
-                    text: 'Export Excel',
-                    action: function(e, dt, button, config) {
-                        dt.one('preXhr', function(e, s, data) {
-                            // Remove the pagination limit
-                            data.start = 0;
-                            data.length = -1;
-                        }).one('xhr', function(e, s, json, xhr) {
-                            // Re-enable paging and refresh table
-                            dt.ajax.reload();
-                        });
-
-                        // Execute the original button action
-                        $.fn.dataTable.ext.buttons.excelHtml5.action.call(this, e, dt, button, config);
-                    }
+                    exportOptions: {
+                        orthogonal: 'export',
+                        modifier: {
+                            selected: null
+                        }
+                    },
+                    messageTop: "SENARAI SEKOLAH",
                 },
                 {
                     extend: 'pdf',
-                    text: 'Export PDF',
                     orientation: 'landscape',
-                    action: function(e, dt, button, config) {
-                        dt.one('preXhr', function(e, s, data) {
-                            // Remove the pagination limit
-                            data.start = 0;
-                            data.length = -1;
-                        }).one('xhr', function(e, s, json, xhr) {
-                            // Re-enable paging and refresh table
-                            dt.ajax.reload();
-                        });
-
-                        // Execute the original button action
-                        $.fn.dataTable.ext.buttons.pdfHtml5.action.call(this, e, dt, button, config);
-                    }
+                    exportOptions: {
+                        orthogonal: 'export',
+                        modifier: {
+                            selected: null
+                        }
+                    },
+                    messageTop: "SENARAI SEKOLAH",
                 }
             ],
             ajax: {
