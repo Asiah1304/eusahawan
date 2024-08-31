@@ -21,7 +21,7 @@ class APIController extends Controller
 
     public function getDistricts()
     {
-        $districts = Region::orderBy('name', 'asc')->select('name')->get();
+        $districts = Region::orderBy('name', 'asc')->select('_id','name')->get();
         return response()->json($districts);
     }
 
