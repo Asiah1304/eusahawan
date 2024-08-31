@@ -930,7 +930,7 @@
          processing: true,
          serverSide: true,
          ajax: {
-            url: "{{ route('list.event', $user->get('_id') }}", // Pass the user ID
+            url: "{{ route('list.event', $user->get('_id')) }}", // Pass the user ID
             type: 'GET'
          },
          columns: [{
