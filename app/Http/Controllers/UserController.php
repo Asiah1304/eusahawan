@@ -451,28 +451,48 @@ class UserController extends Controller
             });
         }
 
-        if ($request->has('district') && $request->district != '') {
+        if ($request->has('district') && $request->district != ''
+        ) {
             $query->whereHas('details', function ($q) use ($request) {
                 $q->where('region', $request->district);
             });
         }
 
         if ($request->has('umur') && $request->umur != '') {
-            $query->whereRaw('TIMESTAMPDIFF(YEAR, STR_TO_DATE(CONCAT(SUBSTR(nric, 1, 6)), "%y%m%d"), CURDATE()) = ?', [$request->umur]);
+            $targetYear = date('Y') - (int) $request->umur;
+            $query->whereRaw([
+                '$expr' => [
+                    '$eq' => [
+                        ['$year', ['$dateFromString' => ['dateString' => ['$concat' => ['20', ['$substr' => ['$nric', 0, 2]]]]]]],
+                        $targetYear
+                    ]
+                ]
+            ]);
         }
 
         if ($request->has('jantina') && $request->jantina != '') {
-            $query->whereRaw('SUBSTR(nric, -1) % 2 = ?', [$request->jantina == 'L' ? 1 : 0]);
+            $isMale = $request->jantina == 'L';
+            $query->whereRaw([
+                '$expr' => [
+                    '$eq' => [
+                        ['$mod' => [['$toInt' => ['$substr' => ['$nric', -1, 1]]], 2]],
+                        $isMale ? 1 : 0
+                    ]
+                ]
+            ]);
         }
 
-        if ($request->has('dateEstablished') && $request->dateEstablished != '') {
+        if ($request->has('dateEstablished') && $request->dateEstablished != ''
+        ) {
             $dateParts = explode('/', $request->dateEstablished);
-            $month = $dateParts[0];
-            $year = $dateParts[1];
+            $month = (int)$dateParts[0];
+            $year = (int)$dateParts[1];
 
             $query->whereHas('company', function ($q) use ($month, $year) {
-                $q->whereMonth('dateEstablished', $month)
-                    ->whereYear('dateEstablished', $year);
+                $q->whereMonth('dateEstablished',
+                    $month
+                )
+                ->whereYear('dateEstablished', $year);
             });
         }
 
