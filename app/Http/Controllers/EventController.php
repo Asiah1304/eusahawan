@@ -383,6 +383,7 @@ class EventController extends Controller
                 'anugerah' => ($status->event->isAward) ? 'Yes' : 'No',
                 'create_by' => strtoupper($status->pendingBy->details->fullName),
                 'approve_by' => strtoupper($status->approveBy->details->fullName),
+                'year' => $status->event->date_start->setTimezone(new DateTimeZone('Asia/Kuala_Lumpur'))->format('Y'),
                 'start_date' => $status->event->date_start->setTimezone(new DateTimeZone('Asia/Kuala_Lumpur'))->format('d/m/Y'),
                 'end_date' => $status->event->date_end->setTimezone(new DateTimeZone('Asia/Kuala_Lumpur'))->format('d/m/Y'),
                 'category' => ($status->event->category) ? $status->event->category->name : 'No Category',

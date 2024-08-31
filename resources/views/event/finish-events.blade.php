@@ -130,24 +130,25 @@
     }).val('');
 
     $('#filterbtn').click(function() {
+        // var  mydate = new Date(form.date.value);
+
+        const filter = [
+            $('#category').val(),
+            $('#date_start').val(),
+            $('#year').val(),
+            // var  mydate = new Date(form.date.value);        
+
+
+        ];
+        console.log(filter);
+        // var  mydate = new Date(form.date.value);        
+
         var table = $('.table').DataTable();
-
-        var category = $('#category').val();
-        var date_start = $('#date_start').val();
-        var year = $('#year').val();
-
-        // Gunakan penapis kategori dan tarikh mula
-        table.column(2).search(category).draw();
-        table.column(3).search(date_start).draw();
-
-        // Tapis berdasarkan tahun mula program
-        if (year) {
-            table.column(3).search('^' + year, true, false).draw();
-        } else {
-            table.column(3).search('').draw();
+        for (let i = 0; i < filter.length; i++) {
+            // if(filter[i] != "") 
+            table.column(i + 2).search(filter[i]).draw();
         }
     });
-
 
 
 
@@ -196,6 +197,11 @@
                     data: 'category',
                     name: 'category',
                     title: "KATEGORI PROGRAM"
+                },
+                {
+                    data: 'year',
+                    name: 'year',
+                    title: "TAHUN PROGRAM"
                 },
                 {
                     data: 'start_date',
