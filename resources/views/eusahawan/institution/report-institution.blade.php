@@ -79,7 +79,7 @@
             .then(data => {
                 const select = document.getElementById(id);
                 data.forEach(item => {
-                    select.options[select.options.length] = new Option(item.id, item.name);
+                    select.options[select.options.length] = new Option(item.name, item.id);
                 });
             })
             .catch(error => console.error('Error:', error));
