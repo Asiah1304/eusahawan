@@ -175,4 +175,9 @@ class ReportController extends Controller
         $attandee_mark = Audit_mark::where('attendees_id', $id)->get();
         return view('report.penaziran-details')->with('attandees', $attandee_mark);
     }
+
+    public function indexSekolah()
+    {
+        return view('eusahawan.institution.report-institution');
+    }
 }

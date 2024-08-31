@@ -129,6 +129,8 @@ Route::middleware(['auth', 'auth.lock'])->group(function () {
         Route::get('/list-participants-attendance/{event_id}', [ReportController::class, 'listAttendance'])->name('event.report.attendance.list');
         Route::get('/list-participants-mark/{event_id}', [ReportController::class, 'listAttendeesMark'])->name('event.report.mark.list');
         Route::get('/view-marks-details/{attendee_id}', [ReportController::class, 'viewPenaziranDetails'])->name('event.report.mark.view');
+
+        Route::get('/sekolah', [ReportController::class, 'indexSekolah'])->name('get.list.reports.sekolah');
     });
 
 
@@ -261,6 +263,7 @@ Route::middleware(['auth', 'auth.lock'])->group(function () {
         Route::middleware('can:isSecretariatAndAdmin')->group(function () {
 
             Route::get('/list-active-institution', [AdminController::class, 'listActiveInstitution'])->name('myeusahawan.institution.active.list');
+            Route::get('/report-institution', [AdminController::class, 'reportInstitution'])->name('myeusahawan.institution.report.list');
             Route::get('/list-active-user/{category}', [UserController::class, 'listUsers'])->name('myeusahawan.user.list-users');
             Route::get('/list-pending-user/{category}', [UserController::class, 'listPendingUsers'])->name('myeusahawan.user.list-pending-users');
             Route::get('/list-banned-user/{category}', [UserController::class, 'listBannedUsers'])->name('myeusahawan.user.list-banned-users');

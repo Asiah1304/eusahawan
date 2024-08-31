@@ -277,6 +277,59 @@ class AdminController extends Controller
 
     }
 
+    public function reportInstitution(Request $request)
+    {
+        // Retrieve filters from the request
+        $pentadbiran = $request->input('pentadbiran');
+        $district = $request->input('district');
+
+        // Query the institutions based on the filters
+        $query = Institution_status::where('isApproved', 1);
+
+        // Apply pentadbiran filter if provided
+        if (!empty($pentadbiran)) {
+            $query->whereHas('institution', function ($q) use ($pentadbiran) {
+                $q->where('type', $pentadbiran);
+            });
+        }
+
+        // Apply district filter if provided
+        if (!empty($district)) {
+            $query->whereHas('institution', function ($q) use ($district) {
+                $q->where('region', $district);
+            });
+        }
+
+        // Order the results by created_at
+        $institutions = $query->orderBy('created_at', 'desc')->get();
+
+        // Transform the collection
+        $institutecollection = collect($institutions)->sortByDesc('created_at');
+        $institutions = $institutecollection->map(function ($institute) {
+            return [
+                    'id' => $institute->institution->_id,
+                    'name' => strtoupper($institute->institution->name),
+                    'type' => $institute->institution->type,
+                    'createdBy' => $institute->user->details->fullName,
+                    'postcode' => $institute->institution->postcode,
+                    'state' => collect($institute->institution->state)->get('name'),
+                    'region' => collect($institute->institution->region)->get('name'),
+                    'created_at' => $institute->institution->created_at->format('Y-m-d H:i:s'),
+                ];
+        });
+
+        // Return the data for DataTables
+        return DataTables::of($institutions)
+        ->escapeColumns([])
+        ->addIndexColumn()
+        ->addColumn('action', '
+        <a  class="btn btn-labeled btn-info" type="button" data-toggle="tooltip" data-placement="top" title="LIHAT" href="/mye-usahawan/institution/{{$id}}">
+            <i class="fa fa-eye"></i>
+        </a>')
+            ->make(true);
+    }
+
+
     public function AdminActionInstitute($action,$id){
 
         if ($action == 'approve'){
