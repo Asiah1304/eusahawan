@@ -249,14 +249,7 @@ if (!function_exists('renderDropdown')) {
     </li>
 
     <li class="c-sidebar-nav-item">
-        <a class="c-sidebar-nav-link" href="/reports-naziran">
-            <i class=" c-sidebar-nav-icon fa fa-list-alt"></i>
-            LAPORAN NAZIRAN
-        </a>
-    </li>
-
-    <li class="c-sidebar-nav-item">
-        <a class="c-sidebar-nav-link" href="/reports-usahawan">
+        <a class="c-sidebar-nav-link" href="/reports/usahawan">
             <i class=" c-sidebar-nav-icon fa fa-list-alt"></i>
             LAPORAN USAHAWAN
         </a>
