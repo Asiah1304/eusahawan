@@ -258,7 +258,7 @@
                 }
             ],
             columnDefs: [{
-                targets: [10, 11, 12], // Indexes of registrants, attendees, expenses columns
+                targets: [11, 12, 13], // Indexes of registrants, attendees, expenses columns
                 visible: false // Hide in the table view
             }]
         });
