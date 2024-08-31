@@ -89,6 +89,7 @@
                     });
             }
 
+            var institutionName = "{{ $institution ? $institution->name : 'Sekolah Tidak Diketahui' }}";
 
             var table = $('#table2').DataTable({
                 processing: true,
@@ -102,7 +103,7 @@
                                 selected: null
                             }
                         },
-                        messageTop: "SENARAI PELAJAR",
+                        messageTop: "SENARAI GURU DAN PELAJAR " + institutionName.toUpperCase(),
                     },
                     {
                         extend: 'pdf',
@@ -113,7 +114,7 @@
                                 selected: null
                             }
                         },
-                        messageTop: "SENARAI PELAJAR",
+                        messageTop: "SENARAI GURU DAN PELAJAR " + institutionName.toUpperCase(),
                     }
                 ],
                 ajax: "{{ route('myeusahawan.institution.students.list',[($institution) ? $institution->_id : 0]) }}",
