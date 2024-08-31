@@ -155,7 +155,6 @@
                         modifier: {
                             selected: null
                         },
-                        columns: ':visible'
                     },
                     messageTop: "SENARAI PROGRAM TELAH SELESAI",
                 },
@@ -167,7 +166,6 @@
                         modifier: {
                             selected: null
                         },
-                        columns: ':visible'
                     },
                     messageTop: "SENARAI PROGRAM TELAH SELESAI",
                 }
