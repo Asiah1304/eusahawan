@@ -472,10 +472,11 @@ class UserController extends Controller
 
         if ($request->has('jantina') && $request->jantina != '') {
             $isMale = $request->jantina == 'L';
+
             $query->whereRaw([
                 '$expr' => [
                     '$eq' => [
-                        ['$mod' => [['$toInt' => ['$substr' => ['$nric', -1, 1]]], 2]],
+                        ['$mod' => [['$toInt' => ['$substr' => ['$nric', ['$subtract' => [['$strLenCP' => '$nric'], 1]], 1]]], 2]],
                         $isMale ? 1 : 0
                     ]
                 ]
