@@ -33,7 +33,7 @@ class ReportController extends Controller
     {
 
 
-        if (Gate::check('isAdmin'))
+        if (Gate::check('isSecretariatAndAdmin'))
 
             return view('event.finish-events')
                 ->with('events', Event::all())
