@@ -98,7 +98,8 @@
                 'attendance-link' => 'PAUTAN KEHADIRAN',
                 'teacher' => 'GURU',
                 'student' => 'PELAJAR',
-                'secretariat' => 'SEKRETERIAT'
+                'secretariat' => 'SEKRETERIAT',
+                'view-marks-details' => 'LIHAT BUTIRAN MARKAH'
                 ];
                 @endphp
                 @for ($i = 1; $i <= count(Request::segments()); $i++) <?php $segments .= '/' . Request::segment($i); ?> @if ($i < count(Request::segments())) @if (Request::segment($i)=='mye-usahawan' ) <li class="breadcrumb-item">{{ $translations['mye-usahawan'] }}</li>
