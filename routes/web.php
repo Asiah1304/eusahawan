@@ -124,7 +124,7 @@ Route::middleware(['auth', 'auth.lock'])->group(function () {
 
     Route::get('/events', [EventController::class, 'index'])->name('get.list.events');
 
-    Route::prefix('/reports')->middleware('isUserAndAdminAndSecretariat')->group(function () {
+    Route::prefix('/reports')->middleware('can:isUserAndAdmin')->group(function () {
         Route::get('/', [ReportController::class, 'index'])->name('get.list.reports');
         Route::post('/', [ReportController::class, 'uploadFile'])->name('report.file.post');
         Route::get('/review-report/{id}', [ReportController::class, 'reviewReport'])->name('event.review.report');
