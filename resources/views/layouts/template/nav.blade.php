@@ -224,7 +224,7 @@ if (!function_exists('renderDropdown')) {
     @endcanany
     <li class="c-sidebar-nav-title">LAPORAN</li>
     <!-- Student/Entrepreneur -->
-    @if (Gate::check('isAdmin') || Gate::check('isUser'))
+    @if (Gate::check('isSecretariatAndAdmin') || Gate::check('isUser'))
     <li class="c-sidebar-nav-item">
         <a class="c-sidebar-nav-link" href="/reports">
             <i class=" c-sidebar-nav-icon fa fa-list-alt"></i>
