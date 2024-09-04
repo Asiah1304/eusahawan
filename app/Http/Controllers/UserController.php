@@ -149,7 +149,6 @@ class UserController extends Controller
     {
         $user_now = User::where('_id', '=', $id)->first();
 
-        info($request->all());
         $data = $request->validate([
             'fullName' => 'required',
             'phoneNumber' => 'required',

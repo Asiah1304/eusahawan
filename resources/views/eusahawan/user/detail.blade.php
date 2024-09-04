@@ -200,7 +200,7 @@
                                           NEGERI
                                           <span class="text-danger">*</span>
                                        </label>
-                                       @if (Auth::user()->role->name == "secretariat"|| $user_->role->name == "student")
+                                       @if (Auth::user()->role->name == "secretariat"|| Auth::user()->role->name == "admin" || $user_->role->name == "student")
                                        <div class="form-group">
                                           <select class="form-control custom-select" id="state1" name="state_id" required>
                                              <option value=""></option>
@@ -226,7 +226,7 @@
                                           DAERAH
                                           <span class="text-danger">*</span>
                                        </label>
-                                       @if (Auth::user()->role->name == "secretariat" || $user_->role->name == "student")
+                                       @if (Auth::user()->role->name == "secretariat" || Auth::user()->role->name == "admin" || $user_->role->name == "student")
                                        <div class="form-group">
                                           <div class="form-group">
                                              <select class="form-control custom-select" id="region1" name="region_id" required>
