@@ -245,21 +245,41 @@ class InstitutionController extends Controller
 
     public function listStudentTeacher($institution_id){
 
-        if(in_array(Auth::user()->role->name, ["teacher"])) {
-            // $institudeUser = collect(User::where(['isApproved'=>1, 'registerComplete'=>1,'institution_id' => $institution_id, 'isBanned'=>0])->get()); 
-            $institudeUser = User_archive::with('user')->where(['institution_id' => $institution_id])
-            ->whereHas('user', function ($query) {
-                $query->where(['isApproved'=>1, 'registerComplete'=>1, 'isBanned'=>0]);
-            })
-            ->get(); 
+        $institudeUser = collect();
+
+        if (in_array(Auth::user()->role->name, ["teacher"])) {
+            $institudeUser = $institudeUser->merge(
+                User_archive::with('user')
+                    ->where(['institution_id' => $institution_id])
+                    ->whereHas('user', function ($query) {
+                        $query->where(['isApproved' => 1, 'registerComplete' => 1, 'isBanned' => 0]);
+                    })
+                    ->get()
+            );
         }
-        if(in_array(Auth::user()->role->name, ["secretariat", "admin"])) {
-            $institudeUser = User_archive::with('user')->where(['institution_id' => $institution_id])
-            ->whereHas('user', function ($query) {
-                $query->where(['isApproved'=>1, 'registerComplete'=>1, 'isBanned'=>0]);
-            })
-            ->get(); 
+
+        if (in_array(Auth::user()->role->name, ["secretariat", "admin"])) {
+            $institudeUser = $institudeUser->merge(
+                User_archive::with('user')
+                    ->where(['institution_id' => $institution_id])
+                    ->whereHas('user', function ($query) {
+                        $query->where(['isApproved' => 1, 'registerComplete' => 1, 'isBanned' => 0]);
+                    })
+                    ->get()
+            );
         }
+
+        // Adding users from the User model where institution_id is the same and role is teacher
+        $additionalUsers = User::where([
+            'institution_id' => $institution_id,
+            'isApproved' => 1,
+            'registerComplete' => 1,
+            'isBanned' => 0
+        ])->whereHas('role', function ($query) {
+            $query->where('name', 'teacher');
+        })->get();
+
+        $institudeUser = $institudeUser->merge($additionalUsers);
        
         $usercollection = $institudeUser->map(function($userarchive) use ($institudeUser){
 
