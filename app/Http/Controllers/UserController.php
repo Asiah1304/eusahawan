@@ -148,7 +148,6 @@ class UserController extends Controller
     public function updateProfile(Request $request, $id)
     {
         $user_now = User::where('_id', '=', $id)->first();
-        info($user_now);
 
         $data = $request->validate([
             'fullName' => 'required',
@@ -166,6 +165,7 @@ class UserController extends Controller
             $data_institution = $request->validate([
                 'institution_id' => 'required',
             ]);
+            info('Sini');
         }
 
         // if ($user_now->role->name == "student" && in_array(Auth::user()->role->name, ["secretariat", "admin", "teacher"])) {
