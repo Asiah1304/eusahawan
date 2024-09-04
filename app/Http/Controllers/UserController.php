@@ -160,12 +160,11 @@ class UserController extends Controller
         ]);
 
         // $roles_id = Roles::where('name', '=', 'secretariat')->first();
-
+        info(Auth::user()->role->name);
         if ($user_now->role->name == "teacher" && in_array(Auth::user()->role->name, ["secretariat", "admin"])) {
             $data_institution = $request->validate([
                 'institution_id' => 'required',
             ]);
-            info('Sini');
         }
 
         // if ($user_now->role->name == "student" && in_array(Auth::user()->role->name, ["secretariat", "admin", "teacher"])) {
