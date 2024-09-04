@@ -147,8 +147,8 @@ class UserController extends Controller
 
     public function updateProfile(Request $request, $id)
     {
-
         $user_now = User::where('_id', '=', $id)->first();
+        info($user_now);
 
         $data = $request->validate([
             'fullName' => 'required',
@@ -180,7 +180,6 @@ class UserController extends Controller
             Notify::success("BERJAYA MENGEMASKINI PROFIL. SILA TUNGGU PENGESAHAN PENTADBIR.", "BERJAYA", ["closeButton" => true]);
             return redirect('account-pending');
         }
-        info($user_now);
 
         if (($user->registerComplete == 1) and ($user->isApproved == 1)) {
             info('1');
