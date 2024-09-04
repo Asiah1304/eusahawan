@@ -257,8 +257,6 @@ class InstitutionController extends Controller
             'roles_id' => '617a07af5b8df0611c35c8b3' // ID for the teacher role
         ])->get();
 
-        info('additionalUsers'.$additionalUsers);
-
         // Step 2: Fetch users from User_archive based on the role of the authenticated user
         $userArchiveUsers = collect();
         if (in_array(Auth::user()->role->name, ["teacher", "secretariat", "admin"])) {
@@ -270,8 +268,6 @@ class InstitutionController extends Controller
             ->get();
         }
 
-        info('userArchiveUsers' . $userArchiveUsers);
-
         // Step 3: Process and filter the collection from User model
         $additionalUserCollection = $additionalUsers->map(function ($user) {
             return [
@@ -279,15 +275,13 @@ class InstitutionController extends Controller
                 'name' => strtoupper($user->details->fullName),
                 'nric' => $user->nric,
                 'role' => strtoupper($user->role->name),
-                'year' => "N/A", // No year in User model
+                'year' => $user->year, // No year in User model
                 'grade' => "N/A", // No grade in User model
                 'state' => $user->details->state ? $user->details->state->name : "N/A",
                 'region' => $user->details->region ? $user->details->region->name : "N/A",
                 'link' => in_array($user->role->name, ["teacher"]) ? "/mye-usahawan/teacher/{$user->_id}" : "/mye-usahawan/student/{$user->_id}",
             ];
         });
-
-        info('additionalUserCollection'. $additionalUserCollection);
 
         // Step 4: Process and filter the collection from User_archive model
         $userArchiveCollection = $userArchiveUsers->map(function ($userarchive) {
@@ -304,11 +298,8 @@ class InstitutionController extends Controller
             ];
         });
 
-        info('$userArchiveCollection'.$userArchiveCollection);
-
         // Optionally, you can merge the two collections together
         $combinedCollection = $additionalUserCollection->merge($userArchiveCollection);
-        info($combinedCollection);
 
         // If you want to perform additional custom filtering or actions
         $finalCollection = $combinedCollection->map(function ($data) {
