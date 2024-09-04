@@ -278,6 +278,8 @@ class InstitutionController extends Controller
             'roles_id' => '617a07af5b8df0611c35c8b3' // ID for the teacher role
         ])->get();
 
+        info($additionalUsers);
+
         $institudeUser = $institudeUser->merge($additionalUsers);
        
         $usercollection = $institudeUser->map(function($userarchive) use ($institudeUser){
