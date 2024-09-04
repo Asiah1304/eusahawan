@@ -274,10 +274,9 @@ class InstitutionController extends Controller
             'institution_id' => $institution_id,
             'isApproved' => 1,
             'registerComplete' => 1,
-            'isBanned' => 0
-        ])->whereHas('role', function ($query) {
-            $query->where('name', 'teacher');
-        })->get();
+            'isBanned' => 0,
+            'roles_id' => '617a07af5b8df0611c35c8b3' // ID for the teacher role
+        ])->get();
 
         $institudeUser = $institudeUser->merge($additionalUsers);
        
