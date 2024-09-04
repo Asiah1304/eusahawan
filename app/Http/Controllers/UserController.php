@@ -180,6 +180,7 @@ class UserController extends Controller
             Notify::success("BERJAYA MENGEMASKINI PROFIL. SILA TUNGGU PENGESAHAN PENTADBIR.", "BERJAYA", ["closeButton" => true]);
             return redirect('account-pending');
         }
+        info($user);
 
         if (($user->registerComplete == 1) and ($user->isApproved == 1)) {
             info('1');
