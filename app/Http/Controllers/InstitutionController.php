@@ -248,32 +248,7 @@ class InstitutionController extends Controller
 
     public function listStudentTeacher($institution_id)
     {
-        $institudeUser = collect();
-
-        // Fetching users from User_archive based on the role of the authenticated user
-        if (in_array(Auth::user()->role->name, ["teacher"])) {
-            $institudeUser = $institudeUser->merge(
-                User_archive::with('user')
-                    ->where(['institution_id' => $institution_id])
-                    ->whereHas('user', function ($query) {
-                        $query->where(['isApproved' => 1, 'registerComplete' => 1, 'isBanned' => 0]);
-                    })
-                    ->get()
-            );
-        }
-
-        if (in_array(Auth::user()->role->name, ["secretariat", "admin"])) {
-            $institudeUser = $institudeUser->merge(
-                User_archive::with('user')
-                    ->where(['institution_id' => $institution_id])
-                    ->whereHas('user', function ($query) {
-                        $query->where(['isApproved' => 1, 'registerComplete' => 1, 'isBanned' => 0]);
-                    })
-                    ->get()
-            );
-        }
-
-        // Adding users from the User model where institution_id is the same and role is teacher
+        // Step 1: Fetch users from the User model where institution_id is the same and role is teacher
         $additionalUsers = User::where([
             'institution_id' => $institution_id,
             'isApproved' => 1,
@@ -282,61 +257,75 @@ class InstitutionController extends Controller
             'roles_id' => '617a07af5b8df0611c35c8b3' // ID for the teacher role
         ])->get();
 
-        $institudeUser = $institudeUser->merge($additionalUsers);
+        // Step 2: Fetch users from User_archive based on the role of the authenticated user
+        $userArchiveUsers = collect();
+        if (in_array(Auth::user()->role->name, ["teacher", "secretariat", "admin"])) {
+            $userArchiveUsers = User_archive::with('user')
+            ->where(['institution_id' => $institution_id])
+            ->whereHas('user', function ($query) {
+                $query->where(['isApproved' => 1, 'registerComplete' => 1, 'isBanned' => 0]);
+            })
+            ->get();
+        }
 
-        // Processing and filtering the collection for DataTables
-        $usercollection = $institudeUser->map(function ($userarchive) {
+        // Step 3: Process and filter the collection from User model
+        $additionalUserCollection = $additionalUsers->map(function ($user) {
+            return [
+                'id' => $user->_id,
+                'name' => strtoupper($user->details->fullName),
+                'nric' => $user->nric,
+                'role' => strtoupper($user->role->name),
+                'year' => "N/A", // No year in User model
+                'grade' => "N/A", // No grade in User model
+                'state' => $user->details->state ? $user->details->state->name : "N/A",
+                'region' => $user->details->region ? $user->details->region->name : "N/A",
+                'link' => in_array($user->role->name, ["teacher"]) ? "/mye-usahawan/teacher/{$user->_id}" : "/mye-usahawan/student/{$user->_id}",
+            ];
+        });
 
-            if (get_class($userarchive) === 'App\Models\User_archive') {
-                // User_archive data
-                $data = [
-                        'id' => $userarchive->_id,
-                        'name' => strtoupper($userarchive->user->details->fullName),
-                        'nric' => $userarchive->user->nric,
-                        'role' => strtoupper($userarchive->user->role->name),
-                        'year' => $userarchive->year ? $userarchive->year : "N/A",
-                        'grade' => $userarchive->grade ? $userarchive->grade->name : "N/A",
-                        'state' => $userarchive->user->details->state ? $userarchive->user->details->state->name : "N/A",
-                        'region' => $userarchive->user->details->region ? $userarchive->user->details->region->name : "N/A",
-                        'link' => in_array($userarchive->user->role->name, ["teacher"]) ? "/mye-usahawan/teacher/{$userarchive->user_id}" : "/mye-usahawan/student/{$userarchive->user_id}",
-                    ];
-            } elseif (get_class($userarchive) === 'App\Models\User') {
-                // User data
-                $data = [
-                        'id' => $userarchive->_id,
-                        'name' => strtoupper($userarchive->details->fullName),
-                        'nric' => $userarchive->nric,
-                        'role' => strtoupper($userarchive->role->name),
-                        'year' => "N/A",
-                        'grade' => "N/A",
-                        'state' => $userarchive->details->state ? $userarchive->details->state->name : "N/A",
-                        'region' => $userarchive->details->region ? $userarchive->details->region->name : "N/A",
-                        'link' => in_array($userarchive->role->name, ["teacher"]) ? "/mye-usahawan/teacher/{$userarchive->_id}" : "/mye-usahawan/student/{$userarchive->_id}",
-                    ];
-            }
+        // Step 4: Process and filter the collection from User_archive model
+        $userArchiveCollection = $userArchiveUsers->map(function ($userarchive) {
+            return [
+                'id' => $userarchive->_id,
+                'name' => strtoupper($userarchive->user->details->fullName),
+                'nric' => $userarchive->user->nric,
+                'role' => strtoupper($userarchive->user->role->name),
+                'year' => $userarchive->year ? $userarchive->year : "N/A",
+                'grade' => $userarchive->grade ? $userarchive->grade->name : "N/A",
+                'state' => $userarchive->user->details->state ? $userarchive->user->details->state->name : "N/A",
+                'region' => $userarchive->user->details->region ? $userarchive->user->details->region->name : "N/A",
+                'link' => in_array($userarchive->user->role->name, ["teacher"]) ? "/mye-usahawan/teacher/{$userarchive->user_id}" : "/mye-usahawan/student/{$userarchive->user_id}",
+            ];
+        });
 
+        // Optionally, you can merge the two collections together
+        $combinedCollection = $additionalUserCollection->merge($userArchiveCollection);
+
+        // If you want to perform additional custom filtering or actions
+        $finalCollection = $combinedCollection->map(function ($data) {
             // Custom link based on authenticated user
-            if (Auth::user()->_id == $userarchive->user_id) {
+            if (Auth::user()->_id == $data['id']) {
                 $data['link'] = "/account-setting";
             }
-            if (in_array(Auth::user()->role->name, ['teacher']) && $userarchive->role->name == "student") {
-                $data['link'] = "/mye-usahawan/supervision-student/{$userarchive->user_id}";
+            if (in_array(Auth::user()->role->name, ['teacher']) && $data['role'] == "STUDENT") {
+                $data['link'] = "/mye-usahawan/supervision-student/{$data['id']}";
             }
 
             return $data;
         })->filter();
 
-        // Return DataTables response
-        return DataTables::of($usercollection)
-            ->escapeColumns([])
-            ->addIndexColumn()
-            ->addColumn('action', '
+        // Step 5: Return DataTables response
+        return DataTables::of($finalCollection)
+        ->escapeColumns([])
+        ->addIndexColumn()
+        ->addColumn('action', '
             <a class="btn btn-labeled btn-info" type="button" data-toggle="tooltip" data-placement="top" title="LIHAT" href="{{$link}}">
                 <i class="fa fa-eye"></i>
             </a>
         ')
             ->make(true);
     }
+
 
 
     #********************** Supervisor***********************#
