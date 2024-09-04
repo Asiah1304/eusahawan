@@ -257,6 +257,8 @@ class InstitutionController extends Controller
             'roles_id' => '617a07af5b8df0611c35c8b3' // ID for the teacher role
         ])->get();
 
+        info('additionalUsers'.$additionalUsers);
+
         // Step 2: Fetch users from User_archive based on the role of the authenticated user
         $userArchiveUsers = collect();
         if (in_array(Auth::user()->role->name, ["teacher", "secretariat", "admin"])) {
@@ -267,6 +269,8 @@ class InstitutionController extends Controller
             })
             ->get();
         }
+
+        info('userArchiveUsers' . $userArchiveUsers);
 
         // Step 3: Process and filter the collection from User model
         $additionalUserCollection = $additionalUsers->map(function ($user) {
@@ -283,6 +287,8 @@ class InstitutionController extends Controller
             ];
         });
 
+        info('additionalUserCollection'. $additionalUserCollection);
+
         // Step 4: Process and filter the collection from User_archive model
         $userArchiveCollection = $userArchiveUsers->map(function ($userarchive) {
             return [
@@ -298,8 +304,11 @@ class InstitutionController extends Controller
             ];
         });
 
+        info('$userArchiveCollection'.$userArchiveCollection);
+
         // Optionally, you can merge the two collections together
         $combinedCollection = $additionalUserCollection->merge($userArchiveCollection);
+        info($combinedCollection);
 
         // If you want to perform additional custom filtering or actions
         $finalCollection = $combinedCollection->map(function ($data) {
