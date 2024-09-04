@@ -287,33 +287,32 @@ class InstitutionController extends Controller
         // Processing and filtering the collection for DataTables
         $usercollection = $institudeUser->map(function ($userarchive) {
 
-            // Determine if the user is from User_archive or User model
-            if ($userarchive instanceof User_archive) {
+            if (get_class($userarchive) === 'App\Models\User_archive') {
                 // User_archive data
                 $data = [
-                    'id' => $userarchive->_id,
-                    'name' => strtoupper($userarchive->user->details->fullName),
-                    'nric' => $userarchive->user->nric,
-                    'role' => strtoupper($userarchive->user->role->name),
-                    'year' => $userarchive->year ? $userarchive->year : "N/A",
-                    'grade' => $userarchive->grade ? $userarchive->grade->name : "N/A",
-                    'state' => $userarchive->user->details->state ? $userarchive->user->details->state->name : "N/A",
-                    'region' => $userarchive->user->details->region ? $userarchive->user->details->region->name : "N/A",
-                    'link' => in_array($userarchive->user->role->name, ["teacher"]) ? "/mye-usahawan/teacher/{$userarchive->user_id}" : "/mye-usahawan/student/{$userarchive->user_id}",
-                ];
-            } else {
+                        'id' => $userarchive->_id,
+                        'name' => strtoupper($userarchive->user->details->fullName),
+                        'nric' => $userarchive->user->nric,
+                        'role' => strtoupper($userarchive->user->role->name),
+                        'year' => $userarchive->year ? $userarchive->year : "N/A",
+                        'grade' => $userarchive->grade ? $userarchive->grade->name : "N/A",
+                        'state' => $userarchive->user->details->state ? $userarchive->user->details->state->name : "N/A",
+                        'region' => $userarchive->user->details->region ? $userarchive->user->details->region->name : "N/A",
+                        'link' => in_array($userarchive->user->role->name, ["teacher"]) ? "/mye-usahawan/teacher/{$userarchive->user_id}" : "/mye-usahawan/student/{$userarchive->user_id}",
+                    ];
+            } elseif (get_class($userarchive) === 'App\Models\User') {
                 // User data
                 $data = [
-                    'id' => $userarchive->_id,
-                    'name' => strtoupper($userarchive->details->fullName),
-                    'nric' => $userarchive->nric,
-                    'role' => strtoupper($userarchive->role->name),
-                    'year' => "N/A",
-                    'grade' => "N/A",
-                    'state' => $userarchive->details->state ? $userarchive->details->state->name : "N/A",
-                    'region' => $userarchive->details->region ? $userarchive->details->region->name : "N/A",
-                    'link' => in_array($userarchive->role->name, ["teacher"]) ? "/mye-usahawan/teacher/{$userarchive->_id}" : "/mye-usahawan/student/{$userarchive->_id}",
-                ];
+                        'id' => $userarchive->_id,
+                        'name' => strtoupper($userarchive->details->fullName),
+                        'nric' => $userarchive->nric,
+                        'role' => strtoupper($userarchive->role->name),
+                        'year' => "N/A",
+                        'grade' => "N/A",
+                        'state' => $userarchive->details->state ? $userarchive->details->state->name : "N/A",
+                        'region' => $userarchive->details->region ? $userarchive->details->region->name : "N/A",
+                        'link' => in_array($userarchive->role->name, ["teacher"]) ? "/mye-usahawan/teacher/{$userarchive->_id}" : "/mye-usahawan/student/{$userarchive->_id}",
+                    ];
             }
 
             // Custom link based on authenticated user
