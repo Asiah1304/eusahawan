@@ -159,7 +159,6 @@ class UserController extends Controller
             'email' => 'required'
         ]);
 
-        // $roles_id = Roles::where('name', '=', 'secretariat')->first();
         info(Auth::user()->role->name);
         if ($user_now->role->name == "teacher" && in_array(Auth::user()->role->name, ["secretariat", "admin"])) {
             $data_institution = $request->validate([
