@@ -149,6 +149,7 @@ class UserController extends Controller
     {
         $user_now = User::where('_id', '=', $id)->first();
 
+        info($request->all());
         $data = $request->validate([
             'fullName' => 'required',
             'phoneNumber' => 'required',
@@ -158,8 +159,6 @@ class UserController extends Controller
             'postcode' => 'required',
             'email' => 'required'
         ]);
-
-        info($data);
         
         if ($user_now->role->name == "teacher" && in_array(Auth::user()->role->name, ["secretariat", "admin"])) {
             $data_institution = $request->validate([
