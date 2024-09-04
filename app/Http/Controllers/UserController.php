@@ -182,6 +182,7 @@ class UserController extends Controller
         }
 
         if (($user->registerComplete == 1) and ($user->isApproved == 1)) {
+            info('1');
             if ($user_now->role->name == "teacher" && in_array(Auth::user()->role->name, ["secretariat", "admin"])) {
                 $user->update(["institution_id" => $data_institution["institution_id"]]);
                 info($data_institution["institution_id"]);
