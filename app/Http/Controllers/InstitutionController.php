@@ -275,7 +275,7 @@ class InstitutionController extends Controller
             'isApproved' => 1,
             'registerComplete' => 1,
             'isBanned' => 0,
-            'roles_id' => '617a07af5b8df0611c35c8b3' // ID for the teacher role
+            // 'roles_id' => '617a07af5b8df0611c35c8b3' // ID for the teacher role
         ])->get();
 
         info($additionalUsers);
