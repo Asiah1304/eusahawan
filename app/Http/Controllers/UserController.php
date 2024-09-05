@@ -172,7 +172,6 @@ class UserController extends Controller
         // }
 
         $user = User::where('_id', $id)->firstOrFail();
-        info($user);
         if (!$user->registerComplete) {
             $results = User::updateUser($request, $id);
             Notify::success("BERJAYA MENGEMASKINI PROFIL. SILA TUNGGU PENGESAHAN PENTADBIR.", "BERJAYA", ["closeButton" => true]);
@@ -367,7 +366,7 @@ class UserController extends Controller
                     'fullName' => strtoupper($user->details->fullName),
                     'nric' => $user->nric,
                     'email' => $user->email,
-                    'phoneNumber' => ($user->phoneNumber) ? $user->phoneNumber : "N/A",
+                    'phoneNumber' => ($user->details->phoneNumber) ? $user->details->phoneNumber : "N/A",
                     'year' => ($user->year) ? $user->year : "N/A",
                     'state' => ($user->details->state) ? collect($user->details->state)->get('name') : "N/A",
                     'region' => ($user->details->region) ? collect($user->details->region)->get('name') : "N/A",
