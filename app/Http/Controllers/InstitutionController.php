@@ -166,7 +166,7 @@ class InstitutionController extends Controller
             ]);
 
             Institution::where('_id', $id)->update($validatedData);
-            Institution_status::where('institution_id', $id)->update(['isApproved' => 0]);
+            Institution_status::where('institution_id', $id)->update(['isApproved' => 1]);
             Notify::success("BERJAYA MENGEMASKINI MAKLUMAT SEKOLAH.", "BERJAYA", ["closeButton" => true]);
             return view('eusahawan.institution.view-institution')->with('states', State::get())->with('institution', Institution::where('_id', $id)->first());
         }
