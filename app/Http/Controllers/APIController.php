@@ -19,11 +19,30 @@ class APIController extends Controller
         return response()->json($sectors);
     }
 
-    public function getDistricts()
+    public function getDistricts(Request $request)
     {
-        $districts = Region::orderBy('name', 'asc')->select('_id','name')->get();
+        // Retrieve the state parameter from the query string
+        $state = $request->query('state');
+        $stateid = State::where('name',$state)->first();
+    
+        // Check if the state parameter is provided
+        if ($stateid->_id) {
+            // Fetch districts that belong to the specified state
+            $districts = Region::where('state_id', $stateid->_id)
+                                ->orderBy('name', 'asc')
+                                ->select('_id', 'name')
+                                ->get();
+        } else {
+            // Fetch all districts if no state is specified
+            $districts = Region::orderBy('name', 'asc')
+                                ->select('_id', 'name')
+                                ->get();
+        }
+    
+        // Return the districts as JSON
         return response()->json($districts);
     }
+    
 
     public function getStates()
     {

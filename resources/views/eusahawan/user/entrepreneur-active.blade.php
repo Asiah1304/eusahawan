@@ -14,7 +14,7 @@
                 <form id="form-filters" class="form form-horizontal form-bordered">
                     <div class="form-body">
                         <div class="form-group row mx-auto">
-                            <label class="col-sm-3 label-control" for="company_registered">SYARIKAT TERDAFTAR</label>
+                            <label class="col-sm-3 label-control" for="company_registered">SYARIKAT BERDAFTAR</label>
                             <div class="col-sm-9">
                                 <div class="position-relative">
                                     <input type="text" class="form-control" id="company_registered" name="company_registered" oninput="this.value = this.value.toUpperCase()">
@@ -31,19 +31,19 @@
                             </div>
                         </div>
                         <div class="form-group row mx-auto">
-                            <label class="col-sm-3 label-control" for="district">DAERAH</label>
+                            <label class="col-sm-3 label-control" for="state">NEGERI</label>
                             <div class="col-sm-9">
-                                <select class="form-control" id="district" name="district">
-                                    <option value="">PILIH SATU DAERAH</option>
+                                <select class="form-control" id="state" name="state">
+                                    <option value="">PILIH SATU NEGERI</option>
                                     <!-- Options will be populated here -->
                                 </select>
                             </div>
                         </div>
                         <div class="form-group row mx-auto">
-                            <label class="col-sm-3 label-control" for="state">NEGERI</label>
+                            <label class="col-sm-3 label-control" for="district">DAERAH</label>
                             <div class="col-sm-9">
-                                <select class="form-control" id="state" name="state">
-                                    <option value="">PILIH SATU NEGERI</option>
+                                <select class="form-control" id="district" name="district">
+                                    <option value="">PILIH SATU DAERAH</option>
                                     <!-- Options will be populated here -->
                                 </select>
                             </div>
@@ -124,8 +124,13 @@
 <script>
     document.addEventListener('DOMContentLoaded', function() {
         loadDropdown('sector', '/sectors');
-        loadDropdown('district', '/districts');
         loadDropdown('state', '/states');
+
+        // Trigger the loading of districts when a state is selected
+        document.getElementById('state').addEventListener('change', function() {
+            const state = this.value;
+            loadDropdown('district', '/districts?state=' + state);
+        });
     });
 
     function loadDropdown(id, apiUrl) {
@@ -155,20 +160,44 @@
         // });
 
         $('#filterbtn').click(function() {
-            const filter = [
-                $('#company_registered').val(),
-                $('#sector').val(),
-                $('#region').val(),
-                $("#state").val()
-            ];
-            console.log(filter);
+            // Collect filter values
+            const filters = {
+                company_registered: $('#company_registered').val(),
+                sector: $('#sector').val(),
+                region: $('#region').val(),
+                state: $("#state").val()
+            };
+
+            console.log(filters);
+
             var table = $('.table').DataTable();
-            for (let i = 0; i < filter.length; i++) {
-                // if(filter[i] != "") 
-                table.column(i + 2).search(filter[i]).draw();
+
+            // Apply each filter only if it has a value
+            if (filters.company_registered) {
+                table.column(2).search(filters.company_registered).draw(); // Adjust column index as needed
+            } else {
+                table.column(2).search('').draw();
             }
 
+            if (filters.sector) {
+                table.column(3).search(filters.sector).draw(); // Adjust column index as needed
+            } else {
+                table.column(3).search('').draw();
+            }
+
+            if (filters.region) {
+                table.column(4).search(filters.region).draw(); // Adjust column index as needed
+            } else {
+                table.column(4).search('').draw();
+            }
+
+            if (filters.state) {
+                table.column(5).search(filters.state).draw(); // Adjust column index as needed
+            } else {
+                table.column(5).search('').draw();
+            }
         });
+
 
     });
 
