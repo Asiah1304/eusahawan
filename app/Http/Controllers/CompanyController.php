@@ -470,7 +470,7 @@ class CompanyController extends Controller
                 'region_company' => ($company && $company->region) ? $company->region->name : 'No Region',
                 'created_at' => ($company) ? $company->dateEstablished : 0000,
                 'isApproved' => ($company) ? $company->isApproved : 0,
-                'institution' => ($company->institution) ? $company->institution->name :  UserDetails::where('user_id', $company->user_id)->first()->fullName,
+                'institution' => ($company->institution) ? $company->institution->name : (optional(UserDetails::where('user_id', $company->user_id)->first())->fullName ?? 'PENGGUNA DIPADAM'),
                 'ssmno' => ($company->SSMNo) ? $company->SSMNo : ""
             ];
 
