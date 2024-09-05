@@ -172,6 +172,7 @@ class UserController extends Controller
         // }
 
         $user = User::where('_id', $id)->firstOrFail();
+        info($user);
         if (!$user->registerComplete) {
             $results = User::updateUser($request, $id);
             Notify::success("BERJAYA MENGEMASKINI PROFIL. SILA TUNGGU PENGESAHAN PENTADBIR.", "BERJAYA", ["closeButton" => true]);
