@@ -109,7 +109,7 @@ class InstitutionController extends Controller
 
 
 
-    public function viewInstitution($institution_name)
+    public function viewInstitution($id)
     {
         $user = Auth::user()->_id;
         $role = Auth::user()->role->name;
@@ -121,7 +121,7 @@ class InstitutionController extends Controller
             $institution = Institution::where('_id', Auth::user()->institution_id)->first();
         }
         if (in_array($role, ["secretariat", "admin"])) {
-            $institution = Institution::where('name', $institution_name)->first();
+            $institution = Institution::where('_id', $id)->first();
         }
 
 
@@ -235,7 +235,7 @@ class InstitutionController extends Controller
             ->addIndexColumn()
             ->addColumn('action', '
         <div>
-        <a  class="btn btn-labeled btn-info" type="button" data-toggle="tooltip" data-placement="top" title="LIHAT" href="/mye-usahawan/institution/{{$name}}">
+        <a  class="btn btn-labeled btn-info" type="button" data-toggle="tooltip" data-placement="top" title="LIHAT" href="/mye-usahawan/institution/{{$id}}">
             <i class="fa fa-eye"></i>
         </a>
         <a  class="btn btn-labeled btn-info" type="button" data-toggle="tooltip" data-placement="top" title="KEMASKINI" href="/mye-usahawan/update-institution/{{$id}}">
