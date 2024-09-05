@@ -347,7 +347,7 @@ class UserController extends Controller
         $usercollection = collect($users);
         $users = $usercollection->map(function ($user) use ($usercollection) {
             $data = array();
-            if (in_array($user->role->name, array('student', 'teacher', 'instructor'), true)) {
+            if (in_array($user->role->name, array('teacher', 'instructor'), true)) {
                 $data['institution'] = ($user->institution) ? $user->institution->name : 'Not Assigned';
             } else if (in_array($user->role->name, array('student'), true)) {
                 $data['institution'] = ($user->institution) ? $user->institution->name : 'Not Assigned';
