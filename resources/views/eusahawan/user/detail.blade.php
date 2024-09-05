@@ -418,7 +418,7 @@
                               PEKERJAAN
                            </label>
                            <div class="form-group">
-                              <input type="text" class="form-control" name="occupation" id="occupation" value="" oninput="this.value = this.value.toUpperCase()" {{ $isStudent ? 'readonly'  : ''  }}>
+                              <input type="text" class="form-control" name="occupation" id="occupation" value="{{$user->get('occupation')}}" oninput="this.value = this.value.toUpperCase()" {{ $isStudent ? 'readonly'  : ''  }}>
                            </div>
                         </div>
                      </div>

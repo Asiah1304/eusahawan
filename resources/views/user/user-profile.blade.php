@@ -321,7 +321,7 @@
                                        PEKERJAAN
                                     </label>
                                     <div class="form-group">
-                                       <input type="text" class="form-control" name="occupation" id="occupation" value="" placeholder="Ex. Software Developer" oninput="this.value = this.value.toUpperCase()">
+                                       <input type="text" class="form-control" name="occupation" id="occupation" value="{{$user->get('occupation')}}" placeholder="Ex. Software Developer" oninput="this.value = this.value.toUpperCase()">
                                     </div>
                                  </div>
                               </div>
