@@ -129,6 +129,9 @@
         // Trigger the loading of districts when a state is selected
         document.getElementById('state').addEventListener('change', function() {
             const state = this.value;
+            // Clear the district dropdown
+            $('#district').empty();
+            $('#district').append('<option value="">PILIH SATU DAERAH</option>');
             loadDropdown('district', '/districts?state=' + state);
         });
     });
