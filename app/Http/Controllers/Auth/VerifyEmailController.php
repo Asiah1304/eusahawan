@@ -4,12 +4,12 @@ namespace App\Http\Controllers\Auth;
 
 use App\Http\Controllers\Controller;
 use Illuminate\Support\Facades\Auth;
-use App\Models\User; 
-use App\Models\User_roles as Roles; 
-use Carbon\Carbon; 
+use App\Models\User;
+use App\Models\User_roles as Roles;
+use Carbon\Carbon;
 use Helmesvs\Notify\Facades\Notify;
 
-use Mail; 
+use Mail;
 use Hash;
 use DB;
 use Illuminate\Support\Str;
@@ -22,116 +22,112 @@ class VerifyEmailController extends Controller
     //
     public function __construct()
     {
-        $this->roles=Roles::select('_id as id', 'name')->where('name', '<>', 'admin')->get();
+        $this->roles = Roles::select('_id as id', 'name')->where('name', '<>', 'admin')->get();
     }
 
-    public function verifyEmail($user_id){
+    public function verifyEmail($user_id)
+    {
         $user = User::find($user_id);
 
-        if(Auth::check()){
-            if(Auth::user()->role->name == "secretariat" || Auth::user()->role->name == "admin"){
-              if($user){
-                $this->sendVerifyEmail($user->email,$user->roles_id);
-                Notify::success("BERJAYA TAMBAH PENGGUNA. EMEL PENGESAHAN TELAH DIHANTAR.", "BERJAYA",["closeButton" => true]);
-                return redirect("/mye-usahawan/teachers");
-            }  
+        if (Auth::check()) {
+            if (Auth::user()->role->name == "secretariat" || Auth::user()->role->name == "admin") {
+                if ($user) {
+                    $this->sendVerifyEmail($user->email, $user->roles_id);
+                    Notify::success("BERJAYA TAMBAH PENGGUNA. EMEL PENGESAHAN TELAH DIHANTAR.", "BERJAYA", ["closeButton" => true]);
+                    return redirect("/mye-usahawan/" . $user->role->name);
+                }
             }
-            
         } else {
-            if($user){
-            $this->sendVerifyEmail($user->email,$user->roles_id);
-            return view("auth.verifyEmail");
-        }
+            if ($user) {
+                $this->sendVerifyEmail($user->email, $user->roles_id);
+                return view("auth.verifyEmail");
+            }
             return redirect('/login');
         }
-        
     }
 
-    private function sendVerifyEmail($email,$roles_id){
+    private function sendVerifyEmail($email, $roles_id)
+    {
 
         $verify = DB::table('verify_emails')
-                              ->where([
-                                'email' => $email, 
-                                'role_id' => $roles_id
-                              ])
-                              ->first();
-        
-        if($verify){
-            $updated_at =$verify['updated_at'];
-            $updated_at_time =Carbon::Parse($updated_at)->addMinutes(15);
+            ->where([
+                'email' => $email,
+                'role_id' => $roles_id
+            ])
+            ->first();
+
+        if ($verify) {
+            $updated_at = $verify['updated_at'];
+            $updated_at_time = Carbon::Parse($updated_at)->addMinutes(15);
         }
 
-        if(!$verify){
+        if (!$verify) {
             $token = Str::random(64);
 
-            $verify= DB::table('verify_emails')->insert([
+            $verify = DB::table('verify_emails')->insert([
                 'email' => $email,
-                'role_id'=> $roles_id,
+                'role_id' => $roles_id,
                 'token' => $token,
                 'updated_at' => Carbon::now()->toDateTimeString(),
                 'created_at' => Carbon::now()->toDateTimeString(),
-              ]);
+            ]);
 
-            Mail::send('email.verifyemail', ['token' => $token], function($message) use($email){
+            Mail::send('email.verifyemail', ['token' => $token], function ($message) use ($email) {
                 $message->to($email);
                 $message->subject('Verify email');
             });
-        }else if($updated_at_time < Carbon::now()) {
+        } else if ($updated_at_time < Carbon::now()) {
 
-           
-            $token =$verify['token'];
 
-            DB::table('verify_emails')->where('_id',$verify['_id'])
-            ->update(['updated_at' => Carbon::now()->toDateTimeString() ]);
-            Mail::send('email.verifyemail', ['token' => $token], function($message) use($email){
+            $token = $verify['token'];
+
+            DB::table('verify_emails')->where('_id', $verify['_id'])
+                ->update(['updated_at' => Carbon::now()->toDateTimeString()]);
+            Mail::send('email.verifyemail', ['token' => $token], function ($message) use ($email) {
                 $message->to($email);
                 $message->subject('Verify email');
             });
         }
-
     }
 
-     public function VerifyForm($token)
-      {
-          
-          $updateUser = DB::table('verify_emails')
-                              ->where([
-                                'token' => $token
-                              ])
-                              ->first();
+    public function VerifyForm($token)
+    {
 
-          if(!$updateUser){
-              return back()->withInput()->with('error', 'Invalid token!');
-          }
+        $updateUser = DB::table('verify_emails')
+            ->where([
+                'token' => $token
+            ])
+            ->first();
 
-        $user = User::where('email', $updateUser['email'])->where('roles_id',$updateUser['role_id'])
-        ->update(['isActive' => 1]);
-        
-        if($user){
-            if($updateUser['role_id'] == Roles::where('name','=','secretariat')->first()->_id || $updateUser['role_id'] == Roles::where('name','=','entrepreneur')->first()->_id ){
+        if (!$updateUser) {
+            return back()->withInput()->with('error', 'Invalid token!');
+        }
+
+        $user = User::where('email', $updateUser['email'])->where('roles_id', $updateUser['role_id'])
+            ->update(['isActive' => 1]);
+
+        if ($user) {
+            if ($updateUser['role_id'] == Roles::where('name', '=', 'secretariat')->first()->_id || $updateUser['role_id'] == Roles::where('name', '=', 'entrepreneur')->first()->_id) {
                 DB::table('verify_emails')->where([
-                    'email'=> $updateUser['email'] , 
+                    'email' => $updateUser['email'],
                     'role_id' => $updateUser['role_id']
-                    ])->delete();
-    
-                Notify::success("BERJAYA MENGESAHKAN EMEL.", "BERJAYA",["closeButton" => true]);
+                ])->delete();
+
+                Notify::success("BERJAYA MENGESAHKAN EMEL.", "BERJAYA", ["closeButton" => true]);
                 return redirect('/login');
             } else {
                 DB::table('verify_emails')->where([
-                    'email'=> $updateUser['email'] , 
+                    'email' => $updateUser['email'],
                     'role_id' => $updateUser['role_id']
-                    ])->delete();
-    
-                Notify::success("BERJAYA MENGESAHKAN EMEL.", "BERJAYA",["closeButton" => true]);
+                ])->delete();
+
+                Notify::success("BERJAYA MENGESAHKAN EMEL.", "BERJAYA", ["closeButton" => true]);
                 return redirect('/firstlogin');
             }
-        }
-        else{
-            Notify::error("RALAT UNTUK PENGESAHAN EMEL. SILA HUBUNGI PENTADBIR.", "RALAT",["closeButton" => true]);
+        } else {
+            Notify::error("RALAT UNTUK PENGESAHAN EMEL. SILA HUBUNGI PENTADBIR.", "RALAT", ["closeButton" => true]);
         }
 
         return redirect()->back();
-
-      }
- 
+    }
 }
