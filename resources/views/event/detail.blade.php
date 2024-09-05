@@ -59,7 +59,7 @@
                                                     @if($event->get('seats') < 0)
                                                     <input class="form-control" id="seat" name="seats"   type="number"  value="TIDAK TERHAD" readonly >
                                                     @else
-                                                    <input class="form-control" id="seat" name="seats"   type="number" placeholder="100"  value="{{$event->get('seats')}}" readonly>
+                                                    <input class="form-control" id="seat" name="seats"   type="number"  value="{{$event->get('seats')}}" readonly>
                                                     @endif
                                                 </div>
                                             </div>

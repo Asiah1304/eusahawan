@@ -50,7 +50,7 @@
                                                 </label>
                                                 <input type="checkbox" id="unlimited" name="seats" value="-1" {{($event->get('seats') == -1) ? 'checked' : 'unchecked' }}> TIDAK TERHAD
                                                 <div class="form-group">
-                                                    <input class="form-control" id="seat" name="seats" type="number" placeholder="100" value="{{($event->get('seats') == -1) ? 'TIDAK TERHAD' : $event->get('seats') }}" required {{($event->get('seats') == -1) ? 'disabled' : '' }}>
+                                                    <input class="form-control" id="seat" name="seats" type="number" value="{{($event->get('seats') == -1) ? 'TIDAK TERHAD' : $event->get('seats') }}" required {{($event->get('seats') == -1) ? 'disabled' : '' }}>
                                                 </div>
                                             </div>
                                         </div>
