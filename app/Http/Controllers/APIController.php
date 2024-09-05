@@ -23,10 +23,10 @@ class APIController extends Controller
     {
         // Retrieve the state parameter from the query string
         $state = $request->query('state');
-        $stateid = State::where('name',$state)->first();
     
         // Check if the state parameter is provided
-        if ($stateid->_id) {
+        if ($state) {
+            $stateid = State::where('name',$state)->first();
             // Fetch districts that belong to the specified state
             $districts = Region::where('state_id', $stateid->_id)
                                 ->orderBy('name', 'asc')
