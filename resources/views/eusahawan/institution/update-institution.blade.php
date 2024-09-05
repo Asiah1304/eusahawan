@@ -130,7 +130,7 @@
                                                 <span class="text-danger">*</span>
                                             </label>
                                             <div class="form-group">
-                                                <input type="number" class="form-control" name="nophone" id="nophone" value="{{$institution->nophone}}">
+                                                <input type="text" class="form-control" name="nophone" id="nophone" value="{{$institution->nophone}}">
                                             </div>
                                         </div>
                                     </div>

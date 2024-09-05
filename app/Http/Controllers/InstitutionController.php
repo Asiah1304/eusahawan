@@ -162,6 +162,7 @@ class InstitutionController extends Controller
                 'state_id' => 'required',
                 'region_id' => 'required',
                 'postcode' => 'required',
+                'nophone' => 'required'
             ]);
 
             Institution::where('_id', $id)->update($validatedData);
