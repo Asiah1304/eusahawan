@@ -392,11 +392,6 @@
                            <label id="name" class="form-label">
                               TAHAP PENDIDIKAN TERTINGGI
                            </label>
-                           @if (Auth::user()->role->name == "admin")
-                           <div class="form-group">
-                              <input type="text" class="form-control" name="eduLevel" id="eduLevel" value="{{$user->get('eduLevel')}}" oninput="this.value = this.value.toUpperCase()">
-                           </div>
-                           @else
                            <div class="form-group">
                               <!-- <input type="text" class="form-control" name="eduLevel" id="eduLevel" value="{{$user->get('eduLevel')}}" placeholder="Ex. Diploma" > -->
                               <select class="form-control" id="eduLevel" name="eduLevel" {{ $isStudent ? 'disabled'  : ''  }}>
@@ -408,8 +403,6 @@
                                  <option value="PHD" {{($user->get('eduLevel') == "PHD" ? 'selected' :'' )}}>PHD</option>
                               </select>
                            </div>
-                           @endif
-
                         </div>
                      </div>
                      <div class="col">
