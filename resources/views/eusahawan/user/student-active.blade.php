@@ -186,12 +186,21 @@
             });
 
 
+            // Apply independent filters
             $("#school_filter").on("keyup", function() {
-                // alert($("#school_filter").value.length);
-                var table_1 = table.column(2).search(this.value).draw();
-                $("#student_filter").on("keyup", function() {
-                    table_1.column(1).search(this.value).draw();
-                });
+                table.column(2).search(this.value).draw();
+            });
+
+            $("#student_filter").on("keyup", function() {
+                table.column(1).search(this.value).draw();
+            });
+
+            $("#year_filter").on("keyup", function() {
+                table.column(8).search(this.value).draw();
+            });
+
+            $("#category_filter").on("change", function() {
+                table.column(3).search(this.value).draw();
             });
         });
 
