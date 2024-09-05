@@ -34,7 +34,7 @@ class VerifyEmailController extends Controller
                 if ($user) {
                     $this->sendVerifyEmail($user->email, $user->roles_id);
                     Notify::success("BERJAYA TAMBAH PENGGUNA. EMEL PENGESAHAN TELAH DIHANTAR.", "BERJAYA", ["closeButton" => true]);
-                    return redirect("/mye-usahawan/" . $user->role->name);
+                    return redirect("/mye-usahawan/" . $user->role->name ."s");
                 }
             }
         } else {
