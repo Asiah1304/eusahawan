@@ -33,7 +33,7 @@
                             <label class="col-sm-2 label-control" for="roles">TAHUN</label>
                             <div class="col-sm-9">
                                 <div class="position-relative">
-                                    <input type="text" id="student_filter" class="form-control">
+                                    <input type="text" id="year_filter" class="form-control">
                                 </div>
                             </div>
                         </div>
@@ -41,7 +41,7 @@
                             <label class="col-sm-2 label-control" for="roles">KATEGORI</label>
                             <div class="col-sm-9">
                                 <div class="position-relative">
-                                    <select class="form-control custom-select" id="student_filter" name="student_filter">
+                                    <select class="form-control custom-select" id="category_filter" name="category_filter">
                                         <option value=""></option>
                                         <option value="JPN">JPN</option>
                                         <option value="YIK">YIK</option>
@@ -147,6 +147,11 @@
                         title: "SEKOLAH"
                     },
                     {
+                        data: 'institution_category',
+                        name: 'institution_category',
+                        title: "KATEGORI"
+                    },
+                    {
                         data: 'nric',
                         name: 'nric',
                         title: "NO KP"
@@ -188,6 +193,14 @@
                     table_1.column(1).search(this.value).draw();
                 });
 
+            });
+
+            $("#year_filter").on("keyup", function() {
+                table_1.column(8).search(this.value).draw();
+            });
+
+            $("#category_filter").on("keyup", function() {
+                table_1.column(3).search(this.value).draw();
             });
 
 

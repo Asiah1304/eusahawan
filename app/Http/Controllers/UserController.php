@@ -351,6 +351,7 @@ class UserController extends Controller
                 $data['institution'] = ($user->institution) ? $user->institution->name : 'Not Assigned';
             } else if (in_array($user->role->name, array('student'), true)) {
                 $data['institution'] = ($user->institution) ? $user->institution->name : 'Not Assigned';
+                $data['institution_category'] = ($user->institution) ? $user->institution->type : 'Not Assigned';
             } else if ($user->role->name == 'entrepreneur') {
                 $data['company'] = ($user->company) ? $user->company->name : 'No Company Name';
                 $data['sector'] = ($user->company) ? $user->company->sector->name : 'No Sector';
