@@ -147,6 +147,7 @@ class UserController extends Controller
 
     public function updateProfile(Request $request, $id)
     {
+        info($request->all());
         $user_now = User::where('_id', '=', $id)->first();
 
         $data = $request->validate([
