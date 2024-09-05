@@ -98,6 +98,7 @@ if (!function_exists('renderDropdown')) {
         <a class="c-sidebar-nav-link" href="/events/my-events">
             <i class=" c-sidebar-nav-icon fa fa-star"></i>
             PROGRAM BERDAFTAR
+        </a>
     </li>
     @endcannot
     @canany(['isAdmin', 'isTutor'])
