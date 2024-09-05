@@ -140,7 +140,7 @@
                                                 <span class="text-danger">*</span>
                                             </label>
                                             <div class="form-group">
-                                                <input type="text" class="form-control" name="nophone" id="nophone" value="">
+                                                <input type="text" class="form-control" name="nophone" id="nophone" value="" pattern="\d{8,10}" minlength="8" maxlength="10" title="Please enter a number with 8 to 10 digits.">
                                             </div>
                                         </div>
                                     </div>
