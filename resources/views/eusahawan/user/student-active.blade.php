@@ -192,19 +192,14 @@
                 $("#student_filter").on("keyup", function() {
                     table_1.column(1).search(this.value).draw();
                 });
+                $("#year_filter").on("keyup", function() {
+                    table_1.column(8).search(this.value).draw();
+                });
+                $("#category_filter").on("keyup", function() {
+                    table_1.column(3).search(this.value).draw();
+                });
 
             });
-
-            $("#year_filter").on("keyup", function() {
-                table_1.column(8).search(this.value).draw();
-            });
-
-            $("#category_filter").on("keyup", function() {
-                table_1.column(3).search(this.value).draw();
-            });
-
-
-
         });
 
 
