@@ -54,7 +54,7 @@
                                                 BILANGAN PENYERTAAN 
                                                 <span class="text-danger">*</span>
                                                 </label>
-                                                <input type="checkbox" id="unlimited" name="seats" value="-1"  {{($event->get('seats') == -1) ? 'checked' : 'unchecked' }} disabled> TIADA HAD
+                                                <input type="checkbox" id="unlimited" name="seats" value="-1"  {{($event->get('seats') == -1) ? 'checked' : 'unchecked' }} disabled> TIDAK TERHAD
                                                 <div class="form-group">
                                                     @if($event->get('seats') < 0)
                                                     <input class="form-control" id="seat" name="seats"   type="number"  value="" readonly >
