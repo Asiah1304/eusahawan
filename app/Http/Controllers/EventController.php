@@ -389,8 +389,8 @@ class EventController extends Controller
                 'category' => ($status->event->category) ? $status->event->category->name : 'No Category',
                 'type' => ($status->event->event_mode) ? strtoupper($status->event->event_mode) : 'No Type',
                 'location'  => $status->event->location,
-                'registrants' => $status->event->participants->count(),  
-                'attendees' => $status->event->attendees->count(),  
+                'registrants' => $status->event->participants->count(),
+                'attendees' => $status->event->attendees->count(),
                 'expenses' => $status->event->expenses->sum('expenses'),
             ];
         });
@@ -422,12 +422,12 @@ class EventController extends Controller
         // Fetch event statuses with either a 'force' status of true, or an approved status with an end date before today
         // Exclude any status with 'finish'.
         $statusCollection = Event_status::where('force', 'true')
-        ->orWhere(function ($query) use ($todayDate) {
-            $query->where('status', 'approve')
-            ->whereHas('event', function ($q) use ($todayDate) {
-                $q->where('date_end', '<', $todayDate);
-            });
-        })
+            ->orWhere(function ($query) use ($todayDate) {
+                $query->where('status', 'approve')
+                    ->whereHas('event', function ($q) use ($todayDate) {
+                        $q->where('date_end', '<', $todayDate);
+                    });
+            })
             ->where('status', '!=', 'finish')
             ->get();
 
@@ -720,14 +720,19 @@ class EventController extends Controller
         if ($action == 'approve') {
             $event_id = Event_attendees::find($attendees_id)->event_id;
             $seats = Event::find($event_id)->seats;
-            $taken = Event_attendees::where([
-                'event_id' => $event_id,
-                'status' => 'approve'
-            ])->count();
-            $left = $seats - $taken;
-            if ($left <= 0) {
-                Notify::error("TIADA KEKOSONGAN PENDAFTARAN.", "GAGAL", ["closeButton" => true]);
-                return back()->withErrors('TIADA KEKOSONGAN PENDAFTARAN.');
+            // Check if seats are unlimited
+            if ($seats != -1) {
+                $taken = Event_attendees::where([
+                    'event_id' => $event_id,
+                    'status' => 'approve'
+                ])->count();
+
+                $left = $seats - $taken;
+
+                if ($left <= 0) {
+                    Notify::error("TIADA KEKOSONGAN PENDAFTARAN.", "GAGAL", ["closeButton" => true]);
+                    return back()->withErrors('TIADA KEKOSONGAN PENDAFTARAN.');
+                }
             }
         }
 
@@ -1008,9 +1013,9 @@ class EventController extends Controller
             ->where('status', 'approve')
             ->get();
 
-        $mappedRegistrants = $registrants->map(function ($registrant) use ($event_id,$qr_id) {
+        $mappedRegistrants = $registrants->map(function ($registrant) use ($event_id, $qr_id) {
             // Assuming there is a method to check attendance
-            $attended = $registrant->eventAttendance($event_id,$qr_id)->exists(); // Or any appropriate logic to determine attendance
+            $attended = $registrant->eventAttendance($event_id, $qr_id)->exists(); // Or any appropriate logic to determine attendance
 
             return [
                 'id' => $registrant->_id,
