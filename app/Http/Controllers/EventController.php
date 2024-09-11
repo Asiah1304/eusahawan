@@ -720,13 +720,14 @@ class EventController extends Controller
         if ($action == 'approve') {
             $event_id = Event_attendees::find($attendees_id)->event_id;
             $seats = Event::find($event_id)->seats;
+            info('seats'.$seats);
             // Check if seats are unlimited
             if ($seats != -1) {
                 $taken = Event_attendees::where([
                     'event_id' => $event_id,
                     'status' => 'approve'
                 ])->count();
-
+                info('taken'.$taken);
                 $left = $seats - $taken;
 
                 if ($left <= 0) {
