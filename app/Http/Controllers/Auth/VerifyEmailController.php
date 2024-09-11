@@ -100,7 +100,8 @@ class VerifyEmailController extends Controller
             ->first();
 
         if (!$updateUser) {
-            return redirect('/firstlogin')->with('error', 'Invalid token!');
+            Notify::error("RALAT TOKEN PENGESAHAN. SILA HUBUNGI PENTADBIR.", "RALAT", ["closeButton" => true]);
+            return redirect('/firstlogin');
         }
 
         $user = User::where('email', $updateUser['email'])->where('roles_id', $updateUser['role_id'])
