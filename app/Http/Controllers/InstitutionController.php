@@ -405,7 +405,7 @@ class InstitutionController extends Controller
                     'year' => $user->year,
                     'grade' => $user->grade->name,
                     'state' => $user->user->details->state->name,
-                    'region' => $user->user->details->region->name,
+                    'region' => $user->user->details->region->name ?? 'TIADA DAERAH',
                 ];
         })->filter();
 
