@@ -99,8 +99,6 @@ class VerifyEmailController extends Controller
             ])
             ->first();
 
-        info($token);
-
         if (!$updateUser) {
             return back()->withInput()->with('error', 'Invalid token!');
         }
@@ -109,7 +107,6 @@ class VerifyEmailController extends Controller
             ->update(['isActive' => 1]);
 
         if ($user) {
-            info('1');
             if ($updateUser['role_id'] == Roles::where('name', '=', 'secretariat')->first()->_id || $updateUser['role_id'] == Roles::where('name', '=', 'entrepreneur')->first()->_id) {
                 DB::table('verify_emails')->where([
                     'email' => $updateUser['email'],
@@ -119,7 +116,6 @@ class VerifyEmailController extends Controller
                 Notify::success("BERJAYA MENGESAHKAN EMEL.", "BERJAYA", ["closeButton" => true]);
                 return redirect('/login');
             } else {
-                info($user);
                 DB::table('verify_emails')->where([
                     'email' => $updateUser['email'],
                     'role_id' => $updateUser['role_id']
