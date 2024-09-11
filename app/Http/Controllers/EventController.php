@@ -322,7 +322,7 @@ class EventController extends Controller
             ->escapeColumns([])
             ->addIndexColumn()
             ->addColumn('action', '
-        @if($status == "Reject")
+        @if($status == "REJECT")
         <a  class="btn btn-labeled btn-info" type="button" data-toggle="tooltip" data-placement="top" title="KEMASKINI" href="events/update-events/{{$id}}">
             <i class="fa fa-edit"></i>
         </a> 
