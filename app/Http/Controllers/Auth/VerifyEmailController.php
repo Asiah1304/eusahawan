@@ -100,7 +100,7 @@ class VerifyEmailController extends Controller
             ->first();
 
         if (!$updateUser) {
-            return back()->withInput()->with('error', 'Invalid token!');
+            return redirect('/firstlogin')->with('error', 'Invalid token!');
         }
 
         $user = User::where('email', $updateUser['email'])->where('roles_id', $updateUser['role_id'])
