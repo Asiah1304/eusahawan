@@ -606,7 +606,21 @@
                 {
                     data: 'role',
                     name: 'role',
-                    title: "KATEGORI"
+                    title: "KATEGORI",
+                    render: function(data, type, row) {
+                        switch (data) {
+                            case 'STUDENT':
+                                return 'PELAJAR';
+                            case 'TEACHER':
+                                return 'GURU';
+                            case 'ENTREPRENEUR':
+                                return 'USAHAWAN';
+                            case 'SECRETARIAT':
+                                return 'SEKRETARIAT';
+                            default:
+                                return data;
+                        }
+                    }
                 },
                 {
                     data: 'email',
@@ -667,7 +681,21 @@
                 {
                     data: 'role',
                     name: 'role',
-                    title: "KATEGORI"
+                    title: "KATEGORI",
+                    render: function(data, type, row) {
+                        switch (data) {
+                            case 'STUDENT':
+                                return 'PELAJAR';
+                            case 'TEACHER':
+                                return 'GURU';
+                            case 'ENTREPRENEUR':
+                                return 'USAHAWAN';
+                            case 'SECRETARIAT':
+                                return 'SEKRETARIAT';
+                            default:
+                                return data;
+                        }
+                    }
                 },
                 {
                     data: 'email',
@@ -737,7 +765,21 @@
                 {
                     data: 'role',
                     name: 'role',
-                    title: "KATEGORI"
+                    title: "KATEGORI",
+                    render: function(data, type, row) {
+                        switch (data) {
+                            case 'STUDENT':
+                                return 'PELAJAR';
+                            case 'TEACHER':
+                                return 'GURU';
+                            case 'ENTREPRENEUR':
+                                return 'USAHAWAN';
+                            case 'SECRETARIAT':
+                                return 'SEKRETARIAT';
+                            default:
+                                return data;
+                        }
+                    }
                 },
                 {
                     data: 'institution',

@@ -156,7 +156,21 @@
                 {
                     data: 'role',
                     name: 'role',
-                    title: "PERANAN"
+                    title: "PERANAN",
+                    render: function(data, type, row) {
+                        switch (data) {
+                            case 'STUDENT':
+                                return 'PELAJAR';
+                            case 'TEACHER':
+                                return 'GURU';
+                            case 'ENTREPRENEUR':
+                                return 'USAHAWAN';
+                            case 'SECRETARIAT':
+                                return 'SEKRETARIAT';
+                            default:
+                                return data;
+                        }
+                    }
                 },
                 {
                     data: 'start.display',
