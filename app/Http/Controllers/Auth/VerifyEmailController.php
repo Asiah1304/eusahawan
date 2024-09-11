@@ -99,7 +99,7 @@ class VerifyEmailController extends Controller
             ])
             ->first();
 
-        info($updateUser);
+        info($token);
 
         if (!$updateUser) {
             return back()->withInput()->with('error', 'Invalid token!');
