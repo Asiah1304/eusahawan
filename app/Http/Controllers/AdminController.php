@@ -622,7 +622,7 @@ class AdminController extends Controller
 
         // Update the user details in the Details model
         $user->details()->update([
-            'fullName' => $request->fullName,
+            'fullName' => $request->name,
             'dateofbirth' => $request->dateofbirth,
             'phoneNumber' => $request->phoneNumber
         ]);
