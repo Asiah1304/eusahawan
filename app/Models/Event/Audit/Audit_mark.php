@@ -21,7 +21,9 @@ class Audit_mark extends Model
         'attendees_id',     // attendees
         'audit_item_id',
         'mark',
-        'status'
+        'status',
+        'nama_penilai',
+        'jawatan_penilai'
     ];
 
     protected $hidden = [
