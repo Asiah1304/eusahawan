@@ -596,15 +596,6 @@ class AdminController extends Controller
 
     public function updateAdmin(Request $request)
     {
-        // Validate the other fields
-        $request->validate([
-            'fullName' => 'required',
-            'dateofbirth' => 'required',
-            'phoneNumber' => 'required',
-            'email' => 'required|email',
-            'nric' => 'required|numeric'
-        ]);
-
         // Prepare the data to update
         $admin = [
             'nric' => $request->nric,
