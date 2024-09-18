@@ -120,10 +120,18 @@
                                                                 @endif
                                                             </div>
                                                             <div class="col-sm-3 mt-2">
-                                                                <input type="text" class="form-control penaziran" placeholder="Nama Penilai" oninput="this.value = this.value.toUpperCase()">
+                                                                @if(!empty($audit->get('nama_penilai')))
+                                                                <input type="text" id="nama_penilai-{{$index}}" class="form-control penaziran" name="nama_penilai[]" value="{{$audit->get('nama_penilai')[$index]}}" placeholder="Nama Penilai" oninput="this.value = this.value.toUpperCase()">
+                                                                @else
+                                                                <input type="text" id="nama_penilai-{{$index}}" class="form-control penaziran" name="nama_penilai[]" value="" placeholder="Nama Penilai" oninput="this.value = this.value.toUpperCase()">
+                                                                @endif
                                                             </div>
                                                             <div class=" col-sm-3 mt-2">
-                                                                <input type="text" class="form-control penaziran" placeholder="Jawatan" oninput="this.value = this.value.toUpperCase()">
+                                                                @if(!empty($audit->get('jawatan_penilai')))
+                                                                <input type="text" id="jawatan_penilai-{{$index}}" class="form-control penaziran" name="jawatan_penilai[]" value="{{$audit->get('jawatan_penilai')[$index]}}" placeholder="Jawatan Penilai" oninput="this.value = this.value.toUpperCase()">
+                                                                @else
+                                                                <input type="text" id="jawatan_penilai-{{$index}}" class="form-control penaziran" name="jawatan_penilai[]" value="" placeholder="Jawatan" oninput="this.value = this.value.toUpperCase()">
+                                                                @endif
                                                             </div>
                                                             @endforeach
                                                             @endif

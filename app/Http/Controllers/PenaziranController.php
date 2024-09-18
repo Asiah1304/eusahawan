@@ -154,8 +154,10 @@ class PenaziranController extends Controller
             'attendees_id' => 'required',
             'status' => 'required',
             'mark' => 'required',
+            'nama_penilai' => 'required',
+            'jawatan_penilai' => 'required',
         ]);
-        $audit_mark_id;
+        
         if($request->has('audit_id')) {
             $audit_mark_id=$request->audit_id;
             Audit_mark::find($request->audit_id)->update($audit_mark);
