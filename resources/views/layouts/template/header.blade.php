@@ -77,7 +77,7 @@
                 'create-penaziran' => 'PENAZIRAN',
                 'list-participants' => 'SENARAI PESERTA',
                 'penaziran-details' => 'BUTIRAN PENAZIRAN',
-                'admin-setting' => 'TETAPAN ADMIN',
+                'admin-setting' => 'TETAPAN PENTADBIR',
                 'supervision-student' => 'PENYELIAAN PELAJAR',
                 'supervision-entrepreneur' => 'PENYELIAAN USAHAWAN',
                 'create-attendance' => 'KEHADIRAN',

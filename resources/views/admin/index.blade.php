@@ -12,7 +12,7 @@
         <div class="card">
             <div class="card-header">
                 <h4 class="card-title">SENARAI
-                <a  class="btn btn-labeled btn-success pull-right text-white" type="button"  data-placement="top" data-title="Admin" href="/admin-tools/create-admin">CIPTA ADMIN</a>  
+                <a  class="btn btn-labeled btn-success pull-right text-white" type="button"  data-placement="top" data-title="Admin" href="/admin-tools/create-admin">CIPTA PENTADBIR</a>  
 
                 </h4>
 

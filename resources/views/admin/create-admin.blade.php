@@ -34,7 +34,7 @@
                   <main class="col-md-8">
                      <div class="border rounded bg-white mb-3">
                         <div class="box-title border-bottom p-3">
-                           <h6 class="m-0 uppercase">PROFIL ADMIN</h6>
+                           <h6 class="m-0 uppercase">PROFIL PENTADBIR</h6>
                         </div>
                         <div class="box-body p-3">
                            @csrf
