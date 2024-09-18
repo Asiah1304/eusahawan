@@ -75,7 +75,7 @@
                                        <span class="text-danger">*</span>
                                     </label>
                                     <div class="form-group">
-                                       <input type="text" class="form-control" name="name" value="admin" readonly>
+                                       <input type="text" class="form-control" name="category" value="admin" readonly>
                                     </div>
                                  </div>
                               </div>
