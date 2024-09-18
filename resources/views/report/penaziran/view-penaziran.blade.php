@@ -155,23 +155,23 @@
                                                         </div>
                                                         <div class="col-sm-3 mt-2">
                                                             @if(!empty($audit->get('mark')))
-                                                            <input type="number" id="mark-{{$index}}" class="form-control penaziran" name="mark[]" value="{{$audit->get('mark')[$index]}}" placeholder="100">
+                                                            <input type="number" id="mark-{{$index}}" class="form-control penaziran" name="mark[]" value="{{$audit->get('mark')[$index]}}" placeholder="100" disabled>
                                                             @else
-                                                            <input type="number" id="mark-{{$index}}" class="form-control penaziran" name="mark[]" value="" placeholder="100">
+                                                            <input type="number" id="mark-{{$index}}" class="form-control penaziran" name="mark[]" value="" placeholder="100" disabled>
                                                             @endif
                                                         </div>
                                                         <div class="col-sm-3 mt-2">
                                                             @if(!empty($audit->get('nama_penilai')))
-                                                            <input type="text" id="nama_penilai-{{$index}}" class="form-control penaziran" name="nama_penilai[]" value="{{$audit->get('nama_penilai')[$index]}}" placeholder="Nama Penilai" oninput="this.value = this.value.toUpperCase()">
+                                                            <input type="text" id="nama_penilai-{{$index}}" class="form-control penaziran" name="nama_penilai[]" value="{{$audit->get('nama_penilai')[$index]}}" placeholder="Nama Penilai" oninput="this.value = this.value.toUpperCase()" disabled>
                                                             @else
-                                                            <input type="text" id="nama_penilai-{{$index}}" class="form-control penaziran" name="nama_penilai[]" value="" placeholder="Nama Penilai" oninput="this.value = this.value.toUpperCase()">
+                                                            <input type="text" id="nama_penilai-{{$index}}" class="form-control penaziran" name="nama_penilai[]" value="" placeholder="Nama Penilai" oninput="this.value = this.value.toUpperCase()" disabled>
                                                             @endif
                                                         </div>
                                                         <div class=" col-sm-3 mt-2">
                                                             @if(!empty($audit->get('jawatan_penilai')))
-                                                            <input type="text" id="jawatan_penilai-{{$index}}" class="form-control penaziran" name="jawatan_penilai[]" value="{{$audit->get('jawatan_penilai')[$index]}}" placeholder="Jawatan Penilai" oninput="this.value = this.value.toUpperCase()">
+                                                            <input type="text" id="jawatan_penilai-{{$index}}" class="form-control penaziran" name="jawatan_penilai[]" value="{{$audit->get('jawatan_penilai')[$index]}}" placeholder="Jawatan Penilai" oninput="this.value = this.value.toUpperCase()" disabled>
                                                             @else
-                                                            <input type="text" id="jawatan_penilai-{{$index}}" class="form-control penaziran" name="jawatan_penilai[]" value="" placeholder="Jawatan" oninput="this.value = this.value.toUpperCase()">
+                                                            <input type="text" id="jawatan_penilai-{{$index}}" class="form-control penaziran" name="jawatan_penilai[]" value="" placeholder="Jawatan" oninput="this.value = this.value.toUpperCase()" disabled>
                                                             @endif
                                                         </div>
                                                         @endforeach
