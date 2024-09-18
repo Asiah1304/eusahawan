@@ -629,6 +629,7 @@ class AdminController extends Controller
 
         // Handle profile image upload if a new file is uploaded
         if ($request->file('profileImg')) {
+            info('ada');
             $this->filetransfer->upload_profileImg($request->file('profileImg'), $user['_id']);
         }
 
