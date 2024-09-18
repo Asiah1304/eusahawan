@@ -596,40 +596,57 @@ class AdminController extends Controller
 
     public function updateAdmin(Request $request)
     {
-        // Prepare the data to update
+        // Validate the fields related to the User and Details
+        $request->validate([
+            'fullName' => 'required',
+            'dateofbirth' => 'required',
+            'phoneNumber' => 'required',
+            'email' => 'required|email',
+            'nric' => 'required|numeric'
+        ]);
+
+        // Prepare the data to find the user
         $admin = [
             'nric' => $request->nric,
-            'email' => $request->email,
             'roles_id' => $this->id
         ];
 
-        // Create an array to hold the fields to update
-        $updateData = [
-                'fullName' => $request->fullName,
-                'dateofbirth' => $request->dateofbirth,
-                'phoneNumber' => $request->phoneNumber
-            ];
+        // Find the user by NRIC and roles_id
+        $user = User::where($admin)->first();
 
-        // Check if password is provided, and add it to the update data if so
-        if ($request->filled('password')) {
-            $request->validate(['password' => 'min:6|required_with:confirmpassword|same:confirmpassword']);
-            $updateData['password'] = Hash::make($request->password);
+        if (!$user) {
+            Notify::error("PENTADBIR TIDAK DIJUMPAI.", "RALAT", ["closeButton" => true]);
+            return back()->with('message', 'Admin not found!');
         }
 
-        // Update the user details
-        User::where($admin)->update($updateData);
+        // Update the email and password if provided
+        $user->update([
+            'email' => $request->email,
+        ]);
+
+        if ($request->filled('password')) {
+            $request->validate(['password' => 'min:6|required_with:confirmpassword|same:confirmpassword']);
+            $user->update(['password' => Hash::make($request->password)]);
+        }
+
+        // Update the user details in the Details model
+        $user->details()->update([
+            'fullName' => $request->fullName,
+            'dateofbirth' => $request->dateofbirth,
+            'phoneNumber' => $request->phoneNumber
+        ]);
 
         // Handle profile image upload if a new file is uploaded
         if ($request->file('profileImg')) {
-            $user = User::where($admin)->first(); // Retrieve the user
             $this->filetransfer->upload_profileImg($request->file('profileImg'), $user['_id']);
         }
 
         // Flash success message
         Notify::success("BERJAYA MENGEMASKINI PENTADBIR.", "BERJAYA", ["closeButton" => true]);
 
-        return back()->with('message', 'Berjaya kemaskini pentadbir!');
+        return back()->with('message', 'Admin details updated!');
     }
+
 
     
     /*************Financing System Settings *****************/
