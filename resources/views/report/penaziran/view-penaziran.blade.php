@@ -148,7 +148,7 @@
                                                     <div class="input-group col-sm-12">
                                                         @if($attandee->event->audit_item)
                                                         @foreach( $attandee->event->audit_item as $index => $penaziran )
-                                                        <div class="col-sm-6 mt-2">
+                                                        <div class="col-sm-3 mt-2">
                                                             <input type='hidden' value="{{$penaziran->_id}}" name="audit_item_id[]">
 
                                                             <input type="text" class="form-control penaziran" value="{{$penaziran->name}}" readonly>
