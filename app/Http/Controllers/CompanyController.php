@@ -798,9 +798,17 @@ class CompanyController extends Controller
 
             if (in_array($user->role->name, ["teacher"])) $rol = strtoupper("Penyelia");
             if (in_array($user->role->name, ["student"])) {
-                info($user->position);
-                $rol = ($user->position && is_object($user->position) && property_exists($user->position, 'name')) ? strtoupper($user->position->name) : "N/A";
+                $rol = "N/A"; // Default value
+
+                if ($user->position) {
+                    if (is_object($user->position) && property_exists($user->position, 'name')) {
+                        $rol = strtoupper($user->position->name);
+                    } elseif (is_array($user->position) && isset($user->position['name'])) {
+                        $rol = strtoupper($user->position['name']);
+                    }
+                }
             }
+
 
             $data = [
                 'id' => $user->user_id,
