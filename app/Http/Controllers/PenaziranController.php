@@ -228,11 +228,11 @@ class PenaziranController extends Controller
 
     public function listPenaziranByDitazir($user_id){
         $attandeescollection = collect(Event_attendees::where('user_id',$user_id)->where('status','approve')->get());
+        info($attandeescollection);
 
         $attandees = $attandeescollection->map(function($attandee) use ($attandeescollection){
             if($attandee->auditStatus != NULL){
                 $mark= $attandee->auditStatus->where('status','complete')->first();
-                info($attandee->auditStatus->where('status','complete')->get());
                 return [
                     'id' => $attandee->_id,
                     'event_name'=> strtoupper($attandee->event->name),
