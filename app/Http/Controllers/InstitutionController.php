@@ -287,7 +287,7 @@ class InstitutionController extends Controller
         // Step 4: Process and filter the collection from User_archive model
         $userArchiveCollection = $userArchiveUsers->map(function ($userarchive) {
             return [
-                'id' => $userarchive->_id,
+                'id' => $userarchive->user_id,
                 'name' => strtoupper($userarchive->user->details->fullName),
                 'nric' => $userarchive->user->nric,
                 'role' => strtoupper($userarchive->user->role->name),
@@ -304,12 +304,11 @@ class InstitutionController extends Controller
 
         // If you want to perform additional custom filtering or actions
         $finalCollection = $combinedCollection->map(function ($data) {
-            info($data);
             // Custom link based on authenticated user
             if (Auth::user()->_id == $data['id']) {
                 $data['link'] = "/account-setting";
             }
-            if (in_array(Auth::user()->role->name, ['teacher']) && $data['role'] == "student") {
+            if (in_array(Auth::user()->role->name, ['teacher']) && $data['role'] == "STUDENT") {
                 $data['link'] = "/mye-usahawan/supervision-student/{$data['id']}";
             }
 
