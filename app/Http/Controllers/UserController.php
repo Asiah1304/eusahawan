@@ -777,6 +777,7 @@ class UserController extends Controller
 
         // Map the data for DataTables
         $events = $eventAttendances->map(function ($attendance) {
+            info($attendance->event);
             return [
                 'id' => $attendance->event->_id,
                 'name' => $attendance->event->name,
