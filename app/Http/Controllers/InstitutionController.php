@@ -304,12 +304,12 @@ class InstitutionController extends Controller
 
         // If you want to perform additional custom filtering or actions
         $finalCollection = $combinedCollection->map(function ($data) {
+            info($data);
             // Custom link based on authenticated user
             if (Auth::user()->_id == $data['id']) {
                 $data['link'] = "/account-setting";
             }
             if (in_array(Auth::user()->role->name, ['teacher']) && $data['role'] == "student") {
-                info($data['id']);
                 $data['link'] = "/mye-usahawan/supervision-student/{$data['id']}";
             }
 
