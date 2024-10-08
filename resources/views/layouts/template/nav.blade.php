@@ -271,7 +271,7 @@ if (!function_exists('renderDropdown')) {
     <li class="c-sidebar-nav-item">
         <a class="c-sidebar-nav-link" href="/general-document">
             <i class=" c-sidebar-nav-icon fa fa-folder"></i>
-            MUAT NAIK DOKUMEN
+            MUAT TURUN DOKUMEN
         </a>
     </li>
     <li class="c-sidebar-nav-item">
