@@ -777,11 +777,10 @@ class UserController extends Controller
 
         // Map the data for DataTables
         $events = $eventAttendances->map(function ($attendance) {
-            info($attendance->event);
             return [
                 'id' => $attendance->event->_id,
                 'name' => $attendance->event->name,
-                'kategori' => $attendance->event->category,
+                'kategori' => ($attendance->event->category) ? $attendance->event->category->name : 'No Category',
                 'sesi' => $attendance->qr->qr_session ?? 'N/A', // Handle null qr relationship
                 'start_date' => $attendance->event->date_start->format('Y-m-d'),
                 'year' => $attendance->event->date_start->format('Y'),
