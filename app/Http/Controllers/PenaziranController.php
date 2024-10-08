@@ -232,8 +232,7 @@ class PenaziranController extends Controller
         $attandees = $attandeescollection->map(function($attandee) use ($attandeescollection){
             if($attandee->auditStatus != NULL){
                 $mark= $attandee->auditStatus->where('status','complete')->first();
-                info('Mark'.$mark->auditor);
-                info('Attendee'.$attandee->auditor);
+                info($attandee->auditStatus->where('status','complete')->get());
                 return [
                     'id' => $attandee->_id,
                     'event_name'=> strtoupper($attandee->event->name),
