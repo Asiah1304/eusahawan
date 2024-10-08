@@ -271,7 +271,11 @@ if (!function_exists('renderDropdown')) {
     <li class="c-sidebar-nav-item">
         <a class="c-sidebar-nav-link" href="/general-document">
             <i class=" c-sidebar-nav-icon fa fa-folder"></i>
+            @if (Auth::user()->role->name == 'admin')
+            MUAT NAIK DOKUMEN
+            @else
             MUAT TURUN DOKUMEN
+            @endif
         </a>
     </li>
     <li class="c-sidebar-nav-item">
