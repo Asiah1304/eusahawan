@@ -181,4 +181,4 @@
         });
     </script>
 
-    @endsection --}}
+    @endsection

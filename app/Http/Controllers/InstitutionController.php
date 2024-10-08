@@ -308,7 +308,8 @@ class InstitutionController extends Controller
             if (Auth::user()->_id == $data['id']) {
                 $data['link'] = "/account-setting";
             }
-            if (in_array(Auth::user()->role->name, ['teacher']) && $data['role'] == "STUDENT") {
+            if (in_array(Auth::user()->role->name, ['teacher']) && $data['role'] == "student") {
+                info($data['id']);
                 $data['link'] = "/mye-usahawan/supervision-student/{$data['id']}";
             }
 
