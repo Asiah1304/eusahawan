@@ -119,8 +119,20 @@
                                 @foreach ($users as $user)
                                 <tr>
                                     <td>{{ $user->details->fullName }}</td>
-                                    <td>{{ $user->grade ? $user->grade->name : 'N/A' }}</td>
-                                    <td>Jawatan</td>
+                                    <td>{{ $user->grade ? $user->grade->name : ($user->userarchive->grade->name ?? 'N/A') }}</td>
+                                    <td>
+                                        @php
+                                            if (in_array($user->role->name, ["teacher"])) {
+                                                $rol = strtoupper("Penyelia");
+                                            } elseif (in_array($user->role->name, ["student"])) {
+                                                $rol = ($user->position && $user->position->name) ? 
+                                                    strtoupper($user->position->name) : "N/A";
+                                            } else {
+                                                $rol = "N/A";
+                                            }
+                                        @endphp
+                                        {{ $rol }}
+                                    </td>
                                     <td>{{ $user->email ? $user->email : 'N/A' }}</td>
                                     <td><input type="checkbox" name="user_id[]" value={{ $user->_id }}>
                                     </td>
