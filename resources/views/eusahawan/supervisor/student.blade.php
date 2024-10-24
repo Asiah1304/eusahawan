@@ -251,29 +251,28 @@
     $(document).ready(function() {
 
 
-        $('#update-profile').on('show.bs.modal', function(e) {
-            var button = $(e.relatedTarget); // Button that triggered the modal
+        $(document).on('click', '[data-toggle="modal"]', function(e) {
+            var button = $(e.currentTarget); // Button that triggered the modal
 
-            // Extract data from data-* attributes
+            // Extract data
             var id = button.data('id');
             var fullName = button.data('fullname');
             var year = button.data('year');
             var grade = button.data('grade');
 
-            // Log the values to check if they are correct
+            // Log values to console
             console.log("ID:", id);
             console.log("Full Name:", fullName);
             console.log("Year:", year);
             console.log("Grade:", grade);
 
-            // Populate the form fields in the modal
-            var modal = $(this);
-            modal.find('#modal_id').val(id); // Set Hidden ID
-            modal.find('#modal_fullName').val(fullName); // Set Full Name
-            modal.find('#modal_year').val(year); // Set Year
-            modal.find('#modal_grade').val(grade); // Set Grade
+            // Populate modal fields
+            var modal = $('#update-profile');
+            modal.find('#modal_id').val(id);
+            modal.find('#modal_fullName').val(fullName);
+            modal.find('#modal_year').val(year);
+            modal.find('#modal_grade').val(grade);
         });
-
 
         get_region();
 
