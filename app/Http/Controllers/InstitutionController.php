@@ -410,16 +410,23 @@ class InstitutionController extends Controller
         })->filter();
 
         return DataTables::of($usercollection)
-            ->escapeColumns([])
-            ->addIndexColumn()
-            ->addColumn('action', '
-        <a  class="btn btn-labeled btn-info" type="button" data-toggle="tooltip" data-placement="top" title="LIHAT" href="/mye-usahawan/supervision-' . $role . '/{{$id}}">
-            <i class="fa fa-eye"></i>
-        </a>
-        <a  class="btn btn-labeled btn-info" style="color:white" type="button" data-toggle="modal" id="update" data-target="#update-profile" title="KEMASKINI">
-            <i class="fa fa-plus-circle"></i>
-        </a>
-        ')
+        ->escapeColumns([])
+        ->addIndexColumn()
+        ->addColumn('action', function ($row) use ($role) {
+            return '
+            <a class="btn btn-labeled btn-info" type="button" data-toggle="tooltip" data-placement="top" title="LIHAT" 
+               href="/mye-usahawan/supervision-' . $role . '/' . $row['id'] . '">
+                <i class="fa fa-eye"></i>
+            </a>
+            <a class="btn btn-labeled btn-info" style="color:white" type="button" data-toggle="modal" 
+               data-target="#update-profile" title="KEMASKINI" 
+               data-fullname="' . $row['name'] . '" 
+               data-year="' . $row['year'] . '"
+               data-id="' . $row['id'] . '"
+               data-grade="' . $row['grade'] . '">
+                <i class="fa fa-plus-circle"></i>
+            </a>';
+        })
             ->make(true);
     }
 }

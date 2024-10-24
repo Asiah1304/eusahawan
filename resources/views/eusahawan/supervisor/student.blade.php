@@ -181,37 +181,47 @@
 
         <div class="modal fade" id="update-profile" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true">
             <div class="modal-dialog" role="document">
-                <form method="POST" class="modal_form" id="modal_form" action="/upgrade" data-name="dfd">
+                <form method="POST" class="modal_form" id="modal_form" action="/upgrade">
                     @csrf
                     <div class="modal-content">
-
                         <div class="modal-header">
                             <h4 class="modal-title" id="myModalLabel">NAIK/TURUN TARAF PELAJAR</h4>
                             <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
                         </div>
 
                         <div class="modal-body">
+                            <!-- Hidden ID -->
+                            <input type="hidden" name="id" id="modal_id">
+
+                            <!-- Full Name -->
                             <div class="form-group">
-                                <label class="debug-url" data-error="wrong" data-success="right" for="defaultForm-email">NAMA PELAJAR</label>
-                                <input type="text" name="fullName" class="form-control fullName" oninput="this.value = this.value.toUpperCase()">
+                                <label for="modal_fullName">NAMA PELAJAR</label>
+                                <input type="text" name="fullName" class="form-control fullName" id="modal_fullName"
+                                    oninput="this.value = this.value.toUpperCase()">
                             </div>
+
+                            <!-- Grade -->
                             <div class="form-group">
-                                <label class="debug-url" data-error="wrong" data-success="right" for="defaultForm-email">TINGKATAN</label>
-                                <input type="text" name="name" class="form-control name">
+                                <label for="modal_grade">TINGKATAN</label>
+                                <input type="text" name="grade" class="form-control name" id="modal_grade">
                             </div>
+
+                            <!-- Year -->
                             <div class="form-group">
-                                <label data-success="right" for="defaultForm-email">TAHUN</label>
+                                <label for="modal_year">TAHUN</label>
+                                <input type="number" name="year" class="form-control" id="modal_year" min="1900" max="{{ now()->year }}">
                             </div>
                         </div>
 
                         <div class="modal-footer">
                             <button type="button" class="btn btn-default" data-dismiss="modal">BATAL</button>
-                            <button type="submit" form="modal_form" class="btn btn-success btn-ok text-white">YA</button>
+                            <button type="submit" class="btn btn-success btn-ok text-white">YA</button>
                         </div>
                     </div>
                 </form>
             </div>
         </div>
+
     </div>
 </div>
 
@@ -241,13 +251,21 @@
     $(document).ready(function() {
 
 
-        $('#update').on('show.bs.modal', function(e) {
-            var name = $(e.relatedTarget).data('fullName');
-            var year = $(e.relatedTarget).data('year');
-            $('.name').val(name);
-            $('.mentor_name').val(mentor_name);
+        $('#update-profile').on('show.bs.modal', function(e) {
+            var button = $(e.relatedTarget); // Button that triggered the modal
 
-            $(this).find('#modal_form').attr('action', $(e.relatedTarget).data('href'));
+            // Extract data from data-* attributes
+            var id = button.data('id');
+            var fullName = button.data('fullname');
+            var year = button.data('year');
+            var grade = button.data('grade');
+
+            // Populate the form fields in the modal
+            var modal = $(this);
+            modal.find('#modal_id').val(id); // Set Hidden ID
+            modal.find('#modal_fullName').val(fullName); // Set Full Name
+            modal.find('#modal_year').val(year); // Set Year
+            modal.find('#modal_grade').val(grade); // Set Grade
         });
 
 
