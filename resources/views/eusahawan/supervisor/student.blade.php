@@ -260,6 +260,12 @@
             var year = button.data('year');
             var grade = button.data('grade');
 
+            // Log the values to check if they are correct
+            console.log("ID:", id);
+            console.log("Full Name:", fullName);
+            console.log("Year:", year);
+            console.log("Grade:", grade);
+
             // Populate the form fields in the modal
             var modal = $(this);
             modal.find('#modal_id').val(id); // Set Hidden ID
