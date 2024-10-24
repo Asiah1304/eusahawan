@@ -203,7 +203,14 @@
                             <!-- Grade -->
                             <div class="form-group">
                                 <label for="modal_grade">TINGKATAN</label>
-                                <input type="text" name="grade" class="form-control name" id="modal_grade">
+                                <select class="form-control" id="grade_id" name="grade_id">
+                                    <option value="" disabled selected>PILIH TINGKATAN</option>
+                                    @if(count($grades) > 0)
+                                    @foreach ($grades as $grade)
+                                    <option value="{{ $grade->_id }}">{{ strtoupper($grade->name)}}</option>
+                                    @endforeach
+                                    @endif
+                                </select>
                             </div>
 
                             <!-- Year -->
@@ -259,12 +266,6 @@
             var fullName = button.data('fullname');
             var year = button.data('year');
             var grade = button.data('grade');
-
-            // Log values to console
-            console.log("ID:", id);
-            console.log("Full Name:", fullName);
-            console.log("Year:", year);
-            console.log("Grade:", grade);
 
             // Populate modal fields
             var modal = $('#update-profile');
