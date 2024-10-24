@@ -245,6 +245,62 @@ class RegisterController extends Controller
         }
     }
 
+    public function upgradeStudent(Request $request)
+    {
+        $request->validate([
+            'id' => 'required|exists:users,_id', // Ensure the user exists
+            'year' => 'required|numeric',
+            'grade_id' => 'required|exists:grades,_id',
+        ]);
+
+        $data = $request->all();
+        $currentYear = now()->year; // Get the current year
+
+        // Find the student by ID
+        $user = User::find($data['id']);
+
+        if ($user) {
+            // Check if the provided year is not earlier than the current year
+            if ((int)$data['year'] < $currentYear) {
+                // Create a new UserArchive record regardless of whether the user was updated
+                UserArchive::create([
+                    'institution_id' => $user->institution_id,
+                    'user_id' => $user->_id,
+                    'year' => (int)$data['year'],
+                    'roles_id' => $user->roles_id,
+                    'grade_id' => $data['grade_id'],
+                ]);
+                Notify::success("BERJAYA TAMBAH REKOD PELAJAR!", "BERJAYA", ["closeButton" => true]);
+            } else {
+                // Check if the year needs updating
+                if ($user->year != (int)$data['year']) {
+                    // Update the user's year and grade
+                    $user->year = (int)$data['year'];
+                    $user->grade_id = $data['grade_id'];
+                    $user->save();
+
+                    // Create a new UserArchive record regardless of whether the user was updated
+                    UserArchive::create([
+                        'institution_id' => $user->institution_id,
+                        'user_id' => $user->_id,
+                        'year' => (int)$data['year'],
+                        'roles_id' => $user->roles_id,
+                        'grade_id' => $data['grade_id'],
+                    ]);
+
+                    Notify::success("BERJAYA KEMASKINI PENGGUNA", "BERJAYA", ["closeButton" => true]);
+                } else {
+                    Notify::info("TAHUN SAMA, MAKLUMAT PENGGUNA TIDAK DIKEMASKINI", "INFO", ["closeButton" => true]);
+                }
+            }
+
+            return redirect("/mye-usahawan/supervisor-user/student");
+        } else {
+            Notify::error("PENGGUNA TIDAK DITEMUI!", "RALAT", ["closeButton" => true]);
+            return redirect("/mye-usahawan/supervisor-user/student");
+        }
+    }
+
     public function registerSecreteriat(Request $request)
     {
         $request->validate(['password' => 'min:6|required_with:confirmpassword|same:confirmpassword']);

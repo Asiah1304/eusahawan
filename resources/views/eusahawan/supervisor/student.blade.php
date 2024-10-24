@@ -181,7 +181,7 @@
 
         <div class="modal fade" id="update-profile" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true">
             <div class="modal-dialog" role="document">
-                <form method="POST" class="modal_form" id="modal_form" action="/upgrade">
+                <form method="POST" class="modal_form" id="modal_form" action="/mye-usahawan/upgrade/student">
                     @csrf
                     <div class="modal-content">
                         <div class="modal-header">
