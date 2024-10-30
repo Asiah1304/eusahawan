@@ -60,6 +60,7 @@
                         <button class="btn btn-ghost-primary" id="buttonReport" onclick="showData(3)">
                            LAPORAN
                         </button>
+                        @endif
                         @if(in_array($user->get('role'),['student','entrepreneur']))
                         <button class="btn btn-ghost-primary" id="buttonPenaziran" onclick="showData(4)">
                            PENAZIRAN
