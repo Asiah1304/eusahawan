@@ -75,15 +75,15 @@ class EventController extends Controller
                         'create_by' => strtoupper($status->pendingBy->details->fullName),
                         'start_date' => $status->event->date_start->setTimezone(new DateTimeZone('Asia/Kuala_Lumpur'))->format('d/m/Y'),
                         'end_date' => $status->event->date_end->setTimezone(new DateTimeZone('Asia/Kuala_Lumpur'))->format('d/m/Y'),
-                        'category' => ($status->event->category) ? $status->event->category->name : 'No Category',
-                        'type' => ($status->event->event_mode) ? strtoupper($status->event->event_mode) : 'No Type',
+                        'category' => ($status->event->category) ? $status->event->category->name : 'Tiada Kategori',
+                        'type' => ($status->event->event_mode) ? strtoupper($status->event->event_mode) : 'Tiada Jenis',
                         'location'  => $status->event->location,
                         'banner'  => $status->event->bannerImg,
                         'logo'  => $status->event->logo,
                         'fee'  => $status->event->fee,
-                        'seats'  => ($status->event->seats == -1) ? "Unlimited" : (int) $status->event->seats - $total_attendees,
+                        'seats'  => ($status->event->seats == -1) ? "Tiada Terhad" : (int) $status->event->seats - $total_attendees,
                         'users' => ($users) ? $users : [],
-                        'participated' => !empty($participated) ? "Registered" : "Register"
+                        'participated' => !empty($participated) ? "Sudah Berdaftar" : "Daftar"
                     ];
             })->filter();
         } else {
@@ -106,15 +106,15 @@ class EventController extends Controller
                         'create_by' => strtoupper($status->pendingBy->details->fullName),
                         'start_date' => $status->event->date_start->setTimezone(new DateTimeZone('Asia/Kuala_Lumpur'))->format('d/m/Y'),
                         'end_date' => $status->event->date_end->setTimezone(new DateTimeZone('Asia/Kuala_Lumpur'))->format('d/m/Y'),
-                        'category' => ($status->event->category) ? $status->event->category->name : 'No Category',
-                        'type' => ($status->event->event_mode) ? strtoupper($status->event->event_mode) : 'No Type',
+                        'category' => ($status->event->category) ? $status->event->category->name : 'Tiada Kategori',
+                        'type' => ($status->event->event_mode) ? strtoupper($status->event->event_mode) : 'Tiada Jenis',
                         'location'  => $status->event->location,
                         'banner'  => $status->event->bannerImg,
                         'logo'  => $status->event->logo,
                         'fee'  => $status->event->fee,
-                        'seats'  => ($status->event->seats == -1) ? "Unlimited" : (int) $status->event->seats - $total_attendees,
+                        'seats'  => ($status->event->seats == -1) ? "Tiada Terhad" : (int) $status->event->seats - $total_attendees,
                         'users' => ($users) ? $users : [],
-                        'participated' => !empty($participated) ? "Registered" : "Register"
+                        'participated' => !empty($participated) ? "Sudah Berdaftar" : "Daftar"
                     ];
             })->filter();
         }
@@ -573,13 +573,13 @@ class EventController extends Controller
                 'name' => strtoupper($attendees->event->name),
                 'start_date' => $attendees->event->date_start->setTimezone(new DateTimeZone('Asia/Kuala_Lumpur'))->format('d/m/Y '),
                 'end_date' => $attendees->event->date_end->setTimezone(new DateTimeZone('Asia/Kuala_Lumpur'))->format('d/m/Y '),
-                'category' => ($attendees->event->category) ? $attendees->event->category->name : 'No Category',
-                'type' => ($attendees->event->event_mode) ? strtoupper($attendees->event->event_mode) : 'No Type',
+                'category' => ($attendees->event->category) ? $attendees->event->category->name : 'Tiada Kategori',
+                'type' => ($attendees->event->event_mode) ? strtoupper($attendees->event->event_mode) : 'Tiada Jenis',
                 'location'  => $attendees->event->location,
                 'banner'  => $attendees->event->bannerImg,
                 'logo'  => $attendees->event->logo,
                 'fee'  => $attendees->event->fee,
-                'seats'  => ($attendees->event->seats == -1) ? "Unlimited" : $attendees->event->seats,
+                'seats'  => ($attendees->event->seats == -1) ? "Tiada Terhad" : $attendees->event->seats,
             ];
         });
         return view('event.my-events')
@@ -1258,13 +1258,13 @@ class EventController extends Controller
                 'name' => strtoupper($attendees->event->name),
                 'start_date' => $attendees->event->date_start->setTimezone(new DateTimeZone('Asia/Kuala_Lumpur'))->format('d/m/Y '),
                 'end_date' => $attendees->event->date_end->setTimezone(new DateTimeZone('Asia/Kuala_Lumpur'))->format('d/m/Y '),
-                'category' => ($attendees->event->category) ? $attendees->event->category->name : 'No Category',
-                'type' => ($attendees->event->event_mode) ? strtoupper($attendees->event->event_mode) : 'No Type',
+                'category' => ($attendees->event->category) ? $attendees->event->category->name : 'Tiada Kategori',
+                'type' => ($attendees->event->event_mode) ? strtoupper($attendees->event->event_mode) : 'Tiada Jenis',
                 'location' => $attendees->event->location,
                 'banner' => $attendees->event->bannerImg,
                 'logo' => $attendees->event->logo,
                 'fee' => $attendees->event->fee,
-                'seats' => ($attendees->event->seats == -1) ? "Unlimited" : $attendees->event->seats,
+                'seats' => ($attendees->event->seats == -1) ? "Tiada Terhad" : $attendees->event->seats,
             ];
         });
 
