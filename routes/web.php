@@ -330,6 +330,7 @@ Route::middleware(['auth', 'auth.lock'])->group(function () {
 
             #**********Register********#
             Route::post('/register/student', [RegisterController::class, 'registerStudent'])->name('eusahawan.register.student');
+            Route::post('/upgrade/student', [RegisterController::class, 'upgradeStudent'])->name('eusahawan.upgrade.student');
             Route::get('/my-institution/{institution:name}', [InstitutionController::class, 'myInstitution'])->name('myeusahawan.institution.my-institution');
 
             #*********Supervisor***********#

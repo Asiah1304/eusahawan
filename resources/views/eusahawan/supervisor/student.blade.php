@@ -181,37 +181,54 @@
 
         <div class="modal fade" id="update-profile" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true">
             <div class="modal-dialog" role="document">
-                <form method="POST" class="modal_form" id="modal_form" action="/upgrade" data-name="dfd">
+                <form method="POST" class="modal_form" id="modal_form" action="/mye-usahawan/upgrade/student">
                     @csrf
                     <div class="modal-content">
-
                         <div class="modal-header">
                             <h4 class="modal-title" id="myModalLabel">NAIK/TURUN TARAF PELAJAR</h4>
                             <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
                         </div>
 
                         <div class="modal-body">
+                            <!-- Hidden ID -->
+                            <input type="hidden" name="id" id="modal_id">
+
+                            <!-- Full Name -->
                             <div class="form-group">
-                                <label class="debug-url" data-error="wrong" data-success="right" for="defaultForm-email">NAMA PELAJAR</label>
-                                <input type="text" name="fullName" class="form-control fullName" oninput="this.value = this.value.toUpperCase()">
+                                <label for="modal_fullName">NAMA PELAJAR</label>
+                                <input type="text" name="fullName" class="form-control fullName" id="modal_fullName"
+                                    oninput="this.value = this.value.toUpperCase()">
                             </div>
+
+                            <!-- Grade -->
                             <div class="form-group">
-                                <label class="debug-url" data-error="wrong" data-success="right" for="defaultForm-email">TINGKATAN</label>
-                                <input type="text" name="name" class="form-control name">
+                                <label for="modal_grade">TINGKATAN</label>
+                                <select class="form-control" id="grade_id" name="grade_id">
+                                    <option value="" disabled selected>PILIH TINGKATAN</option>
+                                    @if(count($grades) > 0)
+                                    @foreach ($grades as $grade)
+                                    <option value="{{ $grade->_id }}">{{ strtoupper($grade->name)}}</option>
+                                    @endforeach
+                                    @endif
+                                </select>
                             </div>
+
+                            <!-- Year -->
                             <div class="form-group">
-                                <label data-success="right" for="defaultForm-email">TAHUN</label>
+                                <label for="modal_year">TAHUN</label>
+                                <input type="number" name="year" class="form-control" id="modal_year" min="1900" max="{{ now()->year }}">
                             </div>
                         </div>
 
                         <div class="modal-footer">
                             <button type="button" class="btn btn-default" data-dismiss="modal">BATAL</button>
-                            <button type="submit" form="modal_form" class="btn btn-success btn-ok text-white">YA</button>
+                            <button type="submit" class="btn btn-success btn-ok text-white">YA</button>
                         </div>
                     </div>
                 </form>
             </div>
         </div>
+
     </div>
 </div>
 
@@ -241,15 +258,22 @@
     $(document).ready(function() {
 
 
-        $('#update').on('show.bs.modal', function(e) {
-            var name = $(e.relatedTarget).data('fullName');
-            var year = $(e.relatedTarget).data('year');
-            $('.name').val(name);
-            $('.mentor_name').val(mentor_name);
+        $(document).on('click', '[data-toggle="modal"]', function(e) {
+            var button = $(e.currentTarget); // Button that triggered the modal
 
-            $(this).find('#modal_form').attr('action', $(e.relatedTarget).data('href'));
+            // Extract data
+            var id = button.data('id');
+            var fullName = button.data('fullname');
+            var year = button.data('year');
+            var grade = button.data('grade');
+
+            // Populate modal fields
+            var modal = $('#update-profile');
+            modal.find('#modal_id').val(id);
+            modal.find('#modal_fullName').val(fullName);
+            modal.find('#modal_year').val(year);
+            modal.find('#modal_grade').val(grade);
         });
-
 
         get_region();
 

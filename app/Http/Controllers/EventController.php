@@ -616,22 +616,46 @@ class EventController extends Controller
         $user_id = $request->input('user_id');
 
         foreach ($user_id as $user) {
-            // Add code to handle the receipt file
+            // Fetch the user's details for validation
+            $userDetails = User::where('id', $user)
+                ->where('isActive', 1)
+                ->where('registerComplete', 1)
+                ->where('isApproved', 1)
+                ->first();
+
+            if (!$userDetails) {
+                Notify::error("AKAUN PENGGUNA TIDAK LENGKAP / TIDAK AKTIF.", "PENDAFTARAN GAGAL", ["closeButton" => true]);
+                continue; // Skip to the next user if the user is not eligible
+            }
+
+            // Handle the receipt file
             if ($request->hasFile('paymentreceipt')) {
                 $receiptFile = $request->file('paymentreceipt');
                 $receiptFileName = $user . '_' . time() . '.' . $receiptFile->getClientOriginalExtension();
                 $receiptPath = $receiptFile->storeAs('public/' . $event_id . '/' . $user, $receiptFileName);
             }
 
+            // Check if the user is already registered
             $participated = Event_attendees::where(['user_id' => $user, 'event_id' => $event_id])->first();
-            if ($participated) Notify::error("PENGGUNA BERADA DALAM SENARAI PENDAFTARAN.", "BERDAFTAR", ["closeButton" => true]);
-            else {
-                $registered = Event_attendees::create(['event_id' => $event_id, "user_id" => $user, 'isPresent' => 0, 'status' => 'pending', 'receipt_file' => isset($receiptPath) ? $receiptPath : null,]);
-                if ($registered) Notify::success("PROGRAM BERJAYA DIDAFTARKAN!", "PENDAFTARAN", ["closeButton" => true]);
-                else  Notify::error("GAGAL MENDAFTAR. SILA HUBUNGI PENDTADBIR.", "PENDAFTARAN", ["closeButton" => true]);
+            if ($participated) {
+                Notify::error("PENGGUNA BERADA DALAM SENARAI PENDAFTARAN.", "BERDAFTAR", ["closeButton" => true]);
+            } else {
+                // Register the user
+                $registered = Event_attendees::create([
+                    'event_id' => $event_id,
+                    'user_id' => $user,
+                    'isPresent' => 0,
+                    'status' => 'pending',
+                    'receipt_file' => isset($receiptPath) ? $receiptPath : null,
+                ]);
+
+                if ($registered) {
+                    Notify::success("PROGRAM BERJAYA DIDAFTARKAN!", "PENDAFTARAN", ["closeButton" => true]);
+                } else {
+                    Notify::error("GAGAL MENDAFTAR. SILA HUBUNGI PENTADBIR.", "PENDAFTARAN", ["closeButton" => true]);
+                }
             }
         }
-
 
         return back();
     }
