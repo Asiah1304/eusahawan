@@ -634,7 +634,6 @@
             <p class="mb-0 mt-0 small">SENARAI LAPORAN
             </p>
          </div>
-         @endif
          <div class="box-body p-3">
             <div class="row">
                <div class="col s12" style="overflow: auto">
@@ -646,7 +645,7 @@
                </div>
             </div>
          </div>
-
+         @endif
          <div class="box-title border-bottom p-3">
             <h6 class="m-0">PROGRAM</h6>
             <p class="mb-0 mt-0 small">SENARAI PROGRAM DIHADIRI
