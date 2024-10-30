@@ -55,7 +55,8 @@
                         <!-- <button class="btn btn-ghost-primary" id="buttonProduct" onclick="showData(3)">
                                    Product
                                  </button> -->
-                        <!-- @endif                                  -->
+                        <!-- @endif -->
+                        @if($user->get('role')!= 'student')
                         <button class="btn btn-ghost-primary" id="buttonReport" onclick="showData(3)">
                            LAPORAN
                         </button>
