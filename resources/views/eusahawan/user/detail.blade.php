@@ -56,11 +56,9 @@
                                    Product
                                  </button> -->
                         <!-- @endif -->
-                        @if($user->get('role')!= 'student')
                         <button class="btn btn-ghost-primary" id="buttonReport" onclick="showData(3)">
                            LAPORAN
                         </button>
-                        @endif
                         @if(in_array($user->get('role'),['student','entrepreneur']))
                         <button class="btn btn-ghost-primary" id="buttonPenaziran" onclick="showData(4)">
                            PENAZIRAN
@@ -630,15 +628,17 @@
       </div>
       @endif
       <div class="border rounded bg-white" id="report">
+         @if($user->get('role')!= 'student')
          <div class="box-title border-bottom p-3">
             <h6 class="m-0">LAPORAN</h6>
             <p class="mb-0 mt-0 small">SENARAI LAPORAN
             </p>
          </div>
+         @endif
          <div class="box-body p-3">
             <div class="row">
                <div class="col s12" style="overflow: auto">
-                  @if(in_array($user->get('role'),['student','entrepreneur']))
+                  @if(in_array($user->get('role'),['entrepreneur']))
                   <table id="table" class="table table-striped table-bordered dataTable no-footer" style="width:100%;"></table>
                   @else
                   <table id="table-penaziran" class="table table-striped table-bordered dataTable no-footer" style="width:100%;"></table>
