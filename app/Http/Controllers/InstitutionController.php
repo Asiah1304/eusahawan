@@ -435,7 +435,7 @@ class InstitutionController extends Controller
         $institution = Institution::with('companies')->where('_id', $id)->first();
 
         // Load the Word template as a string
-        $templatePath = storage_path('app/SIJIL PENUBUHAN SYARIKAT 2019.doc');
+        $templatePath = storage_path('app/SIJIL PENUBUHAN SYARIKAT 2019.docx');
         $templateContent = file_get_contents($templatePath);
 
         // Replace placeholders with data from the institution
@@ -446,7 +446,7 @@ class InstitutionController extends Controller
         $templateContent = str_replace('[BAGI_TEMPOH]', $institution->bagi_tempoh ?? 'N/A', $templateContent);
 
         // Create a temporary file with the updated content
-        $fileName = 'Sijil_' . $institution->name . '.doc';
+        $fileName = 'Sijil_' . $institution->name . '.docx';
         $tempFilePath = storage_path('app/' . $fileName);
         file_put_contents($tempFilePath, $templateContent);
 
