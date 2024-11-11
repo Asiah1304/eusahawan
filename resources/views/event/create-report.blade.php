@@ -249,7 +249,7 @@
                                     </div>
                                     <!-- End Input -->
                                 </div>
-                                <form action="events/save-report-images" method="post" enctype="multipart/form-data">
+                                <form action="{{ route('events.save.images') }}" method="post" enctype="multipart/form-data">
                                     @csrf <!-- Ensure CSRF token is included for Laravel forms -->
                                     <div class="row">
                                         <div class="col-12">
