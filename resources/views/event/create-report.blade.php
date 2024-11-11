@@ -260,7 +260,13 @@
                                                 <input type="hidden" name="event_id" value="{{ $event->get('_id') }}">
                                                 <input type="file" id="uploadImage" name="reportImg[]" class="form-control-file" onchange="previewImages();" multiple accept="image/*">
                                                 <div class="p-3 d-flex flex-wrap align-items-center" id="imagePreviewArea">
+                                                    @if($event->get('reportImg'))
+                                                    @foreach(json_decode($event->get('reportImg')) as $image)
+                                                    <img src="{{ asset('storage/' . $image) }}" class="img-fluid" style="width: 400px; height: 320px; margin: 5px;" alt="Event Image">
+                                                    @endforeach
+                                                    @else
                                                     <img src="{{ asset('img/banner.jpg') }}" class="img-fluid" style="width: 400px; height: 320px;" alt="Default Banner">
+                                                    @endif
                                                 </div>
                                                 <button type="submit" class="btn btn-primary">Simpan Gambar</button>
                                             </div>
