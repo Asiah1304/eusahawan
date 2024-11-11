@@ -14,7 +14,7 @@ use  App\Models\Institution_status;
 use Illuminate\Support\Facades\Auth;
 use Helmesvs\Notify\Facades\Notify;
 use Yajra\DataTables\Facades\DataTables;
-
+use ZipArchive;
 
 
 class InstitutionController extends Controller
@@ -434,23 +434,41 @@ class InstitutionController extends Controller
     {
         $institution = Institution::with('companies')->where('_id', $id)->first();
 
-        // Load the Word template as a string
+        // Set the placeholders and corresponding values
+        $placeholders = [
+            '[NAMA_SYARIKAT]' => optional($institution->companies->first())->name ?? 'N/A',
+            '[NAMA_SEKOLAH]' => $institution->name ?? 'No School Name',
+            '[NAMA_GURU_1]' => $institution->guru_pengelola_1 ?? 'N/A',
+            '[NAMA_GURU_2]' => $institution->guru_pengelola_2 ?? 'N/A',
+            '[TAHUN]' => $institution->bagi_tempoh ?? 'N/A'
+        ];
+
+        // Load the Word (.docx) template
         $templatePath = storage_path('app/SIJIL PENUBUHAN SYARIKAT 2019.docx');
-        $templateContent = file_get_contents($templatePath);
+        $tempFilePath = storage_path('app/temp_sijil.docx');
 
-        // Replace placeholders with data from the institution
-        $templateContent = str_replace('[NAMA_SYARIKAT]', optional($institution->companies->first())->name ?? 'N/A', $templateContent);
-        $templateContent = str_replace('[NAMA_SEKOLAH]', $institution->name ?? 'No School Name', $templateContent);
-        $templateContent = str_replace('[GURU_PENGELOLA]', $institution->guru_pengelola ?? 'N/A', $templateContent);
-        $templateContent = str_replace('[PENASIHAT]', $institution->penasihat ?? 'N/A', $templateContent);
-        $templateContent = str_replace('[BAGI_TEMPOH]', $institution->bagi_tempoh ?? 'N/A', $templateContent);
+        // Make a copy of the original file to modify
+        copy($templatePath, $tempFilePath);
 
-        // Create a temporary file with the updated content
-        $fileName = 'Sijil_' . $institution->name . '.docx';
-        $tempFilePath = storage_path('app/' . $fileName);
-        file_put_contents($tempFilePath, $templateContent);
+        // Open the .docx as a zip archive
+        $zip = new ZipArchive;
+        if ($zip->open($tempFilePath) === TRUE) {
+            // Extract the document.xml file
+            $content = $zip->getFromName('word/document.xml');
 
-        // Return the file as a download
-        return response()->download($tempFilePath)->deleteFileAfterSend(true);
+            // Replace all placeholders in the content
+            foreach ($placeholders as $placeholder => $value) {
+                $content = str_replace($placeholder, $value, $content);
+            }
+
+            // Update the document.xml with the new content
+            $zip->addFromString('word/document.xml', $content);
+            $zip->close();
+        } else {
+            return response()->json(['error' => 'Could not open the template file.'], 500);
+        }
+
+        // Return the updated .docx file for download
+        return response()->download($tempFilePath, 'Sijil_' . $institution->name . '.docx')->deleteFileAfterSend(true);
     }
 }
