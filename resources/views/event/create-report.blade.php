@@ -257,6 +257,7 @@
                                                 <label for="uploadImage" class="form-label font-weight-bold">
                                                     GAMBAR PROGRAM
                                                 </label>
+                                                <input type="hidden" name="event_id" value="{{ $event->get('_id') }}">
                                                 <input type="file" id="uploadImage" name="reportImg[]" class="form-control-file" onchange="previewImages();" multiple accept="image/*">
                                                 <div class="p-3 d-flex flex-wrap align-items-center" id="imagePreviewArea">
                                                     <img src="{{ asset('img/banner.jpg') }}" class="img-fluid" style="width: 400px; height: 320px;" alt="Default Banner">
