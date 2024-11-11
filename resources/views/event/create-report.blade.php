@@ -249,7 +249,7 @@
                                     </div>
                                     <!-- End Input -->
                                 </div>
-                                <form method="post" action="events/save-report-images" enctype="multipart/form-data">
+                                <form action="events/save-report-images" method="post" enctype="multipart/form-data">
                                     @csrf <!-- Ensure CSRF token is included for Laravel forms -->
                                     <div class="row">
                                         <div class="col-12">
@@ -261,7 +261,7 @@
                                                 <div class="p-3 d-flex flex-wrap align-items-center" id="imagePreviewArea">
                                                     <img src="{{ asset('img/banner.jpg') }}" class="img-fluid" style="width: 400px; height: 320px;" alt="Default Banner">
                                                 </div>
-                                                <button type="submit" class="btn btn-primary">Save Images</button>
+                                                <button type="submit" class="btn btn-primary">Simpan Gambar</button>
                                             </div>
                                         </div>
                                     </div>
