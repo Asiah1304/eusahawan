@@ -41,7 +41,7 @@ class Event extends Model
         'register_before',
         'date_start',
         'date_end',
-        
+        'reportImg',
     ];
 
     protected $dates = ["date_start",'date_end','register_before'];
