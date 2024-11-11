@@ -266,7 +266,7 @@
                                     </li>
                                 </ul>
                                 <div class="pull-right">
-                                    <a class="btn btn-labeled btn-danger text-white {{ is_numeric($event['seats']) ? ($event['seats'] <= 0 ? 'disabled' : '') : '' }} {{($event['participated'] === 'Registered') ? 'disabled' : ''}}" data-href="/event/register/{{ $event['id'] }}/{{ Auth::id() }}" data-title="{{ $event['name'] }}" data-location="{{ $event['location'] }}" data-start="{{ $event['start_date'] }}" data-id="/event/register/{{ $event['id'] }}" data-end="{{ $event['end_date'] }}" data-fee="RM {{ number_format($event['fee'], 2) }}" data-toggle="modal" data-target="#register-event">
+                                    <a class="btn btn-labeled btn-danger text-white {{ is_numeric($event['seats']) ? ($event['seats'] <= 0 ? 'disabled' : '') : '' }} {{($event['participated'] === 'Sudah Berdaftar') ? 'disabled' : ''}}" data-href="/event/register/{{ $event['id'] }}/{{ Auth::id() }}" data-title="{{ $event['name'] }}" data-location="{{ $event['location'] }}" data-start="{{ $event['start_date'] }}" data-id="/event/register/{{ $event['id'] }}" data-end="{{ $event['end_date'] }}" data-fee="RM {{ number_format($event['fee'], 2) }}" data-toggle="modal" data-target="#register-event">
                                         <i class="text-white fa fa-calendar-check-o"></i>{{$event['participated']}}</a>
                                 </div>
                             </div>
