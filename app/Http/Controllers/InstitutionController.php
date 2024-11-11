@@ -434,13 +434,27 @@ class InstitutionController extends Controller
     {
         $institution = Institution::with('companies')->where('_id', $id)->first();
 
-        // Set the placeholders and corresponding values
+        // Get all teachers (role: teacher) from User_archive for the given company
+        $company = $institution->companies->first();
+        $teacherNames = User_archive::where('company_id', $company->id)
+            ->whereHas('role', function ($query) {
+                $query->where('name', 'teacher');
+            })
+            ->get()
+            ->map(function ($teacher) {
+                return strtoupper($teacher->user->details->fullName);
+            })
+            ->toArray();
+
+        // Join teacher names with a comma or a line break
+        $teacherNamesStr = implode(', ', $teacherNames);
+
+        // Set placeholders and their values
         $placeholders = [
-            '[NAMA_SYARIKAT]' => optional($institution->companies->first())->name ?? 'N/A',
-            '[NAMA_SEKOLAH]' => $institution->name ?? 'No School Name',
-            '[NAMA_GURU_1]' => $institution->guru_pengelola_1 ?? 'N/A',
-            '[NAMA_GURU_2]' => $institution->guru_pengelola_2 ?? 'N/A',
-            '[TAHUN]' => $institution->bagi_tempoh ?? 'N/A'
+            '[NAMA_SYARIKAT]' => strtoupper($company->name ?? 'N/A'),
+            '[NAMA_SEKOLAH]' => strtoupper($institution->name ?? 'No School Name'),
+            '[NAMA_GURU_1]' => $teacherNamesStr ? strtoupper($teacherNamesStr) : 'N/A',
+            '[TAHUN]' => $company->created_at ? strtoupper($company->created_at->format('Y')) : 'N/A',
         ];
 
         // Load the Word (.docx) template
