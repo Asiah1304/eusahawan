@@ -43,27 +43,37 @@ class DocumentController extends Controller
 
        
     }
-    public static function upload_eventImg($type,$file,$event_id){
-       
+    public static function upload_eventImg($type, $file, $event_id)
+    {
+        $event = Event::find($event_id);
+
+        if (!$event) {
+            throw new \Exception('Event not found for the provided event ID: ' . $event_id);
+        }
+
         $extension = $file->extension();
-        $filename =$type.'_'.$event_id.'.'.$extension;
-        $path='public/eventImg';
-        $storage = Storage::disk('local')->putFileAs(
+        $filename = $type . '_' . $event_id . '_' . time() . '.' . $extension; // Ensure filenames are unique with a timestamp
+        $path = 'eventImg';
+
+        $storage = Storage::disk('public')->putFileAs(
             $path,
             $file,
             $filename
         );
 
         if ($type == "reportImg") {
-            $event = Event::find($event_id);
             $currentImages = $event->$type ? json_decode($event->$type) : [];
-            $currentImages[] = 'eventImg/' . $filename;
+            $currentImages[] = $path . '/' . $filename;
+
+            // If you want to replace the old images, uncomment the next line:
+            // Storage::disk('public')->delete($currentImages);
+
             $event->update([$type => json_encode($currentImages)]);
         } else {
-            Event::find($event_id)->update([$type => 'eventImg/' . $filename]);
+            $event->update([$type => $path . '/' . $filename]);
         }
-               
     }
+
 
     public function downloadFile(Request $request)
     {
