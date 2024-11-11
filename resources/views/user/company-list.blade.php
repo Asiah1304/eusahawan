@@ -58,19 +58,19 @@
                     </div>
                 </div>
             </div>
-            <div class="text-right col-md-12">
+            <!-- <div class="text-right col-md-12">
                 <div id="companylist">
                     <div class="form-check">
                         <input class="form-check-input" id="tick" type="checkbox" value="">
                         TANDA SEMUA
                         </label>
                     </div>
-                    {{-- <button class="btn btn-danger  text-white mb-4 mr-0" type="submit"
+                    <button class="btn btn-danger  text-white mb-4 mr-0" type="submit"
                         onclick="alert('Dokumen untuk syarikat tidak lengkap. Sila hantar semua dokumen sebelum menutup syarikat.')">
                         Tutup
-                    </button> --}}
+                    </button>
                 </div>
-            </div>
+            </div> -->
         </div>
         <div class="card multi">
             <div class="card-header" data-bs-toggle="collapse" data-bs-target="#collapsePending" aria-expanded="false" aria-controls="collapsePending">
@@ -252,6 +252,64 @@
                         'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
                     },
                     url: '{{route('company.list.pending')}}',
+                    data: {
+                        from_year: from_year,
+                        to_year: to_year
+                    }
+                },
+                columns: [{
+                        data: 'DT_RowIndex',
+                        name: 'DT_RowIndex',
+                        title: "#",
+                        searchable: false,
+                        orderable: false
+                    },
+                    {
+                        data: 'company',
+                        name: 'company',
+                        title: "NAMA"
+                    },
+                    {
+                        data: 'institution',
+                        name: 'institution',
+                        title: "PEMILIK"
+                    },
+                    {
+                        data: 'sector',
+                        name: 'sector',
+                        title: "SEKTOR"
+                    },
+                    {
+                        data: 'created_at',
+                        name: 'created_at',
+                        title: "DICIPTA PADA"
+                    },
+                    {
+                        data: 'region_company',
+                        name: 'region_company',
+                        title: "DAERAH"
+                    },
+                    {
+                        data: 'state_company',
+                        name: 'state_company',
+                        title: "NEGERI"
+                    },
+                    {
+                        data: 'action',
+                        name: 'action',
+                        title: "TINDAKAN"
+                    }
+                ]
+            });
+
+            table2 = $('#table-closed-company').DataTable({
+                processing: true,
+                serverSide: true,
+                ajax: {
+                    headers: {
+                        'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                    },
+                    url: '{{route('company.list.closed')}}',
                     data: {
                         from_year: from_year,
                         to_year: to_year

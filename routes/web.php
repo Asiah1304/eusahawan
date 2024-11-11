@@ -231,6 +231,7 @@ Route::middleware(['auth', 'auth.lock'])->group(function () {
     Route::middleware('can:isAdminSecTeacher')->group(function () {
         Route::get('/company-list-approved', [CompanyController::class, 'companyListApproved'])->name('company.list.approved');
         Route::get('/company-list-pending', [CompanyController::class, 'companyListPending'])->name('company.list.pending');
+        Route::get('/company-list-closed', [CompanyController::class, 'companyListClosed'])->name('company.list.closed');
         Route::get('/companies', [CompanyController::class, 'companies'])->name('company.view');
         Route::get('/company-detail/{company_id}', [CompanyController::class, 'companyDetail'])->name('company.details');
         Route::post('/company-detail', [CompanyController::class, 'companyDetailPost'])->name('company.detail.post');

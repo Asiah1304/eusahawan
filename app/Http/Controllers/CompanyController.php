@@ -573,6 +573,79 @@ class CompanyController extends Controller
             ->make(true);
     }
 
+    public function companyListClosed(Request $request)
+    {
+        $user = Auth::user();
+
+        if (in_array($user->role->name, ["teacher"])) {
+
+            if (request()->ajax()) {
+                if (!empty($request->from_year)) {
+                    $companycollection = collect(Company::where(['isClosed' => 1, 'institution_id' => $user->institution_id])->whereBetween(
+                        'year',
+                        [(int)$request->from_year, (int)$request->to_year]
+                    )->get());
+                } else {
+                    $companycollection = collect(Company::where(['isClosed' => 1, 'institution_id' => $user->institution_id])->get());
+                }
+            }
+        } else {
+
+            if (request()->ajax()) {
+                if (!empty($request->from_year)) {
+                    $companycollection = collect(Company::where('isClosed', '=', 1)->whereBetween(
+                        'year',
+                        [(int)$request->from_year, (int)$request->to_year]
+                    )->get());
+                } else {
+                    $companycollection = collect(Company::where('isClosed', '=', 1)->get());
+                }
+            }
+        }
+
+        $companies = $companycollection->map(function ($company) use ($companycollection) {
+            $data = [
+                'id' => $company->_id,
+                'company' => ($company) ? $company->name : 'No Company Name',
+                'sector' => ($company) ? $company->sector->name : 'No Sector',
+                'state_company' => ($company) ? $company->state->name : 'No State',
+                'region_company' => ($company && $company->region) ? $company->region->name : 'No Region',
+                'created_at' => ($company) ? $company->dateEstablished : 0000,
+                'isApproved' => ($company) ? $company->isApproved : 0,
+                'institution' => ($company->institution) ? $company->institution->name :  UserDetails::where('user_id', $company->user_id)->first()->fullName,
+                'ssmno' => ($company->SSMNo) ? $company->SSMNo : ""
+            ];
+
+            return $data;
+        });
+
+        return DataTables::of($companies)
+            ->escapeColumns([])
+            ->addIndexColumn()
+            ->addColumn('action', '
+        @if($isApproved == 0)
+        @if(strlen($ssmno)<1)
+        @can("isSecretariatAndAdmin")
+        <a  class="btn btn-labeled btn-warning" type="button" data-toggle="tooltip" data-placement="top" title="LULUS" href="/company-detail/{{$id}}">
+        <i class="fa fa-check"></i>
+        </a>
+        @endcan
+        @can("isTeacher")
+        <a  class="btn btn-labeled btn-info" type="button" data-toggle="tooltip" data-placement="top" title="LIHAT/KEMASKINI" href="/company-detail/{{$id}}">
+        <i class="fa fa-eye"></i>
+        </a>
+        @endcan
+        @endif
+        @else
+        <a  class="btn btn-labeled btn-info" type="button" data-toggle="tooltip" data-placement="top" title="LIHAT/KEMASKINI" href="/company-detail/{{$id}}">
+        <i class="fa fa-pencil-square-o"></i>
+        </a>
+        @endif
+        
+        ')
+            ->make(true);
+    }
+
     public function companies()
     {
         return view('user.company-list');
