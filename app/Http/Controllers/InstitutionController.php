@@ -435,7 +435,7 @@ class InstitutionController extends Controller
         $institution = Institution::with('companies')->where('_id', $id)->first();
 
         // Load the Word template as a string
-        $templatePath = storage_path('app/SIJIL PENUBUHAN SYARIKAT 2019 (1).doc');
+        $templatePath = storage_path('app/SIJIL PENUBUHAN SYARIKAT 2019.doc');
         $templateContent = file_get_contents($templatePath);
 
         // Replace placeholders with data from the institution
