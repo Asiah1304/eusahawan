@@ -254,6 +254,22 @@
                                     </div>
                                     <!-- End Input -->
                                 </div>
+                                @if($event->get('reportImg'))
+                                <div class="row">
+                                    <div class="col-12">
+                                        <div class="form-group">
+                                            <label for="uploadImage" class="form-label font-weight-bold">
+                                                GAMBAR PROGRAM
+                                            </label>
+                                            <div class="p-3 d-flex flex-wrap align-items-center" id="imagePreviewArea">
+                                                @foreach(json_decode($event->get('reportImg')) as $image)
+                                                <img src="{{ asset('storage/' . $image) }}" class="img-fluid" style="width: 400px; height: 320px; margin: 5px;" alt="Event Image">
+                                                @endforeach
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                @endif
                             </div>
                         </div>
                     </div>
