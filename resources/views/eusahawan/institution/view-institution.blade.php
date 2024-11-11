@@ -21,7 +21,7 @@
                         <div class="box-title border-bottom p-3">
                             <h6 class="m-0">{{ Auth::user()->role->name == "teacher" ? "SEKOLAH" : "BUTIRAN SEKOLAH" }}</h6>
                             @if($institution->status->isApproved == 1)
-                            <a class="btn btn-labeled btn-info pull-right text-white" type="button" data-toggle="tooltip" data-placement="top" title="SIJIL">MUAT TURUN SIJIL</a>
+                            <a href="{{ route('myeusahawan.institution.certificate', ['id' => $institution->_id]) }}" class="btn btn-labeled btn-info pull-right text-white" type="button" data-toggle="tooltip" data-placement="top" title="SIJIL">MUAT TURUN SIJIL</a>
                             @endif
                         </div>
                         <div class="box-body p-3">

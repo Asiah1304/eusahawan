@@ -429,4 +429,28 @@ class InstitutionController extends Controller
         })
             ->make(true);
     }
+
+    public function downloadSijil($id)
+    {
+        $institution = Institution::with('companies')->where('_id', $id)->first();
+
+        // Load the Word template as a string
+        $templatePath = storage_path('app/SIJIL PENUBUHAN SYARIKAT 2019 (1).doc');
+        $templateContent = file_get_contents($templatePath);
+
+        // Replace placeholders with data from the institution
+        $templateContent = str_replace('[NAMA_SYARIKAT]', optional($institution->companies->first())->name ?? 'N/A', $templateContent);
+        $templateContent = str_replace('[NAMA_SEKOLAH]', $institution->name ?? 'No School Name', $templateContent);
+        $templateContent = str_replace('[GURU_PENGELOLA]', $institution->guru_pengelola ?? 'N/A', $templateContent);
+        $templateContent = str_replace('[PENASIHAT]', $institution->penasihat ?? 'N/A', $templateContent);
+        $templateContent = str_replace('[BAGI_TEMPOH]', $institution->bagi_tempoh ?? 'N/A', $templateContent);
+
+        // Create a temporary file with the updated content
+        $fileName = 'Sijil_' . $institution->name . '.doc';
+        $tempFilePath = storage_path('app/' . $fileName);
+        file_put_contents($tempFilePath, $templateContent);
+
+        // Return the file as a download
+        return response()->download($tempFilePath)->deleteFileAfterSend(true);
+    }
 }
