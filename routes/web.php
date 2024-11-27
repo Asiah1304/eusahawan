@@ -18,6 +18,7 @@ use App\Http\Controllers\CompanyController;
 use App\Http\Controllers\EventController;
 use App\Http\Controllers\EventAttendanceController;
 use App\Http\Controllers\ReportController;
+use App\Http\Controllers\ReportWriterController;
 use App\Http\Controllers\SecretariatController;
 use App\Http\Controllers\TeacherController;
 
@@ -135,6 +136,8 @@ Route::middleware(['auth', 'auth.lock'])->group(function () {
         Route::get('/sekolah', [ReportController::class, 'indexSekolah'])->name('get.list.reports.sekolah');
         Route::get('/user', [ReportController::class, 'indexUser'])->name('get.list.reports.user');
         Route::get('/usahawan', [ReportController::class, 'indexUsahawan'])->name('get.list.reports.usahawan');
+
+        Route::get('/report-writer', [ReportWriterController::class, 'index'])->name('get.reports.writer');
     });
 
 

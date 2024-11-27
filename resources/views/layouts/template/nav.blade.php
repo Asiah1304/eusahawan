@@ -255,6 +255,13 @@ if (!function_exists('renderDropdown')) {
             LAPORAN USAHAWAN
         </a>
     </li>
+
+    <li class="c-sidebar-nav-item">
+        <a class="c-sidebar-nav-link" href="/reports/report-writer">
+            <i class=" c-sidebar-nav-icon fa fa-pencil-square-o"></i>
+            PENJANA LAPORAN
+        </a>
+    </li>
     @endif
 
     @can('isNotUser')
