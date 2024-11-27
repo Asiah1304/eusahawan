@@ -138,6 +138,7 @@ Route::middleware(['auth', 'auth.lock'])->group(function () {
         Route::get('/usahawan', [ReportController::class, 'indexUsahawan'])->name('get.list.reports.usahawan');
 
         Route::get('/report-writer', [ReportWriterController::class, 'index'])->name('get.reports.writer');
+        Route::post('/list-generated-report', [ReportWriterController::class, 'listGeneratedReport'])->name('list.report.generated');
     });
 
 
