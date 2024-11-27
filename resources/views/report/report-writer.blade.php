@@ -49,14 +49,6 @@
                                     </div>
                                 </div>
                                 <br>
-                                <label id="View By" class="form-label font-weight-bold">
-                                Akses Oleh
-                                </label><br/>
-                                <input type="checkbox" name="user[]" value="student"> PELAJAR <br/>
-                                <input type="checkbox" name="user[]" value="entrepreneur"> USAHAWAN <br/>
-                                <input type="checkbox" name="user[]" value="teacher"> GURU <br/>
-                                <input type="checkbox" name="user[]" value="secretariat"> SEKRETERIAT <br/><br/> 
-                                
                                 <button class="btn btn-info pull-right mt-4">MUAT NAIK</button>
                             </div>
                             
@@ -71,7 +63,7 @@
         @endcan
         <div class="card">
             <div class="card-header">
-                <h4 class="card-title">SENARAI</h4>
+                <h4 class="card-title">SENARAI LAPORAN YANG TELAH DIJANA</h4>
             </div>
             <div class="card-body">
                 <div class="row">
@@ -103,7 +95,7 @@
                 
                 processing: true,
                 serverSide: true,
-                ajax: "{{ route('list.document.event',['general','none','none']) }}",
+                ajax: "{{ route('list.report.generated',['general','none','none']) }}",
                 columns: [
                     {data: 'DT_RowIndex', name: 'DT_RowIndex', title: "#", searchable: false, orderable: false},
                     {data: 'name', name: 'DocumentName', title: "NAMA DOKUMEN"},
