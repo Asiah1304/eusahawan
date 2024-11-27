@@ -26,7 +26,7 @@
             <div class="card-body">
                 <div class="row">
                     <div class="col s12">
-                        <a href="{{ route('download.template') }}" class="btn btn-primary">
+                        <a href="{{ route('download.template.report-writer') }}" class="btn btn-primary">
                             Template Penjana Laporan
                         </a>
                     </div>
