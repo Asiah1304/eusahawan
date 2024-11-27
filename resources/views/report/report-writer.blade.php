@@ -21,7 +21,7 @@
         @endif
         <div class="card">
             <div class="card-header">
-                <h4 class="card-title">TEMPLATE PENJANA LAPORAN</h4>
+                <div class="float-left"><strong>TEMPLATE PENJANA LAPORAN</strong> </div>
             </div>
             <div class="card-body">
                 <div class="row">
