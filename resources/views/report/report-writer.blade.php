@@ -27,7 +27,7 @@
                 <div class="row">
                     <div class="col s12">
                         <a href="{{ route('download.template.report-writer') }}" class="btn btn-primary">
-                        <i class="fas fa-download ms-2"></i><i class="fas fa-download ms-2"></i>
+                        <i class="fa fa-cloud-download"></i><i class="fa fa-file-word-o"></i>
                         <span> Template Penjana Laporan </span>
                         </a>
                     </div>
