@@ -99,7 +99,8 @@
                 'teacher' => 'GURU',
                 'student' => 'PELAJAR',
                 'secretariat' => 'SEKRETERIAT',
-                'view-marks-details' => 'LIHAT BUTIRAN MARKAH'
+                'view-marks-details' => 'LIHAT BUTIRAN MARKAH',
+                'report-writer' => 'PENJANA LAPORAN'
                 ];
                 @endphp
                 @for ($i = 1; $i <= count(Request::segments()); $i++) <?php $segments .= '/' . Request::segment($i); ?> @if ($i < count(Request::segments())) @if (Request::segment($i)=='mye-usahawan' ) <li class="breadcrumb-item">{{ $translations['mye-usahawan'] }}</li>
