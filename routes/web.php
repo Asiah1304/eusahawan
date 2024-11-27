@@ -28,6 +28,7 @@ use App\Http\Middleware\AuthLock;
 use Illuminate\Support\Facades\Auth;
 
 use Illuminate\Support\Facades\Mail;
+use Illuminate\Support\Facades\Storage;
 
 /*
 |--------------------------------------------------------------------------
@@ -138,6 +139,18 @@ Route::middleware(['auth', 'auth.lock'])->group(function () {
         Route::get('/usahawan', [ReportController::class, 'indexUsahawan'])->name('get.list.reports.usahawan');
 
         Route::get('/report-writer', [ReportWriterController::class, 'index'])->name('get.reports.writer');
+
+        Route::get('/download-template', function () {
+            $filePath = 'templates/template-laporan.docx'; // Lokasi fail dalam storage
+            $fileName = 'template-laporan.docx'; // Nama fail untuk pengguna
+            
+            if (Storage::exists($filePath)) {
+                return Storage::download($filePath, $fileName);
+            } else {
+                abort(404, 'Template tidak dijumpai.');
+            }
+        })->name('download.template.report-writer');
+
         Route::post('/list-generated-report', [ReportWriterController::class, 'listGeneratedReport'])->name('list.report.generated');
     });
 
