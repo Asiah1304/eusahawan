@@ -35,42 +35,44 @@ class ReportWriterController extends Controller
 
     public function getAvailableJoins(Request $request)
     {
-        $primaryTable = $request->primary_table;
-        $modelNamespace = $this->getModelNamespace($primaryTable);
-        info($primaryTable);
-        info($modelNamespace);
         try {
-            
+            $primaryTable = $request->primary_table;
+            $modelNamespace = $this->getModelNamespace($primaryTable);
 
             if (!class_exists($modelNamespace)) {
-                return response()->json([
-                    'status' => 'error',
-                    'message' => "Model for $primaryTable not found"
-                ], 404);
+                return response()->json(['status' => 'error', 'message' => "Model for $primaryTable not found"], 404);
             }
 
-            // Buat instance model
             $modelInstance = new $modelNamespace;
+            $relations = [];
 
-            // Pastikan model extend dari BaseMongoModel
-            if (!method_exists($modelInstance, 'getRelationships')) {
-                return response()->json([
-                    'status' => 'error',
-                    'message' => "Model for $primaryTable does not support relationship detection."
-                ], 500);
+            foreach (get_class_methods($modelInstance) as $method) {
+                if (method_exists($modelInstance, $method)) {
+                    $reflection = new \ReflectionMethod($modelInstance, $method);
+                    if ($reflection->class == get_class($modelInstance) && $reflection->isPublic()) {
+                        $returnType = $reflection->invoke($modelInstance);
+                        if (
+                            $returnType instanceof \Jenssegers\Mongodb\Relations\BelongsTo ||
+                            $returnType instanceof \Jenssegers\Mongodb\Relations\HasOne ||
+                            $returnType instanceof \Jenssegers\Mongodb\Relations\HasMany
+                        ) {
+
+                            $relations[] = [
+                                'relation_name' => $method,
+                                'table' => $returnType->getRelated()->getTable(),
+                                'localField' => $returnType->getForeignKeyName(),
+                                'foreignField' => '_id'
+                            ];
+                        }
+                    }
+                }
             }
-
-            $relations = $modelInstance->getRelationships();
 
             return response()->json(['relations' => $relations]);
         } catch (\Exception $e) {
-            return response()->json([
-                'status' => 'error',
-                'message' => $e->getMessage()
-            ], 500);
+            return response()->json(['status' => 'error', 'message' => $e->getMessage()], 500);
         }
     }
-
 
     private function getModelNamespace($table)
     {
