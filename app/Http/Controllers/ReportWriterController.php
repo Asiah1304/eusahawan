@@ -217,12 +217,17 @@ class ReportWriterController extends Controller
             return $collection->aggregate($pipeline);
         });
 
-        // **Reorder fields based on UI drag-and-drop order**
-        $formattedResults = [];
-        foreach (iterator_to_array($results) as $row) {
-            $orderedRow = array_replace(array_flip($selectedColumns), $row);
-            $formattedResults[] = $orderedRow;
-        }
+            // **Reorder fields based on UI drag-and-drop order**
+            $formattedResults = [];
+            foreach (iterator_to_array($results) as $row) {
+                // Convert object ke array
+                $rowArray = json_decode(json_encode($row), true);
+
+                // Susun ikut urutan `selectedColumns`
+                $orderedRow = array_replace(array_flip($selectedColumns), $rowArray);
+
+                $formattedResults[] = $orderedRow;
+            }
 
         return response()->json([
             'status' => 'success',
