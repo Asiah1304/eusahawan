@@ -128,4 +128,132 @@ class ReportWriterController extends Controller
 
         return $matchedModel ?? null;
     }
+
+    public function generateReport(Request $request)
+    {
+        try {
+            // Validate input
+            $request->validate([
+                'primary_table' => 'required|string',
+                'joins' => 'nullable|array',
+                'joins.*.table' => 'required_with:joins|string',
+                'joins.*.localField' => 'required_with:joins|string',
+                'joins.*.foreignField' => 'required_with:joins|string',
+                'joins.*.alias' => 'required_with:joins|string',
+                'columns' => 'nullable|array',
+                'filters' => 'nullable|array',
+                'sort_by' => 'nullable|string',
+                'sort_order' => 'nullable|string|in:asc,desc',
+                'limit' => 'nullable|integer|min:1|max:1000'
+            ]);
+
+            $primaryTable = $request->primary_table;
+            $pipeline = [];
+
+            // Store alias untuk elak duplicate join
+            $aliasUsed = [];
+
+            // Add MongoDB `$lookup` for joins
+            if ($request->has('joins')) {
+                foreach ($request->joins as $join) {
+                    if (in_array($join['alias'], $aliasUsed)) {
+                        return response()->json(['status' => 'error', 'message' => "Alias '{$join['alias']}' already used"], 400);
+                    }
+                    $aliasUsed[] = $join['alias'];
+
+                    $pipeline[] = [
+                        '$lookup' => [
+                            'from' => $join['table'],
+                            'localField' => $join['localField'],
+                            'foreignField' => $join['foreignField'],
+                            'as' => $join['alias']
+                        ]
+                    ];
+
+                    // Unwind kalau hubungan many-to-many
+                    $pipeline[] = ['$unwind' => ["path" => "\${$join['alias']}", "preserveNullAndEmptyArrays" => true]];
+                }
+            }
+
+            // Apply filters (Ensure amount is treated as a number)
+            if ($request->has('filters')) {
+                $matchConditions = [];
+                foreach ($request->filters as $filter) {
+                    if (isset($filter['column'], $filter['operator'], $filter['value'])) {
+                        $value = is_numeric($filter['value']) ? (float) $filter['value'] : $filter['value'];
+                        $matchConditions[$filter['column']] = [
+                            $this->convertOperator($filter['operator']) => $value
+                        ];
+                    }
+                }
+                if (!empty($matchConditions)) {
+                    $pipeline[] = ['$match' => $matchConditions];
+                }
+            }
+
+            // Apply sorting
+            if ($request->has('sort_by')) {
+                $pipeline[] = [
+                    '$sort' => [$request->sort_by => $request->sort_order === 'desc' ? -1 : 1]
+                ];
+            }
+
+            // Apply limit
+            if ($request->has('limit')) {
+                $pipeline[] = ['$limit' => (int) $request->limit];
+            }
+
+            // Apply field selection using `$project`
+            if ($request->has('columns') && count($request->columns) > 0) {
+                $projectFields = [];
+
+                foreach ($request->columns as $column) {
+                    $exploded = explode('.', $column);
+                    if (count($exploded) > 1) {
+                        // Jika column dalam join (nested)
+                        $projectFields[$exploded[0] . '.' . $exploded[1]] = 1;
+                    } else {
+                        // Jika column dalam primary table
+                        $projectFields[$column] = 1;
+                    }
+                }
+                $pipeline[] = ['$project' => $projectFields];
+            }
+
+            // Execute the query
+            $results = DB::connection('mongodb')->collection($primaryTable)->raw(function ($collection) use ($pipeline) {
+                return $collection->aggregate($pipeline);
+            });
+
+            return response()->json([
+                'status' => 'success',
+                'data' => iterator_to_array($results)
+            ]);
+        } catch (\Exception $e) {
+            return response()->json([
+                'status' => 'error',
+                'message' => $e->getMessage()
+            ], 500);
+        }
+    }
+
+    /**
+     * Convert SQL-style operators to MongoDB operators
+     */
+    private function convertOperator($operator)
+    {
+        $operators = [
+            '='  => '$eq',
+            '!=' => '$ne',
+            '>'  => '$gt',
+            '>=' => '$gte',
+            '<'  => '$lt',
+            '<=' => '$lte',
+            'in' => '$in',
+            'not in' => '$nin'
+        ];
+
+        return $operators[$operator] ?? '$eq';
+    }
+
 }

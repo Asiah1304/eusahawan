@@ -58,7 +58,8 @@
                     </div>
 
                     <div class="col s12 mt-3">
-                        <button type="button" id="reset-fields" class="btn btn-warning">🔄 Reset Semua</button>
+                        <button type="button" id="reset-fields" class="btn btn-warning">🔄 Reset Pilihan Medan</button>
+                        <button type="button" id="generate-report" class="btn btn-primary">📊 Jana Laporan</button>
                     </div>
                 </div>
             </div>
@@ -80,7 +81,7 @@
         $(".select2").select2({
             closeOnSelect: false
         });
-        
+
         let allFields = {}; // Simpan semua medan asal
 
         $("#collection").on("change", function() {
@@ -215,6 +216,35 @@
             });
 
             attachRemoveListeners();
+        });
+
+        $("#generate-report").on("click", function() {
+            let selectedCollection = $("#collection").val();
+            let selectedJoins = $("#joins").val() || [];
+            let selectedFields = $("#fields-container li span").map((_, el) => $(el).text()).get();
+            let sortBy = $("#sort_by").val();
+            let sortOrder = $("#sort_order").val();
+            let limit = $("#limit").val();
+
+            fetch("{{ route('report.generate') }}", {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json",
+                        "X-CSRF-TOKEN": "{{ csrf_token() }}"
+                    },
+                    body: JSON.stringify({
+                        primary_table: selectedCollection,
+                        joins: selectedJoins,
+                        columns: selectedFields,
+                        sort_by: sortBy,
+                        sort_order: sortOrder,
+                        limit: parseInt(limit)
+                    })
+                })
+                .then(response => response.json())
+                .then(data => {
+                    console.log("Report Data:", data);
+                });
         });
     });
 </script>
