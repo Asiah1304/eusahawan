@@ -26,10 +26,9 @@
             </div>
             <div class="card-body">
                 <div class="row">
-                    <!-- Pilih Koleksi -->
-                    <div class="col-md-6">
-                        <label for="collection">Pilih Koleksi:</label>
-                        <select id="collection" class="form-control select2">
+                    <div class="col s12">
+                        <label for="collection">Pilih Koleksi Utama:</label>
+                        <select id="collection" class="form-control">
                             <option value="">-- Pilih Koleksi --</option>
                             @foreach($collections as $collection)
                             <option value="{{ $collection }}">{{ $collection }}</option>
@@ -37,32 +36,28 @@
                         </select>
                     </div>
 
-                    <!-- Pilih Join (Multiple Joins) -->
-                    <div class="col-md-6" id="join-container" style="display: none;">
-                        <label>Pilih Hubungan untuk Join:</label>
-                        <select id="joins" class="form-control select2" multiple>
-                            <!-- Option akan dimuatkan secara AJAX -->
+                    <div class="col s12 mt-3" id="join-container" style="display: none;">
+                        <label>Pilih Hubungan (Join):</label>
+                        <select id="joins" class="form-control" multiple>
+                            <!-- Option akan di-load melalui AJAX -->
                         </select>
                     </div>
 
-                    <!-- Pilih Medan -->
-                    <div class="col-md-6 mt-3">
-                        <label>Pilih Medan (Drag & Drop - Klik ❌ untuk buang):</label>
+                    <div class="col s12 mt-3">
+                        <label>Pilih Medan (Klik ❌ untuk buang):</label>
                         <ul id="fields-container" class="list-group">
-                            <!-- Medan akan dimasukkan secara AJAX -->
+                            <!-- Medan akan dimuatkan secara AJAX -->
                         </ul>
                     </div>
 
-                    <!-- Senarai Medan Yang Dibuang -->
-                    <div class="col-md-6 mt-3">
+                    <div class="col s12 mt-3">
                         <label>Senarai Medan Yang Dibuang:</label>
                         <ul id="removed-fields-container" class="list-group">
                             <!-- Medan yang dibuang akan muncul di sini -->
                         </ul>
                     </div>
 
-                    <!-- Reset Semua -->
-                    <div class="col-md-12 mt-3">
+                    <div class="col s12 mt-3">
                         <button type="button" id="reset-fields" class="btn btn-warning">🔄 Reset Semua</button>
                     </div>
                 </div>
@@ -82,95 +77,65 @@
 
 <script>
     $(document).ready(function() {
-        $(".select2").select2({
-            closeOnSelect: false
-        });
+        let allFields = {}; // Simpan semua medan asal
 
-        let allFields = []; // Simpan semua medan asal untuk reset
+        $("#collection, #joins").on("change", function() {
+            let collectionName = $("#collection").val();
+            let selectedJoins = $("#joins").val() || [];
 
-        $('#collection').on('change', function() {
-            let collectionName = $(this).val();
-            let joinContainer = $('#join-container');
-            let joinSelect = $('#joins');
-            let fieldContainer = $('#fields-container');
-            let removedFieldContainer = $('#removed-fields-container');
+            if (!collectionName) return;
 
-            joinSelect.empty();
-            fieldContainer.empty();
-            removedFieldContainer.empty();
-            allFields = [];
-
-            if (collectionName) {
-                // Fetch hubungan (joins)
-                fetch("{{ route('report.getJoins') }}", {
-                        method: "POST",
-                        headers: {
-                            "Content-Type": "application/json",
-                            "X-CSRF-TOKEN": "{{ csrf_token() }}"
-                        },
-                        body: JSON.stringify({
-                            primary_table: collectionName
-                        })
+            fetch("{{ route('report.getFields') }}", {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json",
+                        "X-CSRF-TOKEN": "{{ csrf_token() }}"
+                    },
+                    body: JSON.stringify({
+                        collection: collectionName,
+                        joins: selectedJoins
                     })
-                    .then(response => response.json())
-                    .then(data => {
-                        if (data.relations.length > 0) {
-                            data.relations.forEach(relation => {
-                                let option = `<option value="${relation.table}" 
-                                       data-local="${relation.localField}" 
-                                       data-foreign="${relation.foreignField}">
-                                       ${relation.relation_name} (${relation.table})
-                                    </option>`;
-                                joinSelect.append(option);
+                })
+                .then(response => response.json())
+                .then(data => {
+                    if (data.status === "success") {
+                        let fieldContainer = $('#fields-container');
+                        let removedFieldContainer = $('#removed-fields-container');
+
+                        fieldContainer.empty();
+                        removedFieldContainer.empty();
+
+                        allFields = {}; // Kosongkan sebelum tambah baru
+
+                        Object.keys(data.fields).forEach(collection => {
+                            data.fields[collection].forEach(field => {
+                                let fieldKey = collection + "." + field; // Nama penuh (contoh: users.email)
+                                allFields[fieldKey] = collection;
+                                fieldContainer.append(createFieldItem(fieldKey));
                             });
+                        });
 
-                            joinContainer.show();
-                        } else {
-                            joinContainer.hide();
-                        }
-                    });
-
-                // Fetch medan
-                fetch("{{ route('report.getFields') }}", {
-                        method: "POST",
-                        headers: {
-                            "Content-Type": "application/json",
-                            "X-CSRF-TOKEN": "{{ csrf_token() }}"
-                        },
-                        body: JSON.stringify({
-                            collection: collectionName
-                        })
-                    })
-                    .then(response => response.json())
-                    .then(data => {
-                        if (data.fields.length > 0) {
-                            allFields = [...data.fields]; // Simpan semua medan asal
-
-                            data.fields.forEach(field => {
-                                let listItem = createFieldItem(field);
-                                fieldContainer.append(listItem);
-                            });
-
-                            attachRemoveListeners();
-                        } else {
-                            fieldContainer.append('<li class="list-group-item">Tiada medan tersedia</li>');
-                        }
-                    });
-            }
+                        attachRemoveListeners();
+                    }
+                });
         });
 
         function createFieldItem(field) {
-            return `<li class="list-group-item d-flex justify-content-between align-items-center">
-                    <span>${field}</span>
-                    <button type="button" class="btn btn-sm btn-danger remove-field" data-field="${field}">❌</button>
-                </li>`;
+            return `
+            <li class="list-group-item d-flex justify-content-between align-items-center">
+                <span>${field}</span>
+                <button type="button" class="btn btn-sm btn-danger remove-field" data-field="${field}">❌</button>
+            </li>
+        `;
         }
 
         function createRemovedFieldItem(field) {
-            return `<li class="list-group-item d-flex justify-content-between align-items-center">
-                    <span>${field}</span>
-                    <button type="button" class="btn btn-sm btn-success restore-field" data-field="${field}">+ Tambah</button>
-                </li>`;
+            return `
+            <li class="list-group-item d-flex justify-content-between align-items-center">
+                <span>${field}</span>
+                <button type="button" class="btn btn-sm btn-success restore-field" data-field="${field}">+ Tambah</button>
+            </li>
+        `;
         }
 
         function attachRemoveListeners() {
@@ -191,7 +156,6 @@
             });
         }
 
-        // Reset Semua Medan
         $("#reset-fields").on("click", function() {
             let fieldContainer = $('#fields-container');
             let removedFieldContainer = $('#removed-fields-container');
@@ -199,14 +163,12 @@
             fieldContainer.empty();
             removedFieldContainer.empty();
 
-            allFields.forEach(field => {
+            Object.keys(allFields).forEach(field => {
                 fieldContainer.append(createFieldItem(field));
             });
 
             attachRemoveListeners();
         });
-
-        $("#fields-container").sortable(); // Aktifkan drag & drop
     });
 </script>
 @endsection

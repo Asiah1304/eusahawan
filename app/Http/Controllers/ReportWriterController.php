@@ -23,16 +23,32 @@ class ReportWriterController extends Controller
 
     public function getFields(Request $request)
     {
-        $collectionName = $request->input('collection');
+        try {
+            $collectionName = $request->collection;
+            $joins = $request->joins ?? []; // Ambil hubungan join yang dipilih
 
-        // Ambil satu dokumen pertama dalam koleksi
-        $firstRecord = DB::connection('mongodb')->collection($collectionName)->first();
+            $collections = [$collectionName, ...$joins]; // Gabungkan koleksi utama + join
 
-        // Pastikan rekod wujud sebelum dapatkan medan
-        $fields = $firstRecord ? array_keys($firstRecord) : [];
+            $fields = [];
 
-        return response()->json(['fields' => $fields]);
+            foreach ($collections as $collection) {
+                $firstRecord = DB::connection('mongodb')->collection($collection)->first();
+                if ($firstRecord) {
+                    $fields[$collection] = array_keys($firstRecord);
+                } else {
+                    $fields[$collection] = [];
+                }
+            }
+
+            return response()->json([
+                'status' => 'success',
+                'fields' => $fields
+            ]);
+        } catch (\Exception $e) {
+            return response()->json(['status' => 'error', 'message' => $e->getMessage()], 500);
+        }
     }
+
 
     public function getAvailableJoins(Request $request)
     {
