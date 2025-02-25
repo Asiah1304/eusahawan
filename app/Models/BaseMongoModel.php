@@ -34,7 +34,7 @@ abstract class BaseMongoModel extends Model
                     $relationships[] = [
                         'relation_name' => $method,
                         'related_model' => get_class($returnType->getRelated()), // Ambil model berkaitan
-                        'foreign_key' => method_exists($returnType, 'getForeignKeyName') ? $returnType->getForeignKeyName() : $this->guessForeignKey($returnType)
+                        'foreign_key' => $returnType->getForeignKeyName()
                     ];
                 }
             } catch (\Throwable $e) {
@@ -44,23 +44,4 @@ abstract class BaseMongoModel extends Model
 
         return $relationships;
     }
-    private function guessForeignKey($relation)
-    {
-        // Dapatkan model berkaitan
-        $relatedModel = $relation->getRelated();
-
-        // Ambil nama model (contoh: App\Models\State -> State -> state)
-        $relatedTable = strtolower(class_basename($relatedModel));
-
-        // Cuba cari FK dalam `$this->fillable`
-        foreach ($this->fillable as $field) {
-            if (str_contains($field, $relatedTable)) {
-                return $field; // Return kalau match
-            }
-        }
-
-        // Default fallback: assumption FK adalah `model_id`
-        return $relatedTable . '_id';
-    }
-
 }

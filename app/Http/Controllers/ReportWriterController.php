@@ -287,11 +287,10 @@ class ReportWriterController extends Controller
         $modelInstance = new $modelNamespace;
         foreach ($modelInstance->getRelationships() as $relation) {
             if ($relation['related_model'] === $this->getModelNamespace($joinTable)) {
-                info("Found relation: ", $relation);
                 return [
                     'table' => $joinTable,
                     'localField' => $relation['foreign_key'],
-                    'foreignField' => '_id',
+                    'foreignField' => $relation['relation_name'].'_id',
                     'alias' => $relation['relation_name']
                 ];
             }
