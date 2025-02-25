@@ -212,6 +212,7 @@ class ReportWriterController extends Controller
                 $pipeline[] = ['$project' => $projectFields];
             }
 
+            info('MongoDB Aggregation Pipeline:', $pipeline);
             // **Execute the query**
             $results = DB::connection('mongodb')->collection($primaryTable)->raw(function ($collection) use ($pipeline) {
                 return $collection->aggregate($pipeline);
@@ -222,8 +223,6 @@ class ReportWriterController extends Controller
             foreach (iterator_to_array($results) as $row) {
                 // Convert object ke array
                 $rowArray = json_decode(json_encode($row), true);
-                info('Row Data:', $rowArray);
-                info('Selected Columns:', $selectedColumns);
 
                 // Susun ikut urutan `selectedColumns`
                 $orderedRow = array_map(function ($column) use ($rowArray) {
