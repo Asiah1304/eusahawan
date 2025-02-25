@@ -14,31 +14,18 @@ trait HasRelationships
 
     public function getRelationships()
     {
-        if (self::$relationshipDepth > 2) { // Hadkan recursive depth ke 2
-            return [];
-        }
-
-        self::$relationshipDepth++; // Tambah counter sebelum masuk loop
-
         $relationships = [];
         $methods = get_class_methods($this);
 
         foreach ($methods as $method) {
             try {
-                $reflection = new \ReflectionMethod($this, $method);
-
-                // Pastikan method memang milik model ini & bukan dari parent class
-                if ($reflection->class !== get_class($this) || !$reflection->isPublic()) {
-                    continue;
-                }
-
-                // Pastikan hanya method yang return relationship diproses
-                if (!$this->isRelationshipMethod($method)) {
-                    continue;
-                }
-
-                // Gunakan getRelationValue() untuk invoke method dengan selamat
+                // Gunakan getRelationValue() terus
                 $returnType = $this->getRelationValue($method);
+
+                // Jika return type adalah null, skip method ni
+                if ($returnType === null) {
+                    continue;
+                }
 
                 if (
                     $returnType instanceof \Jenssegers\Mongodb\Relations\BelongsTo ||
@@ -54,12 +41,9 @@ trait HasRelationships
                     ];
                 }
             } catch (\Throwable $e) {
-                // Log error & teruskan loop, jangan berhenti
                 \Log::error("Error processing method: " . $method . " - " . $e->getMessage());
             }
         }
-
-        self::$relationshipDepth--; // Kurangkan depth selepas keluar loop
 
         return $relationships;
     }
