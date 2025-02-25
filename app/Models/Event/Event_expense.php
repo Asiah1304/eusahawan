@@ -7,7 +7,7 @@ use App\Models\BaseMongoModel;
 use App\Models\System_settings;
 
 
-class Event_expense extends BaseMongoModelongoModel
+class Event_expense extends BaseMongoModel
 {
     protected $connection = 'mongodb';
     protected $table = 'event_expenses';

@@ -6,7 +6,7 @@ use App\Models\User;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use App\Models\BaseMongoModel;
 
-class Supervision extends BaseMongoModelongoModel
+class Supervision extends BaseMongoModel
 {
     use HasFactory;
     protected $fillable = [

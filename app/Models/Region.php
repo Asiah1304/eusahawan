@@ -6,7 +6,7 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use App\Models\BaseMongoModel;
 use App\Models\State;
 
-class Region extends BaseMongoModelongoModel
+class Region extends BaseMongoModel
 {
     use HasFactory;
     protected $connection = 'mongodb';

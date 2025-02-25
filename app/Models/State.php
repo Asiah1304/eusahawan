@@ -5,7 +5,7 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use App\Models\BaseMongoModel;
 
-class State extends BaseMongoModelongoModel
+class State extends BaseMongoModel
 {
     protected $connection = 'mongodb';
 
