@@ -3,13 +3,13 @@
 namespace App\Models\Event;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
-use Jenssegers\Mongodb\Eloquent\Model;
+use App\Models\BaseMongoModel;
 use App\Models\Event\Event;
 use App\Models\User_roles as Roles;
 
 
 
-class Event_participant extends Model
+class Event_participant extends BaseMongoModel
 {
     protected $connection = 'mongodb';
     protected $table = 'event_participants';

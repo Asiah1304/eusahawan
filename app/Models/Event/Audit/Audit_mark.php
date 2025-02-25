@@ -3,13 +3,13 @@
 namespace App\Models\Event\Audit;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
-use Jenssegers\Mongodb\Eloquent\Model;
+use App\Models\BaseMongoModel;
 use App\Models\Event\Event;
 use App\Models\User;
 use App\Models\Event\Audit\Audit_item;
 use App\Models\Event\Event_attendees;
 
-class Audit_mark extends Model
+class Audit_mark extends BaseMongoModel
 {
     use HasFactory;
     protected $connection = 'mongodb';
