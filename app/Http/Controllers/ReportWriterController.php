@@ -160,7 +160,7 @@ class ReportWriterController extends Controller
                             '$lookup' => [
                                 'from' => $relation['table'],
                                 'localField' => $relation['localField'],
-                                'foreignField' => '_id',
+                                'foreignField' => $relation['foreignField'],
                                 'as' => $relation['alias']
                             ]
                         ];
@@ -287,6 +287,7 @@ class ReportWriterController extends Controller
         $modelInstance = new $modelNamespace;
         foreach ($modelInstance->getRelationships() as $relation) {
             if ($relation['related_model'] === $this->getModelNamespace($joinTable)) {
+                info("Found relation: ", $relation);
                 return [
                     'table' => $joinTable,
                     'localField' => $relation['foreign_key'],
