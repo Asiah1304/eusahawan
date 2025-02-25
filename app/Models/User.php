@@ -117,6 +117,15 @@ class User extends Authenticatable
         return $this->hasMany(UserArchives::class,'user_id','_id');
     }
 
+
+    // public function mentor(){
+    //     return $this->belongsTo(self::class,'mentor_id');
+    // }
+    
+    // public function mentee(){
+    //     return $this->hasMany(self::class,'_id', 'mentor_id');
+    // } 
+
     public function grade(){
         return $this->hasOne(Grade::class, '_id', 'grade_id');
     }

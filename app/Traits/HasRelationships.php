@@ -10,26 +10,35 @@ use Jenssegers\Mongodb\Relations\BelongsToMany;
 
 trait HasRelationships
 {
+    private static $relationshipDepth = 0; // Tambah depth counter
+
     public function getRelationships()
     {
+        if (self::$relationshipDepth > 2) {
+            return []; // Stop recursion kalau lebih dari 2 depth
+        }
+
+        self::$relationshipDepth++; // Tambah depth sebelum masuk loop
+
         $relationships = [];
         $methods = get_class_methods($this);
 
         foreach ($methods as $method) {
             try {
-                $reflection = new ReflectionMethod($this, $method);
+                $reflection = new \ReflectionMethod($this, $method);
 
                 if ($reflection->class !== get_class($this) || !$reflection->isPublic()) {
                     continue;
                 }
 
-                $returnType = $reflection->invoke($this);
+                // Gunakan getRelationValue() untuk elak masalah invoke()
+                $returnType = $this->getRelationValue($method);
 
                 if (
-                    $returnType instanceof BelongsTo ||
-                    $returnType instanceof HasOne ||
-                    $returnType instanceof HasMany ||
-                    $returnType instanceof BelongsToMany
+                    $returnType instanceof \Jenssegers\Mongodb\Relations\BelongsTo ||
+                    $returnType instanceof \Jenssegers\Mongodb\Relations\HasOne ||
+                    $returnType instanceof \Jenssegers\Mongodb\Relations\HasMany ||
+                    $returnType instanceof \Jenssegers\Mongodb\Relations\BelongsToMany
                 ) {
 
                     $relationships[] = [
@@ -39,10 +48,13 @@ trait HasRelationships
                     ];
                 }
             } catch (\Throwable $e) {
-                // Abaikan method yang bukan relationship
+                \Log::error("Error processing method: " . $method . " - " . $e->getMessage());
             }
         }
 
+        self::$relationshipDepth--; // Kurangkan depth selepas keluar loop
+
         return $relationships;
     }
+
 }
