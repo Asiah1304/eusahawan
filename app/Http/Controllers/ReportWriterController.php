@@ -36,11 +36,54 @@ class ReportWriterController extends Controller
 
     public function getAvailableJoins(Request $request)
     {
-        $primaryTable = $request->primary_table;
-        info($primaryTable);
-        $modelNamespace = $this->getModelNamespace($primaryTable);
+        try {
+            $primaryTable = $request->primary_table;
+            $modelNamespace = $this->getModelNamespace($primaryTable);
 
-        info($modelNamespace);
+            if (!$modelNamespace) {
+                return response()->json([
+                    'status' => 'error',
+                    'message' => "Model for $primaryTable not found"
+                ], 404);
+            }
+
+            $modelInstance = new $modelNamespace;
+
+            // Pastikan model ada function `getRelationships`
+            if (!method_exists($modelInstance, 'getRelationships')) {
+                return response()->json([
+                    'status' => 'error',
+                    'message' => "Model for $primaryTable does not support relationship detection."
+                ], 500);
+            }
+
+            $relations = $modelInstance->getRelationships();
+            $availableJoins = [];
+
+            foreach ($relations as $relation) {
+                $relatedModelClass = $relation['related_model'];
+
+                if (class_exists($relatedModelClass)) {
+                    $relatedModelInstance = new $relatedModelClass;
+
+                    $availableJoins[] = [
+                        'relation_name' => $relation['relation_name'],
+                        'table' => $relatedModelInstance->getTable(), // Ambil nama collection dalam MongoDB
+                        'localField' => $relation['foreign_key'],
+                        'foreignField' => '_id'
+                    ];
+                }
+            }
+
+            info($availableJoins);
+
+            return response()->json(['relations' => $availableJoins]);
+        } catch (\Exception $e) {
+            return response()->json([
+                'status' => 'error',
+                'message' => $e->getMessage()
+            ], 500);
+        }
     }
 
     private function getModelNamespace($table)
