@@ -45,7 +45,7 @@ class ReportWriterController extends Controller
 
     private function getModelNamespace($table)
     {
-        $baseNamespace = "App\\Models\\"; // Namespace root untuk semua model
+        $baseNamespace = "App\\Models"; // Base namespace tanpa trailing backslash
         $basePath = app_path('Models'); // Path root untuk model
 
         // Normalize nama table ke bentuk yang boleh match model
@@ -54,8 +54,10 @@ class ReportWriterController extends Controller
 
         // Dapatkan semua fail PHP dalam `app/Models/`
         $modelFiles = collect(\File::allFiles($basePath))->map(function ($file) use ($basePath, $baseNamespace) {
-            $relativePath = str_replace([$basePath, '/', '.php'], ['', '\\', ''], $file->getPathname());
-            return $baseNamespace . $relativePath; // Contoh: App\Models\Event\EventStatus
+            // Convert path fail ke namespace yang betul tanpa double backslash
+            $relativePath = str_replace([$basePath, '/', '\\', '.php'], ['', '\\', '\\', ''], $file->getPathname());
+
+            return trim($baseNamespace . '\\' . $relativePath, '\\'); // Buang trailing backslash
         });
 
         // Cari model yang match dengan nama table (case-insensitive)
@@ -64,9 +66,9 @@ class ReportWriterController extends Controller
                 strtolower(class_basename($modelClass)) === strtolower($singularTableUnderscore);
         });
 
-        // Return model yang dijumpai
         return $matchedModel ?? null;
     }
+
 
 
 
