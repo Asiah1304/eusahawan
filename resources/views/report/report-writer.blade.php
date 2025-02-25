@@ -26,9 +26,9 @@
             </div>
             <div class="card-body">
                 <div class="row">
-                    <div class="col s12">
+                    <div class="col-md-6">
                         <label for="collection">Pilih Koleksi Utama:</label>
-                        <select id="collection" class="form-control">
+                        <select id="collection" class="form-control select2">
                             <option value="">-- Pilih Koleksi --</option>
                             @foreach($collections as $collection)
                             <option value="{{ $collection }}">{{ $collection }}</option>
@@ -36,9 +36,9 @@
                         </select>
                     </div>
 
-                    <div class="col s12 mt-3" id="join-container" style="display: none;">
+                    <div class="col-md-6" id="join-container" style="display: none;">
                         <label>Pilih Hubungan (Join):</label>
-                        <select id="joins" class="form-control" multiple>
+                        <select id="joins" class="form-control select2" multiple>
                             <!-- Option akan di-load melalui AJAX -->
                         </select>
                     </div>
@@ -77,6 +77,10 @@
 
 <script>
     $(document).ready(function() {
+        $(".select2").select2({
+            closeOnSelect: false
+        });
+        
         let allFields = {}; // Simpan semua medan asal
 
         $("#collection").on("change", function() {
