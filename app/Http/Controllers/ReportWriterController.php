@@ -129,98 +129,113 @@ class ReportWriterController extends Controller
     }
 
     public function generateReport(Request $request)
-    {
-        try {
-            // Validate input
-            $request->validate([
-                'primary_table' => 'required|string',
-                'joins' => 'nullable|array', // Pastikan array boleh kosong
-                'joins.*' => 'string', // Pastikan setiap elemen dalam array adalah string
-                'columns' => 'nullable|array',
-                'columns.*' => 'string',
-                'filters' => 'nullable|array',
-                'filters.*.column' => 'required_with:filters|string',
-                'filters.*.operator' => 'required_with:filters|string',
-                'filters.*.value' => 'required_with:filters',
-                'sort_by' => 'nullable|string',
-                'sort_order' => 'nullable|string|in:asc,desc',
-                'limit' => 'nullable'
-            ]);
+{
+    try {
+        // Validate input
+        $request->validate([
+            'primary_table' => 'required|string',
+            'joins' => 'nullable|array',
+            'joins.*' => 'string',
+            'columns' => 'nullable|array',
+            'columns.*' => 'string',
+            'filters' => 'nullable|array',
+            'filters.*.column' => 'required_with:filters|string',
+            'filters.*.operator' => 'required_with:filters|string',
+            'filters.*.value' => 'required_with:filters',
+            'sort_by' => 'nullable|string',
+            'sort_order' => 'nullable|string|in:asc,desc',
+            'limit' => 'nullable|integer|min:1|max:1000'
+        ]);
 
-            $primaryTable = $request->primary_table;
-            $pipeline = [];
+        $primaryTable = $request->primary_table;
+        $pipeline = [];
+        $selectedColumns = $request->columns ?? [];
 
-            // Ambil hubungan `joins` dari model yang dipilih
-            $joins = [];
-            if ($request->has('joins')) {
-                foreach ($request->joins as $joinTable) {
-                    $relation = $this->getJoinDetails($primaryTable, $joinTable);
-                    if ($relation) {
-                        $pipeline[] = [
-                            '$lookup' => [
-                                'from' => $relation['table'],
-                                'localField' => $relation['localField'],
-                                'foreignField' => $relation['foreignField'],
-                                'as' => $relation['alias']
-                            ]
-                        ];
-                    }
+        // **Handle Joins**
+        if ($request->has('joins')) {
+            foreach ($request->joins as $joinTable) {
+                $relation = $this->getJoinDetails($primaryTable, $joinTable);
+                if ($relation) {
+                    $pipeline[] = [
+                        '$lookup' => [
+                            'from' => $relation['table'],
+                            'localField' => $relation['localField'],
+                            'foreignField' => '_id',
+                            'as' => $relation['alias']
+                        ]
+                    ];
                 }
             }
+        }
 
-            // Apply filters
-            if ($request->has('filters')) {
-                $matchConditions = [];
-                foreach ($request->filters as $filter) {
-                    if (isset($filter['column'], $filter['operator'], $filter['value'])) {
-                        $value = is_numeric($filter['value']) ? (float) $filter['value'] : $filter['value'];
-                        $matchConditions[$filter['column']] = [
-                            $this->convertOperator($filter['operator']) => $value
-                        ];
-                    }
-                }
-                if (!empty($matchConditions)) {
-                    $pipeline[] = ['$match' => $matchConditions];
+        // **Apply Filters**
+        if ($request->has('filters')) {
+            $matchConditions = [];
+            foreach ($request->filters as $filter) {
+                if (isset($filter['column'], $filter['operator'], $filter['value'])) {
+                    $value = is_numeric($filter['value']) ? (float) $filter['value'] : $filter['value'];
+                    $matchConditions[$filter['column']] = [
+                        $this->convertOperator($filter['operator']) => $value
+                    ];
                 }
             }
-
-            // Apply sorting
-            if ($request->has('sort_by')) {
-                $pipeline[] = [
-                    '$sort' => [$request->sort_by => $request->sort_order === 'desc' ? -1 : 1]
-                ];
+            if (!empty($matchConditions)) {
+                $pipeline[] = ['$match' => $matchConditions];
             }
+        }
 
-            // Apply limit (kalau null, ignore)
-            if ($request->has('limit') && !is_null($request->limit)) {
-                $pipeline[] = ['$limit' => (int) $request->limit];
-            }
+        // **Apply Sorting**
+        if ($request->has('sort_by')) {
+            $pipeline[] = [
+                '$sort' => [$request->sort_by => $request->sort_order === 'desc' ? -1 : 1]
+            ];
+        }
 
-            // Apply field selection using `$project`
-            if ($request->has('columns') && count($request->columns) > 0) {
-                $projectFields = [];
-                foreach ($request->columns as $column) {
+        // **Apply Limit**
+        if ($request->has('limit') && !is_null($request->limit)) {
+            $pipeline[] = ['$limit' => (int) $request->limit];
+        }
+
+        // **Apply Field Selection (`$project`)**
+        if (count($selectedColumns) > 0) {
+            $projectFields = [];
+
+            foreach ($selectedColumns as $column) {
+                if ($column !== '_id') {
                     $projectFields[$column] = 1;
                 }
-                $pipeline[] = ['$project' => $projectFields];
             }
 
-            // Execute the query
-            $results = DB::connection('mongodb')->collection($primaryTable)->raw(function ($collection) use ($pipeline) {
-                return $collection->aggregate($pipeline);
-            });
+            // Pastikan `_id` tidak hilang dalam result
+            $projectFields['_id'] = 1;
 
-            return response()->json([
-                'status' => 'success',
-                'data' => iterator_to_array($results)
-            ]);
-        } catch (\Exception $e) {
-            return response()->json([
-                'status' => 'error',
-                'message' => $e->getMessage()
-            ], 500);
+            $pipeline[] = ['$project' => $projectFields];
         }
+
+        // **Execute the query**
+        $results = DB::connection('mongodb')->collection($primaryTable)->raw(function ($collection) use ($pipeline) {
+            return $collection->aggregate($pipeline);
+        });
+
+        // **Reorder fields based on UI drag-and-drop order**
+        $formattedResults = [];
+        foreach (iterator_to_array($results) as $row) {
+            $orderedRow = array_replace(array_flip($selectedColumns), $row);
+            $formattedResults[] = $orderedRow;
+        }
+
+        return response()->json([
+            'status' => 'success',
+            'data' => $formattedResults
+        ]);
+
+    } catch (\Exception $e) {
+        return response()->json([
+            'status' => 'error',
+            'message' => $e->getMessage()
+        ], 500);
     }
+}
 
     /**
      * Convert SQL-style operators to MongoDB operators
