@@ -26,7 +26,7 @@ use Laravel\Sanctum\HasApiTokens;
 use App\Traits\LockableTrait;
 
 
-class User extends Authenticatable 
+class User extends BaseMongoModel 
 {
     use LockableTrait;
     protected $connection = 'mongodb';
