@@ -8,7 +8,7 @@ use App\Models\User;
 use App\Models\Event\Event;
 
 
-class Event_status extends BaseMongoModelongoModelongoModelongoModel
+class Event_status extends BaseMongoModel
 {
     protected $connection = 'mongodb';
     protected $table = 'event_status';
