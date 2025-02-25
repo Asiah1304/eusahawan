@@ -52,42 +52,22 @@ class ReportWriterController extends Controller
         $singularTableCamelCase = ucfirst(Str::singular(Str::camel($table))); // system_settings -> SystemSettings
         $singularTableUnderscore = ucfirst(Str::singular($table)); // system_settings -> System_settings
 
-        $modelFiles = new \RecursiveIteratorIterator(new \RecursiveDirectoryIterator($basePath));
+        // Dapatkan semua fail PHP dalam `app/Models/`
+        $modelFiles = collect(\File::allFiles($basePath))->map(function ($file) use ($basePath, $baseNamespace) {
+            $relativePath = str_replace([$basePath, '/', '.php'], ['', '\\', ''], $file->getPathname());
+            return $baseNamespace . $relativePath; // Contoh: App\Models\Event\EventStatus
+        });
 
-        foreach ($modelFiles as $file) {
-            if ($file->isFile() && $file->getExtension() === 'php') {
-                // Convert path fail ke namespace yang betul
-                $relativePath = str_replace([$basePath, '/', '.php'], ['', '\\', ''], $file->getPathname());
-                $modelClass = $baseNamespace . $relativePath;
+        // Cari model yang match dengan nama table (case-insensitive)
+        $matchedModel = $modelFiles->first(function ($modelClass) use ($singularTableCamelCase, $singularTableUnderscore) {
+            return strtolower(class_basename($modelClass)) === strtolower($singularTableCamelCase) ||
+                strtolower(class_basename($modelClass)) === strtolower($singularTableUnderscore);
+        });
 
-                // Ambil nama class tanpa namespace
-                $modelBasename = class_basename($modelClass);
-
-                // Jika model wujud dan match dengan salah satu normalisasi nama table
-                if (
-                    class_exists($modelClass) &&
-                    (strtolower($modelBasename) === strtolower($singularTableCamelCase) ||
-                        strtolower($modelBasename) === strtolower($singularTableUnderscore))
-                ) {
-                    return $modelClass;
-                }
-            }
-        }
-
-        // Jika tak jumpa, fallback ke lokasi default dalam root Models
-        $defaultClassCamelCase = $baseNamespace . ucfirst(Str::singular(Str::camel($table)));
-        $defaultClassUnderscore = $baseNamespace . ucfirst(Str::singular($table));
-
-        if (class_exists($defaultClassCamelCase)) {
-            return $defaultClassCamelCase;
-        }
-
-        if (class_exists($defaultClassUnderscore)) {
-            return $defaultClassUnderscore;
-        }
-
-        return null; // Kalau tak jumpa, return null
+        // Return model yang dijumpai
+        return $matchedModel ?? null;
     }
+
 
 
 }
