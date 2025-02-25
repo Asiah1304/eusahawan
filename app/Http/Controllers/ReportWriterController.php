@@ -49,27 +49,27 @@ class ReportWriterController extends Controller
         $basePath = app_path('Models'); // Path root untuk model
 
         // Normalize nama table ke bentuk yang boleh match model
-        $singularTableCamelCase = ucfirst(Str::singular(Str::camel($table))); // system_settings -> SystemSettings
-        $singularTableUnderscore = ucfirst(Str::singular($table)); // system_settings -> System_settings
+        $tableSingular = Str::singular($table); // system_settings -> system_setting (Laravel default behavior)
+        $tableSingularUnderscore = ucfirst($tableSingular); // system_setting -> System_setting
+        $tableOriginalUnderscore = ucfirst($table); // system_settings -> System_settings
+        $tableCamelCase = ucfirst(Str::camel($table)); // system_settings -> SystemSettings
 
         // Dapatkan semua fail PHP dalam `app/Models/`
         $modelFiles = collect(\File::allFiles($basePath))->map(function ($file) use ($basePath, $baseNamespace) {
-            // Convert path fail ke namespace yang betul tanpa double backslash
-            $relativePath = str_replace([$basePath, '/', '\\', '.php'], ['', '\\', '\\', ''], $file->getPathname());
+            // Dapatkan path relatif dan buang `.php`
+            $relativePath = str_replace([$basePath, '/', '.php'], ['', '\\', ''], $file->getPathname());
 
-            return trim($baseNamespace . '\\' . $relativePath, '\\'); // Buang trailing backslash
+            // Buang `\\` berlebihan dan pastikan namespace betul
+            return preg_replace('/\\\\+/', '\\', trim($baseNamespace . '\\' . $relativePath, '\\'));
         });
 
         // Cari model yang match dengan nama table (case-insensitive)
-        $matchedModel = $modelFiles->first(function ($modelClass) use ($singularTableCamelCase, $singularTableUnderscore) {
-            return strtolower(class_basename($modelClass)) === strtolower($singularTableCamelCase) ||
-                strtolower(class_basename($modelClass)) === strtolower($singularTableUnderscore);
+        $matchedModel = $modelFiles->first(function ($modelClass) use ($tableSingularUnderscore, $tableOriginalUnderscore, $tableCamelCase) {
+            return strtolower(class_basename($modelClass)) === strtolower($tableSingularUnderscore) ||
+                strtolower(class_basename($modelClass)) === strtolower($tableOriginalUnderscore) ||
+                strtolower(class_basename($modelClass)) === strtolower($tableCamelCase);
         });
 
         return $matchedModel ?? null;
     }
-
-
-
-
 }
