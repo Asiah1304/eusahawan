@@ -10,7 +10,10 @@ class ReportWriterController extends Controller
 {
     public function index()
     {
-        $collections = collect(DB::connection('mongodb')->getMongoDB()->listCollections())->map(fn($collection) => $collection->getName());
+        $collections = collect(DB::connection('mongodb')->getMongoDB()->listCollections())
+        ->map(fn($collection) => $collection->getName())
+        ->sort()
+        ->values(); // Reset indeks array untuk mengelakkan "gaps"
 
         if (Gate::check('isSecretariatAndAdmin')) {
             return view('report.report-writer')->with('collections', $collections);
