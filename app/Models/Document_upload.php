@@ -4,10 +4,10 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Support\Facades\Storage;
-use Jenssegers\Mongodb\Eloquent\Model;
+use App\Models\BaseMongoModel;
 use Carbon\Carbon;
 
-class Document_upload extends Model
+class Document_upload extends BaseMongoModel
 {
 
     protected $connection = 'mongodb';

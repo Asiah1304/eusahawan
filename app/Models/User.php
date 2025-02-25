@@ -5,7 +5,7 @@ use  App\Http\Controllers\DocumentController;
 
 use Illuminate\Contracts\Auth\MustVerifyEmail;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
-use Jenssegers\Mongodb\Eloquent\Model;
+use App\Models\BaseMongoModel;
 use Illuminate\Http\Request;
 use Jenssegers\Mongodb\Auth\User as Authenticatable;
 use App\Models\User_roles as Roles;

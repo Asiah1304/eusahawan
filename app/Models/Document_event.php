@@ -4,9 +4,9 @@ namespace App\Models;
 
 use App\Models\Event\Event;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
-use Jenssegers\Mongodb\Eloquent\Model;
+use App\Models\BaseMongoModel;
 
-class Document_event extends Model
+class Document_event extends BaseMongoModel
 {
     use HasFactory;
 

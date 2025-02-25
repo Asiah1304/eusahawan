@@ -3,12 +3,12 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
-use Jenssegers\Mongodb\Eloquent\Model;
+use App\Models\BaseMongoModel;
 use App\Models\User;
 use App\Models\Institution;
 
 
-class Institution_status extends Model
+class Institution_status extends BaseMongoModel
 {
     use HasFactory;
     protected $connection = 'mongodb';
