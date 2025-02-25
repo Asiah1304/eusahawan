@@ -25,7 +25,7 @@ use Carbon\Carbon;
 use Illuminate\Notifications\Notifiable;
 use Laravel\Sanctum\HasApiTokens;
 use App\Traits\LockableTrait;
-
+use ReflectionMethod;
 
 class User extends Authenticatable 
 {
