@@ -87,22 +87,32 @@ class User extends Authenticatable
         'last_seen' => 'datetime',
     ];
 
+    private static $relationshipDepth = 0;
+    private static $processedMethods = [];
+
     public function getRelationships()
     {
+        if (self::$relationshipDepth > 2) { // Hadkan ke max 2 depth
+            return [];
+        }
+
+        self::$relationshipDepth++; // Tambah counter
+
         $relationships = [];
         $methods = get_class_methods($this);
 
         foreach ($methods as $method) {
             try {
-                $reflection = new ReflectionMethod($this, $method);
-
-                // Pastikan method milik model ini, bukan dari parent
-                if ($reflection->class !== get_class($this) || !$reflection->isPublic()) {
+                if (in_array($method, self::$processedMethods)) { // Elak method berulang kali
                     continue;
                 }
+                self::$processedMethods[] = $method;
 
-                // Invoke method untuk check return type
-                $returnType = $reflection->invoke($this);
+                $returnType = $this->getRelationValue($method);
+
+                if ($returnType === null) {
+                    continue;
+                }
 
                 if (
                     $returnType instanceof \Jenssegers\Mongodb\Relations\BelongsTo ||
@@ -113,17 +123,19 @@ class User extends Authenticatable
 
                     $relationships[] = [
                         'relation_name' => $method,
-                        'related_model' => get_class($returnType->getRelated()), // Ambil model berkaitan
+                        'related_model' => get_class($returnType->getRelated()),
                         'foreign_key' => $returnType->getForeignKeyName()
                     ];
                 }
             } catch (\Throwable $e) {
-                // Abaikan method yang bukan relationship
+                \Log::error("Error processing method: " . $method . " - " . $e->getMessage());
             }
         }
 
+        self::$relationshipDepth--; // Kurangkan depth
         return $relationships;
     }
+
 
     public function role()
     {
