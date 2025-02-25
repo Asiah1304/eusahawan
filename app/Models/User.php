@@ -92,25 +92,30 @@ class User extends Authenticatable
 
     public function getRelationships()
     {
-        if (self::$relationshipDepth > 2) { // Hadkan ke max 2 depth
+        if (self::$relationshipDepth > 5) { // Naikkan depth limit ke 5 untuk testing
+            \Log::info("Skipping getRelationships() - depth too deep");
             return [];
         }
 
-        self::$relationshipDepth++; // Tambah counter
+        self::$relationshipDepth++; // Tambah depth counter
 
         $relationships = [];
         $methods = get_class_methods($this);
 
         foreach ($methods as $method) {
             try {
-                if (in_array($method, self::$processedMethods)) { // Elak method berulang kali
+                if (in_array($method, self::$processedMethods)) {
+                    \Log::info("Skipping already processed: " . $method);
                     continue;
                 }
                 self::$processedMethods[] = $method;
 
+                \Log::info("Processing method: " . $method); // Debug log
+
                 $returnType = $this->getRelationValue($method);
 
                 if ($returnType === null) {
+                    \Log::info("Skipping: " . $method . " (return null)");
                     continue;
                 }
 
@@ -126,13 +131,15 @@ class User extends Authenticatable
                         'related_model' => get_class($returnType->getRelated()),
                         'foreign_key' => $returnType->getForeignKeyName()
                     ];
+
+                    \Log::info("Detected relationship: " . $method);
                 }
             } catch (\Throwable $e) {
                 \Log::error("Error processing method: " . $method . " - " . $e->getMessage());
             }
         }
 
-        self::$relationshipDepth--; // Kurangkan depth
+        self::$relationshipDepth--; // Kurangkan depth counter
         return $relationships;
     }
 
