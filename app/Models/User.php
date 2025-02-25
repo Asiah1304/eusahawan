@@ -25,7 +25,7 @@ use Carbon\Carbon;
 use Illuminate\Notifications\Notifiable;
 use Laravel\Sanctum\HasApiTokens;
 use App\Traits\LockableTrait;
-use ReflectionMethod;
+
 
 class User extends Authenticatable 
 {
@@ -86,63 +86,6 @@ class User extends Authenticatable
         'email_verified_at' => 'datetime',
         'last_seen' => 'datetime',
     ];
-
-    private static $relationshipDepth = 0;
-    private static $processedMethods = [];
-
-    public function getRelationships()
-    {
-        if (self::$relationshipDepth > 5) { // Naikkan depth limit ke 5 untuk testing
-            \Log::info("Skipping getRelationships() - depth too deep");
-            return [];
-        }
-
-        self::$relationshipDepth++; // Tambah depth counter
-
-        $relationships = [];
-        $methods = get_class_methods($this);
-
-        foreach ($methods as $method) {
-            try {
-                if (in_array($method, self::$processedMethods)) {
-                    \Log::info("Skipping already processed: " . $method);
-                    continue;
-                }
-                self::$processedMethods[] = $method;
-
-                \Log::info("Processing method: " . $method); // Debug log
-
-                $returnType = $this->getRelationValue($method);
-
-                if ($returnType === null) {
-                    \Log::info("Skipping: " . $method . " (return null)");
-                    continue;
-                }
-
-                if (
-                    $returnType instanceof \Jenssegers\Mongodb\Relations\BelongsTo ||
-                    $returnType instanceof \Jenssegers\Mongodb\Relations\HasOne ||
-                    $returnType instanceof \Jenssegers\Mongodb\Relations\HasMany ||
-                    $returnType instanceof \Jenssegers\Mongodb\Relations\BelongsToMany
-                ) {
-
-                    $relationships[] = [
-                        'relation_name' => $method,
-                        'related_model' => get_class($returnType->getRelated()),
-                        'foreign_key' => $returnType->getForeignKeyName()
-                    ];
-
-                    \Log::info("Detected relationship: " . $method);
-                }
-            } catch (\Throwable $e) {
-                \Log::error("Error processing method: " . $method . " - " . $e->getMessage());
-            }
-        }
-
-        self::$relationshipDepth--; // Kurangkan depth counter
-        return $relationships;
-    }
-
 
     public function role()
     {
