@@ -14,12 +14,6 @@ trait HasRelationships
 
     public function getRelationships()
     {
-        if (self::$relationshipDepth > 2) {
-            return []; // Stop recursion kalau lebih dari 2 depth
-        }
-
-        self::$relationshipDepth++; // Tambah depth sebelum masuk loop
-
         $relationships = [];
         $methods = get_class_methods($this);
 
@@ -27,7 +21,13 @@ trait HasRelationships
             try {
                 $reflection = new \ReflectionMethod($this, $method);
 
+                // Pastikan method milik model ini sahaja
                 if ($reflection->class !== get_class($this) || !$reflection->isPublic()) {
+                    continue;
+                }
+
+                // Pastikan method memang return salah satu jenis relation
+                if (!$this->isRelationshipMethod($method)) {
                     continue;
                 }
 
@@ -52,9 +52,31 @@ trait HasRelationships
             }
         }
 
-        self::$relationshipDepth--; // Kurangkan depth selepas keluar loop
-
         return $relationships;
     }
+
+    private function isRelationshipMethod($method)
+    {
+        try {
+            $reflection = new \ReflectionMethod($this, $method);
+
+            // Pastikan method berasal dari model dan bukan dari parent class
+            if ($reflection->class !== get_class($this)) {
+                return false;
+            }
+
+            // Invoke method untuk check return type
+            $returnType = $reflection->invoke($this);
+
+            return $returnType instanceof \Illuminate\Database\Eloquent\Relations\Relation ||
+                $returnType instanceof \Jenssegers\Mongodb\Relations\BelongsTo ||
+                $returnType instanceof \Jenssegers\Mongodb\Relations\HasOne ||
+                $returnType instanceof \Jenssegers\Mongodb\Relations\HasMany ||
+                $returnType instanceof \Jenssegers\Mongodb\Relations\BelongsToMany;
+        } catch (\Throwable $e) {
+            return false;
+        }
+    }
+
 
 }
