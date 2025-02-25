@@ -37,25 +37,21 @@
                     </div>
 
                     <div class="col s12 mt-3">
-                        <label>Pilih Medan (Drag & Drop):</label>
+                        <label>Pilih Medan (Drag & Drop - Klik ❌ untuk buang):</label>
                         <ul id="fields-container" class="list-group">
                             <!-- Medan akan dimasukkan secara AJAX -->
                         </ul>
                     </div>
-                </div>
-            </div>
-        </div>
-        <div class="card">
-            <div class="card-header">
-                <div class="float-left"><strong>TEMPLATE PENJANA LAPORAN</strong> </div>
-            </div>
-            <div class="card-body">
-                <div class="row">
-                    <div class="col s12">
-                        <a href="{{ route('download.template.report-writer') }}" class="btn btn-primary">
-                            <i class="fa fa-cloud-download"></i> <i class="fa fa-file-word-o"></i>
-                            <span> Template Penjana Laporan </span>
-                        </a>
+
+                    <div class="col s12 mt-3">
+                        <label>Senarai Medan Yang Dibuang:</label>
+                        <ul id="removed-fields-container" class="list-group">
+                            <!-- Medan yang dibuang akan muncul di sini -->
+                        </ul>
+                    </div>
+
+                    <div class="col s12 mt-3">
+                        <button type="button" id="reset-fields" class="btn btn-warning">🔄 Reset Semua</button>
                     </div>
                 </div>
             </div>
@@ -82,10 +78,16 @@
     $(document).ready(function() {
         $("#fields-container").sortable(); // Aktifkan drag & drop
 
+        let allFields = []; // Simpan semua medan asal untuk reset
+
         $('#collection').on('change', function() {
             let collectionName = $(this).val();
             let fieldContainer = $('#fields-container');
+            let removedFieldContainer = $('#removed-fields-container');
+
             fieldContainer.empty();
+            removedFieldContainer.empty();
+            allFields = []; // Kosongkan allFields setiap kali tukar koleksi
 
             if (collectionName) {
                 fetch("{{ route('report.getFields') }}", {
@@ -101,14 +103,72 @@
                     .then(response => response.json())
                     .then(data => {
                         if (data.fields.length > 0) {
+                            allFields = [...data.fields]; // Simpan semua medan asal
+
                             data.fields.forEach(field => {
-                                fieldContainer.append(`<li class="list-group-item">${field}</li>`);
+                                let listItem = createFieldItem(field);
+                                fieldContainer.append(listItem);
                             });
+
+                            attachRemoveListeners();
                         } else {
                             fieldContainer.append('<li class="list-group-item">Tiada medan tersedia</li>');
                         }
                     });
             }
+        });
+
+        function createFieldItem(field) {
+            return `
+            <li class="list-group-item d-flex justify-content-between align-items-center">
+                <span>${field}</span>
+                <button type="button" class="btn btn-sm btn-danger remove-field" data-field="${field}">❌</button>
+            </li>
+        `;
+        }
+
+        function createRemovedFieldItem(field) {
+            return `
+            <li class="list-group-item d-flex justify-content-between align-items-center">
+                <span>${field}</span>
+                <button type="button" class="btn btn-sm btn-success restore-field" data-field="${field}">+ Tambah</button>
+            </li>
+        `;
+        }
+
+        function attachRemoveListeners() {
+            $(".remove-field").off("click").on("click", function() {
+                let field = $(this).data("field");
+                $(this).closest("li").remove();
+
+                $("#removed-fields-container").append(createRemovedFieldItem(field));
+                attachRestoreListeners();
+            });
+        }
+
+        function attachRestoreListeners() {
+            $(".restore-field").off("click").on("click", function() {
+                let field = $(this).data("field");
+                $(this).closest("li").remove();
+
+                $("#fields-container").append(createFieldItem(field));
+                attachRemoveListeners();
+            });
+        }
+
+        // Reset Semua Medan
+        $("#reset-fields").on("click", function() {
+            let fieldContainer = $('#fields-container');
+            let removedFieldContainer = $('#removed-fields-container');
+
+            fieldContainer.empty();
+            removedFieldContainer.empty();
+
+            allFields.forEach(field => {
+                fieldContainer.append(createFieldItem(field));
+            });
+
+            attachRemoveListeners();
         });
     });
 </script>
