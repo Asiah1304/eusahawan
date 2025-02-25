@@ -15,31 +15,22 @@ trait HasRelationships
         $relationships = [];
         $methods = get_class_methods($this);
 
-        // Debug: Print semua methods yang dikesan dalam model
-        \Log::info("Detected methods in " . get_class($this), $methods);
-
         foreach ($methods as $method) {
             try {
-                $reflection = new \ReflectionMethod($this, $method);
+                $reflection = new ReflectionMethod($this, $method);
 
-                // Pastikan method adalah milik model ini sahaja
                 if ($reflection->class !== get_class($this) || !$reflection->isPublic()) {
                     continue;
                 }
 
-                // Debug: Tengok method mana yang cuba diproses
-                \Log::info("Checking method: " . $method);
-
                 $returnType = $reflection->invoke($this);
 
                 if (
-                    $returnType instanceof \Jenssegers\Mongodb\Relations\BelongsTo ||
-                    $returnType instanceof \Jenssegers\Mongodb\Relations\HasOne ||
-                    $returnType instanceof \Jenssegers\Mongodb\Relations\HasMany ||
-                    $returnType instanceof \Jenssegers\Mongodb\Relations\BelongsToMany
+                    $returnType instanceof BelongsTo ||
+                    $returnType instanceof HasOne ||
+                    $returnType instanceof HasMany ||
+                    $returnType instanceof BelongsToMany
                 ) {
-
-                    \Log::info("Detected relationship: " . $method);
 
                     $relationships[] = [
                         'relation_name' => $method,
@@ -48,11 +39,10 @@ trait HasRelationships
                     ];
                 }
             } catch (\Throwable $e) {
-                \Log::error("Error processing method: " . $method . " - " . $e->getMessage());
+                // Abaikan method yang bukan relationship
             }
         }
 
         return $relationships;
     }
-
 }

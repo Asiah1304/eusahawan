@@ -36,7 +36,7 @@ class ReportWriterController extends Controller
 
     public function getAvailableJoins(Request $request)
     {
-        try {
+        // try {
             $primaryTable = $request->primary_table;
             $modelNamespace = $this->getModelNamespace($primaryTable);
 
@@ -75,12 +75,12 @@ class ReportWriterController extends Controller
                 }
             }
             return response()->json(['relations' => $availableJoins]);
-        } catch (\Exception $e) {
-            return response()->json([
-                'status' => 'error',
-                'message' => $e->getMessage()
-            ], 500);
-        }
+        // // } catch (\Exception $e) {
+        //     return response()->json([
+        //         'status' => 'error',
+        //         'message' => $e->getMessage()
+        //     ], 500);
+        // }
     }
 
     private function getModelNamespace($table)
