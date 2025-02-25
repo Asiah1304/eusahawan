@@ -19,7 +19,6 @@ use App\Models\Company;
 use App\Models\Document_upload;
 use App\Models\Supervision;
 use App\Models\Grade;
-use App\Traits\HasRelationships;
 use Carbon\Carbon;
 
 use Illuminate\Notifications\Notifiable;
@@ -29,7 +28,7 @@ use App\Traits\LockableTrait;
 
 class User extends Authenticatable 
 {
-    use LockableTrait, HasRelationships;
+    use LockableTrait;
     protected $connection = 'mongodb';
 
     /**
