@@ -225,7 +225,9 @@ class ReportWriterController extends Controller
                 $rowArray = json_decode(json_encode($row), true);
 
                 // Susun ikut urutan `selectedColumns`
-                $orderedRow = array_merge(array_flip($selectedColumns), $rowArray);
+                $orderedRow = array_map(function ($column) use ($rowArray) {
+                    return $rowArray[$column] ?? null;
+                }, $selectedColumns);
 
                 $formattedResults[] = $orderedRow;
             }
