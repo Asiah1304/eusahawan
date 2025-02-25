@@ -56,7 +56,7 @@ class ReportWriterController extends Controller
                     'message' => "Model for $primaryTable does not support relationship detection."
                 ], 500);
             }
-            info($modelInstance);
+            info($modelInstance->getRelationships());
             $relations = $modelInstance->getRelationships();
             $availableJoins = [];
 
