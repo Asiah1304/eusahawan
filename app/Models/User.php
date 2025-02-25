@@ -5,9 +5,9 @@ use  App\Http\Controllers\DocumentController;
 
 use Illuminate\Contracts\Auth\MustVerifyEmail;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Jenssegers\Mongodb\Eloquent\Model;
 use Illuminate\Http\Request;
-use Jenssegers\Mongodb\Auth\User as AuthenticatableUser;
-use App\Models\BaseMongoModel;
+use Jenssegers\Mongodb\Auth\User as Authenticatable;
 use App\Models\User_roles as Roles;
 use App\Models\Company_positions as Positions;
 use App\Models\User_details as Details;
@@ -19,7 +19,7 @@ use App\Models\Company;
 use App\Models\Document_upload;
 use App\Models\Supervision;
 use App\Models\Grade;
-
+use App\Traits\HasRelationships;
 use Carbon\Carbon;
 
 use Illuminate\Notifications\Notifiable;
@@ -27,10 +27,9 @@ use Laravel\Sanctum\HasApiTokens;
 use App\Traits\LockableTrait;
 
 
-class User extends BaseMongoModel implements \Illuminate\Contracts\Auth\Authenticatable
+class User extends Authenticatable 
 {
-    use LockableTrait;
-    use \Illuminate\Auth\Authenticatable;
+    use LockableTrait, HasRelationships;
     protected $connection = 'mongodb';
 
     /**
