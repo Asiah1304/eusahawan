@@ -7,7 +7,7 @@
 @endsection
 
 @section('content')
-<div class="container-fluid ">
+<div class="container-fluid">
     <div class="fade-in">
         @can('isAdmin')
         @if ($errors->any())
@@ -19,16 +19,17 @@
             </ul>
         </div>
         @endif
+
         <div class="card">
             <div class="card-header">
-                <div class="float-left"><strong>TETAPAN LAPORAN</strong> </div>
+                <div class="float-left"><strong>TETAPAN LAPORAN</strong></div>
             </div>
             <div class="card-body">
                 <div class="row">
-                    <div class="col s12">
-                        <!-- Pilih Koleksi -->
+                    <!-- Pilih Koleksi -->
+                    <div class="col-md-6">
                         <label for="collection">Pilih Koleksi:</label>
-                        <select id="collection" class="form-control">
+                        <select id="collection" class="form-control select2">
                             <option value="">-- Pilih Koleksi --</option>
                             @foreach($collections as $collection)
                             <option value="{{ $collection }}">{{ $collection }}</option>
@@ -37,29 +38,31 @@
                     </div>
 
                     <!-- Pilih Join (Multiple Joins) -->
-                    <div class="col s12 mt-3" id="join-container" style="display: none;">
+                    <div class="col-md-6" id="join-container" style="display: none;">
                         <label>Pilih Hubungan untuk Join:</label>
-                        <select id="joins" class="form-control" multiple>
+                        <select id="joins" class="form-control select2" multiple>
                             <!-- Option akan dimuatkan secara AJAX -->
                         </select>
                     </div>
 
-                    <div class="col s12 mt-3">
+                    <!-- Pilih Medan -->
+                    <div class="col-md-12 mt-3">
                         <label>Pilih Medan (Drag & Drop - Klik ❌ untuk buang):</label>
                         <ul id="fields-container" class="list-group">
                             <!-- Medan akan dimasukkan secara AJAX -->
                         </ul>
                     </div>
 
-                    <div class="col s12 mt-3">
+                    <!-- Senarai Medan Yang Dibuang -->
+                    <div class="col-md-12 mt-3">
                         <label>Senarai Medan Yang Dibuang:</label>
                         <ul id="removed-fields-container" class="list-group">
                             <!-- Medan yang dibuang akan muncul di sini -->
                         </ul>
                     </div>
-                </div>
-                <div class="row">
-                    <div class="col s12 mt-3">
+
+                    <!-- Reset Semua -->
+                    <div class="col-md-12 mt-3">
                         <button type="button" id="reset-fields" class="btn btn-warning">🔄 Reset Semua</button>
                     </div>
                 </div>
@@ -68,7 +71,6 @@
         @endcan
     </div>
 </div>
-
 @endsection
 
 @section('javascript')
@@ -76,30 +78,30 @@
 <script src="{{asset('/app-assets/vendors/js/tables/datatable/datatables.min.js')}}"></script>
 <script src="{{asset('/app-assets/vendors/js/jquery-toast/jquery.toast.min.js')}}"></script>
 <script src="{{asset('/app-assets/vendors/js/forms/select/select2.full.min.js')}}"></script>
-<!-- Tambah jQuery UI untuk Drag & Drop -->
 <script src="https://code.jquery.com/ui/1.12.1/jquery-ui.min.js"></script>
 
 <script>
-    $(".select2").select2({
-        closeOnSelect: false
-    });
-
     $(document).ready(function() {
-        $("#fields-container").sortable(); // Aktifkan drag & drop
+        $(".select2").select2({
+            closeOnSelect: false
+        });
 
         let allFields = []; // Simpan semua medan asal untuk reset
 
         $('#collection').on('change', function() {
             let collectionName = $(this).val();
+            let joinContainer = $('#join-container');
+            let joinSelect = $('#joins');
             let fieldContainer = $('#fields-container');
             let removedFieldContainer = $('#removed-fields-container');
 
+            joinSelect.empty();
             fieldContainer.empty();
             removedFieldContainer.empty();
-            allFields = []; // Kosongkan allFields setiap kali tukar koleksi
+            allFields = [];
 
             if (collectionName) {
-                // Ambil hubungan (joins) dari model
+                // Fetch hubungan (joins)
                 fetch("{{ route('report.getJoins') }}", {
                         method: "POST",
                         headers: {
@@ -115,17 +117,20 @@
                         if (data.relations.length > 0) {
                             data.relations.forEach(relation => {
                                 let option = `<option value="${relation.table}" 
-                                        data-local="${relation.localField}" 
-                                        data-foreign="${relation.foreignField}">
-                                        ${relation.relation_name} (${relation.table})
+                                       data-local="${relation.localField}" 
+                                       data-foreign="${relation.foreignField}">
+                                       ${relation.relation_name} (${relation.table})
                                     </option>`;
                                 joinSelect.append(option);
                             });
 
                             joinContainer.show();
+                        } else {
+                            joinContainer.hide();
                         }
                     });
 
+                // Fetch medan
                 fetch("{{ route('report.getFields') }}", {
                         method: "POST",
                         headers: {
@@ -155,28 +160,23 @@
         });
 
         function createFieldItem(field) {
-            return `
-            <li class="list-group-item d-flex justify-content-between align-items-center">
-                <span>${field}</span>
-                <button type="button" class="btn btn-sm btn-danger remove-field" data-field="${field}">❌</button>
-            </li>
-        `;
+            return `<li class="list-group-item d-flex justify-content-between align-items-center">
+                    <span>${field}</span>
+                    <button type="button" class="btn btn-sm btn-danger remove-field" data-field="${field}">❌</button>
+                </li>`;
         }
 
         function createRemovedFieldItem(field) {
-            return `
-            <li class="list-group-item d-flex justify-content-between align-items-center">
-                <span>${field}</span>
-                <button type="button" class="btn btn-sm btn-success restore-field" data-field="${field}">+ Tambah</button>
-            </li>
-        `;
+            return `<li class="list-group-item d-flex justify-content-between align-items-center">
+                    <span>${field}</span>
+                    <button type="button" class="btn btn-sm btn-success restore-field" data-field="${field}">+ Tambah</button>
+                </li>`;
         }
 
         function attachRemoveListeners() {
             $(".remove-field").off("click").on("click", function() {
                 let field = $(this).data("field");
                 $(this).closest("li").remove();
-
                 $("#removed-fields-container").append(createRemovedFieldItem(field));
                 attachRestoreListeners();
             });
@@ -186,7 +186,6 @@
             $(".restore-field").off("click").on("click", function() {
                 let field = $(this).data("field");
                 $(this).closest("li").remove();
-
                 $("#fields-container").append(createFieldItem(field));
                 attachRemoveListeners();
             });
@@ -206,7 +205,8 @@
 
             attachRemoveListeners();
         });
+
+        $("#fields-container").sortable(); // Aktifkan drag & drop
     });
 </script>
-
 @endsection

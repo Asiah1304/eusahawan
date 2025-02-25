@@ -74,9 +74,6 @@ class ReportWriterController extends Controller
                     ];
                 }
             }
-
-            info($availableJoins);
-
             return response()->json(['relations' => $availableJoins]);
         } catch (\Exception $e) {
             return response()->json([
