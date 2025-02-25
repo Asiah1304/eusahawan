@@ -130,18 +130,18 @@ class ReportWriterController extends Controller
 
     public function generateReport(Request $request)
     {
-        info('Request', $request->all());
         try {
             // Validate input
             $request->validate([
                 'primary_table' => 'required|string',
-                'joins' => 'nullable|array',
-                'joins.*.table' => 'required_with:joins|string',
-                'joins.*.localField' => 'required_with:joins|string',
-                'joins.*.foreignField' => 'required_with:joins|string',
-                'joins.*.alias' => 'required_with:joins|string',
+                'joins' => 'nullable|array', // Pastikan array boleh kosong
+                'joins.*' => 'string', // Pastikan setiap elemen dalam array adalah string
                 'columns' => 'nullable|array',
+                'columns.*' => 'string',
                 'filters' => 'nullable|array',
+                'filters.*.column' => 'required_with:filters|string',
+                'filters.*.operator' => 'required_with:filters|string',
+                'filters.*.value' => 'required_with:filters',
                 'sort_by' => 'nullable|string',
                 'sort_order' => 'nullable|string|in:asc,desc',
                 'limit' => 'nullable|integer|min:1|max:1000'
@@ -150,32 +150,25 @@ class ReportWriterController extends Controller
             $primaryTable = $request->primary_table;
             $pipeline = [];
 
-            // Store alias untuk elak duplicate join
-            $aliasUsed = [];
-
-            // Add MongoDB `$lookup` for joins
+            // Ambil hubungan `joins` dari model yang dipilih
+            $joins = [];
             if ($request->has('joins')) {
-                foreach ($request->joins as $join) {
-                    if (in_array($join['alias'], $aliasUsed)) {
-                        return response()->json(['status' => 'error', 'message' => "Alias '{$join['alias']}' already used"], 400);
+                foreach ($request->joins as $joinTable) {
+                    $relation = $this->getJoinDetails($primaryTable, $joinTable);
+                    if ($relation) {
+                        $pipeline[] = [
+                            '$lookup' => [
+                                'from' => $relation['table'],
+                                'localField' => $relation['localField'],
+                                'foreignField' => $relation['foreignField'],
+                                'as' => $relation['alias']
+                            ]
+                        ];
                     }
-                    $aliasUsed[] = $join['alias'];
-
-                    $pipeline[] = [
-                        '$lookup' => [
-                            'from' => $join['table'],
-                            'localField' => $join['localField'],
-                            'foreignField' => $join['foreignField'],
-                            'as' => $join['alias']
-                        ]
-                    ];
-
-                    // Unwind kalau hubungan many-to-many
-                    $pipeline[] = ['$unwind' => ["path" => "\${$join['alias']}", "preserveNullAndEmptyArrays" => true]];
                 }
             }
 
-            // Apply filters (Ensure amount is treated as a number)
+            // Apply filters
             if ($request->has('filters')) {
                 $matchConditions = [];
                 foreach ($request->filters as $filter) {
@@ -198,24 +191,16 @@ class ReportWriterController extends Controller
                 ];
             }
 
-            // Apply limit
-            if ($request->has('limit')) {
+            // Apply limit (kalau null, ignore)
+            if ($request->has('limit') && !is_null($request->limit)) {
                 $pipeline[] = ['$limit' => (int) $request->limit];
             }
 
             // Apply field selection using `$project`
             if ($request->has('columns') && count($request->columns) > 0) {
                 $projectFields = [];
-
                 foreach ($request->columns as $column) {
-                    $exploded = explode('.', $column);
-                    if (count($exploded) > 1) {
-                        // Jika column dalam join (nested)
-                        $projectFields[$exploded[0] . '.' . $exploded[1]] = 1;
-                    } else {
-                        // Jika column dalam primary table
-                        $projectFields[$column] = 1;
-                    }
+                    $projectFields[$column] = 1;
                 }
                 $pipeline[] = ['$project' => $projectFields];
             }
@@ -255,5 +240,31 @@ class ReportWriterController extends Controller
 
         return $operators[$operator] ?? '$eq';
     }
+
+    /**
+     * Dapatkan detail hubungan berdasarkan model
+     */
+    private function getJoinDetails($primaryTable, $joinTable)
+    {
+        $modelNamespace = $this->getModelNamespace($primaryTable);
+
+        if (!class_exists($modelNamespace)) {
+            return null;
+        }
+
+        $modelInstance = new $modelNamespace;
+        foreach ($modelInstance->getRelationships() as $relation) {
+            if ($relation['related_model'] === $this->getModelNamespace($joinTable)) {
+                return [
+                    'table' => $joinTable,
+                    'localField' => $relation['foreign_key'],
+                    'foreignField' => '_id',
+                    'alias' => $relation['relation_name']
+                ];
+            }
+        }
+        return null;
+    }
+
 
 }
