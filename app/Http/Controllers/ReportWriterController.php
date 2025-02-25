@@ -39,8 +39,6 @@ class ReportWriterController extends Controller
         try {
             $primaryTable = $request->primary_table;
             $modelNamespace = $this->getModelNamespace($primaryTable);
-            info($primaryTable);
-            info($modelNamespace);
 
             if (!$modelNamespace) {
                 return response()->json([
@@ -60,6 +58,7 @@ class ReportWriterController extends Controller
             }
 
             $relations = $modelInstance->getRelationships();
+            info($relations);
             $availableJoins = [];
 
             foreach ($relations as $relation) {
