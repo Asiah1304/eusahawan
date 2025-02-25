@@ -289,8 +289,8 @@ class ReportWriterController extends Controller
             if ($relation['related_model'] === $this->getModelNamespace($joinTable)) {
                 return [
                     'table' => $joinTable,
-                    'localField' => $relation['foreign_key'],
-                    'foreignField' => $relation['relation_name'].'_id',
+                    'foreignField' => $relation['foreign_key'],
+                    'localField' => $relation['relation_name'].'_id',
                     'alias' => $relation['relation_name']
                 ];
             }
