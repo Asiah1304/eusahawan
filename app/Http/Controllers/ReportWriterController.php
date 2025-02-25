@@ -130,7 +130,6 @@ class ReportWriterController extends Controller
 
     public function generateReport(Request $request)
     {
-        info('Request', $request->all());
         try {
             // Validate input
             $request->validate([
@@ -223,10 +222,22 @@ class ReportWriterController extends Controller
             foreach (iterator_to_array($results) as $row) {
                 // Convert object ke array
                 $rowArray = json_decode(json_encode($row), true);
+                info('Row Data:', $rowArray);
+                info('Selected Columns:', $selectedColumns);
 
                 // Susun ikut urutan `selectedColumns`
                 $orderedRow = array_map(function ($column) use ($rowArray) {
-                    return $rowArray[$column] ?? null;
+                    $keys = explode('.', $column); // Pecahkan dot notation
+                    $value = $rowArray;
+
+                    foreach ($keys as $key) {
+                        if (!isset($value[$key])) {
+                            return null; // Kalau tak wujud, return null
+                        }
+                        $value = $value[$key]; // Ambil nilai dalam array
+                    }
+
+                    return $value;
                 }, $selectedColumns);
 
                 $formattedResults[] = $orderedRow;
