@@ -140,6 +140,7 @@ Route::middleware(['auth', 'auth.lock'])->group(function () {
 
         Route::get('/report-writer', [ReportWriterController::class, 'index'])->name('get.reports.writer');
         Route::post('/report-writer/get-fields', [ReportWriterController::class, 'getFields'])->name('report.getFields');
+        Route::post('/report/get-joins', [ReportWriterController::class, 'getAvailableJoins'])->name('report.getJoins');
 
         Route::get('/download-template', function () {
             $filePath = 'templates/template-laporan.docx'; // Lokasi fail dalam storage

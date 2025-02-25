@@ -36,6 +36,14 @@
                         </select>
                     </div>
 
+                    <!-- Pilih Join (Multiple Joins) -->
+                    <div class="col s12 mt-3" id="join-container" style="display: none;">
+                        <label>Pilih Hubungan untuk Join:</label>
+                        <select id="joins" class="form-control" multiple>
+                            <!-- Option akan dimuatkan secara AJAX -->
+                        </select>
+                    </div>
+
                     <div class="col s12 mt-3">
                         <label>Pilih Medan (Drag & Drop - Klik ❌ untuk buang):</label>
                         <ul id="fields-container" class="list-group">
@@ -49,7 +57,8 @@
                             <!-- Medan yang dibuang akan muncul di sini -->
                         </ul>
                     </div>
-
+                </div>
+                <div class="row">
                     <div class="col s12 mt-3">
                         <button type="button" id="reset-fields" class="btn btn-warning">🔄 Reset Semua</button>
                     </div>
@@ -76,20 +85,45 @@
     });
 
     $(document).ready(function() {
-        $("#fields-container").sortable(); // Aktifkan drag & drop
-
-        let allFields = []; // Simpan semua medan asal untuk reset
-
         $('#collection').on('change', function() {
             let collectionName = $(this).val();
+            let joinContainer = $('#join-container');
+            let joinSelect = $('#joins');
             let fieldContainer = $('#fields-container');
-            let removedFieldContainer = $('#removed-fields-container');
 
+            joinContainer.hide();
+            joinSelect.empty();
             fieldContainer.empty();
-            removedFieldContainer.empty();
-            allFields = []; // Kosongkan allFields setiap kali tukar koleksi
 
             if (collectionName) {
+                // Ambil hubungan (joins) dari model
+                fetch("{{ route('report.getJoins') }}", {
+                        method: "POST",
+                        headers: {
+                            "Content-Type": "application/json",
+                            "X-CSRF-TOKEN": "{{ csrf_token() }}"
+                        },
+                        body: JSON.stringify({
+                            primary_table: collectionName
+                        })
+                    })
+                    .then(response => response.json())
+                    .then(data => {
+                        if (data.relations.length > 0) {
+                            data.relations.forEach(relation => {
+                                let option = `<option value="${relation.table}" 
+                                        data-local="${relation.localField}" 
+                                        data-foreign="${relation.foreignField}">
+                                        ${relation.relation_name} (${relation.table})
+                                    </option>`;
+                                joinSelect.append(option);
+                            });
+
+                            joinContainer.show();
+                        }
+                    });
+
+                // Ambil medan dari koleksi utama
                 fetch("{{ route('report.getFields') }}", {
                         method: "POST",
                         headers: {
@@ -103,72 +137,52 @@
                     .then(response => response.json())
                     .then(data => {
                         if (data.fields.length > 0) {
-                            allFields = [...data.fields]; // Simpan semua medan asal
-
+                            fieldContainer.append('<strong>Medan dari Koleksi Utama:</strong><br>');
                             data.fields.forEach(field => {
-                                let listItem = createFieldItem(field);
-                                fieldContainer.append(listItem);
+                                let checkbox = `
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" name="fields[]" value="${field}" id="field_${field}">
+                                <label class="form-check-label" for="field_${field}">${field}</label>
+                            </div>
+                        `;
+                                fieldContainer.append(checkbox);
                             });
-
-                            attachRemoveListeners();
-                        } else {
-                            fieldContainer.append('<li class="list-group-item">Tiada medan tersedia</li>');
                         }
                     });
             }
         });
 
-        function createFieldItem(field) {
-            return `
-            <li class="list-group-item d-flex justify-content-between align-items-center">
-                <span>${field}</span>
-                <button type="button" class="btn btn-sm btn-danger remove-field" data-field="${field}">❌</button>
-            </li>
-        `;
-        }
-
-        function createRemovedFieldItem(field) {
-            return `
-            <li class="list-group-item d-flex justify-content-between align-items-center">
-                <span>${field}</span>
-                <button type="button" class="btn btn-sm btn-success restore-field" data-field="${field}">+ Tambah</button>
-            </li>
-        `;
-        }
-
-        function attachRemoveListeners() {
-            $(".remove-field").off("click").on("click", function() {
-                let field = $(this).data("field");
-                $(this).closest("li").remove();
-
-                $("#removed-fields-container").append(createRemovedFieldItem(field));
-                attachRestoreListeners();
-            });
-        }
-
-        function attachRestoreListeners() {
-            $(".restore-field").off("click").on("click", function() {
-                let field = $(this).data("field");
-                $(this).closest("li").remove();
-
-                $("#fields-container").append(createFieldItem(field));
-                attachRemoveListeners();
-            });
-        }
-
-        // Reset Semua Medan
-        $("#reset-fields").on("click", function() {
+        $('#joins').on('change', function() {
+            let selectedJoins = $(this).val();
             let fieldContainer = $('#fields-container');
-            let removedFieldContainer = $('#removed-fields-container');
 
-            fieldContainer.empty();
-            removedFieldContainer.empty();
-
-            allFields.forEach(field => {
-                fieldContainer.append(createFieldItem(field));
+            selectedJoins.forEach(joinTable => {
+                fetch("{{ route('report.getFields') }}", {
+                        method: "POST",
+                        headers: {
+                            "Content-Type": "application/json",
+                            "X-CSRF-TOKEN": "{{ csrf_token() }}"
+                        },
+                        body: JSON.stringify({
+                            collection: joinTable
+                        })
+                    })
+                    .then(response => response.json())
+                    .then(data => {
+                        if (data.fields.length > 0) {
+                            fieldContainer.append(`<strong>Medan dari ${joinTable}:</strong><br>`);
+                            data.fields.forEach(field => {
+                                let checkbox = `
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" name="fields[]" value="${joinTable}.${field}" id="field_${joinTable}_${field}">
+                                <label class="form-check-label" for="field_${joinTable}_${field}">${joinTable}.${field}</label>
+                            </div>
+                        `;
+                                fieldContainer.append(checkbox);
+                            });
+                        }
+                    });
             });
-
-            attachRemoveListeners();
         });
     });
 </script>
