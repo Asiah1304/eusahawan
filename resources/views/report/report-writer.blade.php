@@ -79,12 +79,55 @@
     $(document).ready(function() {
         let allFields = {}; // Simpan semua medan asal
 
-        $("#collection, #joins").on("change", function() {
-            let collectionName = $("#collection").val();
-            let selectedJoins = $("#joins").val() || [];
+        $("#collection").on("change", function() {
+            let collectionName = $(this).val();
+            let joinSelect = $("#joins");
+            let joinContainer = $("#join-container");
+
+            joinSelect.empty();
+            joinContainer.hide();
 
             if (!collectionName) return;
 
+            // Dapatkan hubungan (joins) dari model
+            fetch("{{ route('report.getJoins') }}", {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json",
+                        "X-CSRF-TOKEN": "{{ csrf_token() }}"
+                    },
+                    body: JSON.stringify({
+                        primary_table: collectionName
+                    })
+                })
+                .then(response => response.json())
+                .then(data => {
+                    if (data.relations.length > 0) {
+                        data.relations.forEach(relation => {
+                            let option = `<option value="${relation.table}" 
+                                data-local="${relation.localField}" 
+                                data-foreign="${relation.foreignField}">
+                                ${relation.relation_name} (${relation.table})
+                            </option>`;
+                            joinSelect.append(option);
+                        });
+
+                        joinContainer.show();
+                    }
+                });
+
+            // Panggil fungsi untuk dapatkan medan
+            loadFields(collectionName, []);
+        });
+
+        $("#joins").on("change", function() {
+            let collectionName = $("#collection").val();
+            let selectedJoins = $("#joins").val() || [];
+
+            loadFields(collectionName, selectedJoins);
+        });
+
+        function loadFields(collectionName, selectedJoins) {
             fetch("{{ route('report.getFields') }}", {
                     method: "POST",
                     headers: {
@@ -118,7 +161,7 @@
                         attachRemoveListeners();
                     }
                 });
-        });
+        }
 
         function createFieldItem(field) {
             return `
