@@ -3,9 +3,9 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
-use App\Models\BaseMongoModel;
+use Jenssegers\Mongodb\Eloquent\Model;
 
-class User_occupation extends BaseMongoModel
+class User_occupation extends Model
 {
     use HasFactory;
     protected $connection = 'mongodb';

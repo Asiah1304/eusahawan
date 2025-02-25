@@ -3,10 +3,10 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
-use App\Models\BaseMongoModel;
+use Jenssegers\Mongodb\Eloquent\Model;
 
 
-class System_settings extends BaseMongoModel
+class System_settings extends Model
 {
     use HasFactory;
 

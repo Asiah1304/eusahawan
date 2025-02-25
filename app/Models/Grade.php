@@ -5,10 +5,10 @@ use App\Models\User;
 
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
-use App\Models\BaseMongoModel;
+use Jenssegers\Mongodb\Eloquent\Model;
 
 
-class Grade extends BaseMongoModel
+class Grade extends Model
 {
     use HasFactory;
     

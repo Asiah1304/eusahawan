@@ -3,7 +3,7 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
-use App\Models\BaseMongoModel;
+use Jenssegers\Mongodb\Eloquent\Model;
 
 use App\Models\User;
 
@@ -17,7 +17,7 @@ use App\Models\Institution;
 use App\Models\Grade;
 
 
-class User_archive extends BaseMongoModel
+class User_archive extends Model
 {
     protected $connection = 'mongodb';
     protected $table = 'user_archives';

@@ -2,7 +2,7 @@
 
 namespace App\Models\Event;
 
-use App\Models\BaseMongoModel;
+use Jenssegers\Mongodb\Eloquent\Model;
 use App\Models\System_settings;
 use App\Models\Event\Event_participant;
 use App\Models\Event\Event_status;
@@ -23,7 +23,7 @@ use Illuminate\Support\Facades\Auth;
 use Carbon\Carbon;
 
 
-class Event extends BaseMongoModel
+class Event extends Model
 {
     protected $connection = 'mongodb';
     protected $table = 'events';

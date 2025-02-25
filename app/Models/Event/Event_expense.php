@@ -3,11 +3,11 @@
 namespace App\Models\Event;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
-use App\Models\BaseMongoModel;
+use Jenssegers\Mongodb\Eloquent\Model;
 use App\Models\System_settings;
 
 
-class Event_expense extends BaseMongoModel
+class Event_expense extends Model
 {
     protected $connection = 'mongodb';
     protected $table = 'event_expenses';

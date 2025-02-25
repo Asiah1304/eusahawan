@@ -3,9 +3,9 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
-use App\Models\BaseMongoModel;
+use Jenssegers\Mongodb\Eloquent\Model;
 
-class Protune_status extends BaseMongoModel
+class Protune_status extends Model
 {
     protected $connection = 'mongodb';
     protected $table = 'protune_status';

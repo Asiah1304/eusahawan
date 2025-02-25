@@ -3,13 +3,13 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
-use App\Models\BaseMongoModel;
+use Jenssegers\Mongodb\Eloquent\Model;
 use App\Models\User;
 use App\Models\State;
 use App\Models\Region;
 
 
-class User_details extends BaseMongoModel
+class User_details extends Model
 {
     protected $connection = 'mongodb';
     protected $tableName = 'user_details';

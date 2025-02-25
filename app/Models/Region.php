@@ -3,10 +3,10 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
-use App\Models\BaseMongoModel;
+use Jenssegers\Mongodb\Eloquent\Model;
 use App\Models\State;
 
-class Region extends BaseMongoModel
+class Region extends Model
 {
     use HasFactory;
     protected $connection = 'mongodb';

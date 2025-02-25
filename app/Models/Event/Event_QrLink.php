@@ -3,11 +3,11 @@
 namespace App\Models\Event;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
-use App\Models\BaseMongoModel;
+use Jenssegers\Mongodb\Eloquent\Model;
 use App\Models\Event\Event;
 
 
-class Event_QrLink extends BaseMongoModel
+class Event_QrLink extends Model
 {
     use HasFactory;
     protected $connection = 'mongodb';
@@ -15,19 +15,18 @@ class Event_QrLink extends BaseMongoModel
 
     protected $fillable = [
         'event_id',
-        'token', 
+        'token',
         'expires_in',
     ];
-    
+
     protected $dates = ['expires_in'];
 
     protected $hidden = [
         'updated_at',
     ];
 
-    public function event(){
+    public function event()
+    {
         return $this->belongsTo(Event::class, 'event_id', '_id');
     }
-
-
 }
