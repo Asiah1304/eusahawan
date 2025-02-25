@@ -46,7 +46,7 @@
                     </div>
 
                     <!-- Pilih Medan -->
-                    <div class="col-md-12 mt-3">
+                    <div class="col-md-6 mt-3">
                         <label>Pilih Medan (Drag & Drop - Klik ❌ untuk buang):</label>
                         <ul id="fields-container" class="list-group">
                             <!-- Medan akan dimasukkan secara AJAX -->
@@ -54,7 +54,7 @@
                     </div>
 
                     <!-- Senarai Medan Yang Dibuang -->
-                    <div class="col-md-12 mt-3">
+                    <div class="col-md-6 mt-3">
                         <label>Senarai Medan Yang Dibuang:</label>
                         <ul id="removed-fields-container" class="list-group">
                             <!-- Medan yang dibuang akan muncul di sini -->
