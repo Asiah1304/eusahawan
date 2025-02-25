@@ -10,10 +10,16 @@ use Jenssegers\Mongodb\Relations\BelongsToMany;
 
 trait HasRelationships
 {
-    private static $relationshipDepth = 0; // Tambah depth counter
+    private static $relationshipDepth = 0; // Global counter untuk hadkan depth
 
     public function getRelationships()
     {
+        if (self::$relationshipDepth > 2) { // Hadkan recursive depth ke 2
+            return [];
+        }
+
+        self::$relationshipDepth++; // Tambah counter sebelum masuk loop
+
         $relationships = [];
         $methods = get_class_methods($this);
 
@@ -21,17 +27,17 @@ trait HasRelationships
             try {
                 $reflection = new \ReflectionMethod($this, $method);
 
-                // Pastikan method milik model ini sahaja
+                // Pastikan method memang milik model ini & bukan dari parent class
                 if ($reflection->class !== get_class($this) || !$reflection->isPublic()) {
                     continue;
                 }
 
-                // Pastikan method memang return salah satu jenis relation
+                // Pastikan hanya method yang return relationship diproses
                 if (!$this->isRelationshipMethod($method)) {
                     continue;
                 }
 
-                // Gunakan getRelationValue() untuk elak masalah invoke()
+                // Gunakan getRelationValue() untuk invoke method dengan selamat
                 $returnType = $this->getRelationValue($method);
 
                 if (
@@ -48,12 +54,16 @@ trait HasRelationships
                     ];
                 }
             } catch (\Throwable $e) {
+                // Log error & teruskan loop, jangan berhenti
                 \Log::error("Error processing method: " . $method . " - " . $e->getMessage());
             }
         }
 
+        self::$relationshipDepth--; // Kurangkan depth selepas keluar loop
+
         return $relationships;
     }
+
 
     private function isRelationshipMethod($method)
     {
