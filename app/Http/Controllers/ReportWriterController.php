@@ -39,6 +39,8 @@ class ReportWriterController extends Controller
         try {
             $primaryTable = $request->primary_table;
             $modelNamespace = $this->getModelNamespace($primaryTable);
+            info($primaryTable);
+            info($modelNamespace);
 
             if (!$modelNamespace) {
                 return response()->json([
