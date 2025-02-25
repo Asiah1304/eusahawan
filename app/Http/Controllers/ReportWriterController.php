@@ -49,8 +49,6 @@ class ReportWriterController extends Controller
 
             $modelInstance = new $modelNamespace;
 
-            info(method_exists($modelInstance, 'getRelationships'));
-
             // Pastikan model ada function `getRelationships`
             if (!method_exists($modelInstance, 'getRelationships')) {
                 return response()->json([
@@ -60,6 +58,7 @@ class ReportWriterController extends Controller
             }
 
             $relations = $modelInstance->getRelationships();
+            info($modelInstance->getRelationships());
             $availableJoins = [];
 
             foreach ($relations as $relation) {
