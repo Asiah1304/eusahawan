@@ -37,6 +37,7 @@ class ReportWriterController extends Controller
     public function getAvailableJoins(Request $request)
     {
         $primaryTable = $request->primary_table;
+        info($primaryTable);
         $modelNamespace = $this->getModelNamespace($primaryTable);
 
         info($modelNamespace);
