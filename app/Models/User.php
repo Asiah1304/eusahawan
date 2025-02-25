@@ -5,9 +5,9 @@ use  App\Http\Controllers\DocumentController;
 
 use Illuminate\Contracts\Auth\MustVerifyEmail;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
-use App\Models\BaseMongoModel;
 use Illuminate\Http\Request;
-use Jenssegers\Mongodb\Auth\User as Authenticatable;
+use Jenssegers\Mongodb\Auth\User as AuthenticatableUser;
+use App\Models\BaseMongoModel;
 use App\Models\User_roles as Roles;
 use App\Models\Company_positions as Positions;
 use App\Models\User_details as Details;
@@ -27,9 +27,10 @@ use Laravel\Sanctum\HasApiTokens;
 use App\Traits\LockableTrait;
 
 
-class User extends Authenticatable 
+class User extends BaseMongoModel implements \Illuminate\Contracts\Auth\Authenticatable
 {
     use LockableTrait;
+    use \Illuminate\Auth\Authenticatable;
     protected $connection = 'mongodb';
 
     /**
@@ -86,44 +87,6 @@ class User extends Authenticatable
         'email_verified_at' => 'datetime',
         'last_seen' => 'datetime',
     ];
-
-    public function getRelationships()
-    {
-        $relationships = [];
-        $methods = get_class_methods($this);
-
-        foreach ($methods as $method) {
-            try {
-                $reflection = new \ReflectionMethod($this, $method);
-
-                // Pastikan method milik model ini sahaja
-                if ($reflection->class !== get_class($this) || !$reflection->isPublic()) {
-                    continue;
-                }
-
-                // Invoke method untuk check return type
-                $returnType = $reflection->invoke($this);
-
-                if (
-                    $returnType instanceof \Jenssegers\Mongodb\Relations\BelongsTo ||
-                    $returnType instanceof \Jenssegers\Mongodb\Relations\HasOne ||
-                    $returnType instanceof \Jenssegers\Mongodb\Relations\HasMany ||
-                    $returnType instanceof \Jenssegers\Mongodb\Relations\BelongsToMany
-                ) {
-
-                    $relationships[] = [
-                        'relation_name' => $method,
-                        'related_model' => get_class($returnType->getRelated()),
-                        'foreign_key' => $returnType->getForeignKeyName()
-                    ];
-                }
-            } catch (\Throwable $e) {
-                // Abaikan method yang bukan relationship
-            }
-        }
-
-        return $relationships;
-    }
 
     public function role()
     {

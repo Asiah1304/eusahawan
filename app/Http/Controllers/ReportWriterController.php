@@ -58,7 +58,6 @@ class ReportWriterController extends Controller
             }
 
             $relations = $modelInstance->getRelationships();
-            info($relations);
             $availableJoins = [];
 
             foreach ($relations as $relation) {
