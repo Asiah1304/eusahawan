@@ -2,16 +2,31 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\Event\Event;
-use App\Models\System_settings;
 use Illuminate\Support\Facades\Gate;
+use Illuminate\Support\Facades\DB;
 
 class ReportWriterController extends Controller
 {
     public function index()
     {
+        $collections = collect(DB::connection('mongodb')->getMongoDB()->listCollections())->map(fn($collection) => $collection->getName());
+
         if (Gate::check('isSecretariatAndAdmin')) {
-            return view('report.report-writer');
+            return view('report.report-writer')->with('collections', $collections);
         }
     }
+
+    public function getFields(Request $request)
+    {
+        $collectionName = $request->input('collection');
+
+        // Ambil satu dokumen pertama dalam koleksi
+        $firstRecord = DB::connection('mongodb')->collection($collectionName)->first();
+
+        // Pastikan rekod wujud sebelum dapatkan medan
+        $fields = $firstRecord ? array_keys($firstRecord) : [];
+
+        return response()->json(['fields' => $fields]);
+    }
+
 }

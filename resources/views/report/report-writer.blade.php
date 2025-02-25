@@ -21,14 +21,41 @@
         @endif
         <div class="card">
             <div class="card-header">
+                <div class="float-left"><strong>TETAPAN LAPORAN</strong> </div>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col s12">
+                        <!-- Pilih Koleksi -->
+                        <label for="collection">Pilih Koleksi:</label>
+                        <select id="collection" class="form-control">
+                            <option value="">-- Pilih Koleksi --</option>
+                            @foreach($collections as $collection)
+                            <option value="{{ $collection }}">{{ $collection }}</option>
+                            @endforeach
+                        </select>
+                    </div>
+
+                    <div class="col s12 mt-3">
+                        <!-- Pilih Medan -->
+                        <label for="fields">Pilih Medan:</label>
+                        <select id="fields" class="form-control" multiple>
+                            <!-- Medan akan dimuatkan di sini secara AJAX -->
+                        </select>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="card">
+            <div class="card-header">
                 <div class="float-left"><strong>TEMPLATE PENJANA LAPORAN</strong> </div>
             </div>
             <div class="card-body">
                 <div class="row">
                     <div class="col s12">
                         <a href="{{ route('download.template.report-writer') }}" class="btn btn-primary">
-                        <i class="fa fa-cloud-download"></i>  <i class="fa fa-file-word-o"></i>
-                        <span> Template Penjana Laporan </span>
+                            <i class="fa fa-cloud-download"></i> <i class="fa fa-file-word-o"></i>
+                            <span> Template Penjana Laporan </span>
                         </a>
                     </div>
                 </div>
@@ -166,6 +193,41 @@
             e.preventDefault();
             return false;
         });
+    });
+
+    document.getElementById('collection').addEventListener('change', function() {
+        let collectionName = this.value;
+        let fieldSelect = document.getElementById('fields');
+
+        fieldSelect.innerHTML = ''; // Kosongkan dropdown
+
+        if (collectionName) {
+            fetch("{{ route('report.getFields') }}", {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json",
+                        "X-CSRF-TOKEN": "{{ csrf_token() }}"
+                    },
+                    body: JSON.stringify({
+                        collection: collectionName
+                    })
+                })
+                .then(response => response.json())
+                .then(data => {
+                    if (data.fields.length > 0) {
+                        data.fields.forEach(field => {
+                            let option = document.createElement("option");
+                            option.value = field;
+                            option.text = field;
+                            fieldSelect.appendChild(option);
+                        });
+                    } else {
+                        let option = document.createElement("option");
+                        option.text = "Tiada medan tersedia";
+                        fieldSelect.appendChild(option);
+                    }
+                });
+        }
     });
 </script>
 
