@@ -99,33 +99,6 @@
             allFields = []; // Kosongkan allFields setiap kali tukar koleksi
 
             if (collectionName) {
-                // Ambil hubungan (joins) dari model
-                fetch("{{ route('report.getJoins') }}", {
-                        method: "POST",
-                        headers: {
-                            "Content-Type": "application/json",
-                            "X-CSRF-TOKEN": "{{ csrf_token() }}"
-                        },
-                        body: JSON.stringify({
-                            primary_table: collectionName
-                        })
-                    })
-                    .then(response => response.json())
-                    .then(data => {
-                        if (data.relations.length > 0) {
-                            data.relations.forEach(relation => {
-                                let option = `<option value="${relation.table}" 
-                                        data-local="${relation.localField}" 
-                                        data-foreign="${relation.foreignField}">
-                                        ${relation.relation_name} (${relation.table})
-                                    </option>`;
-                                joinSelect.append(option);
-                            });
-
-                            joinContainer.show();
-                        }
-                    });
-                    
                 fetch("{{ route('report.getFields') }}", {
                         method: "POST",
                         headers: {
