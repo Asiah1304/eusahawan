@@ -376,7 +376,6 @@ class EventController extends Controller
 
 
         $events = $statuscollection->map(function ($status) use ($statuscollection) {
-            info($status);
             return [
                 'id' => $status->event_id,
                 'name' => strtoupper($status->event->name),
