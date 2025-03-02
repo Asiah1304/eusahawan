@@ -130,45 +130,41 @@ class ReportWriterController extends Controller
 
     public function generateReport(Request $request)
     {
+        info($request->all());
         try {
             // Validate input
             $request->validate([
                 'primary_table' => 'required|string',
                 'joins' => 'nullable|array',
-                'joins.*' => 'string',
+                'joins.*.table' => 'required_with:joins|string',
+                'joins.*.localField' => 'required_with:joins|string',
+                'joins.*.foreignField' => 'required_with:joins|string',
+                'joins.*.alias' => 'required_with:joins|string',
                 'columns' => 'nullable|array',
-                'columns.*' => 'string',
                 'filters' => 'nullable|array',
-                'filters.*.column' => 'required_with:filters|string',
-                'filters.*.operator' => 'required_with:filters|string',
-                'filters.*.value' => 'required_with:filters',
                 'sort_by' => 'nullable|string',
                 'sort_order' => 'nullable|string|in:asc,desc',
                 'limit' => 'nullable|integer|min:1|max:1000'
             ]);
-
+    
             $primaryTable = $request->primary_table;
             $pipeline = [];
-            $selectedColumns = $request->columns ?? [];
-
-            // **Handle Joins**
+    
+            // Add MongoDB `$lookup` for joins
             if ($request->has('joins')) {
-                foreach ($request->joins as $joinTable) {
-                    $relation = $this->getJoinDetails($primaryTable, $joinTable);
-                    if ($relation) {
-                        $pipeline[] = [
-                            '$lookup' => [
-                                'from' => $relation['table'],
-                                'localField' => $relation['localField'],
-                                'foreignField' => $relation['foreignField'],
-                                'as' => $relation['alias']
-                            ]
-                        ];
-                    }
+                foreach ($request->joins as $join) {
+                    $pipeline[] = [
+                        '$lookup' => [
+                            'from' => $join['table'],
+                            'localField' => $join['localField'],
+                            'foreignField' => $join['foreignField'],
+                            'as' => $join['alias']
+                        ]
+                    ];
                 }
             }
-
-            // **Apply Filters**
+    
+            // Apply filters (Ensure amount is treated as a number)
             if ($request->has('filters')) {
                 $matchConditions = [];
                 foreach ($request->filters as $filter) {
@@ -183,69 +179,38 @@ class ReportWriterController extends Controller
                     $pipeline[] = ['$match' => $matchConditions];
                 }
             }
-
-            // **Apply Sorting**
+    
+            // Apply sorting
             if ($request->has('sort_by')) {
                 $pipeline[] = [
                     '$sort' => [$request->sort_by => $request->sort_order === 'desc' ? -1 : 1]
                 ];
             }
-
-            // **Apply Limit**
-            if ($request->has('limit') && !is_null($request->limit)) {
+    
+            // Apply limit
+            if ($request->has('limit')) {
                 $pipeline[] = ['$limit' => (int) $request->limit];
             }
-
-            // **Apply Field Selection (`$project`)**
-            if (count($selectedColumns) > 0) {
+    
+            // Apply field selection using `$project`
+            if ($request->has('columns') && count($request->columns) > 0) {
                 $projectFields = [];
-
-                foreach ($selectedColumns as $column) {
-                    if ($column !== '_id') {
-                        $projectFields[$column] = 1;
-                    }
+                foreach ($request->columns as $column) {
+                    $projectFields[$column] = 1;
                 }
-
-                // Pastikan `_id` tidak hilang dalam result
-                $projectFields['_id'] = 1;
-
                 $pipeline[] = ['$project' => $projectFields];
             }
-
-            info('MongoDB Aggregation Pipeline:', $pipeline);
-            // **Execute the query**
+    
+            // Execute the query
             $results = DB::connection('mongodb')->collection($primaryTable)->raw(function ($collection) use ($pipeline) {
                 return $collection->aggregate($pipeline);
             });
-
-            // **Reorder fields based on UI drag-and-drop order**
-            $formattedResults = [];
-            foreach (iterator_to_array($results) as $row) {
-                // Convert object ke array
-                $rowArray = json_decode(json_encode($row), true);
-
-                // Susun ikut urutan `selectedColumns`
-                $orderedRow = array_map(function ($column) use ($rowArray) {
-                    $keys = explode('.', $column); // Pecahkan dot notation
-                    $value = $rowArray;
-
-                    foreach ($keys as $key) {
-                        if (!isset($value[$key])) {
-                            return null; // Kalau tak wujud, return null
-                        }
-                        $value = $value[$key]; // Ambil nilai dalam array
-                    }
-
-                    return $value;
-                }, $selectedColumns);
-
-                $formattedResults[] = $orderedRow;
-            }
-
+    
             return response()->json([
                 'status' => 'success',
-                'data' => $formattedResults
+                'data' => iterator_to_array($results)
             ]);
+    
         } catch (\Exception $e) {
             return response()->json([
                 'status' => 'error',
@@ -253,7 +218,7 @@ class ReportWriterController extends Controller
             ], 500);
         }
     }
-
+    
     /**
      * Convert SQL-style operators to MongoDB operators
      */
@@ -269,7 +234,7 @@ class ReportWriterController extends Controller
             'in' => '$in',
             'not in' => '$nin'
         ];
-
+    
         return $operators[$operator] ?? '$eq';
     }
 
