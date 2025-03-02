@@ -144,7 +144,7 @@ class ReportWriterController extends Controller
                 'filters' => 'nullable|array',
                 'sort_by' => 'nullable|string',
                 'sort_order' => 'nullable|string|in:asc,desc',
-                'limit' => 'nullable|integer|min:1|max:1000'
+                'limit' => 'nullable'
             ]);
     
             $primaryTable = $request->primary_table;
