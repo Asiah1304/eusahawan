@@ -206,7 +206,7 @@ class ReportWriterController extends Controller
                 return $collection->aggregate($pipeline);
             });
 
-            info ($results);
+            info(json_encode(iterator_to_array($results)));
     
             return response()->json([
                 'status' => 'success',
