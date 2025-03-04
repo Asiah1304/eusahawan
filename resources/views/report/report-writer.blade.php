@@ -238,7 +238,7 @@
                         columns: selectedFields,
                         sort_by: sortBy,
                         sort_order: sortOrder,
-                        limit: null,
+                        limit: 1000,
                     })
                 })
                 .then(response => response.json())
