@@ -205,6 +205,8 @@ class ReportWriterController extends Controller
             $results = DB::connection('mongodb')->collection($primaryTable)->raw(function ($collection) use ($pipeline) {
                 return $collection->aggregate($pipeline);
             });
+
+            info ($results);
     
             return response()->json([
                 'status' => 'success',
