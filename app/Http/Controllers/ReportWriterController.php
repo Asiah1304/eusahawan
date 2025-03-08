@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Validator;
 use Illuminate\Support\Str;
 
 class ReportWriterController extends Controller
@@ -130,10 +131,10 @@ class ReportWriterController extends Controller
 
     public function generateReport(Request $request)
     {
-        info($request->all());
-        try {
+        
+        // try {
             // Validate input
-            $request->validate([
+            $validator = Validator::make($request->all(), [
                 'primary_table' => 'required|string',
                 'joins' => 'nullable|array',
                 'joins.*.table' => 'required_with:joins|string',
@@ -146,7 +147,18 @@ class ReportWriterController extends Controller
                 'sort_order' => 'nullable|string|in:asc,desc',
                 'limit' => 'nullable'
             ]);
-    
+            
+            if ($validator->fails()) {
+                // Show missing parameters
+                dd($validator->errors()->toArray());
+            
+                return response()->json([
+                    'status' => 'error',
+                    'message' => 'Validation failed',
+                    'errors' => $validator->errors()
+                ], 422);
+            }
+            
             $primaryTable = $request->primary_table;
             $pipeline = [];
     
@@ -189,36 +201,49 @@ class ReportWriterController extends Controller
     
             // Apply limit
             if ($request->has('limit')) {
-                $pipeline[] = ['$limit' => (int) $request->limit];
+                $pipeline[] = ['$limit' => (int) 10];
             }
-    
+
             // Apply field selection using `$project`
             if ($request->has('columns') && count($request->columns) > 0) {
                 $projectFields = [];
-                foreach ($request->columns as $column) {
+                // Remove "users." prefix from all column names
+                $cleanedColumns = array_map(function ($column) {
+                    return str_replace('audit_mark.', '', $column);
+                }, $request->columns);
+
+                // Debugging to check the updated column names
+                foreach ($cleanedColumns as $column) {
                     $projectFields[$column] = 1;
                 }
                 $pipeline[] = ['$project' => $projectFields];
             }
-    
+
             // Execute the query
             $results = DB::connection('mongodb')->collection($primaryTable)->raw(function ($collection) use ($pipeline) {
                 return $collection->aggregate($pipeline);
             });
 
-            info(json_encode(iterator_to_array($results)));
+            // Convert cursor to array once
+            $resultsArray = iterator_to_array($results);
+            return response()->json([
+                'status' => 'success',
+                'data' => $resultsArray
+            ]);
+            // Debugging (optional)
+            dd($resultsArray);
     
             return response()->json([
                 'status' => 'success',
                 'data' => iterator_to_array($results)
             ]);
     
-        } catch (\Exception $e) {
-            return response()->json([
-                'status' => 'error',
-                'message' => $e->getMessage()
-            ], 500);
-        }
+        // } catch (\Exception $e) {
+        //     return response()->json([
+        //         'status' => 'error',
+        //         'message' => $e->getMessage()
+        //     ], 500);
+        // }
     }
     
     /**
