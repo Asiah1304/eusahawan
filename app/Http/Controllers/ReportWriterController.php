@@ -2,11 +2,13 @@
 
 namespace App\Http\Controllers;
 
+use App\Exports\GeneralExport;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Support\Str;
+use Maatwebsite\Excel\Facades\Excel;
 
 class ReportWriterController extends Controller
 {
@@ -230,18 +232,60 @@ class ReportWriterController extends Controller
             });
 
             // Convert cursor to array once
-            $resultsArray = iterator_to_array($results);
+            $resultsArray = collect(iterator_to_array($results));
+            $resultsCollection = collect($resultsArray);
+
             return response()->json([
                 'status' => 'success',
                 'data' => $resultsArray
             ]);
             // Debugging (optional)
-            dd($resultsArray);
     
-            return response()->json([
-                'status' => 'success',
-                'data' => iterator_to_array($results)
-            ]);
+            // return response()->json([
+            //     'status' => 'success',
+            //     'data' => iterator_to_array($results)
+            // ]);
+
+            // Dynamically determine headings
+            // Dynamically determine headings
+            $headings = [];
+            if ($resultsCollection->isNotEmpty()) {
+                $headings = array_keys((array) $resultsCollection->first()); // Extract field names
+            }
+
+            // Format data for Excel
+            $formattedData = $resultsCollection->map(function ($row) use ($headings) {
+                $formattedRow = [];
+                foreach ($headings as $heading) {
+                    $value = $row[$heading] ?? '';
+
+                    // Convert BSONArray to string
+                    if ($value instanceof \MongoDB\Model\BSONArray) {
+                        $value = implode(", ", (array) $value);
+                    }
+
+                    // Convert BSONDocument to JSON
+                    elseif ($value instanceof \MongoDB\Model\BSONDocument) {
+                        $value = json_encode($value);
+                    }
+
+                    // Convert ObjectId to string
+                    elseif ($value instanceof \MongoDB\BSON\ObjectId) {
+                        $value = (string) $value;
+                    }
+
+                    $formattedRow[] = $value;
+                }
+                return $formattedRow;
+            })->toArray();
+
+            // Generate file name dynamically
+            $fileName = $primaryTable . '_report_' . date('Y-m-d_H-i-s') . '.xlsx';
+            // Export to Excel
+            Excel::store(new GeneralExport($formattedData, $headings), 'audit_report.xlsx');
+            return response()->json(['message' => 'File stored in storage/app/audit_report.xlsx']);
+
+            // return Excel::download(new GeneralExport($formattedData, $headings), $fileName);
     
         // } catch (\Exception $e) {
         //     return response()->json([
