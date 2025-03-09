@@ -131,7 +131,6 @@ class ReportWriterController extends Controller
 
     public function generateReport(Request $request)
     {
-        
         // try {
             // Validate input
             $validator = Validator::make($request->all(), [
@@ -147,7 +146,7 @@ class ReportWriterController extends Controller
                 'sort_order' => 'nullable|string|in:asc,desc',
                 'limit' => 'nullable'
             ]);
-            
+
             if ($validator->fails()) {
                 // Show missing parameters
                 dd($validator->errors()->toArray());
@@ -161,6 +160,12 @@ class ReportWriterController extends Controller
             
             $primaryTable = $request->primary_table;
             $pipeline = [];
+            // Convert string ObjectId fields to real ObjectId (if needed)
+            $pipeline[] = [
+                '$addFields' => [
+                    'event_id' => ['$toObjectId' => '$event_id'] // Convert event_id if needed
+                ]
+            ];
     
             // Add MongoDB `$lookup` for joins
             if ($request->has('joins')) {
@@ -168,14 +173,14 @@ class ReportWriterController extends Controller
                     $pipeline[] = [
                         '$lookup' => [
                             'from' => $join['table'],
-                            'localField' => $join['localField'],
-                            'foreignField' => $join['foreignField'],
+                            'localField' =>$join['foreignField'],
+                            'foreignField' => $join['localField'],
                             'as' => $join['alias']
                         ]
                     ];
                 }
             }
-    
+
             // Apply filters (Ensure amount is treated as a number)
             if ($request->has('filters')) {
                 $matchConditions = [];
@@ -208,8 +213,8 @@ class ReportWriterController extends Controller
             if ($request->has('columns') && count($request->columns) > 0) {
                 $projectFields = [];
                 // Remove "users." prefix from all column names
-                $cleanedColumns = array_map(function ($column) {
-                    return str_replace('audit_mark.', '', $column);
+                $cleanedColumns = array_map(function ($column) use ($primaryTable) {
+                    return str_replace($primaryTable.'.', '', $column);
                 }, $request->columns);
 
                 // Debugging to check the updated column names
