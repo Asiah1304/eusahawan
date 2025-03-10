@@ -235,10 +235,10 @@ class ReportWriterController extends Controller
             $resultsArray = collect(iterator_to_array($results));
             $resultsCollection = collect($resultsArray);
 
-            return response()->json([
-                'status' => 'success',
-                'data' => $resultsArray
-            ]);
+            // return response()->json([
+            //     'status' => 'success',
+            //     'data' => $resultsArray
+            // ]);
             // Debugging (optional)
     
             // return response()->json([
@@ -253,36 +253,76 @@ class ReportWriterController extends Controller
                 $headings = array_keys((array) $resultsCollection->first()); // Extract field names
             }
 
-            // Format data for Excel
-            $formattedData = $resultsCollection->map(function ($row) use ($headings) {
-                $formattedRow = [];
-                foreach ($headings as $heading) {
-                    $value = $row[$heading] ?? '';
+            $newheader = true;
+            while($newheader == true){
+                $newheader = false;
+                // Format data for Excel
+                $formattedData = $resultsCollection->map(function ($row) use ($headings, &$newheader) {
+                    $formattedRow = [];
 
-                    // Convert BSONArray to string
-                    if ($value instanceof \MongoDB\Model\BSONArray) {
-                        $value = implode(", ", (array) $value);
+                    foreach ($headings as $heading) {
+                        // dd($row);
+                        $value = $row[$heading] ?? '';
+                        // Convert BSONArray (extract values properly)
+                        if ($value instanceof \MongoDB\Model\BSONArray) {
+                            // Debugging: Check the structure of the BSONArray
+                            // dd($value);
+                        
+                            // If the first item is a BSONDocument, assume it's an array of objects (key-value pairs)
+                            if (isset($value[0]) && $value[0] instanceof \MongoDB\Model\BSONDocument) {
+                                // Extract key-value pairs as JSON
+                                foreach($value[0] as $key => $val) {
+                                    //check if key is exist in header skip it
+                                    if(in_array($heading.'_'.$key, $headings)){
+                                        continue;
+                                    }
+                                    
+                                    $headings[] = $heading.'_'.$key;
+                                    $newheader = true;
+                                }
+                                if($newheader == true){
+                                    break 2;  
+                                }
+                                $value = json_encode($value, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
+
+                            } else {
+                                // Otherwise, it's a simple array of values
+                                $value = implode(", ", array_map(fn($item) => (string) $item, (array) $value));
+                            }
+                        }
+
+                        // Convert BSONDocument (nested object to JSON string)
+                        elseif ($value instanceof \MongoDB\Model\BSONDocument) {
+                            $value = json_encode($value, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
+                        }
+
+                        // Convert ObjectId to string
+                        elseif ($value instanceof \MongoDB\BSON\ObjectId) {
+                            $value = (string) $value;
+                        }
+
+                        // Convert BSONDateTime to readable date format
+                        elseif ($value instanceof \MongoDB\BSON\UTCDateTime) {
+                            $value = $value->toDateTime()->format('Y-m-d H:i:s');
+                        }
+
+                        // Handle unexpected objects by converting to JSON
+                        elseif (is_object($value)) {
+                            $value = json_encode($value);
+                        }
+
+                        $formattedRow[] = $value;
                     }
 
-                    // Convert BSONDocument to JSON
-                    elseif ($value instanceof \MongoDB\Model\BSONDocument) {
-                        $value = json_encode($value);
-                    }
-
-                    // Convert ObjectId to string
-                    elseif ($value instanceof \MongoDB\BSON\ObjectId) {
-                        $value = (string) $value;
-                    }
-
-                    $formattedRow[] = $value;
-                }
-                return $formattedRow;
-            })->toArray();
+                    return $formattedRow;
+                })->toArray();
+            }
+            
 
             // Generate file name dynamically
             $fileName = $primaryTable . '_report_' . date('Y-m-d_H-i-s') . '.xlsx';
             // Export to Excel
-            Excel::store(new GeneralExport($formattedData, $headings), 'audit_report.xlsx');
+            Excel::store(new GeneralExport($formattedData, $headings), $fileName);
             return response()->json(['message' => 'File stored in storage/app/audit_report.xlsx']);
 
             // return Excel::download(new GeneralExport($formattedData, $headings), $fileName);
