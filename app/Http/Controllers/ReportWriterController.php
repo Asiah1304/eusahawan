@@ -280,8 +280,8 @@ class ReportWriterController extends Controller
                                     $headings[] = $heading.'_'.$key;
                                     $newheader = true;
                                 }
-                                if($newheader == true){
-                                    break 2;  
+                                if ($newheader) {
+                                    return $this->generateReport($request);
                                 }
                                 $value = json_encode($value, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
 
