@@ -233,25 +233,51 @@
                 alias: $(el).val()
             })).get();
 
+            // fetch("{{ route('report.generate') }}", {
+            //     method: "POST",
+            //     headers: {
+            //         "Content-Type": "application/json",
+            //         "X-CSRF-TOKEN": "{{ csrf_token() }}"
+            //     },
+            //     body: JSON.stringify({
+            //         primary_table: selectedCollection,
+            //         joins: selectedJoins,  // Now properly formatted
+            //         columns: selectedFields,
+            //         sort_by: sortBy,
+            //         sort_order: sortOrder,
+            //         limit: 1000,
+            //     })
+            // })
+            // .then(response => response.json())
+            // .then(data => {
+            //     console.log("Report Data:", data);
+            // });
+
             fetch("{{ route('report.generate') }}", {
-                method: "POST",
-                headers: {
-                    "Content-Type": "application/json",
-                    "X-CSRF-TOKEN": "{{ csrf_token() }}"
-                },
-                body: JSON.stringify({
-                    primary_table: selectedCollection,
-                    joins: selectedJoins,  // Now properly formatted
-                    columns: selectedFields,
-                    sort_by: sortBy,
-                    sort_order: sortOrder,
-                    limit: 1000,
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json",
+                        "X-CSRF-TOKEN": "{{ csrf_token() }}"
+                    },
+                    body: JSON.stringify({
+                        primary_table: selectedCollection,
+                        joins: selectedJoins,
+                        columns: selectedFields,
+                        sort_by: sortBy,
+                        sort_order: sortOrder,
+                        limit: 1000,
+                    })
                 })
-            })
-            .then(response => response.json())
-            .then(data => {
-                console.log("Report Data:", data);
-            });
+                .then(response => response.blob()) // Dapatkan response dalam bentuk fail (blob)
+                .then(blob => {
+                    let url = window.URL.createObjectURL(blob);
+                    let a = document.createElement("a");
+                    a.href = url;
+                    a.download = "laporan.xlsx"; // Namakan fail
+                    document.body.appendChild(a);
+                    a.click();
+                    a.remove();
+                });
         });
 
     });
