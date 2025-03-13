@@ -208,7 +208,7 @@ class ReportWriterController extends Controller
     
             // Apply limit
             if ($request->has('limit')) {
-                $pipeline[] = ['$limit' => (int) 10];
+                $pipeline[] = ['$limit' => $request->limit];
             }
 
             // Apply field selection using `$project`
