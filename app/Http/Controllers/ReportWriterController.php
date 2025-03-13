@@ -322,8 +322,8 @@ class ReportWriterController extends Controller
             // Generate file name dynamically
             $fileName = $primaryTable . '_report_' . date('Y-m-d_H-i-s') . '.xlsx';
             // Export to Excel
-            Excel::download(new GeneralExport($formattedData, $headings), $fileName);
-            return response()->json(['message' => 'File stored in storage/app/audit_report.xlsx']);
+            return Excel::download(new GeneralExport($formattedData, $headings), $fileName);
+            // return response()->json(['message' => 'File stored in storage/app/audit_report.xlsx']);
 
             // return Excel::download(new GeneralExport($formattedData, $headings), $fileName);
     
