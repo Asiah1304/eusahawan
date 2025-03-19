@@ -184,7 +184,7 @@ class ReportController extends Controller
 
     public function indexUser()
     {
-        $participants = User::with('userdetails')->where('role', '!=', 'admin')->get();
+        $participants = User::where('role', '!=', 'admin')->get();
         return view('eusahawan.user.report-user')->with('roles', Roles::where('name', '<>', 'admin')->get())->with('participants', $participants);
     }
 
