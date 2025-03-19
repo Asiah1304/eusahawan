@@ -32,6 +32,8 @@ use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 use PDF;
 
+use PhpOffice\PhpWord\TemplateProcessor;
+
 set_time_limit(6000);
 // use QRCode;
 
@@ -1207,25 +1209,61 @@ class EventController extends Controller
         return view('event.attendance.createcertificate');
     }
 
+    // public function certificate(Request $request, $event_id)
+    // {
+    //     set_time_limit(6000);
+    //     $user = Auth::User();
+    //     $usercollection = User::getUser($user);
+    //     $event = Event::where('_id', $event_id)->firstOrFail();
+    //     $pdf = PDF::loadView('event.attendance.certificate', compact('usercollection', 'event'));
+    //     // Check if the user is an admin
+    //     if ($user->roles_id === '617a07af5b8df0611c35c8b7') {
+    //         // If admin, return a PDF preview
+    //         return $pdf->stream('certificate.pdf');
+    //     } else {
+    //         // If not admin, download the PDF
+    //         return $pdf->download('certificate.pdf');
+    //     }
+
+    //     // return view('event.attendance.certificate',compact('usercollection','event'));
+    // }
+
     public function certificate(Request $request, $event_id)
     {
         set_time_limit(6000);
-        $user = Auth::User();
+        $user = Auth::user();
         $usercollection = User::getUser($user);
         $event = Event::where('_id', $event_id)->firstOrFail();
-        $pdf = PDF::loadView('event.attendance.certificate', compact('usercollection', 'event'));
-        // Check if the user is an admin
+
+        // Path ke template Word
+        $templatePath = storage_path('app/templates/Sijil_PROTUNe_Lasak.docx');
+        $outputPath = storage_path('app/generated/certificate_' . $user->id . '.docx');
+
+        // Load template
+        $templateProcessor = new TemplateProcessor($templatePath);
+
+        // Replace placeholder dengan data sebenar
+        $templateProcessor->setValue('NAMA', $usercollection['fullName']);
+        $templateProcessor->setValue('NO. KAD PENGENALAN', $usercollection['nric']);
+        $templateProcessor->setValue('NAMA SEKOLAH', $usercollection['institution'] ?? '');
+        $templateProcessor->setValue('NAMA PROGRAM', $event->name);
+        $templateProcessor->setValue('TARIKH PROGRAM', $event->date_start->format('d.m.Y') . ' - ' . $event->date_end->format('d.m.Y'));
+        $templateProcessor->setValue('TEMPAT PROGRAM', $event->location);
+
+        // Simpan dokumen Word yang telah diproses
+        $templateProcessor->saveAs($outputPath);
+
+        // Convert Word ke PDF (Gunakan external tool jika PHPWord tak support direct conversion)
+        $pdfPath = storage_path('app/generated/certificate_' . $user->id . '.pdf');
+        shell_exec("libreoffice --headless --convert-to pdf $outputPath --outdir " . storage_path('app/generated'));
+
+        // Semak jika user adalah admin
         if ($user->roles_id === '617a07af5b8df0611c35c8b7') {
-            // If admin, return a PDF preview
-            return $pdf->stream('certificate.pdf');
+            return response()->file($pdfPath, ['Content-Type' => 'application/pdf']);
         } else {
-            // If not admin, download the PDF
-            return $pdf->download('certificate.pdf');
+            return response()->download($pdfPath);
         }
-
-        // return view('event.attendance.certificate',compact('usercollection','event'));
     }
-
 
     public function certificateUser()
     {
