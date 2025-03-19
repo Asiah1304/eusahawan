@@ -296,6 +296,7 @@ class InstitutionController extends Controller
                 'grade' => $userarchive->grade ? $userarchive->grade->name : "N/A",
                 'state' => $userarchive->user->details->state ? $userarchive->user->details->state->name : "N/A",
                 'region' => $userarchive->user->details->region ? $userarchive->user->details->region->name : "N/A",
+                'postcode' => $userarchive->user->details->postcode,
                 'link' => in_array($userarchive->user->role->name, ["teacher"]) ? "/mye-usahawan/teacher/{$userarchive->user_id}" : "/mye-usahawan/student/{$userarchive->user_id}",
             ];
         });
