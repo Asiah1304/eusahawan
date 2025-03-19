@@ -136,25 +136,25 @@
                                 CARIAN MENGIKUT
                             </h4>
                             <div class="form-group row">
-                                <label for="year" class="col-form-label">NAMA SEKOLAH</label>
+                                <label class="col-sm-4" for="year" class="col-form-label">NAMA SEKOLAH</label>
                                 <div class="col-sm-8">
                                     <input type="text" class="form-control" name="name" id="name" value="{{$institution->name}}" disabled>
                                 </div>
                             </div>
                             <div class="form-group row">
-                                <label for="year" class="col-form-label">JENIS SEKOLAH</label>
+                                <label class="col-sm-4" for="year" class="col-form-label">JENIS SEKOLAH</label>
                                 <div class="col-sm-8">
                                     <input type="text" class="form-control" name="type" id="type" value="{{$institution->type}}" disabled>
                                 </div>
                             </div>
                             <div class="form-group row">
-                                <label for="year" class="col-form-label">{{strtoupper("TAHUN")}}</label>
+                                <label class="col-sm-4" for="year" class="col-form-label">{{strtoupper("TAHUN")}}</label>
                                 <div class="col-sm-8">
                                     <input type="number" id="teacher_year_filter" class="form-control" value="{{ now()->year }}" min="1900" max="{{ now()->year }}" maxlength="4">
                                 </div>
                             </div>
                             <div class="form-group row">
-                                <label for="category_filter" class="col-form-label">KATEGORI</label>
+                                <label class="col-sm-4" for="category_filter" class="col-form-label">KATEGORI</label>
                                 <div class="col-sm-8">
                                     <select id="category_filter" class="form-control">
                                         <option value="">Semua</option>
