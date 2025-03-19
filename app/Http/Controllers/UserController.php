@@ -772,22 +772,23 @@ class UserController extends Controller
 
     public function listEvent($id)
     {
-        // Fetch all event attendances for the user, including related event and qr data
+        // Ambil maklumat event attendance untuk user
         $eventAttendances = Event_attendance::where('user_id', $id)->with(['event', 'qr'])->get();
 
-        // Map the data for DataTables
-        $events = $eventAttendances->map(function ($attendance) {
+        // Map data untuk DataTables
+        $events = $eventAttendances->map(function ($attendance) use ($id) {
             return [
                 'id' => $attendance->event->_id,
                 'name' => $attendance->event->name,
                 'kategori' => ($attendance->event->category) ? $attendance->event->category->name : 'No Category',
-                'sesi' => $attendance->qr->qr_session ?? 'N/A', // Handle null qr relationship
+                'sesi' => $attendance->qr->qr_session ?? 'N/A',
                 'start_date' => $attendance->event->date_start->format('Y-m-d'),
                 'year' => $attendance->event->date_start->format('Y'),
+                'certificate' => route('certificate', ['event_id' => $attendance->event->_id]) . '?user_id=' . $id // Hantar user_id sebagai query string
             ];
         });
 
-        // Return the data to DataTables
+        // Return data kepada DataTables
         return DataTables::of($events)
             ->addIndexColumn()
             ->make(true);

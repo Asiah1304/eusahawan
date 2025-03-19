@@ -1210,7 +1210,8 @@ class EventController extends Controller
     public function certificate(Request $request, $event_id)
     {
         set_time_limit(6000);
-        $user = Auth::User();
+        $user_id = $request->input('user_id', Auth::id()); // Guna user login jika tiada dalam request
+        $user = User::findOrFail($user_id);
         $usercollection = User::getUser($user);
         $event = Event::where('_id', $event_id)->firstOrFail();
         $pdf = PDF::loadView('event.attendance.certificate', compact('usercollection', 'event'));

@@ -924,7 +924,7 @@
          processing: true,
          serverSide: true,
          ajax: {
-            url: "{{ route('list.event', $user->get('_id')) }}", // Pass the user ID
+            url: "{{ route('list.event', $user->get('_id')) }}",
             type: 'GET'
          },
          columns: [{
@@ -956,15 +956,25 @@
                data: 'year',
                name: 'year',
                title: "TAHUN"
+            },
+            {
+               data: 'certificate',
+               name: 'certificate',
+               title: "SIJIL",
+               orderable: false,
+               searchable: false,
+               render: function(data, type, row) {
+                  return '<a href="' + data + '" class="btn btn-sm btn-danger" target="_blank">Muat Turun Sijil</a>';
+               }
             }
          ],
-         dom: 'Bfrtip', // Add this line to include the Buttons extension
+         dom: 'Bfrtip',
          buttons: [{
                extend: 'excelHtml5',
                title: 'Senarai Program Yang Telah Dihadiri',
                text: 'Excel',
                exportOptions: {
-                  columns: ':visible' // Export only visible columns
+                  columns: ':visible'
                }
             },
             {
@@ -974,7 +984,7 @@
                pageSize: 'A4',
                text: 'PDF',
                exportOptions: {
-                  columns: ':visible' // Export only visible columns
+                  columns: ':visible'
                }
             }
          ]
