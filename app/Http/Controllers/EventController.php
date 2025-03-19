@@ -1235,42 +1235,27 @@ class EventController extends Controller
         $usercollection = User::getUser($user);
         $event = Event::where('_id', $event_id)->firstOrFail();
 
-        // Path ke template Word
-        $templatePath = storage_path('app/templates/Sijil_PROTUNe_Lasak.docx');
-        $outputPath = storage_path('app/generated/certificate_' . $user->id . '.docx');
+        // Data untuk template HTML
+        $data = [
+            'fullName' => $usercollection['fullName'],
+            'nric' => $usercollection['nric'],
+            'institution' => $usercollection['institution'] ?? '',
+            'eventName' => $event->name,
+            'eventDate' => ($event->date_start->format('d.m.Y') != $event->date_end->format('d.m.Y')) ?
+                $event->date_start->format('d.m.Y') . ' - ' . $event->date_end->format('d.m.Y') :
+                $event->date_start->format('d.m.Y'),
+            'location' => $event->location,
+            'eventCategory' => $event->category['name'] ?? '',
+        ];
 
-        // Salin template ke lokasi output
-        copy($templatePath, $outputPath);
+        // Generate PDF dari HTML view
+        $pdf = PDF::loadView('event.attendance.certificate', $data);
 
-        // Pastikan data tidak kosong sebelum digunakan
-        $fullName = addslashes($usercollection['fullName']);
-        $nric = addslashes($usercollection['nric']);
-        $institution = isset($usercollection['institution']) ? addslashes($usercollection['institution']) : '';
-        $programName = addslashes($event->name);
-        $dateStart = \Carbon\Carbon::parse($event->date_start)->format('d.m.Y');
-        $dateEnd = \Carbon\Carbon::parse($event->date_end)->format('d.m.Y');
-        $eventDate = ($dateStart != $dateEnd) ? "$dateStart - $dateEnd" : $dateStart;
-        $location = addslashes($event->location);
-
-        // Gantikan teks dalam template menggunakan `sed`
-        $command = "sed -i \"s/NAMA/$fullName/g\" $outputPath && \
-                sed -i \"s/NO. KAD PENGENALAN/$nric/g\" $outputPath && \
-                sed -i \"s/NAMA SEKOLAH/$institution/g\" $outputPath && \
-                sed -i \"s/NAMA PROGRAM/$programName/g\" $outputPath && \
-                sed -i \"s/TARIKH PROGRAM/$eventDate/g\" $outputPath && \
-                sed -i \"s/TEMPAT PROGRAM/$location/g\" $outputPath";
-
-        shell_exec($command);
-
-        // Convert Word ke PDF menggunakan LibreOffice
-        $pdfPath = storage_path('app/generated/certificate_' . $user->id . '.pdf');
-        shell_exec("libreoffice --headless --convert-to pdf \"$outputPath\" --outdir " . storage_path('app/generated'));
-
-        // Semak jika user adalah admin
+        // Jika admin, paparkan PDF, jika tidak, muat turun
         if ($user->roles_id === '617a07af5b8df0611c35c8b7') {
-            return response()->file($pdfPath, ['Content-Type' => 'application/pdf']);
+            return $pdf->stream('certificate.pdf');
         } else {
-            return response()->download($pdfPath);
+            return $pdf->download('certificate.pdf');
         }
     }
 
