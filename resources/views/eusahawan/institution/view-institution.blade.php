@@ -254,7 +254,7 @@
                         var category = $("#category_filter").val();
 
                         // Tukar kategori kepada Bahasa Melayu
-                        var categoryText = "PELAJAR & GURU"; // Default jika tiada kategori dipilih
+                        var categoryText = "PELAJAR DAN GURU"; // Default jika tiada kategori dipilih
                         if (category === "TEACHER") {
                             categoryText = "GURU";
                         } else if (category === "STUDENT") {
