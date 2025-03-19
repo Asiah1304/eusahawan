@@ -5,7 +5,7 @@
 
               <span style="font-size:20px">PERBADANAN KEMAJUAN IKTISAD NEGERI KELANTAN<b></b></span><br /><br />
               <span style="font-size:15px">Kelantan State Economic Development Corporation<b></b></span><br />
-              <img src="{{public_path('header-sijil.jpg')}}" alt="pkink logo" class="logo-sijil-img" width="240" height="100"><br>
+              <img src="{{public_path('header-sijil.JPG')}}" alt="pkink logo" class="logo-sijil-img" width="240" height="100"><br>
               <!-- <span style="font-size:50px; font-weight:bold; font-family: 'DejaVu Sans', cursive;">Sijil Penyertaan</span> -->
               <br><br>
               <span style="font-size:20px"><i>Adalah dengan ini disahkan bahawa</i></span>
