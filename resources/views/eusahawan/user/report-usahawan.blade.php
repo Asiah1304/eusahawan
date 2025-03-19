@@ -222,7 +222,7 @@
     $(function() {
         var table = $('#table').DataTable({
             processing: true,
-            serverSide: true, // Set to true if you're using server-side processing
+            serverSide: false, // Set to true if you're using server-side processing
             dom: 'lBfrtip',
             buttons: [{
                     extend: 'excel',
