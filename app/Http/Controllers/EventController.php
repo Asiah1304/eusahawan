@@ -1229,41 +1229,40 @@ class EventController extends Controller
     // }
 
     public function certificate(Request $request, $event_id)
-    {
-        set_time_limit(6000);
-        $user = Auth::user();
-        $usercollection = User::getUser($user);
-        $event = Event::where('_id', $event_id)->firstOrFail();
+{
+    set_time_limit(6000);
+    $user = Auth::user();
+    $usercollection = User::getUser($user);
+    $event = Event::where('_id', $event_id)->firstOrFail();
 
-        // Path ke template Word
-        $templatePath = storage_path('app/templates/Sijil_PROTUNe_Lasak.docx');
-        $outputPath = storage_path('app/generated/certificate_' . $user->id . '.docx');
+    // Path ke template Word
+    $templatePath = storage_path('app/templates/Sijil_PROTUNe_Lasak.docx');
+    $outputPath = storage_path('app/generated/certificate_' . $user->id . '.docx');
+    
+    // Copy template ke output path
+    copy($templatePath, $outputPath);
+    
+    // Gunakan LibreOffice untuk replace placeholder (pastikan LibreOffice dipasang)
+    $command = "sed -i 's/NAMA/{$usercollection['fullName']}/g' $outputPath && \
+                sed -i 's/NO. KAD PENGENALAN/{$usercollection['nric']}/g' $outputPath && \
+                sed -i 's/NAMA SEKOLAH/{$usercollection['institution'] ?? ''}/g' $outputPath && \
+                sed -i 's/NAMA PROGRAM/{$event->name}/g' $outputPath && \
+                sed -i 's/TARIKH PROGRAM/{$event->date_start->format('d.m.Y')} - {$event->date_end->format('d.m.Y')}/g' $outputPath && \
+                sed -i 's/TEMPAT PROGRAM/{$event->location}/g' $outputPath";
+    
+    shell_exec($command);
+    
+    // Convert Word ke PDF menggunakan LibreOffice
+    $pdfPath = storage_path('app/generated/certificate_' . $user->id . '.pdf');
+    shell_exec("libreoffice --headless --convert-to pdf $outputPath --outdir " . storage_path('app/generated'));
 
-        // Load template
-        $templateProcessor = new TemplateProcessor($templatePath);
-
-        // Replace placeholder dengan data sebenar
-        $templateProcessor->setValue('NAMA', $usercollection['fullName']);
-        $templateProcessor->setValue('NO. KAD PENGENALAN', $usercollection['nric']);
-        $templateProcessor->setValue('NAMA SEKOLAH', $usercollection['institution'] ?? '');
-        $templateProcessor->setValue('NAMA PROGRAM', $event->name);
-        $templateProcessor->setValue('TARIKH PROGRAM', $event->date_start->format('d.m.Y') . ' - ' . $event->date_end->format('d.m.Y'));
-        $templateProcessor->setValue('TEMPAT PROGRAM', $event->location);
-
-        // Simpan dokumen Word yang telah diproses
-        $templateProcessor->saveAs($outputPath);
-
-        // Convert Word ke PDF (Gunakan external tool jika PHPWord tak support direct conversion)
-        $pdfPath = storage_path('app/generated/certificate_' . $user->id . '.pdf');
-        shell_exec("libreoffice --headless --convert-to pdf $outputPath --outdir " . storage_path('app/generated'));
-
-        // Semak jika user adalah admin
-        if ($user->roles_id === '617a07af5b8df0611c35c8b7') {
-            return response()->file($pdfPath, ['Content-Type' => 'application/pdf']);
-        } else {
-            return response()->download($pdfPath);
-        }
+    // Semak jika user adalah admin
+    if ($user->roles_id === '617a07af5b8df0611c35c8b7') {
+        return response()->file($pdfPath, ['Content-Type' => 'application/pdf']);
+    } else {
+        return response()->download($pdfPath);
     }
+}
 
     public function certificateUser()
     {
