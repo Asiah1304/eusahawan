@@ -139,7 +139,7 @@
                                     width: 60
                                 },
                                 {
-                                    text: 'PERBADANAN KEMAJUAN IKTISAD NEGERI KELANTAN\nLAPORAN SENARAI SEKOLAH PROTUNE',
+                                    text: 'PERBADANAN KEMAJUAN IKTISAD NEGERI KELANTAN',
                                     style: 'title',
                                     alignment: 'center',
                                     margin: [0, 0, 0, 10]
@@ -193,7 +193,7 @@
             columns: [{
                     data: 'DT_RowIndex',
                     name: 'DT_RowIndex',
-                    title: "#",
+                    title: "BIL",
                     searchable: false,
                     orderable: false
                 },
