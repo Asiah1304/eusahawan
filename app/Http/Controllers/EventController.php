@@ -1250,7 +1250,7 @@ class EventController extends Controller
         ];
 
         // Load the Word (.docx) template
-        $templatePath = storage_path('app/templates/Sijil_Template.docx');
+        $templatePath = storage_path('app/templates/Sijil_PROTUNe_Lasak.docx');
         $tempFilePath = storage_path('app/generated/certificate_' . $user->id . '.docx');
 
         // Copy template untuk diubah
