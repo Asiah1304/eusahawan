@@ -130,42 +130,40 @@
                             </div>
                         </div>
                     </div>
-                    <div class="row justify-content-center">
-                        <div class="card">
-                            <div class="card-header">
-                                <h4 class="card-title"></i>
-                                    CARIAN MENGIKUT
-                                </h4>
-                                <div class="form-group row">
-                                    <label for="year" class="col-form-label">NAMA SEKOLAH</label>
-                                    <div class="col-sm-4">
-                                        <input type="text" class="form-control" name="name" id="name" value="{{$institution->name}}" disabled>
-                                    </div>
+                    <div class="card">
+                        <div class="card-header">
+                            <h4 class="card-title"></i>
+                                CARIAN MENGIKUT
+                            </h4>
+                            <div class="form-group row">
+                                <label for="year" class="col-form-label">NAMA SEKOLAH</label>
+                                <div class="col-sm-4">
+                                    <input type="text" class="form-control" name="name" id="name" value="{{$institution->name}}" disabled>
                                 </div>
-                                <div class="form-group row">
-                                    <label for="year" class="col-form-label">JENIS SEKOLAH</label>
-                                    <div class="col-sm-4">
-                                        <input type="text" class="form-control" name="type" id="type" value="{{$institution->type}}" disabled>
-                                    </div>
-                                </div>
-                                <div class="form-group row">
-                                    <label for="year" class="col-form-label">{{strtoupper("TAHUN")}}</label>
-                                    <div class="col-sm-4">
-                                        <input type="number" id="teacher_year_filter" class="form-control" value="{{ now()->year }}" min="1900" max="{{ now()->year }}" maxlength="4">
-                                    </div>
-                                </div>
-                                <div class="form-group row">
-                                    <label for="category_filter" class="col-form-label">KATEGORI</label>
-                                    <div class="col-sm-4">
-                                        <select id="category_filter" class="form-control">
-                                            <option value="">Semua</option>
-                                            <option value="PELAJAR">PELAJAR</option>
-                                            <option value="GURU">GURU</option>
-                                        </select>
-                                    </div>
-                                </div>
-
                             </div>
+                            <div class="form-group row">
+                                <label for="year" class="col-form-label">JENIS SEKOLAH</label>
+                                <div class="col-sm-4">
+                                    <input type="text" class="form-control" name="type" id="type" value="{{$institution->type}}" disabled>
+                                </div>
+                            </div>
+                            <div class="form-group row">
+                                <label for="year" class="col-form-label">{{strtoupper("TAHUN")}}</label>
+                                <div class="col-sm-4">
+                                    <input type="number" id="teacher_year_filter" class="form-control" value="{{ now()->year }}" min="1900" max="{{ now()->year }}" maxlength="4">
+                                </div>
+                            </div>
+                            <div class="form-group row">
+                                <label for="category_filter" class="col-form-label">KATEGORI</label>
+                                <div class="col-sm-4">
+                                    <select id="category_filter" class="form-control">
+                                        <option value="">Semua</option>
+                                        <option value="STUDENT">PELAJAR</option>
+                                        <option value="TEACHER">GURU</option>
+                                    </select>
+                                </div>
+                            </div>
+
                         </div>
                     </div>
                     <div class="card">
