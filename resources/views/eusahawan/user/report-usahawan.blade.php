@@ -286,9 +286,6 @@
                             doc.content[tableIndex].table.widths = ['5%', '20%', '7%', '7%', '15%', '8%', '10%', '10%', '8%', '10%'];
                         }
                     },
-                    exportOptions: {
-                        columns: ':not(:hidden)'
-                    }
                 }
             ],
             ajax: {
