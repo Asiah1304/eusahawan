@@ -41,7 +41,7 @@
                         <div class="form-group row mx-auto">
                             <label class="col-sm-3 label-control" for="district">DAERAH</label>
                             <div class="col-sm-9">
-                                <select class="form-control" id="region1" name="region_id" required>
+                                <select class="form-control" id="district" name="district" required>
                                     <option value="" selected disabled></option>
                                 </select>
                             </div>
@@ -91,7 +91,7 @@
 
     function get_region() {
         var state = $('#state1').val();
-        var $select = $('#region1');
+        var $select = $('#district');
         var option;
         $select.empty();
         $.get("/get-region", {
