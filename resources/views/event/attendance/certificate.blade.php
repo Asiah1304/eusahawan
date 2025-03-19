@@ -34,7 +34,7 @@
                      @if($event['category']['name'] != ('LATIHAN KEUSAHAWANAN KHAS (LASAK)' || 'PROGRAM KEUSAHAWANAN PASCA'))
                      <img src="{{public_path('footer-sijil.png')}}" alt="tunas logo" class="logo-sijil-img" width="100" height="55">
                      @else
-                     <img src="{{public_path('footer-sijil-lasak.JPG')}}" alt="tunas logo" class="logo-sijil-img" width="100" height="55">
+                     <img src="{{public_path('footer-sijil-lasak.JPG')}}" alt="tunas logo" class="logo-sijil-img" width="350" height="175">
                      @endif
                      <!-- <img src="{{storage_path('app/public/partner-logo.png')}}" alt="tunas logo" class="logo-sijil-img" width="153" height="105"> -->
 
