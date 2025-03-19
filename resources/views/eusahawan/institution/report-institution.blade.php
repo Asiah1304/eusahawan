@@ -177,8 +177,8 @@
 
                     },
                     exportOptions: {
-                        columns: ':visible' // Export hanya column yang kelihatan
-                    }
+                        columns: ':not(:eq(7))' // Semua kecuali kolum ke-7(TINDAKAN)
+                    },
                 }
             ],
             ajax: {
