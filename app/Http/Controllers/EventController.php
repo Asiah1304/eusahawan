@@ -32,7 +32,7 @@ use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 use PDF;
 
-use PhpOffice\PhpWord\TemplateProcessor;
+use ZipArchive;
 
 set_time_limit(6000);
 // use QRCode;
