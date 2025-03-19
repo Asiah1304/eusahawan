@@ -283,7 +283,7 @@
                         // Pastikan jadual ada 10 kolum dengan lebar yang betul
                         var tableIndex = doc.content.findIndex(item => item.table);
                         if (tableIndex !== -1) {
-                            doc.content[tableIndex].table.widths = ['5%', '20%', '7%', '7%', '15%', '8%', '10%', '10%', '8%', '10%'];
+                            doc.content[tableIndex].table.widths = ['5%', '18%', '7%', '8%', '15%', '8%', '10%', '10%', '8%', '11%'];
                         }
                     },
                 }
