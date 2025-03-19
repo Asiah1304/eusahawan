@@ -31,7 +31,7 @@
               <span style="font-size:25px"><b>DATO' SR. ZAMRI BIN ISMAIL</b></span><br />
               <span style="font-size:20px">Ketua Pegawai Eksekutif Kumpulan PKINK</span><br /><br />
               <div class="row">
-                     @if($event['category']['name'] != ('LATIHAN KEUSAHAWANAN KHAS (LASAK)' || 'PROGRAM KEUSAHAWANAN PASCA'))
+                     @if(!in_array($event['category']['name'], ['LATIHAN KEUSAHAWANAN KHAS (LASAK)', 'PROGRAM KEUSAHAWANAN PASCA']))
                      <img src="{{public_path('footer-sijil.png')}}" alt="tunas logo" class="logo-sijil-img" width="450" height="175">
                      @else
                      <img src="{{public_path('footer-sijil-lasak.JPG')}}" alt="tunas logo" class="logo-sijil-img" width="450" height="175">
