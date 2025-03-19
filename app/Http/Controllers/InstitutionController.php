@@ -280,6 +280,7 @@ class InstitutionController extends Controller
                 'grade' => "N/A", // No grade in User model
                 'state' => $user->details->state ? $user->details->state->name : "N/A",
                 'region' => $user->details->region ? $user->details->region->name : "N/A",
+                'postcode' => $user->details->postcode,
                 'link' => in_array($user->role->name, ["teacher"]) ? "/mye-usahawan/teacher/{$user->_id}" : "/mye-usahawan/student/{$user->_id}",
             ];
         });

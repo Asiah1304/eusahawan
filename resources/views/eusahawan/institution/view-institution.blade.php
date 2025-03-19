@@ -234,31 +234,89 @@
             dom: 'lBfrtip',
             buttons: [{
                     extend: 'excel',
+                    text: 'Muat Turun Excel',
                     exportOptions: {
                         orthogonal: 'export',
                         modifier: {
                             selected: null
                         }
                     },
-                    messageTop: "SENARAI PELAJAR",
+                    messageTop: function() {
+                        return "SENARAI " + ($("#category_filter").val() ? $("#category_filter").val().toUpperCase() : "PELAJAR & GURU");
+                    }
                 },
                 {
-                    extend: 'pdf',
+                    extend: 'pdfHtml5',
+                    text: 'Cetak PDF',
                     orientation: 'landscape',
-                    exportOptions: {
-                        orthogonal: 'export',
-                        modifier: {
-                            selected: null
+                    pageSize: 'A4',
+                    title: function() {
+                        var category = $("#category_filter").val();
+                        return "LAPORAN " + (category ? category.toUpperCase() : "PELAJAR & GURU") + " PROTUNE";
+                    },
+                    customize: function(doc) {
+                        var category = $("#category_filter").val() ? $("#category_filter").val().toUpperCase() : "PELAJAR & GURU";
+
+                        // Tambah logo di kiri dan tajuk di tengah
+                        doc.content.unshift({
+                            columns: [{
+                                    image: 'data:image/png;base64,{{ base64_encode(file_get_contents(public_path("logo-pkink.png"))) }}',
+                                    width: 60
+                                },
+                                {
+                                    text: 'PERBADANAN KEMAJUAN IKTISAD NEGERI KELANTAN\nLAPORAN ' + category + ' PROTUNE',
+                                    style: 'title',
+                                    alignment: 'center',
+                                    margin: [0, 0, 0, 10]
+                                }
+                            ]
+                        });
+
+                        // Tambah tarikh & masa cetakan sebelum jadual
+                        var date = new Date();
+                        var tanggalCetak = "Tarikh Cetak: " + date.toLocaleDateString('ms-MY');
+                        var masaCetak = "Masa Cetak: " + date.toLocaleTimeString('ms-MY');
+
+                        doc.content.splice(2, 0, {
+                            text: tanggalCetak + " | " + masaCetak,
+                            margin: [0, 10, 0, 10],
+                            alignment: 'right',
+                            fontSize: 10
+                        });
+
+                        // Gaya tajuk dan jadual
+                        doc.styles.tableHeader = {
+                            fillColor: '#CCCCCC',
+                            bold: true,
+                            fontSize: 12
+                        };
+                        doc.styles.title = {
+                            fontSize: 14,
+                            bold: true,
+                            alignment: 'center'
+                        };
+
+                        // Pastikan lebar column jadual cukup 8 kolum
+                        var tableIndex = doc.content.findIndex(item => item.table);
+                        if (tableIndex !== -1) {
+                            doc.content[tableIndex].table.widths = ['5%', '20%', '12%', '10%', '8%', '10%', '10%', '10%', '15%'];
                         }
                     },
-                    messageTop: "SENARAI PELAJAR",
+                    exportOptions: {
+                        columns: ':not(:eq(9))' // Semua kecuali kolum ke-8 (TINDAKAN)
+                    }
                 }
             ],
-            ajax: "{{ route('myeusahawan.institution.students.list',[($institution) ? $institution->_id : 0]) }}",
+            ajax: {
+                url: "{{ route('myeusahawan.institution.students.list', [($institution) ? $institution->_id : 0]) }}",
+                data: function(d) {
+                    d.category = $('#category_filter').val();
+                }
+            },
             columns: [{
                     data: 'DT_RowIndex',
                     name: 'DT_RowIndex',
-                    title: "#",
+                    title: "BIL",
                     searchable: false,
                     orderable: false
                 },
@@ -312,11 +370,16 @@
                     title: "DAERAH"
                 },
                 {
+                    data: 'postcode',
+                    name: 'postcode',
+                    title: "POSKOD",
+                    visible: false,
+                },
+                {
                     data: 'action',
                     name: 'action',
-                    title: "TINDAKAN"
-                },
-
+                    title: "TINDAKAN",
+                }
             ]
         });
 
