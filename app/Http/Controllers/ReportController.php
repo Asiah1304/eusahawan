@@ -23,7 +23,7 @@ use  App\Models\User_roles as Roles;
 use  App\Models\User;
 
 use  App\Models\Document_upload as Upload;
-
+use App\Models\State;
 use Carbon\Carbon;
 
 
@@ -178,7 +178,8 @@ class ReportController extends Controller
 
     public function indexSekolah()
     {
-        return view('eusahawan.institution.report-institution');
+        $states = State::get();
+        return view('eusahawan.institution.report-institution')->with('states', $states);
     }
 
     public function indexUser()

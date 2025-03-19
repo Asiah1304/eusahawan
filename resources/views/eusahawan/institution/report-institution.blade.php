@@ -28,11 +28,21 @@
                             </div>
                         </div>
                         <div class="form-group row mx-auto">
+                            <label class="col-sm-3 label-control" for="state">NEGERI</label>
+                            <div class="col-sm-9">
+                                <select class="form-control" id="state1" name="state_id" required>
+                                    <option value="" selected disabled>PILIH NEGERI</option>
+                                    @foreach ($states as $state)
+                                    <option value="{{ $state->_id }}">{{ strtoupper($state->name)}}</option>
+                                    @endforeach
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-group row mx-auto">
                             <label class="col-sm-3 label-control" for="district">DAERAH</label>
                             <div class="col-sm-9">
-                                <select class="form-control" id="district" name="district">
-                                    <option value="">PILIH SATU DAERAH</option>
-                                    <!-- Options will be populated here -->
+                                <select class="form-control" id="region1" name="region_id" required>
+                                    <option value="" selected disabled></option>
                                 </select>
                             </div>
                         </div>
@@ -73,16 +83,27 @@
         loadDropdown('district', '/districts');
     });
 
-    function loadDropdown(id, apiUrl) {
-        fetch(apiUrl)
-            .then(response => response.json())
-            .then(data => {
-                const select = document.getElementById(id);
-                data.forEach(item => {
-                    select.options[select.options.length] = new Option(item.name, item._id);
-                });
+    get_region();
+
+    $('#state1').change(function() {
+        get_region();
+    });
+
+    function get_region() {
+        var state = $('#state1').val();
+        var $select = $('#region1');
+        var option;
+        $select.empty();
+        $.get("/get-region", {
+                state_id: state
             })
-            .catch(error => console.error('Error:', error));
+            .done(function(data) {
+                for (var index in data) {
+                    $option = $("<option value='" + data[index]._id + "'>" + data[index].name + '</option>');
+                    $select.append($option);
+
+                }
+            });
     }
 
     $(".select2").select2({
