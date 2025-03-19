@@ -1235,28 +1235,47 @@ class EventController extends Controller
         $usercollection = User::getUser($user);
         $event = Event::where('_id', $event_id)->firstOrFail();
 
-        // Data untuk template HTML
-        $data = [
-            'fullName' => $usercollection['fullName'],
-            'nric' => $usercollection['nric'],
-            'institution' => $usercollection['institution'] ?? '',
-            'eventName' => $event->name,
-            'eventDate' => ($event->date_start->format('d.m.Y') != $event->date_end->format('d.m.Y')) ?
-                $event->date_start->format('d.m.Y') . ' - ' . $event->date_end->format('d.m.Y') :
-                $event->date_start->format('d.m.Y'),
-            'location' => $event->location,
-            'eventCategory' => $event->category['name'] ?? '',
+        // Set placeholders and their values
+        $placeholders = [
+            '[NAMA]' => strtoupper($usercollection['fullName']),
+            '[NO_KAD_PENGENALAN]' => strtoupper($usercollection['nric']),
+            '[NAMA_SEKOLAH]' => strtoupper($usercollection['institution'] ?? 'N/A'),
+            '[NAMA_PROGRAM]' => strtoupper($event->name),
+            '[TARIKH_PROGRAM]' => strtoupper(
+                ($event->date_start->format('d.m.Y') != $event->date_end->format('d.m.Y'))
+                    ? $event->date_start->format('d.m.Y') . ' - ' . $event->date_end->format('d.m.Y')
+                    : $event->date_start->format('d.m.Y')
+            ),
+            '[TEMPAT_PROGRAM]' => strtoupper($event->location),
         ];
 
-        // Generate PDF dari HTML view
-        $pdf = PDF::loadView('event.attendance.certificate', $data);
+        // Load the Word (.docx) template
+        $templatePath = storage_path('app/templates/Sijil_Template.docx');
+        $tempFilePath = storage_path('app/generated/certificate_' . $user->id . '.docx');
 
-        // Jika admin, paparkan PDF, jika tidak, muat turun
-        if ($user->roles_id === '617a07af5b8df0611c35c8b7') {
-            return $pdf->stream('certificate.pdf');
+        // Copy template untuk diubah
+        copy($templatePath, $tempFilePath);
+
+        // Open .docx as a zip archive
+        $zip = new ZipArchive;
+        if ($zip->open($tempFilePath) === TRUE) {
+            // Extract the document.xml file
+            $content = $zip->getFromName('word/document.xml');
+
+            // Replace all placeholders in the content
+            foreach ($placeholders as $placeholder => $value) {
+                $content = str_replace($placeholder, $value, $content);
+            }
+
+            // Update document.xml with the new content
+            $zip->addFromString('word/document.xml', $content);
+            $zip->close();
         } else {
-            return $pdf->download('certificate.pdf');
+            return response()->json(['error' => 'Could not open the template file.'], 500);
         }
+
+        // Return the updated .docx file for download
+        return response()->download($tempFilePath, 'Sijil_' . $usercollection['fullName'] . '.docx')->deleteFileAfterSend(true);
     }
 
     public function certificateUser()
