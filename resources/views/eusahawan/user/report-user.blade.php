@@ -26,6 +26,19 @@
                                 </div>
                             </div>
                         </div>
+                        <div class="form-group row mx-auto">
+                            <label class="col-sm-3 label-control" for="names">NAMA PESERTA</label>
+                            <div class="col-sm-9">
+                                <div class="position-relative">
+                                    <input type="text" id="names" name="names" class="form-control" list="participants">
+                                    <datalist id="participants">
+                                        @foreach ($participants as $participant)
+                                        <option value="{{ strtoupper($participant->fullName) }}">
+                                        @endforeach
+                                    </datalist>
+                                </div>
+                            </div>
+                        </div>
                         <div class="row">
                             <div class="col-sm-12 mb-1">
                                 <button class="btn mt-1 btn-info float-right" id='filterbtn' type="button"><i class="la la-filter"></i> CARI
