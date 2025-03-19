@@ -150,7 +150,7 @@
                             <div class="form-group row">
                                 <label class="col-sm-4" for="year" class="col-form-label">{{strtoupper("TAHUN")}}</label>
                                 <div class="col-sm-8">
-                                    <input type="number" id="teacher_year_filter" class="form-control" value="{{ now()->year }}" min="1900" max="{{ now()->year }}" maxlength="4">
+                                    <input type="number" id="teacher_year_filter" class="form-control" value="" min="1900" max="{{ now()->year }}" maxlength="4">
                                 </div>
                             </div>
                             <div class="form-group row">
