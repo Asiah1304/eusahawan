@@ -268,12 +268,27 @@
                         limit: 1000,
                     })
                 })
-                .then(response => response.blob()) // Dapatkan response dalam bentuk fail (blob)
-                .then(blob => {
+                .then(response => {
+                    // Dapatkan nama fail dari header Content-Disposition
+                    let disposition = response.headers.get("Content-Disposition");
+                    let fileName = "laporan.xlsx"; // Default fallback jika header tiada
+                    if (disposition && disposition.includes("filename=")) {
+                        fileName = disposition.split("filename=")[1].replace(/['"]/g, "").trim();
+                    }
+
+                    return response.blob().then(blob => ({
+                        blob,
+                        fileName
+                    }));
+                })
+                .then(({
+                    blob,
+                    fileName
+                }) => {
                     let url = window.URL.createObjectURL(blob);
                     let a = document.createElement("a");
                     a.href = url;
-                    a.download = "laporan.xlsx"; // Namakan fail
+                    a.download = fileName;
                     document.body.appendChild(a);
                     a.click();
                     a.remove();
