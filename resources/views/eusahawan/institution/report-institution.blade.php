@@ -171,8 +171,12 @@
                             alignment: 'center'
                         };
 
-                        // Pastikan lebar column jadual konsisten
-                        doc.content[2].table.widths = ['5%', '25%', '15%', '10%', '10%', '10%', '10%', '15%'];
+                        // Cari indeks jadual dalam doc.content secara automatik
+                        var tableIndex = doc.content.findIndex(item => item.table);
+                        if (tableIndex !== -1) {
+                            // Pastikan lebar column jadual cukup 8 kolum
+                            doc.content[tableIndex].table.widths = ['5%', '25%', '15%', '10%', '10%', '10%', '10%', '15%'];
+                        }
                     },
                     exportOptions: {
                         columns: ':not(:eq(7))' // Semua kecuali kolum ke-7 (TINDAKAN)
