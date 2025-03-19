@@ -126,15 +126,56 @@
                     messageTop: "SENARAI SEKOLAH",
                 },
                 {
-                    extend: 'pdf',
+                    extend: 'pdfHtml5',
+                    text: 'Cetak PDF',
                     orientation: 'landscape',
-                    exportOptions: {
-                        orthogonal: 'export',
-                        modifier: {
-                            selected: null
-                        }
+                    pageSize: 'A4',
+                    title: 'LAPORAN SENARAI SEKOLAH PROTUNE',
+                    customize: function(doc) {
+                        // Custom styling
+                        doc.content[1].table.widths = ['5%', '25%', '15%', '15%', '10%', '10%', '10%', '10%'];
+                        doc.styles.tableHeader = {
+                            fillColor: '#CCCCCC',
+                            bold: true,
+                            fontSize: 12
+                        };
+                        doc.styles.title = {
+                            fontSize: 14,
+                            bold: true,
+                            alignment: 'center'
+                        };
+
+                        // Tambah logo
+                        doc.content.unshift({
+                            image: 'data:image/png;base64,{{ base64_encode(file_get_contents(public_path("logo-pkink.png"))) }}',
+                            width: 50,
+                            alignment: 'center',
+                            margin: [0, 0, 0, 10]
+                        });
+
+                        // Tambah header
+                        doc.content.unshift({
+                            text: 'PERBADANAN KEMAJUAN IKTISAD NEGERI KELANTAN\nLAPORAN SENARAI SEKOLAH PROTUNE',
+                            style: 'title',
+                            alignment: 'center',
+                            margin: [0, 0, 0, 10]
+                        });
+
+                        // Tambah tarikh & masa cetakan
+                        var date = new Date();
+                        var tanggalCetak = "Tarikh Cetak: " + date.toLocaleDateString();
+                        var masaCetak = "Masa Cetak: " + date.toLocaleTimeString();
+
+                        doc.content.push({
+                            text: tanggalCetak + "\n" + masaCetak,
+                            margin: [0, 10, 0, 0],
+                            alignment: 'right',
+                            fontSize: 10
+                        });
                     },
-                    messageTop: "SENARAI SEKOLAH",
+                    exportOptions: {
+                        columns: ':visible' // Export hanya column yang kelihatan
+                    }
                 }
             ],
             ajax: {
@@ -184,7 +225,7 @@
                 {
                     data: 'created_at',
                     name: 'created_at',
-                    title: "Created At",
+                    title: "TARIKH DIBUAT PADA",
                     visible: false,
                     searchable: false
                 }
