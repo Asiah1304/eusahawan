@@ -33,6 +33,15 @@
                         </div>
 
                         <div class="form-group row mx-auto">
+                            <label class="col-sm-3 label-control" for="state">NEGERI</label>
+                            <div class="col-sm-9">
+                                <select class="form-control" id="state" name="state">
+                                    <option value="">PILIH SATU NEGERI</option>
+                                    <!-- Options will be populated here -->
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-group row mx-auto">
                             <label class="col-sm-3 label-control" for="district">DAERAH</label>
                             <div class="col-sm-9">
                                 <select class="form-control" id="district" name="district">
@@ -138,7 +147,16 @@
 <script>
     document.addEventListener('DOMContentLoaded', function() {
         loadDropdown('sector', '/sectors');
-        loadDropdown('district', '/districts');
+        loadDropdown('state', '/states');
+
+        // Trigger the loading of districts when a state is selected
+        document.getElementById('state').addEventListener('change', function() {
+            const state = this.value;
+            // Clear the district dropdown
+            $('#district').empty();
+            $('#district').append('<option value="">PILIH SATU DAERAH</option>');
+            loadDropdown('district', '/districts?state=' + state);
+        });
     });
 
     function loadDropdown(id, apiUrl) {
@@ -288,11 +306,6 @@
                     render: function(data, type, row) {
                         return moment(data).format('MM/YYYY'); // Assuming `created_at` contains the full date
                     }
-                },
-                {
-                    data: 'action',
-                    name: 'action',
-                    title: "TINDAKAN"
                 }
             ]
         });
