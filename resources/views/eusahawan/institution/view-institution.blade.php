@@ -234,7 +234,7 @@
             dom: 'lBfrtip',
             buttons: [{
                     extend: 'excel',
-                    text: 'Muat Turun Excel',
+                    text: 'Excel',
                     exportOptions: {
                         orthogonal: 'export',
                         modifier: {
@@ -247,15 +247,15 @@
                 },
                 {
                     extend: 'pdfHtml5',
-                    text: 'Cetak PDF',
+                    text: 'PDF',
                     orientation: 'landscape',
                     pageSize: 'A4',
                     title: function() {
                         var category = $("#category_filter").val();
-                        return "LAPORAN " + (category ? category.toUpperCase() : "PELAJAR & GURU") + " PROTUNE";
+                        return "LAPORAN " + (category ? category.toUpperCase() : "PELAJAR DAN GURU") + " PROTUNE";
                     },
                     customize: function(doc) {
-                        var category = $("#category_filter").val() ? $("#category_filter").val().toUpperCase() : "PELAJAR & GURU";
+                        var category = $("#category_filter").val() ? $("#category_filter").val().toUpperCase() : "PELAJAR DAN GURU";
 
                         // Tambah logo di kiri dan tajuk di tengah
                         doc.content.unshift({
