@@ -252,10 +252,26 @@
                     pageSize: 'A4',
                     title: function() {
                         var category = $("#category_filter").val();
-                        return "LAPORAN " + (category ? category.toUpperCase() : "PELAJAR DAN GURU") + " PROTUNE";
+
+                        // Tukar kategori kepada Bahasa Melayu
+                        var categoryText = "PELAJAR & GURU"; // Default jika tiada kategori dipilih
+                        if (category === "TEACHER") {
+                            categoryText = "GURU";
+                        } else if (category === "STUDENT") {
+                            categoryText = "PELAJAR";
+                        }
+                        return "LAPORAN " + categoryText + " PROTUNE";
                     },
                     customize: function(doc) {
-                        var category = $("#category_filter").val() ? $("#category_filter").val().toUpperCase() : "PELAJAR DAN GURU";
+                        var category = $("#category_filter").val();
+
+                        // Tukar kategori kepada Bahasa Melayu
+                        var categoryText = "PELAJAR & GURU"; // Default jika tiada kategori dipilih
+                        if (category === "TEACHER") {
+                            categoryText = "GURU";
+                        } else if (category === "STUDENT") {
+                            categoryText = "PELAJAR";
+                        }
 
                         // Tambah logo di kiri dan tajuk di tengah
                         doc.content.unshift({
@@ -264,7 +280,7 @@
                                     width: 60
                                 },
                                 {
-                                    text: 'PERBADANAN KEMAJUAN IKTISAD NEGERI KELANTAN\nLAPORAN ' + category + ' PROTUNE',
+                                    text: 'PERBADANAN KEMAJUAN IKTISAD NEGERI KELANTAN',
                                     style: 'title',
                                     alignment: 'center',
                                     margin: [0, 0, 0, 10]
