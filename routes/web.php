@@ -47,8 +47,7 @@ Route::get('/send-test-email', function () {
 
     Mail::raw("{$details['title']} - {$details['body']}", function ($message) use ($toEmail) {
         $message->to($toEmail)
-        ->subject('Laravel SMTP Test Email')
-        ->from('sandbox@swisslink.com.my', 'Email Swiss Link'); // Set sender email and name here
+        ->subject('Laravel SMTP Test Email');
     });
 
     return 'Email has been sent!';
