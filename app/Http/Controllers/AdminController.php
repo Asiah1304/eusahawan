@@ -361,6 +361,7 @@ class AdminController extends Controller
                     'id' => $institute->institution->_id,
                     'name' => strtoupper($institute->institution->name),
                     'type' => $institute->institution->type,
+                    'nophone' => $institute->institution->nophone,
                     'createdBy' => $institute->user->details->fullName,
                     'postcode' => $institute->institution->postcode,
                     'state' => collect($institute->institution->state)->get('name'),

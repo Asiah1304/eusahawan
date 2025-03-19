@@ -127,29 +127,16 @@
                 },
                 {
                     extend: 'pdfHtml5',
-                    text: 'Cetak PDF',
+                    text: 'PDF',
                     orientation: 'landscape',
                     pageSize: 'A4',
                     title: 'LAPORAN SENARAI SEKOLAH PROTUNE',
                     customize: function(doc) {
-                        // Custom styling
-                        doc.content[1].table.widths = ['5%', '25%', '15%', '15%', '10%', '10%', '10%', '10%'];
-                        doc.styles.tableHeader = {
-                            fillColor: '#CCCCCC',
-                            bold: true,
-                            fontSize: 12
-                        };
-                        doc.styles.title = {
-                            fontSize: 14,
-                            bold: true,
-                            alignment: 'center'
-                        };
-
                         // Tambah logo
                         doc.content.unshift({
                             image: 'data:image/png;base64,{{ base64_encode(file_get_contents(public_path("logo-pkink.png"))) }}',
                             width: 50,
-                            alignment: 'center',
+                            alignment: 'left',
                             margin: [0, 0, 0, 10]
                         });
 
@@ -161,17 +148,33 @@
                             margin: [0, 0, 0, 10]
                         });
 
-                        // Tambah tarikh & masa cetakan
+                        // Tambah tarikh & masa cetakan sebelum jadual
                         var date = new Date();
-                        var tanggalCetak = "Tarikh Cetak: " + date.toLocaleDateString();
-                        var masaCetak = "Masa Cetak: " + date.toLocaleTimeString();
+                        var tanggalCetak = "Tarikh Cetak: " + date.toLocaleDateString('ms-MY');
+                        var masaCetak = "Masa Cetak: " + date.toLocaleTimeString('ms-MY');
 
-                        doc.content.push({
+                        doc.content.splice(1, 0, { // Masukkan selepas tajuk dan sebelum jadual
                             text: tanggalCetak + "\n" + masaCetak,
-                            margin: [0, 10, 0, 0],
+                            margin: [0, 10, 0, 10],
                             alignment: 'right',
                             fontSize: 10
                         });
+
+                        // Custom styling untuk table
+                        doc.styles.tableHeader = {
+                            fillColor: '#CCCCCC',
+                            bold: true,
+                            fontSize: 12
+                        };
+                        doc.styles.title = {
+                            fontSize: 14,
+                            bold: true,
+                            alignment: 'center'
+                        };
+
+                        // Pastikan lebar column jadual konsisten
+                        doc.content[2].table.widths = ['5%', '25%', '15%', '15%', '10%', '10%', '10%', '10%'];
+
                     },
                     exportOptions: {
                         columns: ':visible' // Export hanya column yang kelihatan
@@ -203,9 +206,15 @@
                     title: "KATEGORI SEKOLAH"
                 },
                 {
-                    data: 'postcode',
-                    name: 'postcode',
-                    title: "POSKOD"
+                    data: 'nophone',
+                    name: 'nophone',
+                    title: "NO TELEFON SEKOLAH",
+                    visible: false,
+                },
+                {
+                    data: 'state',
+                    name: 'state',
+                    title: "NEGERI"
                 },
                 {
                     data: 'region',
@@ -213,9 +222,9 @@
                     title: "DAERAH"
                 },
                 {
-                    data: 'state',
-                    name: 'state',
-                    title: "NEGERI"
+                    data: 'postcode',
+                    name: 'postcode',
+                    title: "POSKOD"
                 },
                 {
                     data: 'action',
