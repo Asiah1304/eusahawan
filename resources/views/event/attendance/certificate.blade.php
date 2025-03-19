@@ -34,10 +34,7 @@
                      @if($event['category']['name'] != ('LATIHAN KEUSAHAWANAN KHAS (LASAK)' || 'PROGRAM KEUSAHAWANAN PASCA'))
                      <img src="{{public_path('footer-sijil.png')}}" alt="tunas logo" class="logo-sijil-img" width="100" height="55">
                      @else
-                     <!-- <img src="{{storage_path('app/public/logo-tunas.png')}}" alt="tunas logo" class="logo-sijil-img" width="153" height="105"> -->
-                     <img src="{{public_path('kala-logo.png')}}" alt="tunas logo" class="logo-sijil-img" >
-                     <!-- <img src="{{storage_path('app/public/kala-logo.png')}}" alt="tunas logo" class="logo-sijil-img" width="153" height="105"> -->
-                     <img src="{{public_path('seal.png')}}" alt="tunas logo" class="logo-sijil-img" >
+                     <img src="{{public_path('footer-sijil-lasak.JPG')}}" alt="tunas logo" class="logo-sijil-img" width="100" height="55">
                      @endif
                      <!-- <img src="{{storage_path('app/public/partner-logo.png')}}" alt="tunas logo" class="logo-sijil-img" width="153" height="105"> -->
 
