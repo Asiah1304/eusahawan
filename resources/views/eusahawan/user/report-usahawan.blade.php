@@ -235,15 +235,60 @@
                     messageTop: "SENARAI USAHAWAN",
                 },
                 {
-                    extend: 'pdf',
+                    extend: 'pdfHtml5',
+                    text: 'PDF',
                     orientation: 'landscape',
-                    exportOptions: {
-                        orthogonal: 'export',
-                        modifier: {
-                            selected: null
+                    pageSize: 'A4',
+                    title: 'LAPORAN SENARAI USAHAWAN',
+                    customize: function(doc) {
+                        // Tambah logo & tajuk laporan
+                        doc.content.unshift({
+                            columns: [{
+                                    image: 'data:image/png;base64,{{ base64_encode(file_get_contents(public_path("logo-pkink.png"))) }}',
+                                    width: 60
+                                },
+                                {
+                                    text: 'PERBADANAN KEMAJUAN IKTISAD NEGERI KELANTAN',
+                                    style: 'title',
+                                    alignment: 'center',
+                                    margin: [0, 0, 0, 10]
+                                }
+                            ]
+                        });
+
+                        // Tambah tarikh & masa cetakan sebelum jadual
+                        var date = new Date();
+                        var tanggalCetak = "Tarikh Cetak: " + date.toLocaleDateString('ms-MY');
+                        var masaCetak = "Masa Cetak: " + date.toLocaleTimeString('ms-MY');
+
+                        doc.content.splice(1, 0, {
+                            text: tanggalCetak + " | " + masaCetak,
+                            margin: [0, 10, 0, 10],
+                            alignment: 'right',
+                            fontSize: 10
+                        });
+
+                        // Custom gaya tajuk dan jadual
+                        doc.styles.tableHeader = {
+                            fillColor: '#CCCCCC',
+                            bold: true,
+                            fontSize: 12
+                        };
+                        doc.styles.title = {
+                            fontSize: 14,
+                            bold: true,
+                            alignment: 'center'
+                        };
+
+                        // Pastikan jadual ada 10 kolum dengan lebar yang betul
+                        var tableIndex = doc.content.findIndex(item => item.table);
+                        if (tableIndex !== -1) {
+                            doc.content[tableIndex].table.widths = ['5%', '20%', '7%', '7%', '15%', '8%', '10%', '10%', '8%', '10%'];
                         }
                     },
-                    messageTop: "SENARAI USAHAWAN",
+                    exportOptions: {
+                        columns: ':all'
+                    }
                 }
             ],
             ajax: {
@@ -260,7 +305,7 @@
             columns: [{
                     data: 'DT_RowIndex',
                     name: 'DT_RowIndex',
-                    title: "#",
+                    title: "BIL",
                     searchable: false,
                     orderable: false
                 },
@@ -290,14 +335,20 @@
                     title: "SEKTOR"
                 },
                 {
+                    data: 'state_company',
+                    name: 'state_company',
+                    title: "NEGERI"
+                },
+                {
                     data: 'region_company',
                     name: 'region_company',
                     title: "DAERAH"
                 },
                 {
-                    data: 'state_company',
-                    name: 'state_company',
-                    title: "NEGERI"
+                    data: 'postcode_company',
+                    name: 'postcode_company',
+                    title: "POSKOD",
+                    visible: false
                 },
                 {
                     data: 'created_at',

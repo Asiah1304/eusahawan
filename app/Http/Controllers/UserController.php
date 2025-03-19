@@ -505,6 +505,7 @@ class UserController extends Controller
                 $data['sector'] = ($user->company) ? $user->company->sector->name : 'No Sector';
                 $data['state_company'] = ($user->company) ? $user->company->state->name : 'No State';
                 $data['region_company'] = ($user->company && $user->company->region) ? $user->company->region->name : 'No Region';
+                $data['postcode_company'] = $user->company ? $user->company->postcode : 'No Postcode';
                 $data['created_at'] = ($user->company) ? $user->company->dateEstablished : 0000;
 
             $data = array_merge(
