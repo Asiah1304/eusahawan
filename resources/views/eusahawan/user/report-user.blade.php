@@ -33,7 +33,7 @@
                                     <input type="text" id="names" name="names" class="form-control" list="participants">
                                     <datalist id="participants">
                                         @foreach ($participants as $participant)
-                                        <option value="{{ strtoupper($participant->fullName) }}">
+                                        <option value="{{ strtoupper($participant->details->fullName) }}">
                                         @endforeach
                                     </datalist>
                                 </div>
