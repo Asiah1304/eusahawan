@@ -32,7 +32,7 @@
               <span style="font-size:20px">Ketua Pegawai Eksekutif Kumpulan PKINK</span><br /><br />
               <div class="row">
                      @if(!in_array($event['category']['name'], ['LATIHAN KEUSAHAWANAN KHAS (LASAK)', 'PROGRAM KEUSAHAWANAN PASCA']))
-                     <img src="{{public_path('footer-sijil.png')}}" alt="tunas logo" class="logo-sijil-img" width="450" height="175">
+                     <img src="{{public_path('footer-sijil.png')}}" alt="tunas logo" class="logo-sijil-img" width="450" height="100">
                      @else
                      <img src="{{public_path('footer-sijil-lasak.JPG')}}" alt="tunas logo" class="logo-sijil-img" width="450" height="175">
                      @endif
