@@ -287,7 +287,7 @@
                         }
                     },
                     exportOptions: {
-                        columns: ':all'
+                        columns: ':not(:hidden)'
                     }
                 }
             ],
