@@ -27,7 +27,7 @@
               <span style="font-size:25px"><b>{{ \Carbon\Carbon::parse($event->date_start)->format('d.m.Y')}}</b></span><br /><br />
               @endif
               <span style="font-size:20px">bertempat</span><br /><br />
-              <span style="font-size:25px"><b>{{$event->location}}</b></span><br /><br /><br />
+              <span style="font-size:25px"><b>{{$event->location}}</b></span><br /><br /><br /><br />
               <span style="font-size:25px"><b>DATO' SR. ZAMRI BIN ISMAIL</b></span><br />
               <span style="font-size:20px">Ketua Pegawai Eksekutif Kumpulan PKINK</span><br /><br />
               <div class="row">
