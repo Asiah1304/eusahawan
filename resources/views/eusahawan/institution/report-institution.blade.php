@@ -132,20 +132,19 @@
                     pageSize: 'A4',
                     title: 'LAPORAN SENARAI SEKOLAH PROTUNE',
                     customize: function(doc) {
-                        // Tambah logo
+                        // Tambah baris untuk logo dan tajuk
                         doc.content.unshift({
-                            image: 'data:image/png;base64,{{ base64_encode(file_get_contents(public_path("logo-pkink.png"))) }}',
-                            width: 50,
-                            alignment: 'left',
-                            margin: [0, 0, 0, 10]
-                        });
-
-                        // Tambah header
-                        doc.content.unshift({
-                            text: 'PERBADANAN KEMAJUAN IKTISAD NEGERI KELANTAN\nLAPORAN SENARAI SEKOLAH PROTUNE',
-                            style: 'title',
-                            alignment: 'center',
-                            margin: [0, 0, 0, 10]
+                            columns: [{
+                                    image: 'data:image/png;base64,{{ base64_encode(file_get_contents(public_path("logo-pkink.png"))) }}',
+                                    width: 60
+                                },
+                                {
+                                    text: 'PERBADANAN KEMAJUAN IKTISAD NEGERI KELANTAN\nLAPORAN SENARAI SEKOLAH PROTUNE',
+                                    style: 'title',
+                                    alignment: 'center',
+                                    margin: [0, 0, 0, 10]
+                                }
+                            ]
                         });
 
                         // Tambah tarikh & masa cetakan sebelum jadual
@@ -153,8 +152,8 @@
                         var tanggalCetak = "Tarikh Cetak: " + date.toLocaleDateString('ms-MY');
                         var masaCetak = "Masa Cetak: " + date.toLocaleTimeString('ms-MY');
 
-                        doc.content.splice(1, 0, { // Masukkan selepas tajuk dan sebelum jadual
-                            text: tanggalCetak + "\n" + masaCetak,
+                        doc.content.splice(1, 0, { // Letakkan sebelum jadual
+                            text: tanggalCetak + " | " + masaCetak,
                             margin: [0, 10, 0, 10],
                             alignment: 'right',
                             fontSize: 10
@@ -173,11 +172,11 @@
                         };
 
                         // Pastikan lebar column jadual konsisten
-                        doc.content[2].table.widths = ['5%', '25%', '15%', '15%', '10%', '10%', '10%', '10%'];
+                        doc.content[2].table.widths = ['5%', '30%', '15%', '10%', '10%', '10%', '10%'];
 
                     },
                     exportOptions: {
-                        columns: ':not(:eq(7))' // Semua kecuali kolum ke-7(TINDAKAN)
+                        columns: ':not(:eq(7))' // Semua kecuali kolum ke-7 (TINDAKAN)
                     },
                 }
             ],
