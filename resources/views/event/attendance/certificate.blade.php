@@ -10,26 +10,26 @@
               <!-- <br><br> -->
               <span style="font-size:20px">Adalah dengan ini disahkan bahawa</span>
               <br><br>
-              <span style="font-size:20px"><b>{{$usercollection['fullName']}}</b></span><br /><br />
-              <span style="font-size:20px"><b>({{$usercollection['nric']}})</b></span><br /><br />
+              <span style="font-size:25px"><b>{{$usercollection['fullName']}}</b></span><br /><br />
+              <span style="font-size:25px"><b>({{$usercollection['nric']}})</b></span><br /><br />
               @if($usercollection['institution'] != '')
-              <span style="font-size:15px">dari</span><br /><br />
-              <span style="font-size:20px"><b>{{$usercollection['institution']}}</b></span><br /><br />
+              <span style="font-size:20px">dari</span><br /><br />
+              <span style="font-size:25px"><b>{{$usercollection['institution']}}</b></span><br /><br />
               @endif
-              <span style="font-size:15px">telah menyertai dengan jayanya</span><br /><br />
-              <span style="font-size:20px"><b>{{$event->name}}</b></span><br /><br />
+              <span style="font-size:20px">telah menyertai dengan jayanya</span><br /><br />
+              <span style="font-size:25px"><b>{{$event->name}}</b></span><br /><br />
               <!-- <span style="font-size:15px"><i>anjuran</i></span><br /><br />
               <span style="font-size:15px"><b>PERBADANAN KEMAJUAN IKTISAD NEGERI KELANTAN</b></span><br /><br /> -->
-              <span style="font-size:15px">pada</span><br /><br />
+              <span style="font-size:20px">pada</span><br /><br />
               @if(\Carbon\Carbon::parse($event->date_start)->format('d.m.Y') != \Carbon\Carbon::parse($event->date_end)->format('d.m.Y'))
-              <span style="font-size:20px"><b>{{ \Carbon\Carbon::parse($event->date_start)->format('d.m.Y')}} - {{ \Carbon\Carbon::parse($event->date_end)->format('d.m.Y')}}</b></span><br /><br />
+              <span style="font-size:25px"><b>{{ \Carbon\Carbon::parse($event->date_start)->format('d.m.Y')}} - {{ \Carbon\Carbon::parse($event->date_end)->format('d.m.Y')}}</b></span><br /><br />
               @else
-              <span style="font-size:20px"><b>{{ \Carbon\Carbon::parse($event->date_start)->format('d.m.Y')}}</b></span><br /><br />
+              <span style="font-size:25px"><b>{{ \Carbon\Carbon::parse($event->date_start)->format('d.m.Y')}}</b></span><br /><br />
               @endif
-              <span style="font-size:15px">bertempat</span><br /><br />
-              <span style="font-size:20px"><b>{{$event->location}}</b></span><br /><br /><br />
-              <span style="font-size:15px"><b>DATO' SR. ZAMRI BIN ISMAIL</b></span><br />
-              <span style="font-size:15px">Ketua Pegawai Eksekutif Kumpulan PKINK</span><br /><br />
+              <span style="font-size:20px">bertempat</span><br /><br />
+              <span style="font-size:25px"><b>{{$event->location}}</b></span><br /><br /><br />
+              <span style="font-size:25px"><b>DATO' SR. ZAMRI BIN ISMAIL</b></span><br />
+              <span style="font-size:20px">Ketua Pegawai Eksekutif Kumpulan PKINK</span><br /><br />
               <div class="row">
                      @if($event['category']['name'] != ('LATIHAN KEUSAHAWANAN KHAS (LASAK)' || 'PROGRAM KEUSAHAWANAN PASCA'))
                      <img src="{{public_path('footer-sijil.png')}}" alt="tunas logo" class="logo-sijil-img" width="450" height="175">
