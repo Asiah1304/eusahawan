@@ -10,7 +10,6 @@ $(document).ready(function() {
 
         // Ambil nilai dari combo box NAMA PESERTA (names)
         var name = $('#names').val() || ''; // Jika kosong, gunakan string kosong
-        console.log(name);
 
         // Filter DataTables
         table.column(4).search(rolesSearch, true, false); // Kolum ke-4 adalah "KATEGORI PENGGUNA"
