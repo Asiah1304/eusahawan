@@ -193,7 +193,7 @@ class ReportController extends Controller
     {
         $user = User::with('details')->where('_id', $id)->first();
         $eventAttendances = Event_attendance::where('user_id', $id)->with(['event', 'qr'])->get();
-        return view('eusahawan.user.report-user-details')->with('user', $user)->with('event', $eventAttendances);
+        return view('eusahawan.user.report-user-details')->with('user', $user)->with('events', $eventAttendances);
     }
 
     public function indexUsahawan()
