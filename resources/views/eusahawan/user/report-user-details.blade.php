@@ -129,7 +129,7 @@
             processing: true,
             serverSide: false,
             ajax: {
-                url: "{{ route('list.report.event', $user->get('_id')) }}",
+                url: "{{ route('list.report.event', $user->_id) }}",
                 type: 'GET'
             },
             columns: [{
