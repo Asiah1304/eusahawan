@@ -36,11 +36,13 @@
                                 <div class="position-relative">
                                     <input type="text" id="event_names" name="event_names" class="form-control" list="events">
                                     <datalist id="events">
+                                        @if($eventAttendances)
                                         @foreach ($eventAttendances as $event)
                                         @if(optional($event->event)->name)
                                         <option value="{{ strtoupper($event->event->name) }}">
                                             @endif
                                             @endforeach
+                                        @endif
                                     </datalist>
                                 </div>
                             </div>
