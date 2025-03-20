@@ -66,7 +66,6 @@
                             <div class="col-sm-9">
                                 <div class="position-relative">
                                     <input type="text" id="institutions" name="institutions" class="form-control" list="institutions">
-                                    {{$institutions}};
                                     <datalist id="institutions">
                                         @foreach ($institutions as $institution)
                                         @if(!empty($institution))
@@ -82,6 +81,7 @@
                             <div class="col-sm-9">
                                 <div class="position-relative">
                                     <input type="text" id="names" name="names" class="form-control" list="participants">
+                                    {{$participants}}
                                     <datalist id="participants">
                                         @foreach ($participants as $participant)
                                         @if(!empty($participant['name']))
