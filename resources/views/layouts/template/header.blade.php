@@ -111,18 +111,17 @@
                     <li class="breadcrumb-item">{{ $translations[Request::segment($i)] }}</li>
                     @endif
                     @else
-                    {{ dd(Request::segment($i - 1)) }}
                     @if ($i > 1 && Request::segment($i - 1) == 'user')
                     <li class="breadcrumb-item active">BUTIRAN PENGGUNA</li>
-                    @elseif($i > 1 && in_array(Request::segment($i - 1), ['institution', 'update-institution']))
+                    @elseif($i > 1 && in_array(optional(Request::segment($i - 1)), ['institution', 'update-institution']))
                     <li class="breadcrumb-item active">BUTIRAN SEKOLAH</li>
-                    @elseif($i > 1 && in_array(Request::segment($i - 1), ['admin']))
+                    @elseif($i > 1 && in_array(optional(Request::segment($i - 1)), ['admin']))
                     <li class="breadcrumb-item active">BUTIRAN PENTADBIR</li>
-                    @elseif($i > 1 && in_array(Request::segment($i - 1), ['student', 'entrepreneur', 'teacher', 'instructor', 'secretariat']))
+                    @elseif($i > 1 && in_array(optional(Request::segment($i - 1)), ['student', 'entrepreneur', 'teacher', 'instructor', 'secretariat']))
                     <li class="breadcrumb-item active">{{ $translations[Request::segment($i - 1)] }} Butiran</li>
                     @elseif(
                     $i > 1 &&
-                    (in_array(Request::segment($i - 1), [
+                    (in_array(optional(Request::segment($i - 1)), [
                     'update-events',
                     'view-events',
                     'create-report',
