@@ -191,7 +191,7 @@
                                                 </div>
                                                 <div class="form-check form-check-inline">
                                                     <input class="form-check-input" type="radio" name="event_mode" id="event_mode2" value="online" {{("online" == $event->get('event_mode') ? 'checked' :'' )}} disabled>
-                                                    <label class="form-check-label" for="online">ATAS TALIAN </label>
+                                                    <label class="form-check-label" for="online">DALAM TALIAN </label>
                                                 </div>
                                             </div>
                                         </div>

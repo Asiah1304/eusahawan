@@ -200,4 +200,30 @@ class ReportController extends Controller
     {
         return view('eusahawan.user.report-usahawan');
     }
+
+    public function indexEvent($id)
+    {
+        $event = Event::getEvent($id);
+
+        // Ambil peserta yang telah diluluskan untuk program ini
+        $participants = Event_attendees::where('event_id', $id)
+            ->where('status', 'approve')
+            ->with(['participant.details', 'participant.institution'])
+            ->get()
+            ->map(function ($attendee) {
+                return [
+                    'name' => optional($attendee->participant->details)->fullName, // Nama Peserta
+                    'institution' => optional($attendee->participant->institution)->name, // Nama Sekolah
+                ];
+            });
+
+        // Senarai institusi unik berdasarkan peserta
+        $institutions = $participants->pluck('institution')->filter()->unique()->values();
+
+        return view('report.report-event')
+            ->with('event', $event)
+            ->with('roles', Roles::whereNotIn('name', ['admin'])->get())
+            ->with('participants', $participants) // Hantar senarai peserta ke Blade
+            ->with('institutions', $institutions); // Hantar senarai institusi unik ke Blade
+    }
 }

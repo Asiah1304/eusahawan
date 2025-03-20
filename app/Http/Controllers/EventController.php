@@ -399,7 +399,7 @@ class EventController extends Controller
             ->addIndexColumn()
             ->addColumn(
                 'action',
-            '<a  class="btn btn-labeled btn-info" type="button" data-toggle="tooltip" data-placement="top" title="LIHAT LAPORAN PROGRAM" href="/reports/review-report/{{$id}}">
+            '<a  class="btn btn-labeled btn-info" type="button" data-toggle="tooltip" data-placement="top" title="LIHAT LAPORAN PROGRAM" href="/reports/event-report/event-details/{{$id}}">
             <i class="fa fa-clipboard"></i>
         </a>
         <a class="btn btn-labeled btn-danger" type="button" data-toggle="tooltip" data-placement="top" title="LAPORAN PENUH PROGRAM" href="/reports/full-report/{{$id}}" target="_blank">
