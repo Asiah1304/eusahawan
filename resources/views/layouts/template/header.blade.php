@@ -135,6 +135,8 @@
                     'supervision-entrepreneur',
                     'create-attendance',
                     'review-report',
+                    'user-report',
+                    'user-details',
                     ]) ||
                     Request::segment($i - 2) == 'attendance-participants'))
                     @else
