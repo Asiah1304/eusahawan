@@ -136,7 +136,7 @@ Route::middleware(['auth', 'auth.lock'])->group(function () {
 
         Route::get('/sekolah', [ReportController::class, 'indexSekolah'])->name('get.list.reports.sekolah');
         Route::get('/user-report', [ReportController::class, 'indexUser'])->name('get.list.reports.user');
-        Route::get('/user-report/user-details', [ReportController::class, 'indexUserDetails'])->name('get.details.user');
+        Route::get('/user-report/user-details/{id}', [ReportController::class, 'indexUserDetails'])->name('get.details.user');
         Route::get('/usahawan', [ReportController::class, 'indexUsahawan'])->name('get.list.reports.usahawan');
 
         Route::get('/report-writer', [ReportWriterController::class, 'index'])->name('get.reports.writer');
