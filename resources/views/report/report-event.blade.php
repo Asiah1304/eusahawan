@@ -66,10 +66,10 @@
                             <div class="col-sm-9">
                                 <div class="position-relative">
                                     <input type="text" id="institutions" name="institutions" class="form-control" list="institutions">
+                                    {{$institutions}};
                                     <datalist id="institutions">
                                         @foreach ($institutions as $institution)
                                         @if(!empty($institution))
-                                        {{$instution}};
                                         <option value="{{ strtoupper($institution) }}"></option>
                                         @endif
                                         @endforeach
