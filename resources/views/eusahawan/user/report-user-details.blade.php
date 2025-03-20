@@ -164,9 +164,9 @@
                     title: "MOD PROGRAM",
                     render: function(data, type, row) {
                         switch (data) {
-                            case 'PHYSICAL':
+                            case 'physical':
                                 return 'FIZIKAL';
-                            case 'ONLINE':
+                            case 'online':
                                 return 'DALAM TALIAN';
                             default:
                                 return data; // Jika ada nilai lain, guna nilai asal
