@@ -28,10 +28,10 @@
                                 <div class="position-relative">
                                     @php
                                     $translatedRole = [
-                                    'STUDENT' => 'PELAJAR',
-                                    'TEACHER' => 'GURU',
-                                    'ENTREPRENEUR' => 'USAHAWAN',
-                                    'SECRETARIAT' => 'SEKRETARIAT'
+                                    'student' => 'PELAJAR',
+                                    'teacher' => 'GURU',
+                                    'entrepreneur' => 'USAHAWAN',
+                                    'secreteriat' => 'SEKRETARIAT'
                                     ];
                                     @endphp
 
@@ -219,10 +219,10 @@
                     customize: function(doc) {
                         var participantName = $('#name').val() || 'PESERTA';
                         var roleTranslation = {
-                            'STUDENT': 'PELAJAR',
-                            'TEACHER': 'GURU',
-                            'ENTREPRENEUR': 'USAHAWAN',
-                            'SECRETARIAT': 'SEKRETARIAT'
+                            'student': 'PELAJAR',
+                            'teacher': 'GURU',
+                            'entrepreneur': 'USAHAWAN',
+                            'secreteriat': 'SEKRETARIAT'
                         };
 
                         var participantRole = roleTranslation[$('#role').val()] || $('#role').val() || 'N/A';
