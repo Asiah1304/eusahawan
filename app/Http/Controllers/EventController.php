@@ -397,21 +397,16 @@ class EventController extends Controller
         return DataTables::of($events)
             ->escapeColumns([])
             ->addIndexColumn()
-            ->addColumn('action', function ($event) {
-                $reportUrl = url("/reports/review-report/" . $event->id);
-                $pdfUrl = url("/reports/full-report-pdf/" . $event->id); // Pastikan route ini wujud
-
-                return '
-            <a class="btn btn-labeled btn-info" type="button" data-toggle="tooltip" data-placement="top" title="LIHAT LAPORAN PROGRAM" href="' . $reportUrl . '">
-                <i class="fa fa-clipboard"></i>
-            </a>
-            <a class="btn btn-labeled btn-danger" type="button" data-toggle="tooltip" data-placement="top" title="LAPORAN PENUH PROGRAM" href="' . $pdfUrl . '" target="_blank">
+            ->addColumn(
+                'action',
+            '<a  class="btn btn-labeled btn-info" type="button" data-toggle="tooltip" data-placement="top" title="LIHAT LAPORAN PROGRAM" href="/reports/review-report/{{$id}}">
+            <i class="fa fa-clipboard"></i>
+        </a>
+        <a class="btn btn-labeled btn-danger" type="button" data-toggle="tooltip" data-placement="top" title="LAPORAN PENUH PROGRAM" href="/reports/full-report/{{$id}}" target="_blank">
                 <i class="fa fa-file-pdf"></i>
-            </a>
-        ';
-            })
-            ->rawColumns(['action']) // Pastikan butang dipaparkan dengan betul
-            ->make(true);
+            </a>  
+        '
+            )->make(true);
     }
 
     /*********************CLOSED EVENT****************************** */
