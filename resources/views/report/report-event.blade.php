@@ -65,8 +65,8 @@
                             <label class="col-sm-3 label-control" for="institutions">NAMA SEKOLAH</label>
                             <div class="col-sm-9">
                                 <div class="position-relative">
-                                    <input type="text" id="institutions" name="institutions" class="form-control" list="institutions">
-                                    <datalist id="institutions">
+                                    <input type="text" id="institutions" name="institutions" class="form-control" list="institutions_list">
+                                    <datalist id="institutions_list">
                                         @foreach ($institutions as $institution)
                                         @if(!empty($institution))
                                         <option value="{{ strtoupper($institution) }}"></option>
