@@ -18,7 +18,7 @@
                             <label class="col-sm-3 label-control" for="name">NAMA PESERTA</label>
                             <div class="col-sm-9">
                                 <div class="position-relative">
-                                    <input type="text" id="name" name="name" class="form-control" readonly value="{{ $user->details->fullName }}">
+                                    <input type="text" id="name" name="name" class="form-control" readonly >
                                 </div>
                             </div>
                         </div>
@@ -26,7 +26,7 @@
                             <label class="col-sm-3 label-control" for="role">KATEGORI PESERTA</label>
                             <div class="col-sm-9">
                                 <div class="position-relative">
-                                    <input type="text" id="role" name="role" class="form-control" readonly value="{{ $user->role->name }}">
+                                    <input type="text" id="role" name="role" class="form-control" readonly >
                                 </div>
                             </div>
                         </div>
@@ -34,8 +34,8 @@
                             <label class="col-sm-3 label-control" for="event_names">NAMA PROGRAM</label>
                             <div class="col-sm-9">
                                 <div class="position-relative">
-                                    <input type="text" id="event_names" name="event_names" class="form-control" list="events">
-                                    <datalist id="events">
+                                    <input type="text" id="event_names" name="event_names" class="form-control" >
+                                    <!-- <datalist id="events">
                                         @if($eventAttendances)
                                         @foreach ($eventAttendances as $event)
                                         @if(optional($event->event)->name)
@@ -43,7 +43,7 @@
                                             @endif
                                             @endforeach
                                         @endif
-                                    </datalist>
+                                    </datalist> -->
                                 </div>
                             </div>
                         </div>
