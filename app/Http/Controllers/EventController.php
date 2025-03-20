@@ -403,7 +403,7 @@ class EventController extends Controller
             <i class="fa fa-clipboard"></i>
         </a>
         <a class="btn btn-labeled btn-danger" type="button" data-toggle="tooltip" data-placement="top" title="LAPORAN PENUH PROGRAM" href="/reports/full-report/{{$id}}" target="_blank">
-                <i class="fa fa-file-pdf"></i>
+                <i class="fa fa-file-pdf-o"></i>
             </a>  
         '
             )->make(true);
