@@ -46,15 +46,6 @@
                             </div>
                         </div>
                         <div class="form-group row mx-auto">
-                            <label class="col-sm-3 label-control" for="date_start">TARIKH MULA</label>
-                            <div class="col-sm-9">
-                                <div class="position-relative">
-                                    <input class="form-control" name="date_start" type="text" id="date_start">
-
-                                </div>
-                            </div>
-                        </div>
-                        <div class="form-group row mx-auto">
                             <label class="col-sm-3 label-control" for="year">TAHUN PROGRAM</label>
                             <div class="col-sm-9">
                                 <div class="position-relative">
@@ -63,6 +54,21 @@
                                 </div>
                             </div>
                         </div>
+                        <div class="form-group row mx-auto">
+                            <label class="col-sm-3 label-control" for="date_start">TARIKH MULA</label>
+                            <div class="col-sm-3">
+                                <div class="position-relative">
+                                    <input class="form-control" name="date_start" type="text" id="date_start">
+                                </div>
+                            </div>
+                            <label class="col-sm-3 label-control" for="date_start">HINGGA</label>
+                            <div class="col-sm-3">
+                                <div class="position-relative">
+                                    <input class="form-control" name="date_start" type="text" id="date_start">
+                                </div>
+                            </div>
+                        </div>
+
                         <!-- <div class="form-group row mx-auto">
                             <label class="col-sm-3 label-control" for="date_start">End Date</label>
                             <div class="col-sm-9">
