@@ -69,6 +69,7 @@
                                     <datalist id="institutions">
                                         @foreach ($institutions as $institution)
                                         @if(!empty($institution))
+                                        {{$instution}};
                                         <option value="{{ strtoupper($institution) }}"></option>
                                         @endif
                                         @endforeach
