@@ -81,7 +81,6 @@
                             <div class="col-sm-9">
                                 <div class="position-relative">
                                     <input type="text" id="names" name="names" class="form-control" list="participants">
-                                    {{$participants}}
                                     <datalist id="participants">
                                         @foreach ($participants as $participant)
                                         @if(!empty($participant['name']))
@@ -126,9 +125,6 @@
 <script src="{{asset('/app-assets/vendors/js/extensions/dropzone.min.js')}}"></script>
 <script src="{{asset('/app-assets/vendors/js/jquery-toast/jquery.toast.min.js')}}"></script>
 <script src="{{asset('/app-assets/vendors/js/forms/select/select2.full.min.js')}}"></script>
-<script type="text/javascript" src="{{asset('/js/admire/user/list-pending.js')}}"></script>
-
-
 
 <script>
     $(".select2").select2({
