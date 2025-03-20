@@ -278,7 +278,7 @@
                         // Ensure table has correct column widths
                         var tableIndex = doc.content.findIndex(item => item.table);
                         if (tableIndex !== -1) {
-                            doc.content[tableIndex].table.widths = ['5%', '25%', '15%', '10%', '8%', '10%', '10%', '10%'];
+                            doc.content[tableIndex].table.widths = ['5%', '25%', '15%', '10%', '8%', '8%', '8%', '14%'];
                         }
                     },
                     exportOptions: {
