@@ -170,7 +170,7 @@ class ReportController extends Controller
             ->addIndexColumn()
             ->addColumn(
                 'action',
-                '<a class="btn btn-labeled btn-danger" type="button" data-toggle="tooltip" data-placement="top" title="LAPORAN NAZIRAN" href="/reports/report-naziran/{{$id}}" target="_blank">
+                '<a class="btn btn-labeled btn-danger" type="button" data-toggle="tooltip" data-placement="top" title="LAPORAN NAZIRAN" href="/reports/report-naziran/{{$event_id}}" target="_blank">
                 <i class="fa fa-file-pdf-o"></i>
             </a>  
         ')
