@@ -223,6 +223,7 @@ class ReportController extends Controller
         return view('report.report-event')
             ->with('event', $event)
             ->with('roles', Roles::whereNotIn('name', ['admin'])->get())
+            ->with('programs', System_settings::where('tableName', 'Program Category')->get())
             ->with('participants', $participants) // Hantar senarai peserta ke Blade
             ->with('institutions', $institutions); // Hantar senarai institusi unik ke Blade
     }
