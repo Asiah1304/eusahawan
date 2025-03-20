@@ -131,6 +131,23 @@
         closeOnSelect: false
     });
 
+    $('#filterbtn').click(function() {
+        var table = $('#table').DataTable(); // Pastikan DataTables telah diinisialisasi
+
+        // Ambil nilai dari borang carian
+        var eventName = $('#event_name').val() || ''; // Nama Program
+        var participantRole = $('#roles').val() ? $('#roles').val().join('|') : ''; // Kategori Peserta (multiple)
+        var institution = $('#institutions').val() || ''; // Nama Sekolah
+        var participantName = $('#names').val() || ''; // Nama Peserta
+
+        // Tetapkan filter pada DataTables
+        table.column(1).search(participantName, false, false); // Kolum ke-2: NAMA
+        table.column(4).search(institution, false, false); // Kolum ke-5: SEKOLAH
+        table.column(3).search(participantRole, true, false); // Kolum ke-4: KATEGORI PESERTA (guna regex supaya multiple values berfungsi)
+
+        table.draw(); // Refresh DataTables selepas filter digunakan
+    });
+
     $(function() {
         var table = $('#table').DataTable({
             paging: true,
@@ -183,13 +200,13 @@
                     title: "KATEGORI",
                     render: function(data, type, row) {
                         switch (data) {
-                            case 'STUDENT':
+                            case 'student':
                                 return 'PELAJAR';
-                            case 'TEACHER':
+                            case 'teacher':
                                 return 'GURU';
-                            case 'ENTREPRENEUR':
+                            case 'entrepreneur':
                                 return 'USAHAWAN';
-                            case 'SECRETARIAT':
+                            case 'secretariat':
                                 return 'SEKRETARIAT';
                             default:
                                 return data;
@@ -230,6 +247,11 @@
                     data: 'sessionParticipated',
                     name: 'sessionParticipated',
                     title: "PENGLIBATAN SESI"
+                },
+                {
+                    data: 'action',
+                    name: 'action',
+                    title: "TINDAKAN"
                 },
             ]
         });

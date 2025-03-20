@@ -168,6 +168,12 @@ class ReportController extends Controller
         return DataTables::of($attendance)
             ->escapeColumns([])
             ->addIndexColumn()
+            ->addColumn(
+                'action',
+                '<a class="btn btn-labeled btn-danger" type="button" data-toggle="tooltip" data-placement="top" title="LAPORAN NAZIRAN" href="/reports/report-naziran/{{$id}}" target="_blank">
+                <i class="fa fa-file-pdf-o"></i>
+            </a>  
+        ')
             ->make(true);
     }
 
