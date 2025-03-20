@@ -218,7 +218,6 @@ class ReportController extends Controller
             });
         // Senarai institusi unik berdasarkan peserta
         $institutions = $participants->pluck('institution')->filter()->unique()->values();
-        dd($institutions);
 
         return view('report.report-event')
             ->with('event', $event)
