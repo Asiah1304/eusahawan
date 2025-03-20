@@ -26,7 +26,18 @@
                             <label class="col-sm-3 label-control" for="role">KATEGORI PESERTA</label>
                             <div class="col-sm-9">
                                 <div class="position-relative">
-                                    <input type="text" id="role" name="role" class="form-control" readonly value="{{ $user->role->name }}">
+                                    @php
+                                    $translatedRole = [
+                                    'STUDENT' => 'PELAJAR',
+                                    'TEACHER' => 'GURU',
+                                    'ENTREPRENEUR' => 'USAHAWAN',
+                                    'SECRETARIAT' => 'SEKRETARIAT'
+                                    ];
+                                    @endphp
+
+                                    <input type="text" id="role" name="role" class="form-control" readonly
+                                        value="{{ $translatedRole[$user->role->name] ?? $user->role->name }}">
+
                                 </div>
                             </div>
                         </div>
@@ -42,7 +53,7 @@
                                         <option value="{{ strtoupper($event->event->name) }}">
                                             @endif
                                             @endforeach
-                                        @endif
+                                            @endif
                                     </datalist>
                                 </div>
                             </div>
@@ -150,7 +161,17 @@
                 {
                     data: 'mod',
                     name: 'mod',
-                    title: "MOD PROGRAM"
+                    title: "MOD PROGRAM",
+                    render: function(data, type, row) {
+                        switch (data) {
+                            case 'PHYSICAL':
+                                return 'FIZIKAL';
+                            case 'ONLINE':
+                                return 'DALAM TALIAN';
+                            default:
+                                return data; // Jika ada nilai lain, guna nilai asal
+                        }
+                    }
                 },
                 {
                     data: 'sesi',
@@ -197,7 +218,15 @@
                     },
                     customize: function(doc) {
                         var participantName = $('#name').val() || 'PESERTA';
-                        var participantRole = $('#role').val() || 'N/A';
+                        var roleTranslation = {
+                            'STUDENT': 'PELAJAR',
+                            'TEACHER': 'GURU',
+                            'ENTREPRENEUR': 'USAHAWAN',
+                            'SECRETARIAT': 'SEKRETARIAT'
+                        };
+
+                        var participantRole = roleTranslation[$('#role').val()] || $('#role').val() || 'N/A';
+
 
                         // Add logo and title
                         doc.content.unshift({
