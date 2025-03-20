@@ -44,10 +44,10 @@
                                 <div class="position-relative">
                                     @php
                                     $roleTranslations = [
-                                    'STUDENT' => 'PELAJAR',
-                                    'TEACHER' => 'GURU',
-                                    'ENTREPRENEUR' => 'USAHAWAN',
-                                    'SECRETARIAT' => 'SEKRETARIAT'
+                                    'student' => 'PELAJAR',
+                                    'teacher' => 'GURU',
+                                    'entrepreneur' => 'USAHAWAN',
+                                    'secretariat' => 'SEKRETARIAT'
                                     ];
                                     @endphp
 

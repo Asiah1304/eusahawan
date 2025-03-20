@@ -216,7 +216,7 @@ class ReportController extends Controller
                     'institution' => optional($attendee->participant->institution)->name, // Nama Sekolah
                 ];
             });
-
+        dd($participants);
         // Senarai institusi unik berdasarkan peserta
         $institutions = $participants->pluck('institution')->filter()->unique()->values();
 
