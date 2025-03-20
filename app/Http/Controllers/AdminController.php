@@ -144,7 +144,7 @@ class AdminController extends Controller
             ->escapeColumns([])
             ->addIndexColumn()
             ->addColumn('action', '
-        <a  class="btn btn-labeled btn-info" type="button" data-toggle="tooltip" data-placement="top" title="LIHAT" href="/mye-usahawan/{{$role}}/{{$id}}">
+        <a  class="btn btn-labeled btn-info" type="button" data-toggle="tooltip" data-placement="top" title="LIHAT" href="/reports/user-report/user-details/{{$id}}">
             <i class="fa fa-eye"></i>
         </a>
         ')

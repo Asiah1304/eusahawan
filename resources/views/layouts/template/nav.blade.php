@@ -243,7 +243,7 @@ if (!function_exists('renderDropdown')) {
     </li>
 
     <li class="c-sidebar-nav-item">
-        <a class="c-sidebar-nav-link" href="/reports/user">
+        <a class="c-sidebar-nav-link" href="/reports/user-report">
             <i class=" c-sidebar-nav-icon fa fa-list-alt"></i>
             LAPORAN INDIVIDU
         </a>

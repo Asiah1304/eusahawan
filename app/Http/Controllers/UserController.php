@@ -794,4 +794,29 @@ class UserController extends Controller
             ->addIndexColumn()
             ->make(true);
     }
+
+    public function listReportEvent($id)
+    {
+        // Ambil maklumat event attendance untuk user
+        $eventAttendances = Event_attendance::where('user_id', $id)->with(['event', 'qr'])->get();
+
+        // Map data untuk DataTables
+        $events = $eventAttendances->map(function ($attendance) use ($id) {
+            return [
+                'id' => $attendance->event->_id,
+                'name' => $attendance->event->name,
+                'kategori' => ($attendance->event->category) ? $attendance->event->category->name : 'No Category',
+                'sesi' => $attendance->qr->qr_session ?? 'N/A',
+                'mod' => $attendance->event->event_mode ?? 'N/A',
+                'start_date' => $attendance->event->date_start->format('Y-m-d'),
+                'year' => $attendance->event->date_start->format('Y'),
+                'yuran' => $attendance->event->fee ?? 'N/A',
+            ];
+        });
+
+        // Return data kepada DataTables
+        return DataTables::of($events)
+            ->addIndexColumn()
+            ->make(true);
+    }
 }

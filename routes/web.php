@@ -122,6 +122,7 @@ Route::middleware(['auth', 'auth.lock'])->group(function () {
     Route::get('/list-document-download/{type}/{refer}/{id}', [DocumentController::class, 'listDocumentDownload'])->name('list.document.download');
 
     Route::get('/list-event/{id}', [UserController::class, 'listEvent'])->name('list.event');
+    Route::get('/list-report/event/{id}', [UserController::class, 'listReportEvent'])->name('list.report.event');
 
     Route::get('/events', [EventController::class, 'index'])->name('get.list.events');
 
@@ -134,7 +135,8 @@ Route::middleware(['auth', 'auth.lock'])->group(function () {
         Route::get('/view-marks-details/{attendee_id}', [ReportController::class, 'viewPenaziranDetails'])->name('event.report.mark.view');
 
         Route::get('/sekolah', [ReportController::class, 'indexSekolah'])->name('get.list.reports.sekolah');
-        Route::get('/user', [ReportController::class, 'indexUser'])->name('get.list.reports.user');
+        Route::get('/user-report', [ReportController::class, 'indexUser'])->name('get.list.reports.user');
+        Route::get('/user-report/user-details', [ReportController::class, 'indexUserDetails'])->name('get.details.user');
         Route::get('/usahawan', [ReportController::class, 'indexUsahawan'])->name('get.list.reports.usahawan');
 
         Route::get('/report-writer', [ReportWriterController::class, 'index'])->name('get.reports.writer');

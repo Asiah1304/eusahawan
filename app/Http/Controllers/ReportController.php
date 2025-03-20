@@ -23,6 +23,7 @@ use  App\Models\User_roles as Roles;
 use  App\Models\User;
 
 use  App\Models\Document_upload as Upload;
+use App\Models\Event\Event_attendance;
 use App\Models\State;
 use Carbon\Carbon;
 
@@ -186,6 +187,13 @@ class ReportController extends Controller
     {
         $participants = User::with('details')->where('role', '!=', 'admin')->get();
         return view('eusahawan.user.report-user')->with('roles', Roles::where('name', '<>', 'admin')->get())->with('participants', $participants);
+    }
+
+    public function indexUserDetails($id)
+    {
+        $user = User::getUser(User::find($id));
+        $eventAttendances = Event_attendance::where('user_id', $id)->with(['event', 'qr'])->get();
+        return view('eusahawan.user.report-user-details')->with('user', $user)->with('event', $eventAttendances);
     }
 
     public function indexUsahawan()

@@ -56,7 +56,9 @@
                 $translations = [
                 'home' => 'LAMAN UTAMA',
                 'mye-usahawan' => 'E-USAHAWAN',
-                'user' => 'LAPORAN INDIVIDU',
+                'user' => 'BUTIRAN PENGGUNA',
+                'user-report' => 'LAPORAN INDIVIDU',
+                'user-details' => 'BUTIRAN PESERTA',
                 'institution' => 'BUTIRAN SEKOLAH',
                 'update-institution' => 'BUTIRAN SEKOLAH',
                 'admin' => 'BUTIRAN PENTADBIR',
