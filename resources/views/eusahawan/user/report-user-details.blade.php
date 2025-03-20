@@ -125,140 +125,140 @@
     });
 
     $(function() {
-        var table = $('#table').DataTable({
-            processing: true,
-            serverSide: false,
-            ajax: {
-                url: "{{ route('list.report.event', $user->get('_id')) }}",
-                type: 'GET'
-            },
-            columns: [{
-                    data: 'DT_RowIndex',
-                    name: 'DT_RowIndex',
-                    title: "BIL"
-                },
-                {
-                    data: 'name',
-                    name: 'name',
-                    title: "NAMA PROGRAM"
-                },
-                {
-                    data: 'kategori',
-                    name: 'kategori',
-                    title: "KATEGORI PROGRAM"
-                },
-                {
-                    data: 'mod',
-                    name: 'mod',
-                    title: "MOD PROGRAM"
-                },
-                {
-                    data: 'sesi',
-                    name: 'sesi',
-                    title: "SESI"
-                },
-                {
-                    data: 'start_date',
-                    name: 'start_date',
-                    title: "TARIKH"
-                },
-                {
-                    data: 'year',
-                    name: 'year',
-                    title: "TAHUN"
-                },
-                {
-                    data: 'yuran',
-                    name: 'yuran',
-                    title: "YURAN PENDAFTARAN (RM)",
-                }
-            ],
-            dom: 'Bfrtip',
-            buttons: [{
-                    extend: 'excelHtml5',
-                    title: 'Senarai Program Yang Telah Dihadiri',
-                    text: 'Excel',
-                    exportOptions: {
-                        columns: ':visible'
-                    }
-                },
-                {
-                    extend: 'pdfHtml5',
-                    text: 'PDF',
-                    orientation: 'landscape',
-                    pageSize: 'A4',
-                    title: function() {
-                        var participantName = $('#name').val() || 'PESERTA';
-                        return 'LAPORAN SENARAI KURSUS YANG DIHADIRI';
-                    },
-                    filename: function() {
-                        var participantName = $('#name').val() || 'PESERTA';
-                        return 'LAPORAN SENARAI KURSUS YANG DIHADIRI ' + participantName;
-                    },
-                    customize: function(doc) {
-                        var participantName = $('#name').val() || 'PESERTA';
-                        var participantRole = $('#role').val() || 'N/A';
+        // var table = $('#table').DataTable({
+        //     processing: true,
+        //     serverSide: false,
+        //     ajax: {
+        //         url: "{{ route('list.report.event', $user->get('_id')) }}",
+        //         type: 'GET'
+        //     },
+        //     columns: [{
+        //             data: 'DT_RowIndex',
+        //             name: 'DT_RowIndex',
+        //             title: "BIL"
+        //         },
+        //         {
+        //             data: 'name',
+        //             name: 'name',
+        //             title: "NAMA PROGRAM"
+        //         },
+        //         {
+        //             data: 'kategori',
+        //             name: 'kategori',
+        //             title: "KATEGORI PROGRAM"
+        //         },
+        //         {
+        //             data: 'mod',
+        //             name: 'mod',
+        //             title: "MOD PROGRAM"
+        //         },
+        //         {
+        //             data: 'sesi',
+        //             name: 'sesi',
+        //             title: "SESI"
+        //         },
+        //         {
+        //             data: 'start_date',
+        //             name: 'start_date',
+        //             title: "TARIKH"
+        //         },
+        //         {
+        //             data: 'year',
+        //             name: 'year',
+        //             title: "TAHUN"
+        //         },
+        //         {
+        //             data: 'yuran',
+        //             name: 'yuran',
+        //             title: "YURAN PENDAFTARAN (RM)",
+        //         }
+        //     ],
+        //     dom: 'Bfrtip',
+        //     buttons: [{
+        //             extend: 'excelHtml5',
+        //             title: 'Senarai Program Yang Telah Dihadiri',
+        //             text: 'Excel',
+        //             exportOptions: {
+        //                 columns: ':visible'
+        //             }
+        //         },
+        //         {
+        //             extend: 'pdfHtml5',
+        //             text: 'PDF',
+        //             orientation: 'landscape',
+        //             pageSize: 'A4',
+        //             title: function() {
+        //                 var participantName = $('#name').val() || 'PESERTA';
+        //                 return 'LAPORAN SENARAI KURSUS YANG DIHADIRI';
+        //             },
+        //             filename: function() {
+        //                 var participantName = $('#name').val() || 'PESERTA';
+        //                 return 'LAPORAN SENARAI KURSUS YANG DIHADIRI ' + participantName;
+        //             },
+        //             customize: function(doc) {
+        //                 var participantName = $('#name').val() || 'PESERTA';
+        //                 var participantRole = $('#role').val() || 'N/A';
 
-                        // Add logo and title
-                        doc.content.unshift({
-                            columns: [{
-                                    image: 'data:image/png;base64,{{ base64_encode(file_get_contents(public_path("logo-pkink.png"))) }}',
-                                    width: 60
-                                },
-                                {
-                                    text: 'PERBADANAN KEMAJUAN IKTISAD NEGERI KELANTAN',
-                                    style: 'title',
-                                    alignment: 'center',
-                                    margin: [0, 0, 0, 10]
-                                }
-                            ]
-                        });
+        //                 // Add logo and title
+        //                 doc.content.unshift({
+        //                     columns: [{
+        //                             image: 'data:image/png;base64,{{ base64_encode(file_get_contents(public_path("logo-pkink.png"))) }}',
+        //                             width: 60
+        //                         },
+        //                         {
+        //                             text: 'PERBADANAN KEMAJUAN IKTISAD NEGERI KELANTAN',
+        //                             style: 'title',
+        //                             alignment: 'center',
+        //                             margin: [0, 0, 0, 10]
+        //                         }
+        //                     ]
+        //                 });
 
-                        // Add participant details
-                        doc.content.splice(1, 0, {
-                            text: 'NAMA PESERTA: ' + participantName + '\nKATEGORI PESERTA: ' + participantRole,
-                            margin: [0, 10, 0, 10],
-                            fontSize: 11,
-                            alignment: 'left'
-                        });
+        //                 // Add participant details
+        //                 doc.content.splice(1, 0, {
+        //                     text: 'NAMA PESERTA: ' + participantName + '\nKATEGORI PESERTA: ' + participantRole,
+        //                     margin: [0, 10, 0, 10],
+        //                     fontSize: 11,
+        //                     alignment: 'left'
+        //                 });
 
-                        // Add date & time of printing
-                        var date = new Date();
-                        var tanggalCetak = "Tarikh Cetak: " + date.toLocaleDateString('ms-MY');
-                        var masaCetak = "Masa Cetak: " + date.toLocaleTimeString('ms-MY');
+        //                 // Add date & time of printing
+        //                 var date = new Date();
+        //                 var tanggalCetak = "Tarikh Cetak: " + date.toLocaleDateString('ms-MY');
+        //                 var masaCetak = "Masa Cetak: " + date.toLocaleTimeString('ms-MY');
 
-                        doc.content.splice(2, 0, {
-                            text: tanggalCetak + " | " + masaCetak,
-                            margin: [0, 10, 0, 10],
-                            alignment: 'right',
-                            fontSize: 10
-                        });
+        //                 doc.content.splice(2, 0, {
+        //                     text: tanggalCetak + " | " + masaCetak,
+        //                     margin: [0, 10, 0, 10],
+        //                     alignment: 'right',
+        //                     fontSize: 10
+        //                 });
 
-                        // Table styling
-                        doc.styles.tableHeader = {
-                            fillColor: '#CCCCCC',
-                            bold: true,
-                            fontSize: 12
-                        };
-                        doc.styles.title = {
-                            fontSize: 14,
-                            bold: true,
-                            alignment: 'center'
-                        };
+        //                 // Table styling
+        //                 doc.styles.tableHeader = {
+        //                     fillColor: '#CCCCCC',
+        //                     bold: true,
+        //                     fontSize: 12
+        //                 };
+        //                 doc.styles.title = {
+        //                     fontSize: 14,
+        //                     bold: true,
+        //                     alignment: 'center'
+        //                 };
 
-                        // Ensure table has correct column widths
-                        var tableIndex = doc.content.findIndex(item => item.table);
-                        if (tableIndex !== -1) {
-                            doc.content[tableIndex].table.widths = ['5%', '25%', '15%', '10%', '8%', '10%', '10%', '10%'];
-                        }
-                    },
-                    exportOptions: {
-                        columns: ':visible' // Export all visible columns
-                    }
-                }
+        //                 // Ensure table has correct column widths
+        //                 var tableIndex = doc.content.findIndex(item => item.table);
+        //                 if (tableIndex !== -1) {
+        //                     doc.content[tableIndex].table.widths = ['5%', '25%', '15%', '10%', '8%', '10%', '10%', '10%'];
+        //                 }
+        //             },
+        //             exportOptions: {
+        //                 columns: ':visible' // Export all visible columns
+        //             }
+        //         }
 
-            ]
-        });
+        //     ]
+        // });
     });
 </script>
 
