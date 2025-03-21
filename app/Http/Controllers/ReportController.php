@@ -286,7 +286,7 @@ class ReportController extends Controller
                 'company' => strtoupper(optional($attendee->participant->company)->name ?? '-'),
                 'present' => $attendee->attendance->count(), // Kira jumlah kehadiran
                 'absent' => max(0, $duration - $attendee->attendance->count()),
-                dd($attendee->attendance),
+                info($attendee->attendance),
                 'sessionParticipated' => implode(', ', $attendee->attendance->pluck('qr.qr_session')->toArray()) ?? 'N/A'
             ];
         });
