@@ -252,6 +252,7 @@ class ReportController extends Controller
 
         // Ambil data bajet dari `event_summary`
         $budget = Event_summary::where('event_id', $id)->first();
+        dd($budget);
 
         // Ambil semua kategori perbelanjaan
         $expenses = System_settings::where('tableName', 'Budget Expenses Type')->get();

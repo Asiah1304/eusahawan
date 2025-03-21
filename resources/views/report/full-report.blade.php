@@ -122,7 +122,7 @@
         </tr>
         @else
         <tr>
-            <td colspan="4" style="text-align: center;">Tiada rekod bajet</td>
+            <td colspan="4" style="text-align: center;">TIADA REKOD BAJET</td>
         </tr>
         @endif
     </table>
