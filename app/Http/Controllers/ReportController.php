@@ -138,13 +138,13 @@ class ReportController extends Controller
 
     public function listAttendance($event_id)
     {
-        $participants = collect(Event_attendees::where('event_id', $event_id)->where('status', 'approve')->get());
+        $participants = collect(Event_attendees::where('event_id', $event_id)->where('status', 'approve')->with(['attendance.qr'])->get());
         $event = Event::find($event_id);
         $duration = Carbon::parse($event->date_end)->diffInDays(Carbon::parse($event->date_start)) + 1;
         $attendance = $participants->map(function ($attendee) use ($event_id, $duration) {
             $present = $attendee->attendance->where('event_id', $event_id)->count();
-            // Retrieve session information from qr->qr_session
-            $sessionParticipated = $attendee->attendance->qr ? $attendee->attendance->qr->qr_session : 'N/A';
+            $sessionParticipated = implode(', ', $attendee->attendance->pluck('qr.qr_session')->toArray()) ?? 'N/A';
+
             $data = array();
             if (in_array($attendee->participant->role->name, array('student', 'teacher', 'instructor', 'entrepreneur', 'secretariat'), true)) {
                 $data['institution'] = ($attendee->participant->institution) ? $attendee->participant->institution->name : 'Not Assigned';
