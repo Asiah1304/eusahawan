@@ -177,6 +177,7 @@
                     pageSize: 'A4',
                     text: 'PDF',
                     title: '',
+                    filename: 'LAPORAN SENARAI PROGRAM',
                     exportOptions: {
                         columns: ':not(:last-child)' // Semua kecuali kolum terakhir (TINDAKAN)
                     },
