@@ -167,17 +167,17 @@
     <h3 class="title">SENARAI KEHADIRAN PESERTA</h3>
     <table>
         <tr>
-            <th>BIL</th>
-            <th>NAMA PESERTA</th>
-            <th>NO K/P</th>
-            <th>KATEGORI</th>
-            <th>SEKOLAH</th>
-            <th>SYARIKAT</th>
-            <th>EMEL</th>
-            <th>NO TELEFON</th>
-            <th>JUMLAH HADIR</th>
-            <th>JUMLAH TIDAK HADIR</th>
-            <th>PENGLIBATAN SESI</th>
+            <th style="width: 5%;">BIL</th>
+            <th style="width: 17%;">NAMA PESERTA</th>
+            <th style="width: 10%;">NO K/P</th>
+            <th style="width: 10%;">KATEGORI</th>
+            <th style="width: 10%;">SEKOLAH</th>
+            <th style="width: 10%;">SYARIKAT</th>
+            <th style="width: 10%;">EMEL</th>
+            <th style="width: 8%;">NO TELEFON</th>
+            <th style="width: 6%;">JUMLAH HADIR</th>
+            <th style="width: 6%;">JUMLAH TIDAK HADIR</th>
+            <th style="width: 8%;">PENGLIBATAN SESI</th>
         </tr>
         @if(!empty($attendance) && count($attendance) > 0)
         @foreach ($attendance as $index => $participant)
