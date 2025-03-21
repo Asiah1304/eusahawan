@@ -263,7 +263,7 @@ class ReportController extends Controller
         });
 
         // Ambil peserta dan kehadiran
-        $participants = Event_attendees::with(['attendance', 'participant.details', 'participant.institution', 'participant.company', 'qr'])
+        $participants = Event_attendees::with(['attendance', 'participant.details', 'participant.institution', 'participant.company'])
             ->where('event_id', $id)
             ->where('status', 'approve')
             ->get();
