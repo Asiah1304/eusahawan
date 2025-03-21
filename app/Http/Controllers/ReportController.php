@@ -254,13 +254,10 @@ class ReportController extends Controller
         $totalExpenses = $event->expenses->sum('expenses');
 
         // Senarai peserta
-        $participants = $event->participants->map(function ($participant) {
-            return [
-                'name' => strtoupper($participant->details->fullName ?? 'N/A'),
-                'nric' => $participant->nric ?? 'N/A',
-                'role' => strtoupper($participant->role->name ?? 'N/A'),
-            ];
-        });
+        $participants = Event_attendees::where('event_id', $id)
+            ->where('status', 'approve')
+            ->with('participant.details', 'participant.role')
+            ->get();
 
         // Generate PDF menggunakan Blade view
         $pdf = PDF::loadView('report.full-report', compact(
