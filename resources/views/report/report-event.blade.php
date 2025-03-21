@@ -162,43 +162,108 @@
                             selected: null
                         }
                     },
-                    messageTop: "NAMA PROGRAM : {{$event->get('name')}}" + "," + " LOKASI : {{$event->get('location')}}" + "," + " TARIKH : {{$event->get('date_start')}}",
+                    messageTop: "NAMA PROGRAM : {{$event->get('name')}}" +
+                        ", LOKASI : {{$event->get('location')}}" +
+                        ", TARIKH : {{$event->get('date_start')}}",
                 },
                 {
-                    extend: 'pdf',
+                    extend: 'pdfHtml5',
+                    text: 'PDF',
                     orientation: 'landscape',
-                    exportOptions: {
-                        orthogonal: 'export',
-                        modifier: {
-                            selected: null
+                    pageSize: 'A4',
+                    title: 'LAPORAN SENARAI KEHADIRAN PESERTA',
+                    filename: function() {
+                        return 'LAPORAN SENARAI KEHADIRAN PESERTA - ' + '{{$event->get("name")}}';
+                    },
+                    customize: function(doc) {
+                        var eventName = "NAMA PROGRAM: {{$event->get('name')}}";
+                        var eventLocation = "LOKASI: {{$event->get('location')}}";
+                        var eventDate = "TARIKH PROGRAM: {{$event->get('date_start')}}";
+
+                        // Tambah logo
+                        doc.content.unshift({
+                            columns: [{
+                                    image: 'data:image/png;base64,{{ base64_encode(file_get_contents(public_path("logo-pkink.png"))) }}',
+                                    width: 60
+                                },
+                                {
+                                    text: 'PERBADANAN KEMAJUAN IKTISAD NEGERI KELANTAN',
+                                    style: 'title',
+                                    alignment: 'center',
+                                    margin: [0, 0, 0, 10]
+                                }
+                            ]
+                        });
+
+                        // Tambah butiran program
+                        doc.content.splice(1, 0, {
+                            text: eventName + "\n" + eventLocation + "\n" + eventDate,
+                            margin: [0, 10, 0, 10],
+                            fontSize: 11,
+                            alignment: 'left'
+                        });
+
+                        // Tambah tarikh cetakan
+                        var date = new Date();
+                        var printDate = "Tarikh Cetak: " + date.toLocaleDateString('ms-MY');
+                        var printTime = "Masa Cetak: " + date.toLocaleTimeString('ms-MY');
+
+                        doc.content.splice(2, 0, {
+                            text: printDate + "\n" + printTime,
+                            margin: [0, 10, 0, 10],
+                            alignment: 'right',
+                            fontSize: 10
+                        });
+
+                        // Styling header table
+                        doc.styles.tableHeader = {
+                            fillColor: '#CCCCCC',
+                            bold: true,
+                            fontSize: 12
+                        };
+                        doc.styles.title = {
+                            fontSize: 14,
+                            bold: true,
+                            alignment: 'center'
+                        };
+
+                        // Adjust column width
+                        var tableIndex = doc.content.findIndex(item => item.table);
+                        if (tableIndex !== -1) {
+                            doc.content[tableIndex].table.widths = [
+                                '5%', '17%', '10%', '10%', '10%',
+                                '10%', '10%', '8%', '6%', '6%', '8%'
+                            ];
                         }
                     },
-                    messageTop: "NAMA PROGRAM : {{$event->get('name')}}" + "," + " LOKASI : {{$event->get('location')}}" + "," + " TARIKH : {{$event->get('date_start')}}",
+                    exportOptions: {
+                        columns: ':not(:last-child)' // Semua kecuali 'TINDAKAN'
+                    }
                 }
             ],
             ajax: "{{ route('event.report.attendance.list',$event->get('_id')) }}",
             columns: [{
                     data: 'DT_RowIndex',
                     name: 'DT_RowIndex',
-                    title: "#",
+                    title: "BIL",
                     searchable: false,
                     orderable: false
                 },
                 {
                     data: 'name',
                     name: 'name',
-                    title: "NAMA"
+                    title: "NAMA PESERTA"
                 },
                 {
                     data: 'nric',
                     name: 'nric',
-                    title: "NO KP"
+                    title: "NO K/P"
                 },
                 {
                     data: 'role',
                     name: 'role',
-                    title: "KATEGORI",
-                    render: function(data, type, row) {
+                    title: "KATEGORI PESERTA",
+                    render: function(data) {
                         switch (data) {
                             case 'student':
                                 return 'PELAJAR';
