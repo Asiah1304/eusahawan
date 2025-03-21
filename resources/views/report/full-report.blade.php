@@ -103,9 +103,19 @@
             <th>JUMLAH DIGUNAKAN (RM)</th>
             <th>JUMLAH MELEBIHI BAJET (RM)</th>
         </tr>
+        @foreach ($expenses as $expense)
         <tr>
-            <td>TOTAL PERBELANJAAN</td>
-            <td>RM {{ number_format($totalExpenses, 2) }}</td>
+            <td>{{ $expense['type'] }}</td>
+            <td>{{ $expense['budget'] }}</td>
+            <td>{{ $expense['used'] }}</td>
+            <td>{{ $expense['excess'] }}</td>
+        </tr>
+        @endforeach
+        <tr>
+            <th colspan="2">JUMLAH KESELURUHAN</th>
+            <th>RM {{ $totalBudget }}</th>
+            <th>RM {{ $totalUsed }}</th>
+            <th>RM {{ $totalExcess }}</th>
         </tr>
     </table>
 
@@ -120,44 +130,45 @@
         </tr>
     </table>
 
-        <h4>Senarai Kehadiran Peserta</h4>
-        <table>
-            <thead>
-                <tr>
-                    <th>BIL</th>
-                    <th>NAMA PESERTA</th>
-                    <th>NO K/P</th>
-                    <th>KATEGORI PESERTA</th>
-                </tr>
-            </thead>
-            <tbody>
-                @foreach ($participants as $index => $participant)
-                <tr>
-                    <td>{{ $index + 1 }}</td>
-                    <td>{{ strtoupper($participant->participant->details->fullName) }}</td>
-                    <td>{{ $participant->participant->nric }}</td>
-                    <td>
-                        @switch($participant->participant->role->name)
-                        @case('student')
-                        PELAJAR
-                        @break
-                        @case('teacher')
-                        GURU
-                        @break
-                        @case('entrepreneur')
-                        USAHAWAN
-                        @break
-                        @case('secretariat')
-                        SEKRETARIAT
-                        @break
-                        @default
-                        {{ strtoupper($participant->participant->role->name) }}
-                        @endswitch
-                    </td>
-                </tr>
-                @endforeach
-            </tbody>
-        </table>
+    <br>
+    <strong>SENARAI KEHADIRAN PESERTA:</strong>
+    <table>
+        <thead>
+            <tr>
+                <th>BIL</th>
+                <th>NAMA PESERTA</th>
+                <th>NO K/P</th>
+                <th>KATEGORI PESERTA</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach ($participants as $index => $participant)
+            <tr>
+                <td>{{ $index + 1 }}</td>
+                <td>{{ strtoupper($participant->participant->details->fullName) }}</td>
+                <td>{{ $participant->participant->nric }}</td>
+                <td>
+                    @switch($participant->participant->role->name)
+                    @case('student')
+                    PELAJAR
+                    @break
+                    @case('teacher')
+                    GURU
+                    @break
+                    @case('entrepreneur')
+                    USAHAWAN
+                    @break
+                    @case('secretariat')
+                    SEKRETARIAT
+                    @break
+                    @default
+                    {{ strtoupper($participant->participant->role->name) }}
+                    @endswitch
+                </td>
+            </tr>
+            @endforeach
+        </tbody>
+    </table>
 
 </body>
 
