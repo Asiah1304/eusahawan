@@ -28,13 +28,11 @@
         table {
             width: 100%;
             border-collapse: collapse;
+            table-layout: fixed;
         }
 
         th,
         td {
-            word-wrap: break-word;
-            white-space: normal;
-            overflow: hidden;
             border: 1px solid black;
             padding: 8px;
             text-align: left;
