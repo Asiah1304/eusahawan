@@ -154,38 +154,51 @@
     </table>
 
     <div class="section-title">MAKLUMAT PEMARKAHAN:</div>
+    @php
+    $totalOverall = 0; // Store total for "JUMLAH KESELURUHAN"
+    $totalPossibleMarks = 0; // Store max possible marks
+    @endphp
+
     @foreach($attandees as $no => $attandee)
-    <div class="info"><strong>NAMA NAZIR: {{strtoupper($attandee->auditor->details->fullName)}}</strong></div>
+    @php
+    $totalMarks = array_sum($attandee->mark); // Sum of marks for each Nazir
+    $totalOverall += $totalMarks; // Add to overall total
+    $totalPossibleMarks += count($attandee->mark) * 100; // Calculate max possible marks
+    @endphp
+
+    <div class="info"><strong>NAMA NAZIR: {{ strtoupper($attandee->auditor->details->fullName) }}</strong></div>
     <table class="table">
         <tr>
             <th>BIL</th>
             <th>SENARAI PENAZIRAN</th>
             <th>MARKAH</th>
         </tr>
-        @php $total_mark = 0; @endphp
         @foreach( $attandee->event->audit_item as $index => $penaziran )
         <tr>
             <td class="center">{{ $index + 1 }}</td>
-            <td>{{$penaziran->name}}</td>
-            <td class="center">{{ $attandee->mark[$index]}}</td>
+            <td>{{ $penaziran->name }}</td>
+            <td class="center">{{ $attandee->mark[$index] }}</td>
         </tr>
-        @php $total_mark += $attandee->mark[$index]; @endphp
         @endforeach
         <tr>
             <td colspan="2" class="right"><strong>JUMLAH</strong></td>
-            <td class="center"><strong></strong></td>
+            <td class="center"><strong>{{ $totalMarks }}</strong></td>
         </tr>
     </table>
     @endforeach
 
+    @php
+    $finalScore = ($totalPossibleMarks > 0) ? round(($totalOverall / $totalPossibleMarks) * 100, 2) : 0;
+    @endphp
+
     <table class="table">
         <tr>
             <td class="right"><strong>JUMLAH KESELURUHAN</strong></td>
-            <td class="center"><strong></strong></td>
+            <td class="center"><strong>{{ $totalOverall }}</strong></td>
         </tr>
         <tr>
             <td class="right"><strong>MARKAH</strong></td>
-            <td class="center"><strong></strong></td>
+            <td class="center"><strong>{{ $finalScore }}</strong></td>
         </tr>
     </table>
 
