@@ -251,7 +251,7 @@
                     name: 'type',
                     title: "MOD PROGRAM",
                     render: function(data, type, row) {
-                        return data === 'physical' ? 'FIZIKAL' : data === 'online' ? 'DALAM TALIAN' : data;
+                        return data === 'PHYSICAL' ? 'FIZIKAL' : data === 'ONLINE' ? 'DALAM TALIAN' : data;
                     }
                 },
                 {
