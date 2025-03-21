@@ -345,10 +345,10 @@ class ReportController extends Controller
         $attendees_id = Event_attendees::where('event_id', $event_id)
             ->where('user_id', $participant_id)
             ->first()->_id;
-        $attandee_mark = Audit_mark::where('attendees_id', $attendees_id)->get();
+        $attandees = Audit_mark::where('attendees_id', $attendees_id)->get();
 
         // Generate PDF
-        $pdf = PDF::loadView('report.naziran-report', compact('event', 'participant', 'nazirs', 'attandee_mark'))
+        $pdf = PDF::loadView('report.naziran-report', compact('event', 'participant', 'nazirs', 'attandees'))
             ->setPaper('A4', 'portrait');
 
         return $pdf->stream('LAPORAN NAZIRAN ' . strtoupper($participant->details->fullName) . '.pdf');
