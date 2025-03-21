@@ -143,7 +143,7 @@ class ReportController extends Controller
         $duration = Carbon::parse($event->date_end)->diffInDays(Carbon::parse($event->date_start)) + 1;
         $attendance = $participants->map(function ($attendee) use ($event_id, $duration) {
             $present = $attendee->attendance->where('event_id', $event_id)->count();
-            $sessionParticipated = implode(', ', $attendee->attendance->pluck('qr.qr_session')->toArray()) ?? 'N/A';
+            $sessionParticipated = implode(', ', $attendee->attendance->where('event_id', $event_id)->pluck('qr.qr_session')->toArray()) ?? 'N/A';
 
             $data = array();
             if (in_array($attendee->participant->role->name, array('student', 'teacher', 'instructor', 'entrepreneur', 'secretariat'), true)) {
