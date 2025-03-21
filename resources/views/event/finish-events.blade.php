@@ -167,42 +167,92 @@
             buttons: [{
                     extend: 'excel',
                     exportOptions: {
-                        orthogonal: 'export',
-                        modifier: {
-                            selected: null
-                        },
+                        columns: ':not(:last-child)'
                     },
                     messageTop: "SENARAI PROGRAM TELAH SELESAI",
                 },
                 {
-                    extend: 'pdf',
+                    extend: 'pdfHtml5',
                     orientation: 'landscape',
+                    pageSize: 'A4',
+                    text: 'PDF',
+                    title: 'LAPORAN SENARAI PROGRAM',
                     exportOptions: {
-                        orthogonal: 'export',
-                        modifier: {
-                            selected: null
-                        },
+                        columns: ':not(:last-child)' // Semua kecuali kolum terakhir (TINDAKAN)
                     },
-                    messageTop: "SENARAI PROGRAM TELAH SELESAI",
+                    customize: function(doc) {
+                        var img = 'data:image/png;base64,{{ base64_encode(file_get_contents(public_path("logo-pkink.png"))) }}';
+
+                        // Logo dan tajuk
+                        doc.content.unshift({
+                            columns: [{
+                                    image: img,
+                                    width: 60
+                                },
+                                {
+                                    text: 'PERBADANAN KEMAJUAN IKTISAD NEGERI KELANTAN',
+                                    alignment: 'center',
+                                    margin: [0, 0, 0, 10],
+                                    fontSize: 14,
+                                    bold: true
+                                }
+                            ]
+                        });
+
+                        // Tarikh cetakan
+                        var now = new Date();
+                        var tanggalCetak = "Tarikh Cetak: " + now.toLocaleDateString('ms-MY');
+                        var masaCetak = "Masa Cetak: " + now.toLocaleTimeString('ms-MY');
+
+                        doc.content.splice(1, 0, {
+                            text: tanggalCetak + " | " + masaCetak,
+                            alignment: 'right',
+                            fontSize: 10,
+                            margin: [0, 10, 0, 10]
+                        });
+
+                        // Susun jadual dengan lebar kolum yang betul
+                        var tableIndex = doc.content.findIndex(item => item.table);
+                        if (tableIndex !== -1) {
+                            doc.content[tableIndex].table.widths = [
+                                '5%', '15%', '12%', '10%', '8%', '10%', '10%', '10%', '8%', '8%', '8%', '8%'
+                            ];
+                        }
+
+                        // Styling header
+                        doc.styles.tableHeader = {
+                            fillColor: '#CCCCCC',
+                            bold: true,
+                            fontSize: 11
+                        };
+                    }
                 }
             ],
             ajax: "{{ route('event.list.finished') }}",
             columns: [{
                     data: 'DT_RowIndex',
                     name: 'DT_RowIndex',
-                    title: "#",
+                    title: "BIL",
                     searchable: false,
                     orderable: false
                 },
                 {
                     data: 'name',
                     name: 'name',
-                    title: "NAMA"
+                    title: "NAMA PROGRAM"
                 },
                 {
                     data: 'category',
                     name: 'category',
                     title: "KATEGORI PROGRAM"
+                },
+                {
+                    data: 'mod',
+                    name: 'mod',
+                    title: "MOD PROGRAM",
+                    render: function(data, type, row) {
+                        return data === 'physical' ? 'FIZIKAL' : data === 'online' ? 'DALAM TALIAN' : data;
+                    }
                 },
                 {
                     data: 'year',
@@ -217,17 +267,12 @@
                 {
                     data: 'end_date',
                     name: 'end_date',
-                    title: "TARIKH BERAKHIR PROGRAM"
+                    title: "TARIKH AKHIR PROGRAM"
                 },
                 {
                     data: 'location',
                     name: 'location',
                     title: "LOKASI"
-                },
-                {
-                    data: 'anugerah',
-                    name: 'anugerah',
-                    title: "ANUGERAH"
                 },
                 {
                     data: 'create_by',
@@ -238,11 +283,6 @@
                     data: 'approve_by',
                     name: 'approve_by',
                     title: "DILULUSKAN OLEH"
-                },
-                {
-                    data: 'action',
-                    name: 'action',
-                    title: "TINDAKAN"
                 },
                 {
                     data: 'registrants',
@@ -261,11 +301,18 @@
                     name: 'expenses',
                     title: "JUMLAH PERBELANJAAN",
                     visible: false
+                },
+                {
+                    data: 'action',
+                    name: 'action',
+                    title: "TINDAKAN",
+                    orderable: false,
+                    searchable: false
                 }
             ],
             columnDefs: [{
-                targets: [11, 12, 13], // Indexes of registrants, attendees, expenses columns
-                visible: false // Hide in the table view
+                targets: [10, 11, 12], // Indexes untuk "JUMLAH PENDAFTARAN", "JUMLAH KEHADIRAN", "JUMLAH PERBELANJAAN"
+                visible: false // Hide dalam UI
             }]
         });
     });
