@@ -6,6 +6,20 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>LAPORAN PENUH AKTIVITI/PROGRAM</title>
     <style>
+        .logo {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            width: 100px;
+            /* Ubah suai saiz ikut keperluan */
+        }
+
+        .header-title {
+            text-align: center;
+            font-size: 18px;
+            font-weight: bold;
+        }
+
         body {
             font-family: Arial, sans-serif;
             font-size: 12px;
@@ -31,10 +45,16 @@
 
 <body>
 
-    <div style="text-align: center;">
-        <h2>PERBADANAN KEMAJUAN IKTISAD NEGERI KELANTAN</h2>
-        <h3>LAPORAN PENUH AKTIVITI/PROGRAM</h3>
+    <!-- LOGO DI KIRI ATAS -->
+    <img src="{{ public_path('logo-pkink.png')) }}" class="logo">
+
+    <!-- TAJUK LAPORAN -->
+    <div class="header-title">
+        PERBADANAN KEMAJUAN IKTISAD NEGERI KELANTAN <br>
+        LAPORAN PENUH AKTIVITI/PROGRAM
     </div>
+
+    <br><br><br> <!-- Jarak untuk elakkan bertindih dengan logo -->
 
     <table>
         <tr>
