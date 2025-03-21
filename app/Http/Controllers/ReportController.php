@@ -331,7 +331,7 @@ class ReportController extends Controller
         $event = Event::with(['category', 'audit_item'])->findOrFail($event_id);
         $participant = User::findOrFail($participant_id);
 
-        $nazirs = Penazir::where('event_id', $id)
+        $nazirs = Penazir::where('event_id', $event_id)
             ->with(['user.details', 'user.role'])
             ->get()
             ->map(function ($penazir) {
