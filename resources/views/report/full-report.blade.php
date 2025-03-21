@@ -143,7 +143,15 @@
             <td style="text-align: center;">{{ $index + 1 }}</td>
             <td>{{ $penazir['name'] }}</td>
             <td style="text-align: center;">{{ $penazir['nric'] }}</td>
-            <td>{{ $penazir['role'] }}</td>
+            @php
+            $roleTranslations = [
+            'STUDENT' => 'PELAJAR',
+            'TEACHER' => 'GURU',
+            'ENTREPRENEUR' => 'USAHAWAN',
+            'SECRETARIAT' => 'SEKRETARIAT',
+            ];
+            @endphp
+            <td>{{ strtoupper($roleTranslations[$penazir['role']] ?? $penazir['role']) }}</td>
         </tr>
         @endforeach
         @else
@@ -171,12 +179,22 @@
             <th>JUMLAH TIDAK HADIR</th>
             <th>PENGLIBATAN SESI</th>
         </tr>
+        @if(!empty($attendance))
         @foreach ($attendance as $index => $participant)
         <tr>
             <td>{{ $index + 1 }}</td>
             <td>{{ $participant['name'] }}</td>
             <td>{{ $participant['nric'] }}</td>
-            <td>{{ $participant['role'] }}</td>
+            @php
+            $roleTranslations = [
+            'STUDENT' => 'PELAJAR',
+            'TEACHER' => 'GURU',
+            'ENTREPRENEUR' => 'USAHAWAN',
+            'SECRETARIAT' => 'SEKRETARIAT',
+            ];
+            @endphp
+
+            <td>{{ strtoupper($roleTranslations[$participant['role']] ?? $participant['role']) }}</td>
             <td>{{ $participant['institution'] }}</td>
             <td>{{ $participant['company'] }}</td>
             <td>{{ $participant['email'] }}</td>
@@ -186,6 +204,11 @@
             <td>{{ $participant['sessionParticipated'] }}</td>
         </tr>
         @endforeach
+        @else
+        <tr>
+            <td colspan="11" style="text-align: center;">TIADA MAKLUMAT KEHADIRAN</td>
+        </tr>
+        @endif
     </table>
 
 </body>
