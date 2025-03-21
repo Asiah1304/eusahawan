@@ -154,8 +154,8 @@
     </table>
 
     <div class="section-title">MAKLUMAT PEMARKAHAN:</div>
-    @foreach($marks as $nazir_name => $mark_details)
-    <div class="info"><strong>NAMA NAZIR: {{ strtoupper($nazir_name) }}</strong></div>
+    @foreach($attandees as $no => $attandee)
+    <div class="info"><strong>NAMA NAZIR: {{strtoupper($attandee->auditor->details->fullName)}}</strong></div>
     <table class="table">
         <tr>
             <th>BIL</th>
@@ -163,13 +163,13 @@
             <th>MARKAH</th>
         </tr>
         @php $total_mark = 0; @endphp
-        @foreach($mark_details as $index => $mark)
+        @foreach( $attandee->event->audit_item as $index => $penaziran )
         <tr>
             <td class="center">{{ $index + 1 }}</td>
-            <td>{{ strtoupper($mark['item_name']) }}</td>
-            <td class="center">{{ $mark['score'] }}</td>
+            <td>{{$penaziran->name}}</td>
+            <td class="center">{{ $attandee->mark[$index]}}</td>
         </tr>
-        @php $total_mark += $mark['score']; @endphp
+        @php $total_mark += $attandee->mark[$index]; @endphp
         @endforeach
         <tr>
             <td colspan="2" class="right"><strong>JUMLAH</strong></td>
@@ -185,7 +185,7 @@
         </tr>
         <tr>
             <td class="right"><strong>MARKAH</strong></td>
-            <td class="center"><strong>{{ $final_score }}</strong></td>
+            <td class="center"><strong>{{  }}</strong></td>
         </tr>
     </table>
 

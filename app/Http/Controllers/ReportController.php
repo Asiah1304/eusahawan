@@ -342,26 +342,13 @@ class ReportController extends Controller
                 ];
             });
 
-        // Fetch marks
-        $marks = Audit_mark::where('event_id', $event_id)
-            ->where('attendees_id', $participant_id)
-            ->get()
-            ->groupBy('auditor.details.fullName')
-            ->map(function ($group) {
-                return $group->map(function ($mark) {
-                    return [
-                        'item_name' => $mark->event->audit_item->where('_id', $mark->audit_item_id)->first()->name ?? 'N/A',
-                        'score' => $mark->mark
-                    ];
-                });
-            });
-
-        // Calculate total marks
-        $total_marks = $marks->flatten(1)->sum('score');
-        $final_score = count($marks) > 0 ? ($total_marks / (count($marks) * 100)) * 100 : 0;
+        $attendees_id = Event_attendees::where('event_id', $event_id)
+            ->where('user_id', $participant_id)
+            ->first()->_id;
+        $attandee_mark = Audit_mark::where('attendees_id', $attendees_id)->get();
 
         // Generate PDF
-        $pdf = PDF::loadView('report.naziran-report', compact('event', 'participant', 'nazirs', 'marks', 'total_marks', 'final_score'))
+        $pdf = PDF::loadView('report.naziran-report', compact('event', 'participant', 'nazirs', 'attandee_mark'))
             ->setPaper('A4', 'portrait');
 
         return $pdf->stream('LAPORAN NAZIRAN ' . strtoupper($participant->details->fullName) . '.pdf');
