@@ -250,18 +250,6 @@
                     text: 'PDF',
                     orientation: 'landscape',
                     pageSize: 'A4',
-                    title: function() {
-                        var category = $("#category_filter").val();
-
-                        // Tukar kategori kepada Bahasa Melayu
-                        var categoryText = "PELAJAR DAN GURU"; // Default jika tiada kategori dipilih
-                        if (category === "TEACHER") {
-                            categoryText = "GURU";
-                        } else if (category === "STUDENT") {
-                            categoryText = "PELAJAR";
-                        }
-                        return "LAPORAN " + categoryText + " PROTUNE";
-                    },
                     customize: function(doc) {
                         var category = $("#category_filter").val();
 
@@ -280,7 +268,7 @@
                                     width: 60
                                 },
                                 {
-                                    text: 'PERBADANAN KEMAJUAN IKTISAD NEGERI KELANTAN',
+                                    text: 'PERBADANAN KEMAJUAN IKTISAD NEGERI KELANTAN\nLAPORAN ' + categoryText + ' PROTUNE',
                                     style: 'title',
                                     alignment: 'center',
                                     margin: [0, 0, 0, 10]

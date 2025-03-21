@@ -130,7 +130,6 @@
                     text: 'PDF',
                     orientation: 'landscape',
                     pageSize: 'A4',
-                    title: 'LAPORAN SENARAI SEKOLAH PROTUNE',
                     customize: function(doc) {
                         // Tambah baris untuk logo dan tajuk
                         doc.content.unshift({
@@ -139,7 +138,7 @@
                                     width: 60
                                 },
                                 {
-                                    text: 'PERBADANAN KEMAJUAN IKTISAD NEGERI KELANTAN',
+                                    text: 'PERBADANAN KEMAJUAN IKTISAD NEGERI KELANTAN\nLAPORAN SENARAI SEKOLAH PROTUNE',
                                     style: 'title',
                                     alignment: 'center',
                                     margin: [0, 0, 0, 10]

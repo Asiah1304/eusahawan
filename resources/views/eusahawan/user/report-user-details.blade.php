@@ -208,10 +208,6 @@
                     text: 'PDF',
                     orientation: 'landscape',
                     pageSize: 'A4',
-                    title: function() {
-                        var participantName = $('#name').val() || 'PESERTA';
-                        return 'LAPORAN SENARAI KURSUS YANG DIHADIRI';
-                    },
                     filename: function() {
                         var participantName = $('#name').val() || 'PESERTA';
                         return 'LAPORAN SENARAI KURSUS YANG DIHADIRI ' + participantName;
@@ -235,7 +231,7 @@
                                     width: 60
                                 },
                                 {
-                                    text: 'PERBADANAN KEMAJUAN IKTISAD NEGERI KELANTAN',
+                                    text: 'PERBADANAN KEMAJUAN IKTISAD NEGERI KELANTAN\nLAPORAN SENARAI KURSUS YANG DIHADIRI',
                                     style: 'title',
                                     alignment: 'center',
                                     margin: [0, 0, 0, 10]

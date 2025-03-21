@@ -239,7 +239,6 @@
                     text: 'PDF',
                     orientation: 'landscape',
                     pageSize: 'A4',
-                    title: 'LAPORAN SENARAI USAHAWAN',
                     customize: function(doc) {
                         // Tambah logo & tajuk laporan
                         doc.content.unshift({
@@ -248,7 +247,7 @@
                                     width: 60
                                 },
                                 {
-                                    text: 'PERBADANAN KEMAJUAN IKTISAD NEGERI KELANTAN',
+                                    text: 'PERBADANAN KEMAJUAN IKTISAD NEGERI KELANTAN\nLAPORAN SENARAI USAHAWAN',
                                     style: 'title',
                                     alignment: 'center',
                                     margin: [0, 0, 0, 10]

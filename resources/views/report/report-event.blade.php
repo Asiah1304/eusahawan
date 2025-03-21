@@ -171,7 +171,6 @@
                     text: 'PDF',
                     orientation: 'landscape',
                     pageSize: 'A4',
-                    title: 'LAPORAN SENARAI KEHADIRAN PESERTA',
                     filename: function() {
                         return 'LAPORAN SENARAI KEHADIRAN PESERTA - ' + '{{$event->get("name")}}';
                     },
@@ -187,7 +186,7 @@
                                     width: 60
                                 },
                                 {
-                                    text: 'PERBADANAN KEMAJUAN IKTISAD NEGERI KELANTAN',
+                                    text: 'PERBADANAN KEMAJUAN IKTISAD NEGERI KELANTAN\nLAPORAN SENARAI KEHADIRAN PESERTA',
                                     style: 'title',
                                     alignment: 'center',
                                     margin: [0, 0, 0, 10]
