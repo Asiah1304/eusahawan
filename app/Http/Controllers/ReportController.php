@@ -257,7 +257,7 @@ class ReportController extends Controller
         $expenses = collect($budget->expenses_id ?? [])->map(function ($expenseId) use ($event) {
             return [
                 'name' => System_settings::where('_id', $expenseId)->value('name') ?? 'Unknown',
-                'allocation' => collect($event->get('expenses'))->where('type', $expenseId)->pluck('value')->first() ?? 0
+                'allocation' => collect($event->expenses)->where('type', $expenseId)->pluck('value')->first() ?? 0
             ];
         });
         dd($expenses);
