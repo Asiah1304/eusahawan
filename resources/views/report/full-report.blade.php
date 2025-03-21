@@ -63,7 +63,7 @@
         </tr>
         <tr>
             <th>KATEGORI PROGRAM</th>
-            <td>{{ strtoupper($event->category) }}</td>
+            <td>{{ strtoupper($event->category->name) }}</td>
         </tr>
         <tr>
             <th>TARIKH</th>
