@@ -304,7 +304,7 @@ class ReportController extends Controller
             'budget',
             'expenses',
             'penazirs'
-        ))->setPaper('A4', 'portrait');
+        ))->setPaper('A4', 'landscape');
 
         // Nama fail PDF
         $fileName = 'LAPORAN PENUH AKTIVITI_PROGRAM ' . strtoupper($event->name) . '.pdf';
