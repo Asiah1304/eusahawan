@@ -171,7 +171,7 @@
             <th>JUMLAH TIDAK HADIR</th>
             <th>PENGLIBATAN SESI</th>
         </tr>
-        @foreach ($participants as $index => $participant)
+        @foreach ($attendance as $index => $participant)
         <tr>
             <td>{{ $index + 1 }}</td>
             <td>{{ $participant['name'] }}</td>
