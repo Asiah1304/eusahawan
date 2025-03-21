@@ -212,9 +212,9 @@
                         });
 
                         // Susun jadual dengan lebar kolum yang betul
-                        var tableIndex = doc.content.findIndex(item => item.table);
-                        if (tableIndex !== -1) {
-                            doc.content[tableIndex].table.widths = [
+                        var tableElement = doc.content.find(item => item.table);
+                        if (tableElement) {
+                            tableElement.table.widths = [
                                 '5%', '15%', '12%', '10%', '8%', '10%', '10%', '10%', '8%', '8%', '8%', '8%'
                             ];
                         }
