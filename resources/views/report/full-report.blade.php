@@ -10,13 +10,13 @@
             position: absolute;
             top: 10px;
             left: 10px;
-            width: 100px;
+            width: 80px;
             /* Ubah suai saiz ikut keperluan */
         }
 
         .header-title {
             text-align: center;
-            font-size: 18px;
+            font-size: 14px;
             font-weight: bold;
         }
 

@@ -257,6 +257,6 @@ class ReportController extends Controller
         // Load view dan generate PDF
         $pdf = PDF::loadView('report.full-report', $data)->setPaper('A4', 'portrait');
 
-        return $pdf->download($fileName);
+        return $pdf->stream($fileName);
     }
 }
