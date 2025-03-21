@@ -250,15 +250,17 @@ class ReportController extends Controller
         // Format yuran pendaftaran (percuma jika <1)
         $eventFee = ($event->fee < 1) ? 'PERCUMA' : 'RM ' . number_format($event->fee, 2);
 
-        // Ambil data bajet dari `event_summary`
+        // Ambil data bajet dari event_summary
         $budget = Event_summary::where('event_id', $id)->first();
-        dd($budget);
 
-        // Ambil semua kategori perbelanjaan
-        $expenses = System_settings::where('tableName', 'Budget Expenses Type')->get();
-
-        // Ambil sebab pembayaran
-        $reasons = System_settings::where('tableName', 'Payment Reason')->get();
+        // Ambil nama perbelanjaan & peruntukan berdasarkan expenses_id
+        $expenses = collect($budget->expenses_id ?? [])->map(function ($expenseId) use ($event) {
+            return [
+                'name' => System_settings::where('_id', $expenseId)->value('name') ?? 'Unknown',
+                'allocation' => collect($event->get('expenses'))->where('type', $expenseId)->pluck('value')->first() ?? 0
+            ];
+        });
+        dd($expenses);
 
         // Senarai peserta
         $participants = Event_attendees::where('event_id', $id)
@@ -274,8 +276,7 @@ class ReportController extends Controller
             'eventFee',
             'participants',
             'budget',
-            'expenses',
-            'reasons'
+            'expenses'
         ))->setPaper('A4', 'portrait');
 
         // Nama fail PDF
