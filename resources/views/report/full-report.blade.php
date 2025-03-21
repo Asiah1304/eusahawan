@@ -179,7 +179,7 @@
             <th>JUMLAH TIDAK HADIR</th>
             <th>PENGLIBATAN SESI</th>
         </tr>
-        @if(!empty($attendance))
+        @if(!empty($attendance) && count($attendance) > 0)
         @foreach ($attendance as $index => $participant)
         <tr>
             <td>{{ $index + 1 }}</td>
