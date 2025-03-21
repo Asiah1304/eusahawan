@@ -673,7 +673,6 @@ class EventController extends Controller
 
         $attendeescollection = collect(Event_attendees::where(['status' => $action])->get());
         $pending = $attendeescollection->map(function ($attendees) use ($attendeescollection) {
-            info($attendees->_id);
             $data = array();
             if (in_array($attendees->participant->role->name, array('student', 'teacher', 'instructor', 'entrepreneur', 'secretariat'), true)) {
                 $data['institution'] = ($attendees->participant->institution) ? $attendees->participant->institution->name : 'Not Assigned';
