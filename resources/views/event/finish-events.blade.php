@@ -160,174 +160,175 @@
 
 
     $(function() {
-                var table = $('.table').DataTable({
-                        processing: true,
-                        serverSide: false,
-                        dom: 'lBfrtip',
-                        buttons: [{
-                                extend: 'excel',
-                                exportOptions: {
-                                    columns: ':not(:last-child)'
-                                },
-                                messageTop: "SENARAI PROGRAM TELAH SELESAI",
-                            },
-                            {
-                                extend: 'pdfHtml5',
-                                orientation: 'landscape',
-                                pageSize: 'A4',
-                                text: 'PDF',
-                                title: 'LAPORAN SENARAI PROGRAM',
-                                exportOptions: {
-                                    columns: ':not(:last-child)' // Semua kecuali kolum terakhir (TINDAKAN)
-                                },
-                                customize: function(doc) {
-                                    var img = 'data:image/png;base64,{{ base64_encode(file_get_contents(public_path("logo-pkink.png"))) }}';
+        var table = $('.table').DataTable({
+            processing: true,
+            serverSide: false,
+            dom: 'lBfrtip',
+            buttons: [{
+                    extend: 'excel',
+                    exportOptions: {
+                        columns: ':not(:last-child)'
+                    },
+                    messageTop: "SENARAI PROGRAM TELAH SELESAI",
+                },
+                {
+                    extend: 'pdfHtml5',
+                    orientation: 'landscape',
+                    pageSize: 'A4',
+                    text: 'PDF',
+                    title: 'LAPORAN SENARAI PROGRAM',
+                    exportOptions: {
+                        columns: ':not(:last-child)' // Semua kecuali kolum terakhir (TINDAKAN)
+                    },
+                    customize: function(doc) {
+                        var img = 'data:image/png;base64,{{ base64_encode(file_get_contents(public_path("logo-pkink.png"))) }}';
 
-                                    // Logo dan tajuk
-                                    doc.content.unshift({
-                                        columns: [{
-                                                image: img,
-                                                width: 60
-                                            },
-                                            {
-                                                text: 'PERBADANAN KEMAJUAN IKTISAD NEGERI KELANTAN',
-                                                alignment: 'center',
-                                                margin: [0, 0, 0, 10],
-                                                fontSize: 13,
-                                                bold: true
-                                            }
-                                        ]
-                                    });
-
-                                    // Tarikh cetakan
-                                    var now = new Date();
-                                    var tanggalCetak = "Tarikh Cetak: " + now.toLocaleDateString('ms-MY');
-                                    var masaCetak = "Masa Cetak: " + now.toLocaleTimeString('ms-MY');
-
-                                    doc.content.splice(1, 0, {
-                                        text: tanggalCetak + " | " + masaCetak,
-                                        alignment: 'right',
-                                        fontSize: 10,
-                                        margin: [0, 10, 0, 10]
-                                    });
-
-                                    // Cari indeks jadual dalam doc.content secara automatik
-                                    var tableIndex = doc.content.findIndex(item => item.table);
-                                    if (tableIndex !== -1) {
-                                        // Pastikan lebar column jadual cukup 8 kolum
-                                        doc.content[tableIndex].table.widths = ['5%', // BIL
-                                            '15%', // NAMA PROGRAM
-                                            '10%', // KATEGORI PROGRAM
-                                            '10%', // MOD PROGRAM
-                                            '7%', // TAHUN PROGRAM
-                                            '10%', // TARIKH MULA PROGRAM
-                                            '10%', // TARIKH AKHIR PROGRAM
-                                            '10%', // LOKASI
-                                            '8%', // DICIPTA OLEH
-                                            '8%', // DILULUSKAN OLEH
-                                            '8%', // JUMLAH PENDAFTARAN
-                                            '8%', // JUMLAH KEHADIRAN
-                                            '8%' // JUMLAH PERBELANJAAN
-                                        ];
-                                        }
-
-                                        // Styling header
-                                        doc.styles.tableHeader = {
-                                            fillColor: '#CCCCCC',
-                                            bold: true,
-                                            fontSize: 11
-                                        };
-                                    }
-                                }
-                            ],
-                            ajax: "{{ route('event.list.finished') }}",
+                        // Logo dan tajuk
+                        doc.content.unshift({
                             columns: [{
-                                    data: 'DT_RowIndex',
-                                    name: 'DT_RowIndex',
-                                    title: "BIL",
-                                    searchable: false,
-                                    orderable: false
+                                    image: img,
+                                    width: 60
                                 },
                                 {
-                                    data: 'name',
-                                    name: 'name',
-                                    title: "NAMA PROGRAM"
-                                },
-                                {
-                                    data: 'category',
-                                    name: 'category',
-                                    title: "KATEGORI PROGRAM"
-                                },
-                                {
-                                    data: 'type',
-                                    name: 'type',
-                                    title: "MOD PROGRAM",
-                                    render: function(data, type, row) {
-                                        return data === 'PHYSICAL' ? 'FIZIKAL' : data === 'ONLINE' ? 'DALAM TALIAN' : data;
-                                    }
-                                },
-                                {
-                                    data: 'year',
-                                    name: 'year',
-                                    title: "TAHUN PROGRAM"
-                                },
-                                {
-                                    data: 'start_date',
-                                    name: 'start_date',
-                                    title: "TARIKH MULA PROGRAM"
-                                },
-                                {
-                                    data: 'end_date',
-                                    name: 'end_date',
-                                    title: "TARIKH AKHIR PROGRAM"
-                                },
-                                {
-                                    data: 'location',
-                                    name: 'location',
-                                    title: "LOKASI"
-                                },
-                                {
-                                    data: 'create_by',
-                                    name: 'create_by',
-                                    title: "DICIPTA OLEH"
-                                },
-                                {
-                                    data: 'approve_by',
-                                    name: 'approve_by',
-                                    title: "DILULUSKAN OLEH"
-                                },
-                                {
-                                    data: 'registrants',
-                                    name: 'registrants',
-                                    title: "JUMLAH PENDAFTARAN",
-                                    visible: false
-                                },
-                                {
-                                    data: 'attendees',
-                                    name: 'attendees',
-                                    title: "JUMLAH KEHADIRAN",
-                                    visible: false
-                                },
-                                {
-                                    data: 'expenses',
-                                    name: 'expenses',
-                                    title: "JUMLAH PERBELANJAAN",
-                                    visible: false
-                                },
-                                {
-                                    data: 'action',
-                                    name: 'action',
-                                    title: "TINDAKAN",
-                                    orderable: false,
-                                    searchable: false
+                                    text: 'PERBADANAN KEMAJUAN IKTISAD NEGERI KELANTAN',
+                                    alignment: 'center',
+                                    margin: [0, 0, 0, 10],
+                                    fontSize: 13,
+                                    bold: true
                                 }
-                            ],
-                            columnDefs: [{
-                                targets: [10, 11, 12], // Indexes untuk "JUMLAH PENDAFTARAN", "JUMLAH KEHADIRAN", "JUMLAH PERBELANJAAN"
-                                visible: false // Hide dalam UI
-                            }]
+                            ]
                         });
-                });
+
+                        // Tarikh cetakan
+                        var now = new Date();
+                        var tanggalCetak = "Tarikh Cetak: " + now.toLocaleDateString('ms-MY');
+                        var masaCetak = "Masa Cetak: " + now.toLocaleTimeString('ms-MY');
+
+                        doc.content.splice(1, 0, {
+                            text: tanggalCetak + " | " + masaCetak,
+                            alignment: 'right',
+                            fontSize: 10,
+                            margin: [0, 10, 0, 10]
+                        });
+
+                        // Cari indeks jadual dalam doc.content secara automatik
+                        var tableIndex = doc.content.findIndex(item => item.table);
+                        if (tableIndex !== -1) {
+                            // Pastikan lebar column jadual cukup 8 kolum
+                            doc.content[tableIndex].table.widths = [
+                                '5%', // BIL
+                                '17%', // NAMA PROGRAM
+                                '9%', // KATEGORI PROGRAM
+                                '7%', // MOD PROGRAM
+                                '7%', // TAHUN PROGRAM
+                                '9%', // TARIKH MULA PROGRAM
+                                '9%', // TARIKH AKHIR PROGRAM
+                                '9%', // LOKASI
+                                '6%', // DICIPTA OLEH
+                                '6%', // DILULUSKAN OLEH
+                                '6%', // JUMLAH PENDAFTARAN
+                                '5%', // JUMLAH KEHADIRAN
+                                '5%' // JUMLAH PERBELANJAAN
+                            ];
+                        }
+
+                        // Styling header
+                        doc.styles.tableHeader = {
+                            fillColor: '#CCCCCC',
+                            bold: true,
+                            fontSize: 11
+                        };
+                    }
+                }
+            ],
+            ajax: "{{ route('event.list.finished') }}",
+            columns: [{
+                    data: 'DT_RowIndex',
+                    name: 'DT_RowIndex',
+                    title: "BIL",
+                    searchable: false,
+                    orderable: false
+                },
+                {
+                    data: 'name',
+                    name: 'name',
+                    title: "NAMA PROGRAM"
+                },
+                {
+                    data: 'category',
+                    name: 'category',
+                    title: "KATEGORI PROGRAM"
+                },
+                {
+                    data: 'type',
+                    name: 'type',
+                    title: "MOD PROGRAM",
+                    render: function(data, type, row) {
+                        return data === 'PHYSICAL' ? 'FIZIKAL' : data === 'ONLINE' ? 'DALAM TALIAN' : data;
+                    }
+                },
+                {
+                    data: 'year',
+                    name: 'year',
+                    title: "TAHUN PROGRAM"
+                },
+                {
+                    data: 'start_date',
+                    name: 'start_date',
+                    title: "TARIKH MULA PROGRAM"
+                },
+                {
+                    data: 'end_date',
+                    name: 'end_date',
+                    title: "TARIKH AKHIR PROGRAM"
+                },
+                {
+                    data: 'location',
+                    name: 'location',
+                    title: "LOKASI"
+                },
+                {
+                    data: 'create_by',
+                    name: 'create_by',
+                    title: "DICIPTA OLEH"
+                },
+                {
+                    data: 'approve_by',
+                    name: 'approve_by',
+                    title: "DILULUSKAN OLEH"
+                },
+                {
+                    data: 'registrants',
+                    name: 'registrants',
+                    title: "JUMLAH PENDAFTARAN",
+                    visible: false
+                },
+                {
+                    data: 'attendees',
+                    name: 'attendees',
+                    title: "JUMLAH KEHADIRAN",
+                    visible: false
+                },
+                {
+                    data: 'expenses',
+                    name: 'expenses',
+                    title: "JUMLAH PERBELANJAAN",
+                    visible: false
+                },
+                {
+                    data: 'action',
+                    name: 'action',
+                    title: "TINDAKAN",
+                    orderable: false,
+                    searchable: false
+                }
+            ],
+            columnDefs: [{
+                targets: [10, 11, 12], // Indexes untuk "JUMLAH PENDAFTARAN", "JUMLAH KEHADIRAN", "JUMLAH PERBELANJAAN"
+                visible: false // Hide dalam UI
+            }]
+        });
+    });
 </script>
 
 @endsection
