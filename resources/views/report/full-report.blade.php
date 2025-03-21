@@ -104,19 +104,19 @@
             <th>JUMLAH MELEBIHI BAJET (RM)</th>
         </tr>
 
-        @if(!empty($budget) && !empty($budget->expenses))
-        @foreach($budget->expenses as $exp)
+        @if(!empty($budget) && !empty($budget->expenses_id))
+        @foreach($budget->expenses_id as $index => $expenseId)
         <tr>
-            <td>{{ strtoupper($exp['type']) }}</td>
-            <td style="text-align: right;">{{ number_format($exp['value'], 2) }}</td>
-            <td style="text-align: right;">{{ number_format($budget['expenses_used'][$loop->index] ?? 0, 2) }}</td>
-            <td style="text-align: right;">{{ number_format($budget['overBudget'][$loop->index] ?? 0, 2) }}</td>
+            <td>{{ strtoupper($expenses[$index]['name'] ?? 'Unknown') }}</td>
+            <td style="text-align: right;">{{ number_format($expenses[$index]['allocation'] ?? 0, 2) }}</td>
+            <td style="text-align: right;">{{ number_format($budget['expenses_used'][$index] ?? 0, 2) }}</td>
+            <td style="text-align: right;">{{ number_format($budget['overBudget'][$index] ?? 0, 2) }}</td>
         </tr>
         @endforeach
 
         <tr>
             <th>JUMLAH</th>
-            <th style="text-align: right;">{{ number_format(collect($budget->expenses)->sum('value'), 2) }}</th>
+            <th style="text-align: right;">{{ number_format(collect($expenses)->sum('allocation'), 2) }}</th>
             <th style="text-align: right;">{{ number_format(collect($budget['expenses_used'])->sum(), 2) }}</th>
             <th style="text-align: right;">{{ number_format(collect($budget['overBudget'])->sum(), 2) }}</th>
         </tr>

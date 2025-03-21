@@ -253,14 +253,13 @@ class ReportController extends Controller
         // Ambil data bajet dari event_summary
         $budget = Event_summary::where('event_id', $id)->first();
 
-        // Ambil nama perbelanjaan & peruntukan berdasarkan expenses_id
-        $expenses = collect($budget->expenses_id ?? [])->map(function ($expenseId) use ($event) {
+        // Ambil semua perbelanjaan event dari `event_expenses`
+        $expenses = $event->expenses->map(function ($expense) {
             return [
-                'name' => System_settings::where('_id', $expenseId)->value('name') ?? 'Unknown',
-                'allocation' => collect($event->expenses)->where('type', $expenseId)->pluck('value')->first() ?? 0
+                'name' => System_settings::where('_id', $expense->expenses_type)->value('name') ?? 'Unknown',
+                'allocation' => $expense->expenses ?? 0 // Nilai 'expenses' sebagai peruntukan
             ];
         });
-        dd($event->expenses);
 
         // Senarai peserta
         $participants = Event_attendees::where('event_id', $id)
