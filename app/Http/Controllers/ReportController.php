@@ -144,7 +144,7 @@ class ReportController extends Controller
         $attendance = $participants->map(function ($attendee) use ($event_id, $duration) {
             $present = $attendee->attendance->where('event_id', $event_id)->count();
             // Retrieve session information from qr->qr_session
-            $sessionParticipated = $attendee->qr ? $attendee->qr->qr_session : 'N/A';
+            $sessionParticipated = $attendee->attendance->qr ? $attendee->attendance->qr->qr_session : 'N/A';
             $data = array();
             if (in_array($attendee->participant->role->name, array('student', 'teacher', 'instructor', 'entrepreneur', 'secretariat'), true)) {
                 $data['institution'] = ($attendee->participant->institution) ? $attendee->participant->institution->name : 'Not Assigned';
@@ -286,7 +286,6 @@ class ReportController extends Controller
                 'company' => strtoupper(optional($attendee->participant->company)->name ?? '-'),
                 'present' => $attendee->attendance->count(), // Kira jumlah kehadiran
                 'absent' => max(0, $duration - $attendee->attendance->count()),
-                info($attendee->attendance),
                 'sessionParticipated' => implode(', ', $attendee->attendance->pluck('qr.qr_session')->toArray()) ?? 'N/A'
             ];
         });
