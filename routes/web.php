@@ -140,6 +140,8 @@ Route::middleware(['auth', 'auth.lock'])->group(function () {
         Route::get('/usahawan', [ReportController::class, 'indexUsahawan'])->name('get.list.reports.usahawan');
         Route::get('/event-report/event-details/{id}', [ReportController::class, 'indexEvent'])->name('get.details.event');
         Route::get('/full-report/{id}', [ReportController::class, 'generateFullReport'])->name('reports.full-report');
+        Route::get('/report-naziran/{event_id}/{participant_id}', [ReportController::class, 'generateNaziranPDF'])->name('reports.report-naziran');
+
 
         Route::get('/report-writer', [ReportWriterController::class, 'index'])->name('get.reports.writer');
         Route::post('/report-writer/get-fields', [ReportWriterController::class, 'getFields'])->name('report.getFields');

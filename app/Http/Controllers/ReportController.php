@@ -157,6 +157,7 @@ class ReportController extends Controller
             $data = array_merge(
                 $data,
                 [
+                    'id' => $attendee->participant->_id,
                     'name' => $attendee->participant->details->fullName,
                     'nric' => $attendee->participant->nric,
                     'role' => $attendee->participant->role->name,
@@ -174,10 +175,15 @@ class ReportController extends Controller
             ->addIndexColumn()
             ->addColumn(
                 'action',
-                '<a class="btn btn-labeled btn-danger" type="button" data-toggle="tooltip" data-placement="top" title="LAPORAN NAZIRAN" href="/reports/report-naziran" target="_blank">
-                <i class="fa fa-file-pdf-o"></i>
-            </a>  
-        ')
+            function ($row) use ($event_id) {
+                return '<a class="btn btn-labeled btn-danger" type="button" 
+                        data-toggle="tooltip" data-placement="top" 
+                        title="LAPORAN NAZIRAN" 
+                        href="/reports/report-naziran/' . $event_id . '/' . $row['id'] . '" target="_blank">
+                        <i class="fa fa-file-pdf-o"></i>
+                    </a>';
+            }
+            )
             ->make(true);
     }
 
@@ -318,5 +324,40 @@ class ReportController extends Controller
         $fileName = 'LAPORAN PENUH AKTIVITI_PROGRAM ' . strtoupper($event->name) . '.pdf';
 
         return $pdf->stream($fileName);
+    }
+
+    public function generateNaziranPDF($event_id, $participant_id)
+    {
+        $event = Event::with(['category', 'audit_item'])->findOrFail($event_id);
+        $participant = User::findOrFail($participant_id);
+
+        // Fetch nazirs
+        $nazirs = User::whereHas('role', function ($query) {
+            $query->whereIn('name', ['teacher', 'instructor', 'secretariat']);
+        })->get();
+
+        // Fetch marks
+        $marks = Audit_mark::where('event_id', $event_id)
+            ->where('attendees_id', $participant_id)
+            ->get()
+            ->groupBy('auditor.details.fullName')
+            ->map(function ($group) {
+                return $group->map(function ($mark) {
+                    return [
+                        'item_name' => $mark->event->audit_item->where('_id', $mark->audit_item_id)->first()->name ?? 'N/A',
+                        'score' => $mark->mark
+                    ];
+                });
+            });
+
+        // Calculate total marks
+        $total_marks = $marks->flatten(1)->sum('score');
+        $final_score = ($total_marks / (count($marks) * 100)) * 100;
+
+        // Generate PDF
+        $pdf = PDF::loadView('report.naziran-report', compact('event', 'participant', 'nazirs', 'marks', 'total_marks', 'final_score'))
+            ->setPaper('A4', 'portrait');
+
+        return $pdf->stream('LAPORAN NAZIRAN ' . strtoupper($participant->details->fullName) . '.pdf');
     }
 }
