@@ -40,6 +40,10 @@
         th {
             background-color: #f2f2f2;
         }
+
+        .page-break {
+            page-break-before: always;
+        }
     </style>
 </head>
 
@@ -68,10 +72,7 @@
         <tr>
             <th>TARIKH</th>
             <td>
-                {{ date('d/m/Y', strtotime($event->date_start)) }}
-                @if ($event->date_start != $event->date_end)
-                HINGGA {{ date('d/m/Y', strtotime($event->date_end)) }}
-                @endif
+                {{ $formatted_date }}
             </td>
         </tr>
         <tr>
@@ -152,44 +153,39 @@
         @endif
     </table>
 
-    <br>
-    <strong>SENARAI KEHADIRAN PESERTA:</strong>
+    <div class="page-break"></div>
+
+    <!-- Laporan Senarai Peserta -->
+    <h3 class="title">SENARAI KEHADIRAN PESERTA</h3>
     <table>
-        <thead>
-            <tr>
-                <th>BIL</th>
-                <th>NAMA PESERTA</th>
-                <th>NO K/P</th>
-                <th>KATEGORI PESERTA</th>
-            </tr>
-        </thead>
-        <tbody>
-            @foreach ($participants as $index => $participant)
-            <tr>
-                <td>{{ $index + 1 }}</td>
-                <td>{{ strtoupper($participant->participant->details->fullName) }}</td>
-                <td>{{ $participant->participant->nric }}</td>
-                <td>
-                    @switch($participant->participant->role->name)
-                    @case('student')
-                    PELAJAR
-                    @break
-                    @case('teacher')
-                    GURU
-                    @break
-                    @case('entrepreneur')
-                    USAHAWAN
-                    @break
-                    @case('secretariat')
-                    SEKRETARIAT
-                    @break
-                    @default
-                    {{ strtoupper($participant->participant->role->name) }}
-                    @endswitch
-                </td>
-            </tr>
-            @endforeach
-        </tbody>
+        <tr>
+            <th>BIL</th>
+            <th>NAMA PESERTA</th>
+            <th>NO K/P</th>
+            <th>KATEGORI</th>
+            <th>SEKOLAH</th>
+            <th>SYARIKAT</th>
+            <th>EMEL</th>
+            <th>NO TELEFON</th>
+            <th>JUMLAH HADIR</th>
+            <th>JUMLAH TIDAK HADIR</th>
+            <th>PENGLIBATAN SESI</th>
+        </tr>
+        @foreach ($participants as $index => $participant)
+        <tr>
+            <td>{{ $index + 1 }}</td>
+            <td>{{ $participant['name'] }}</td>
+            <td>{{ $participant['nric'] }}</td>
+            <td>{{ $participant['role'] }}</td>
+            <td>{{ $participant['institution'] }}</td>
+            <td>{{ $participant['company'] }}</td>
+            <td>{{ $participant['email'] }}</td>
+            <td>{{ $participant['phoneNumber'] }}</td>
+            <td>{{ $participant['present'] }}</td>
+            <td>{{ $participant['absent'] }}</td>
+            <td>{{ $participant['sessionParticipated'] }}</td>
+        </tr>
+        @endforeach
     </table>
 
 </body>

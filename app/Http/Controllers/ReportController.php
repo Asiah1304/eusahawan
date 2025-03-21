@@ -236,53 +236,71 @@ class ReportController extends Controller
 
     public function generateFullReport($id)
     {
-        // Ambil maklumat event berdasarkan ID
+        // Ambil maklumat event dengan eager loading
         $event = Event::with(['category', 'participants', 'attendees', 'expenses'])->findOrFail($id);
 
-        // Ambil maklumat kehadiran peserta
-        $attendeesCount = $event->attendees->count();
-
-        // Format tarikh (pastikan hanya papar 'hingga' jika tarikh berbeza)
+        // Format tarikh (guna 'hingga' jika tarikh berbeza)
         $startDate = Carbon::parse($event->date_start)->format('d/m/Y');
         $endDate = Carbon::parse($event->date_end)->format('d/m/Y');
-        $formattedDate = ($startDate == $endDate) ? $startDate : "$startDate hingga $endDate";
+        $formattedDate = ($startDate == $endDate) ? $startDate : "$startDate HINGGA $endDate";
 
         // Format yuran pendaftaran (percuma jika <1)
         $eventFee = ($event->fee < 1) ? 'PERCUMA' : 'RM ' . number_format($event->fee, 2);
 
-        // Ambil data bajet dari event_summary
+        // Ambil jumlah kehadiran
+        $attendeesCount = $event->attendees->count();
+
+        // Ambil data bajet dari `event_summary`
         $budget = Event_summary::where('event_id', $id)->first();
 
         // Ambil semua perbelanjaan event dari `event_expenses`
-        $expenses = $event->expenses->map(function ($expense) {
+        $expenseTypes = System_settings::where('tableName', 'Budget Expenses Type')->pluck('name', '_id');
+        $expenses = $event->expenses->map(function ($expense) use ($expenseTypes) {
             return [
-                'name' => System_settings::where('_id', $expense->expenses_type_id)->value('name') ?? 'Unknown',
+                'name' => strtoupper($expenseTypes[$expense->expenses_type_id] ?? 'UNKNOWN'),
                 'allocation' => $expense->expenses ?? 0 // Nilai 'expenses' sebagai peruntukan
             ];
         });
 
-        // Senarai peserta
-        $participants = Event_attendees::where('event_id', $id)
+        // Ambil peserta dan kehadiran
+        $participants = Event_attendees::with(['attendance', 'participant.details', 'participant.institution', 'participant.company', 'qr'])
+            ->where('event_id', $id)
             ->where('status', 'approve')
-            ->with('participant.details', 'participant.role')
             ->get();
 
-        // Dapatkan senarai Penazir TANPA status penilaian
-        $penazirs = Penazir::where('event_id', $id)->get()->map(function ($penazir) {
+        $duration = Carbon::parse($event->date_end)->diffInDays(Carbon::parse($event->date_start)) + 1;
+
+        $attendance = $participants->map(function ($attendee) use ($id, $duration) {
             return [
-                'name' => strtoupper($penazir->user->details->fullName),
-                'nric' => strtoupper($penazir->user->nric),
-                'role' => strtoupper($penazir->user->role->name)
+                'name' => strtoupper(optional($attendee->participant->details)->fullName ?? '-'),
+                'nric' => strtoupper($attendee->participant->nric ?? '-'),
+                'role' => strtoupper($attendee->participant->role->name ?? '-'),
+                'email' => $attendee->participant->email ?? '-',
+                'phoneNumber' => $attendee->participant->details->phoneNumber ?? '-',
+                'institution' => strtoupper(optional($attendee->participant->institution)->name ?? 'TIDAK DITETAPKAN'),
+                'company' => strtoupper(optional($attendee->participant->company)->name ?? '-'),
+                'present' => $attendee->attendance->where('event_id', $id)->count(),
+                'absent' => max(0, $duration - $attendee->attendance->where('event_id', $id)->count()),
+                'sessionParticipated' => optional($attendee->qr)->qr_session ?? 'N/A',
             ];
         });
 
-        // Generate PDF menggunakan Blade view
+        // Ambil penazir TANPA status penilaian
+        $penazirs = Penazir::with('user.details', 'user.role')->where('event_id', $id)->get()->map(function ($penazir) {
+            return [
+                'name' => strtoupper(optional($penazir->user->details)->fullName ?? '-'),
+                'nric' => strtoupper($penazir->user->nric ?? '-'),
+                'role' => strtoupper(optional($penazir->user->role)->name ?? '-'),
+            ];
+        });
+
+        // Generate PDF dengan Blade View
         $pdf = PDF::loadView('report.full-report', compact(
             'event',
             'attendeesCount',
             'formattedDate',
             'eventFee',
-            'participants',
+            'attendance',
             'budget',
             'expenses',
             'penazirs'
