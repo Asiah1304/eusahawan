@@ -260,7 +260,7 @@ class ReportController extends Controller
                 'allocation' => collect($event->expenses)->where('type', $expenseId)->pluck('value')->first() ?? 0
             ];
         });
-        dd($expenses);
+        dd($event->expenses);
 
         // Senarai peserta
         $participants = Event_attendees::where('event_id', $id)
