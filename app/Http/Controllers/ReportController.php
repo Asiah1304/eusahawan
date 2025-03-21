@@ -255,8 +255,8 @@ class ReportController extends Controller
         $fileName = 'LAPORAN PENUH AKTIVITI_PROGRAM ' . strtoupper($event->name) . '.pdf';
 
         // Load view dan generate PDF
-        $pdf = PDF::loadView('report.full-report', compact('data'))->setPaper('A4', 'portrait');
+        $pdf = PDF::loadView('reports.full-report', $data)->setPaper('A4', 'portrait');
 
-        return $pdf->download('LAPORAN PENUH AKTIVITI_PROGRAM ' . strtoupper($event->name) . '.pdf');
+        return $pdf->download($fileName);
     }
 }
