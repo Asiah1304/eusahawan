@@ -25,6 +25,7 @@ use  App\Models\User;
 use  App\Models\Document_upload as Upload;
 use App\Models\Event\Event_attendance;
 use App\Models\State;
+use Barryvdh\DomPDF\PDF;
 use Carbon\Carbon;
 
 
@@ -231,5 +232,31 @@ class ReportController extends Controller
             ->with('programs', System_settings::where('tableName', 'Program Category')->get())
             ->with('participants', $participants) // Hantar senarai peserta ke Blade
             ->with('institutions', $institutions); // Hantar senarai institusi unik ke Blade
+    }
+
+    public function generateFullReport($id)
+    {
+        // Ambil maklumat program berdasarkan ID
+        $event = Event::findOrFail($id);
+
+        // Ambil senarai peserta program
+        $participants = Event_attendees::where('event_id', $id)
+            ->where('status', 'approve')
+            ->with('participant.details', 'participant.role')
+            ->get();
+
+        // Struktur data untuk PDF
+        $data = [
+            'event' => $event,
+            'participants' => $participants
+        ];
+
+        // Nama fail PDF
+        $fileName = 'LAPORAN PENUH AKTIVITI_PROGRAM ' . strtoupper($event->name) . '.pdf';
+
+        // Load view dan generate PDF
+        $pdf = PDF::loadView('reports.full-report', $data)->setPaper('A4', 'portrait');
+
+        return $pdf->download($fileName);
     }
 }
