@@ -50,11 +50,6 @@
 
 <body>
 
-    <div style="text-align: right; font-size: 12px; margin-top: 20px;">
-        Tarikh Cetak: {{ \Carbon\Carbon::now()->format('d/m/Y') }} |
-        Masa Cetak: {{ \Carbon\Carbon::now()->format('h:i A') }}
-    </div>
-
     <!-- LOGO DI KIRI ATAS -->
     <img src="{{ public_path('logo-pkink.png') }}" class="logo">
 
@@ -62,6 +57,11 @@
     <div class="header-title">
         PERBADANAN KEMAJUAN IKTISAD NEGERI KELANTAN <br>
         LAPORAN PENUH AKTIVITI/PROGRAM
+    </div>
+
+    <div style="text-align: right; font-size: 11px; margin-top: 20px;">
+        Tarikh Cetak: {{ \Carbon\Carbon::now()->format('d/m/Y') }} |
+        Masa Cetak: {{ \Carbon\Carbon::now()->format('h:i A') }}
     </div>
 
     <br><br><br><br><br><br><br> <!-- Jarak untuk elakkan bertindih dengan logo -->
