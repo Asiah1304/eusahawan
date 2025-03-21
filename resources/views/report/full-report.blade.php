@@ -44,6 +44,12 @@
         .page-break {
             page-break-before: always;
         }
+
+        .landscape {
+            transform: rotate(90deg);
+            transform-origin: left top;
+            width: 100%;
+        }
     </style>
 </head>
 
@@ -153,7 +159,7 @@
         @endif
     </table>
 
-    <div class="page-break"></div>
+    <div class="page-break landscape"></div>
 
     <!-- Laporan Senarai Peserta -->
     <h3 class="title">SENARAI KEHADIRAN PESERTA</h3>

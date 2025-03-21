@@ -304,7 +304,8 @@ class ReportController extends Controller
             'budget',
             'expenses',
             'penazirs'
-        ))->setPaper('A4', 'portrait');
+        ))->setOption('page-break', 'before: .page-break')
+            ->setPaper('A4', 'portrait');
 
         // Nama fail PDF
         $fileName = 'LAPORAN PENUH AKTIVITI_PROGRAM ' . strtoupper($event->name) . '.pdf';
