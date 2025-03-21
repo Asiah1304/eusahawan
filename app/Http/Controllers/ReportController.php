@@ -263,7 +263,7 @@ class ReportController extends Controller
         });
 
         // Generate PDF menggunakan Blade view
-        $pdf = PDF::loadView('reports.full-event-report', compact(
+        $pdf = PDF::loadView('report.full-report', compact(
             'event',
             'attendeesCount',
             'formattedDate',
