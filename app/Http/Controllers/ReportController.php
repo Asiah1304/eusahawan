@@ -263,7 +263,12 @@ class ReportController extends Controller
         });
 
         // Ambil peserta dan kehadiran
-        $participants = Event_attendees::with(['attendance', 'participant.details', 'participant.institution', 'participant.company'])
+        $participants = Event_attendees::with([
+            'participant.details',
+            'participant.institution',
+            'participant.company',
+            'attendance.qr' // Ambil QR dari attendance
+        ])
             ->where('event_id', $id)
             ->where('status', 'approve')
             ->get();
@@ -279,9 +284,9 @@ class ReportController extends Controller
                 'phoneNumber' => $attendee->participant->details->phoneNumber ?? '-',
                 'institution' => strtoupper(optional($attendee->participant->institution)->name ?? 'TIDAK DITETAPKAN'),
                 'company' => strtoupper(optional($attendee->participant->company)->name ?? '-'),
-                'present' => $attendee->attendance->where('event_id', $id)->count(),
-                'absent' => max(0, $duration - $attendee->attendance->where('event_id', $id)->count()),
-                'sessionParticipated' => optional($attendee->qr)->qr_session ?? 'N/A',
+                'present' => $attendee->attendance->count(), // Kira jumlah kehadiran
+                'absent' => max(0, $duration - $attendee->attendance->count()),
+                'sessionParticipated' => implode(', ', $attendee->attendance->pluck('qr.qr_session')->toArray()) ?? 'N/A'
             ];
         });
 
