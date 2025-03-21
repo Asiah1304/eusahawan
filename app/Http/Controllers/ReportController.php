@@ -323,7 +323,7 @@ class ReportController extends Controller
         // Nama fail PDF
         $fileName = 'LAPORAN PENUH AKTIVITI_PROGRAM ' . strtoupper($event->name) . '.pdf';
 
-        return $pdf->stream($fileName);
+        return $pdf->download($fileName);
     }
 
     public function generateNaziranPDF($event_id, $participant_id)
@@ -351,6 +351,6 @@ class ReportController extends Controller
         $pdf = PDF::loadView('report.naziran-report', compact('event', 'participant', 'nazirs', 'attandees'))
             ->setPaper('A4', 'portrait');
 
-        return $pdf->stream('LAPORAN NAZIRAN ' . strtoupper($participant->details->fullName) . '.pdf');
+        return $pdf->download('LAPORAN NAZIRAN ' . strtoupper($participant->details->fullName) . '.pdf');
     }
 }
