@@ -25,7 +25,7 @@ use  App\Models\User;
 use  App\Models\Document_upload as Upload;
 use App\Models\Event\Event_attendance;
 use App\Models\State;
-use Barryvdh\DomPDF\PDF;
+use PDF;
 use Carbon\Carbon;
 
 
@@ -255,8 +255,8 @@ class ReportController extends Controller
         $fileName = 'LAPORAN PENUH AKTIVITI_PROGRAM ' . strtoupper($event->name) . '.pdf';
 
         // Load view dan generate PDF
-        $pdf = PDF::loadView('reports.full-report', $data)->setPaper('A4', 'portrait');
+        $pdf = PDF::loadView('reports.full-report', compact('data'))->setPaper('A4', 'portrait');
 
-        return $pdf->download($fileName);
+        return $pdf->download('LAPORAN PENUH AKTIVITI_PROGRAM ' . strtoupper($event->name) . '.pdf');
     }
 }
