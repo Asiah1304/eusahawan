@@ -155,6 +155,7 @@
             'TEACHER' => 'GURU',
             'ENTREPRENEUR' => 'USAHAWAN',
             'SECRETARIAT' => 'SEKRETARIAT',
+            'ADMIN' => 'PENTADBIR',
             ];
             @endphp
             <td>{{ strtoupper($roleTranslations[$penazir['role']] ?? $penazir['role']) }}</td>
