@@ -81,7 +81,7 @@
         </tr>
         <tr>
             <th>JUMLAH PENYERTAAN</th>
-            <td>{{ count($participants) }} PESERTA</td>
+            <td>{{ count($attendance) }} PESERTA</td>
         </tr>
         <tr>
             <th>BIL. KEHADIRAN</th>
