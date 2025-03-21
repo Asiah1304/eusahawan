@@ -352,7 +352,7 @@ class ReportController extends Controller
 
         // Calculate total marks
         $total_marks = $marks->flatten(1)->sum('score');
-        $final_score = ($total_marks / (count($marks) * 100)) * 100;
+        $final_score = count($marks) > 0 ? ($total_marks / (count($marks) * 100)) * 100 : 0;
 
         // Generate PDF
         $pdf = PDF::loadView('report.naziran-report', compact('event', 'participant', 'nazirs', 'marks', 'total_marks', 'final_score'))
