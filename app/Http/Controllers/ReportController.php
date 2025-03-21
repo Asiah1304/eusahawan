@@ -284,9 +284,9 @@ class ReportController extends Controller
                 'phoneNumber' => $attendee->participant->details->phoneNumber ?? '-',
                 'institution' => strtoupper(optional($attendee->participant->institution)->name ?? 'TIDAK DITETAPKAN'),
                 'company' => strtoupper(optional($attendee->participant->company)->name ?? '-'),
-                'present' => $attendee->attendance->count(), // Kira jumlah kehadiran
-                'absent' => max(0, $duration - $attendee->attendance->count()),
-                'sessionParticipated' => implode(', ', $attendee->attendance->pluck('qr.qr_session')->toArray()) ?? 'N/A'
+                'present' => $attendee->attendance->where('event_id', $id)->count(), // Kira jumlah kehadiran
+                'absent' => max(0, $duration - $attendee->attendance->where('event_id', $id)->count()),
+                'sessionParticipated' => implode(', ', $attendee->attendance->where('event_id', $id)->pluck('qr.qr_session')->toArray()) ?? 'N/A'
             ];
         });
 
