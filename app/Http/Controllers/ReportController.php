@@ -250,22 +250,14 @@ class ReportController extends Controller
         // Format yuran pendaftaran (percuma jika <1)
         $eventFee = ($event->fee < 1) ? 'PERCUMA' : 'RM ' . number_format($event->fee, 2);
 
-        // Ambil data bajet
-        $expenses = $event->expenses->map(function ($expense) {
-            $excess = max(0, $expense->amount_used - $expense->budget); // Kira lebihan bajet
-            return [
-                'type' => strtoupper($expense->type->name ?? 'LAIN-LAIN'),
-                'reason' => strtoupper($expense->reason->name ?? 'TANPA SEBAB'),
-                'budget' => number_format($expense->budget, 2),
-                'used' => number_format($expense->amount_used, 2),
-                'excess' => number_format($excess, 2)
-            ];
-        });
+        // Ambil data bajet dari `event_summary`
+        $budget = Event_summary::where('event_id', $id)->first();
 
-        // Hitung jumlah keseluruhan bajet
-        $totalBudget = number_format($event->expenses->sum('budget'), 2);
-        $totalUsed = number_format($event->expenses->sum('amount_used'), 2);
-        $totalExcess = number_format($event->expenses->sum(fn($e) => max(0, $e->amount_used - $e->budget)), 2);
+        // Ambil semua kategori perbelanjaan
+        $expenses = System_settings::where('tableName', 'Budget Expenses Type')->get();
+
+        // Ambil sebab pembayaran
+        $reasons = System_settings::where('tableName', 'Payment Reason')->get();
 
         // Senarai peserta
         $participants = Event_attendees::where('event_id', $id)
@@ -280,10 +272,9 @@ class ReportController extends Controller
             'formattedDate',
             'eventFee',
             'participants',
+            'budget',
             'expenses',
-            'totalBudget',
-            'totalUsed',
-            'totalExcess'
+            'reasons'
         ))->setPaper('A4', 'portrait');
 
         // Nama fail PDF

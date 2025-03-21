@@ -103,20 +103,28 @@
             <th>JUMLAH DIGUNAKAN (RM)</th>
             <th>JUMLAH MELEBIHI BAJET (RM)</th>
         </tr>
-        @foreach ($expenses as $expense)
+
+        @if(!empty($budget) && !empty($budget->expenses))
+        @foreach($budget->expenses as $exp)
         <tr>
-            <td>{{ $expense['type'] }}</td>
-            <td>{{ $expense['budget'] }}</td>
-            <td>{{ $expense['used'] }}</td>
-            <td>{{ $expense['excess'] }}</td>
+            <td>{{ strtoupper($exp['type']) }}</td>
+            <td style="text-align: right;">{{ number_format($exp['value'], 2) }}</td>
+            <td style="text-align: right;">{{ number_format($budget['expenses_used'][$loop->index] ?? 0, 2) }}</td>
+            <td style="text-align: right;">{{ number_format($budget['overBudget'][$loop->index] ?? 0, 2) }}</td>
         </tr>
         @endforeach
+
         <tr>
-            <th colspan="2">JUMLAH KESELURUHAN</th>
-            <th>RM {{ $totalBudget }}</th>
-            <th>RM {{ $totalUsed }}</th>
-            <th>RM {{ $totalExcess }}</th>
+            <th>JUMLAH</th>
+            <th style="text-align: right;">{{ number_format(collect($budget->expenses)->sum('value'), 2) }}</th>
+            <th style="text-align: right;">{{ number_format(collect($budget['expenses_used'])->sum(), 2) }}</th>
+            <th style="text-align: right;">{{ number_format(collect($budget['overBudget'])->sum(), 2) }}</th>
         </tr>
+        @else
+        <tr>
+            <td colspan="4" style="text-align: center;">Tiada rekod bajet</td>
+        </tr>
+        @endif
     </table>
 
     <br>
