@@ -72,7 +72,7 @@
         <tr>
             <th>TARIKH</th>
             <td>
-                {{ $formatted_date }}
+                {{ $formattedDate }}
             </td>
         </tr>
         <tr>
