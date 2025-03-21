@@ -67,7 +67,12 @@
         </tr>
         <tr>
             <th>TARIKH</th>
-            <td>{{ date('d/m/Y', strtotime($event->date_start)) }} hingga {{ date('d/m/Y', strtotime($event->date_end)) }}</td>
+            <td>
+                {{ date('d/m/Y', strtotime($event->date_start)) }}
+                @if ($event->date_start != $event->date_end)
+                HINGGA {{ date('d/m/Y', strtotime($event->date_end)) }}
+                @endif
+            </td>
         </tr>
         <tr>
             <th>TEMPAT</th>
@@ -77,48 +82,82 @@
             <th>JUMLAH PENYERTAAN</th>
             <td>{{ count($participants) }} PESERTA</td>
         </tr>
+        <tr>
+            <th>BIL. KEHADIRAN</th>
+            <td>{{ $attendeesCount }} PESERTA</td>
+        </tr>
+        <tr>
+            <th>YURAN PENDAFTARAN</th>
+            <td>{{ $eventFee }}</td>
+        </tr>
     </table>
 
     <br>
 
-    <h4>Senarai Kehadiran Peserta</h4>
+    <br>
+    <strong>BAJET:</strong>
     <table>
-        <thead>
-            <tr>
-                <th>BIL</th>
-                <th>NAMA PESERTA</th>
-                <th>NO K/P</th>
-                <th>KATEGORI PESERTA</th>
-            </tr>
-        </thead>
-        <tbody>
-            @foreach ($participants as $index => $participant)
-            <tr>
-                <td>{{ $index + 1 }}</td>
-                <td>{{ strtoupper($participant->participant->details->fullName) }}</td>
-                <td>{{ $participant->participant->nric }}</td>
-                <td>
-                    @switch($participant->participant->role->name)
-                    @case('student')
-                    PELAJAR
-                    @break
-                    @case('teacher')
-                    GURU
-                    @break
-                    @case('entrepreneur')
-                    USAHAWAN
-                    @break
-                    @case('secretariat')
-                    SEKRETARIAT
-                    @break
-                    @default
-                    {{ strtoupper($participant->participant->role->name) }}
-                    @endswitch
-                </td>
-            </tr>
-            @endforeach
-        </tbody>
+        <tr>
+            <th>JENIS PERBELANJAAN</th>
+            <th>PERUNTUKAN (RM)</th>
+            <th>JUMLAH DIGUNAKAN (RM)</th>
+            <th>JUMLAH MELEBIHI BAJET (RM)</th>
+        </tr>
+        <tr>
+            <td>TOTAL PERBELANJAAN</td>
+            <td>RM {{ number_format($totalExpenses, 2) }}</td>
+        </tr>
     </table>
+
+    <br>
+    <strong>MAKLUMAT NAZIR:</strong>
+    <table>
+        <tr>
+            <th>BIL</th>
+            <th>NAMA PENAZIR</th>
+            <th>NO. K/P</th>
+            <th>KATEGORI</th>
+        </tr>
+    </table>
+
+        <h4>Senarai Kehadiran Peserta</h4>
+        <table>
+            <thead>
+                <tr>
+                    <th>BIL</th>
+                    <th>NAMA PESERTA</th>
+                    <th>NO K/P</th>
+                    <th>KATEGORI PESERTA</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach ($participants as $index => $participant)
+                <tr>
+                    <td>{{ $index + 1 }}</td>
+                    <td>{{ strtoupper($participant->participant->details->fullName) }}</td>
+                    <td>{{ $participant->participant->nric }}</td>
+                    <td>
+                        @switch($participant->participant->role->name)
+                        @case('student')
+                        PELAJAR
+                        @break
+                        @case('teacher')
+                        GURU
+                        @break
+                        @case('entrepreneur')
+                        USAHAWAN
+                        @break
+                        @case('secretariat')
+                        SEKRETARIAT
+                        @break
+                        @default
+                        {{ strtoupper($participant->participant->role->name) }}
+                        @endswitch
+                    </td>
+                </tr>
+                @endforeach
+            </tbody>
+        </table>
 
 </body>
 

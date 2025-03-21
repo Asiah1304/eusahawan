@@ -236,26 +236,44 @@ class ReportController extends Controller
 
     public function generateFullReport($id)
     {
-        // Ambil maklumat program berdasarkan ID
-        $event = Event::findOrFail($id);
+        // Ambil maklumat event berdasarkan ID
+        $event = Event::with(['category', 'participants', 'attendees', 'expenses'])->findOrFail($id);
 
-        // Ambil senarai peserta program
-        $participants = Event_attendees::where('event_id', $id)
-            ->where('status', 'approve')
-            ->with('participant.details', 'participant.role')
-            ->get();
+        // Ambil maklumat kehadiran peserta
+        $attendeesCount = $event->attendees->count();
 
-        // Struktur data untuk PDF
-        $data = [
-            'event' => $event,
-            'participants' => $participants
-        ];
+        // Format tarikh (pastikan hanya papar 'hingga' jika tarikh berbeza)
+        $startDate = Carbon::parse($event->date_start)->format('d/m/Y');
+        $endDate = Carbon::parse($event->date_end)->format('d/m/Y');
+        $formattedDate = ($startDate == $endDate) ? $startDate : "$startDate hingga $endDate";
+
+        // Format yuran pendaftaran (percuma jika <1)
+        $eventFee = ($event->fee < 1) ? 'PERCUMA' : 'RM ' . number_format($event->fee, 2);
+
+        // Ambil maklumat perbelanjaan
+        $totalExpenses = $event->expenses->sum('expenses');
+
+        // Senarai peserta
+        $participants = $event->participants->map(function ($participant) {
+            return [
+                'name' => strtoupper($participant->details->fullName ?? 'N/A'),
+                'nric' => $participant->nric ?? 'N/A',
+                'role' => strtoupper($participant->role->name ?? 'N/A'),
+            ];
+        });
+
+        // Generate PDF menggunakan Blade view
+        $pdf = PDF::loadView('reports.full-event-report', compact(
+            'event',
+            'attendeesCount',
+            'formattedDate',
+            'eventFee',
+            'totalExpenses',
+            'participants'
+        ))->setPaper('A4', 'portrait');
 
         // Nama fail PDF
         $fileName = 'LAPORAN PENUH AKTIVITI_PROGRAM ' . strtoupper($event->name) . '.pdf';
-
-        // Load view dan generate PDF
-        $pdf = PDF::loadView('report.full-report', $data)->setPaper('A4', 'portrait');
 
         return $pdf->stream($fileName);
     }
