@@ -247,8 +247,8 @@
                     title: "KATEGORI PROGRAM"
                 },
                 {
-                    data: 'mod',
-                    name: 'mod',
+                    data: 'type',
+                    name: 'type',
                     title: "MOD PROGRAM",
                     render: function(data, type, row) {
                         return data === 'physical' ? 'FIZIKAL' : data === 'online' ? 'DALAM TALIAN' : data;
