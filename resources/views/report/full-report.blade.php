@@ -64,7 +64,7 @@
         Masa Cetak: {{ \Carbon\Carbon::now()->format('h:i A') }}
     </div>
 
-    <br><br><br><br><br><br><br> <!-- Jarak untuk elakkan bertindih dengan logo -->
+    <br><br><br><br><br> <!-- Jarak untuk elakkan bertindih dengan logo -->
 
     <table>
         <tr>
