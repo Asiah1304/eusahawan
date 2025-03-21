@@ -173,7 +173,7 @@
         @endforeach
         <tr>
             <td colspan="2" class="right"><strong>JUMLAH</strong></td>
-            <td class="center"><strong>{{ $total_mark }}</strong></td>
+            <td class="center"><strong></strong></td>
         </tr>
     </table>
     @endforeach
@@ -181,11 +181,11 @@
     <table class="table">
         <tr>
             <td class="right"><strong>JUMLAH KESELURUHAN</strong></td>
-            <td class="center"><strong>{{ $total_marks }}</strong></td>
+            <td class="center"><strong></strong></td>
         </tr>
         <tr>
             <td class="right"><strong>MARKAH</strong></td>
-            <td class="center"><strong>{{  }}</strong></td>
+            <td class="center"><strong></strong></td>
         </tr>
     </table>
 
