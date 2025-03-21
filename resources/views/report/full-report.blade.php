@@ -61,6 +61,13 @@
 
     <br><br><br><br><br><br><br> <!-- Jarak untuk elakkan bertindih dengan logo -->
 
+
+
+    <div style="text-align: right; font-size: 10px; margin-top: 20px;">
+        Tarikh Cetak: {{ \Carbon\Carbon::now()->format('d/m/Y') }} |
+        Masa Cetak: {{ \Carbon\Carbon::now()->format('h:i A') }}
+    </div>
+
     <table>
         <tr>
             <th>NAMA PROGRAM</th>
@@ -211,7 +218,6 @@
         </tr>
         @endif
     </table>
-
 </body>
 
 </html>
