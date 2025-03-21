@@ -24,6 +24,7 @@ use  App\Models\User;
 
 use  App\Models\Document_upload as Upload;
 use App\Models\Event\Event_attendance;
+use App\Models\Event\Event_QrLink;
 use App\Models\State;
 use PDF;
 use Carbon\Carbon;
@@ -144,6 +145,8 @@ class ReportController extends Controller
         $attendance = $participants->map(function ($attendee) use ($event_id, $duration) {
             $present = $attendee->attendance->where('event_id', $event_id)->count();
             $sessionParticipated = implode(', ', $attendee->attendance->where('event_id', $event_id)->pluck('qr.qr_session')->toArray()) ?? 'N/A';
+            $totalSessions = Event_QrLink::where('event_id', $event_id)->count();
+            $absent = max(0, $totalSessions - $present); // Kira jumlah tidak hadir berdasarkan QR
 
             $data = array();
             if (in_array($attendee->participant->role->name, array('student', 'teacher', 'instructor', 'entrepreneur', 'secretariat'), true)) {
@@ -160,7 +163,7 @@ class ReportController extends Controller
                     'email' => $attendee->participant->email,
                     'phoneNumber' => $attendee->participant->details->phoneNumber,
                     'present' => $present,
-                    'absent' => ($duration - $present),
+                    'absent' => $absent,
                     'sessionParticipated' => $sessionParticipated,
                 ]
             );
@@ -285,7 +288,7 @@ class ReportController extends Controller
                 'institution' => strtoupper(optional($attendee->participant->institution)->name ?? 'TIDAK DITETAPKAN'),
                 'company' => strtoupper(optional($attendee->participant->company)->name ?? '-'),
                 'present' => $attendee->attendance->where('event_id', $id)->count(), // Kira jumlah kehadiran
-                'absent' => max(0, $duration - $attendee->attendance->where('event_id', $id)->count()),
+                'absent' => max(0, Event_QrLink::where('event_id', $id)->count()- $attendee->attendance->where('event_id', $id)->count()),
                 'sessionParticipated' => implode(', ', $attendee->attendance->where('event_id', $id)->pluck('qr.qr_session')->toArray()) ?? 'N/A'
             ];
         });
