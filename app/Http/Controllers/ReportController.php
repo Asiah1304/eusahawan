@@ -331,10 +331,16 @@ class ReportController extends Controller
         $event = Event::with(['category', 'audit_item'])->findOrFail($event_id);
         $participant = User::findOrFail($participant_id);
 
-        // Fetch nazirs
-        $nazirs = User::whereHas('role', function ($query) {
-            $query->whereIn('name', ['teacher', 'instructor', 'secretariat']);
-        })->get();
+        $nazirs = Penazir::where('event_id', $id)
+            ->with(['user.details', 'user.role'])
+            ->get()
+            ->map(function ($penazir) {
+                return [
+                    'name' => strtoupper($penazir->user->details->fullName),
+                    'nric' => $penazir->user->nric,
+                    'role' => strtoupper($penazir->user->role->name),
+                ];
+            });
 
         // Fetch marks
         $marks = Audit_mark::where('event_id', $event_id)

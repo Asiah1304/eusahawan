@@ -83,7 +83,7 @@
         Masa Cetak: {{ now()->format('H:i A') }}
     </div>
 
-    <br><br><br><br><br>
+    <br><br>
 
     <table class="table">
         <tr>
