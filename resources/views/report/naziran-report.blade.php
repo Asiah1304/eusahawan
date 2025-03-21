@@ -137,9 +137,18 @@
         @foreach($nazirs as $index => $nazir)
         <tr>
             <td class="center">{{ $index + 1 }}</td>
-            <td>{{ strtoupper($nazir->details->fullName) }}</td>
+            <td>{{ strtoupper($nazir->name) }}</td>
             <td class="center">{{ $nazir->nric }}</td>
-            <td>{{ strtoupper($nazir->role->name) }}</td>
+            @php
+            $roleTranslations = [
+            'STUDENT' => 'PELAJAR',
+            'TEACHER' => 'GURU',
+            'ENTREPRENEUR' => 'USAHAWAN',
+            'SECRETARIAT' => 'SEKRETARIAT',
+            'ADMIN' => 'PENTADBIR',
+            ];
+            @endphp
+            <td>{{ strtoupper($roleTranslations[$nazir->role] ?? $nazir->role) }}</td>
         </tr>
         @endforeach
     </table>
