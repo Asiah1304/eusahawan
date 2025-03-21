@@ -198,7 +198,7 @@
             <td>{{ strtoupper($roleTranslations[$participant['role']] ?? $participant['role']) }}</td>
             <td>{{ $participant['institution'] }}</td>
             <td>{{ $participant['company'] }}</td>
-            <td>{{ $participant['email'] }}</td>
+            <td style="max-width: 10%; word-wrap: break-word; word-break: break-word; overflow-wrap: break-word; white-space: normal;">{{ $participant['email'] }}</td>
             <td>{{ $participant['phoneNumber'] }}</td>
             <td>{{ $participant['present'] }}</td>
             <td>{{ $participant['absent'] }}</td>
