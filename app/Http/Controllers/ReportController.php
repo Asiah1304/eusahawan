@@ -256,7 +256,7 @@ class ReportController extends Controller
         // Ambil semua perbelanjaan event dari `event_expenses`
         $expenses = $event->expenses->map(function ($expense) {
             return [
-                'name' => System_settings::where('_id', $expense->expenses_type)->value('name') ?? 'Unknown',
+                'name' => System_settings::where('_id', $expense->expenses_type_id)->value('name') ?? 'Unknown',
                 'allocation' => $expense->expenses ?? 0 // Nilai 'expenses' sebagai peruntukan
             ];
         });
