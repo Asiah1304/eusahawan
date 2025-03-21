@@ -176,6 +176,7 @@
                     orientation: 'landscape',
                     pageSize: 'A4',
                     text: 'PDF',
+                    title: '',
                     exportOptions: {
                         columns: ':not(:last-child)' // Semua kecuali kolum terakhir (TINDAKAN)
                     },

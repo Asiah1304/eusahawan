@@ -171,6 +171,7 @@
                     text: 'PDF',
                     orientation: 'landscape',
                     pageSize: 'A4',
+                    title: '',
                     filename: function() {
                         return 'LAPORAN SENARAI KEHADIRAN PESERTA - ' + '{{$event->get("name")}}';
                     },

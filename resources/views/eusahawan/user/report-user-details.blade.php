@@ -208,6 +208,7 @@
                     text: 'PDF',
                     orientation: 'landscape',
                     pageSize: 'A4',
+                    title: '',
                     filename: function() {
                         var participantName = $('#name').val() || 'PESERTA';
                         return 'LAPORAN SENARAI KURSUS YANG DIHADIRI ' + participantName;

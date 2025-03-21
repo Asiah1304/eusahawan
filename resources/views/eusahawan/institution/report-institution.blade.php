@@ -130,6 +130,7 @@
                     text: 'PDF',
                     orientation: 'landscape',
                     pageSize: 'A4',
+                    title: '',
                     customize: function(doc) {
                         // Tambah baris untuk logo dan tajuk
                         doc.content.unshift({

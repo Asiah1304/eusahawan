@@ -250,6 +250,7 @@
                     text: 'PDF',
                     orientation: 'landscape',
                     pageSize: 'A4',
+                    title: '',
                     customize: function(doc) {
                         var category = $("#category_filter").val();
 

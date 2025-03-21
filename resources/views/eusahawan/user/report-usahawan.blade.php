@@ -239,6 +239,7 @@
                     text: 'PDF',
                     orientation: 'landscape',
                     pageSize: 'A4',
+                    title: '',
                     customize: function(doc) {
                         // Tambah logo & tajuk laporan
                         doc.content.unshift({
