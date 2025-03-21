@@ -46,7 +46,7 @@
 <body>
 
     <!-- LOGO DI KIRI ATAS -->
-    <img src="{{ public_path('logo-pkink.png')) }}" class="logo">
+    <img src="{{ public_path('logo-pkink.png') }}" class="logo">
 
     <!-- TAJUK LAPORAN -->
     <div class="header-title">
