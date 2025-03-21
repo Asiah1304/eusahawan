@@ -136,6 +136,20 @@
             <th>NO. K/P</th>
             <th>KATEGORI</th>
         </tr>
+        @if(!empty($penazirs) && count($penazirs) > 0)
+        @foreach($penazirs as $index => $penazir)
+        <tr>
+            <td style="text-align: center;">{{ $index + 1 }}</td>
+            <td>{{ $penazir['name'] }}</td>
+            <td style="text-align: center;">{{ $penazir['nric'] }}</td>
+            <td>{{ $penazir['role'] }}</td>
+        </tr>
+        @endforeach
+        @else
+        <tr>
+            <td colspan="4" style="text-align: center;">TIADA MAKLUMAT PENAZIR</td>
+        </tr>
+        @endif
     </table>
 
     <br>

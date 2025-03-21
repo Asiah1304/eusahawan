@@ -13,7 +13,7 @@ use  App\Models\Event\Event;
 use  App\Models\Event\Event_summary;
 use  App\Models\Event\Event_attendees;
 
-use  App\Models\Event\Audit\Auditor_event;
+use App\Models\Event\Audit\Auditor_event as Penazir;
 use  App\Models\Event\Audit\Audit_mark;
 
 
@@ -267,6 +267,15 @@ class ReportController extends Controller
             ->with('participant.details', 'participant.role')
             ->get();
 
+        // Dapatkan senarai Penazir TANPA status penilaian
+        $penazirs = Penazir::where('event_id', $id)->get()->map(function ($penazir) {
+            return [
+                'name' => strtoupper($penazir->user->details->fullName),
+                'nric' => strtoupper($penazir->user->nric),
+                'role' => strtoupper($penazir->user->role->name)
+            ];
+        });
+
         // Generate PDF menggunakan Blade view
         $pdf = PDF::loadView('report.full-report', compact(
             'event',
@@ -275,7 +284,8 @@ class ReportController extends Controller
             'eventFee',
             'participants',
             'budget',
-            'expenses'
+            'expenses',
+            'penazirs'
         ))->setPaper('A4', 'portrait');
 
         // Nama fail PDF
