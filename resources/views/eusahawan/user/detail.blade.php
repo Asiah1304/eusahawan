@@ -301,7 +301,7 @@
                                           GRED
                                        </label>
                                        <div class="form-group">
-                                          <input type="text" class="form-control" name="grade_id" id="grade_id" value="{{$user_->grade->name}}" disabled>
+                                          <input type="text" class="form-control" name="grade_id" id="grade_id" value="{{ optional($user_->grade)->name ?? 'TIDAK DITETAPKAN' }}" disabled>
                                        </div>
                                     </div>
                                     @else
