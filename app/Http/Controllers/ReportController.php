@@ -336,9 +336,9 @@ class ReportController extends Controller
             ->get()
             ->map(function ($penazir) {
                 return [
-                    'name' => strtoupper($penazir->user->details->fullName),
-                    'nric' => $penazir->user->nric,
-                    'role' => strtoupper($penazir->user->role->name),
+                    'name' => strtoupper(optional(optional($penazir->user)->details)->fullName ?? '-'),
+                    'nric' => strtoupper(optional($penazir->user)->nric ?? '-'),
+                    'role' => strtoupper(optional(optional($penazir->user)->role)->name ?? '-'),
                 ];
             });
 
