@@ -198,25 +198,35 @@
         //     });
         // });
 
-        // $('#filterbtn').click(function() {
-        //     // const monthYear = $('#dateEstablished').val().split('/');
-        //     // const month = monthYear[0];
-        //     // const year = monthYear[1];
+        $('#filterbtn').click(function() {
+            const filters = {
+                dateEstablished: $('#dateEstablished').val(),
+                sector: $('#sector').val(),
+                region: $('#region').val(),
+                state: $('#state').val(),
+                umur: $('#umur').val(),
+                jantina: $('#jantina').val(),
+            };
 
-        //     const filter = [
-        //         $('#sector').val(),
-        //         // month ? month : '',
-        //         // year ? year : '',
-        //         $('#district').val(),
-        //         $('#umur').val(),
-        //         $('#jantina').val()
-        //     ];
+            const table = $('.table').DataTable();
 
-        //     var table = $('#table').DataTable();
-        //     for (let i = 0; i < filter.length; i++) {
-        //         table.column(i + 1).search(filter[i]).draw(); // Adjusted column index
-        //     }
-        // });
+            const columnMap = {
+                dateEstablished: 8, // Column index untuk 'company_registered'
+                sector: 5,
+                region: 7,
+                state: 6,
+                umur: 2,
+                jantina : 3     
+            };
+
+            // Apply filters dynamically
+            Object.entries(filters).forEach(([key, value]) => {
+                const columnIndex = columnMap[key];
+                if (columnIndex !== undefined) {
+                    table.column(columnIndex).search(value || '').draw();
+                }
+            });
+        });
     });
 
     $(function() {
@@ -356,11 +366,6 @@
                     }
                 }
             ]
-        });
-
-        // Attach filter event to the search button
-        $('#filterbtn').click(function() {
-            table.ajax.reload(); // Reload the table data based on the new filters
         });
     });
 </script>
