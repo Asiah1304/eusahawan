@@ -11,7 +11,7 @@
     <div class="fade-in">
         <div class="card">
             <div class="card-header">
-                <h4 class="card-title">Senarai Kehadiran Peserta ({{$session}})</h4>
+                <h4 class="card-title">SENARAI KEHADIRAN PESERTA ({{strtoupper($session)}})</h4>
             </div>
             <div class="card-body">
                 <div class="row">
@@ -23,7 +23,7 @@
         </div>
         <div class="card">
             <div class="card-header">
-                <h4 class="card-title">Senarai Pendaftar</h4>
+                <h4 class="card-title">SENARAI PESERTA BERDAFTAR</h4>
             </div>
             <div class="card-body">
                 <div class="row">
@@ -73,47 +73,61 @@
             {
                 data: 'event',
                 name: 'name',
-                title: "Nama Majlis"
+                title: "NAMA PROGRAM"
             },
             {
                 data: 'date',
                 name: 'name',
-                title: "Tarikh"
+                title: "TARIKH"
             },
             {
                 data: 'venue',
                 name: 'venue',
-                title: "Lokasi"
+                title: "LOKASI"
             },
             {
                 data: 'name',
                 name: 'name',
-                title: "Nama Peserta"
+                title: "NAMA PESERTA"
             },
             {
                 data: 'nric',
                 name: 'nric',
-                title: "NRIC"
+                title: "NO KP"
             },
             {
                 data: 'role',
                 name: 'role',
-                title: "Kategori"
+                title: "KATEGORI",
+                render: function(data, type, row) {
+                    switch (data) {
+                        case 'STUDENT':
+                            return 'PELAJAR';
+                        case 'TEACHER':
+                            return 'GURU';
+                        case 'ENTREPRENEUR':
+                            return 'USAHAWAN';
+                        case 'SECRETARIAT':
+                            return 'SEKRETARIAT';
+                        default:
+                            return data;
+                    }
+                }
             },
             {
                 data: 'email',
                 name: 'email',
-                title: "Emel"
+                title: "EMEL"
             },
             {
                 data: 'phone',
                 name: 'phone',
-                title: "Nombor Telefon"
+                title: "NOMBOR TELEFON"
             },
             {
                 data: 'attend_on',
                 name: 'attend_on',
-                title: "Hadir Pada"
+                title: "TARIKH/MASA HADIR"
             }
 
 
@@ -128,32 +142,46 @@
             {
                 data: 'name',
                 name: 'name',
-                title: "Nama"
+                title: "NAMA"
             },
             {
                 data: 'nric',
                 name: 'nric',
-                title: "NRIC"
+                title: "NO KP"
             },
             {
                 data: 'role',
                 name: 'role',
-                title: "Kategori"
+                title: "KATEGORI",
+                render: function(data, type, row) {
+                    switch (data) {
+                        case 'STUDENT':
+                            return 'PELAJAR';
+                        case 'TEACHER':
+                            return 'GURU';
+                        case 'ENTREPRENEUR':
+                            return 'USAHAWAN';
+                        case 'SECRETARIAT':
+                            return 'SEKRETARIAT';
+                        default:
+                            return data;
+                    }
+                }
             },
             {
                 data: 'email',
                 name: 'email',
-                title: "Emel"
+                title: "EMEL"
             },
             {
                 data: 'phone',
                 name: 'phone',
-                title: "Nombor Telefon"
+                title: "NOMBOR TELEFON"
             },
             {
                 data: 'action',
                 name: 'action',
-                title: "Tindakan"
+                title: "TINDAKAN"
             }
 
         ]);

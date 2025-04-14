@@ -33,15 +33,15 @@
                             <div class="card-body">
                                 <div class="row">
                                 <div class="col-auto">
-                                        <h5>Tarikh</h5>
+                                        <h5>TARIKH</h5>
                                         <p class="text-body">{{$event['start_date']}} - {{$event['end_date']}}</p>
                                     </div>
                                     <div class="col-auto">
-                                        <h5>Lokasi</h5>
+                                        <h5>LOKASI</h5>
                                         <p class="text-body">{{$event['location']}}</p>
                                     </div>
                                     <div class="col-auto">
-                                        <h5>Caj</h5>
+                                        <h5>YURAN</h5>
                                         @if($event['fee'] < 1)
                                         <p class="text-danger">Free</p>
                                         @else
@@ -59,10 +59,10 @@
                             <br><br><br>
                             <h2 class="text-center"> :(</h2>
                             <br>
-                            <h2 class="text-center">Tidak ada acara yang anda ikuti masa ini</h2>
+                            <h2 class="text-center">TIDAK ADA PROGRAM YANG ANDA IKUTI MASA INI</h2>
                             <br>
                             <p class="text-center">
-                            Anda boleh mengemaskini penyertaan pada halaman acara.
+                            ANDA BOLEH MENGEMASKINI PENYERTAAN PADA HALAMAN PROGRAM.
                                
                             </p>
                             <br><br><br>

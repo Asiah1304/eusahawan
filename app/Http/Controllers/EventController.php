@@ -71,19 +71,19 @@ class EventController extends Controller
                 if (in_array($roles_user, $participants_roles) || in_array($student, $participants_roles))
                     return [
                         'id' => $status->event_id,
-                        'name' => ucwords($status->event->name),
-                        'create_by' => ucwords($status->pendingBy->details->fullName),
+                        'name' => strtoupper($status->event->name),
+                        'create_by' => strtoupper($status->pendingBy->details->fullName),
                         'start_date' => $status->event->date_start->setTimezone(new DateTimeZone('Asia/Kuala_Lumpur'))->format('d/m/Y'),
                         'end_date' => $status->event->date_end->setTimezone(new DateTimeZone('Asia/Kuala_Lumpur'))->format('d/m/Y'),
-                        'category' => ($status->event->category) ? $status->event->category->name : 'No Category',
-                        'type' => ($status->event->event_mode) ? ucwords($status->event->event_mode) : 'No Type',
+                        'category' => ($status->event->category) ? $status->event->category->name : 'Tiada Kategori',
+                        'type' => ($status->event->event_mode) ? strtoupper($status->event->event_mode) : 'Tiada Jenis',
                         'location'  => $status->event->location,
                         'banner'  => $status->event->bannerImg,
                         'logo'  => $status->event->logo,
                         'fee'  => $status->event->fee,
-                        'seats'  => ($status->event->seats == -1) ? "Unlimited" : (int) $status->event->seats - $total_attendees,
+                        'seats'  => ($status->event->seats == -1) ? "Tiada Terhad" : (int) $status->event->seats - $total_attendees,
                         'users' => ($users) ? $users : [],
-                        'participated' => !empty($participated) ? "Registered" : "Register"
+                        'participated' => !empty($participated) ? "Sudah Berdaftar" : "Daftar"
                     ];
             })->filter();
         } else {
@@ -102,19 +102,19 @@ class EventController extends Controller
                 if (in_array($roles_user, $participants_roles))
                     return [
                         'id' => $status->event_id,
-                        'name' => ucwords($status->event->name),
-                        'create_by' => ucwords($status->pendingBy->details->fullName),
+                        'name' => strtoupper($status->event->name),
+                        'create_by' => strtoupper($status->pendingBy->details->fullName),
                         'start_date' => $status->event->date_start->setTimezone(new DateTimeZone('Asia/Kuala_Lumpur'))->format('d/m/Y'),
                         'end_date' => $status->event->date_end->setTimezone(new DateTimeZone('Asia/Kuala_Lumpur'))->format('d/m/Y'),
-                        'category' => ($status->event->category) ? $status->event->category->name : 'No Category',
-                        'type' => ($status->event->event_mode) ? ucwords($status->event->event_mode) : 'No Type',
+                        'category' => ($status->event->category) ? $status->event->category->name : 'Tiada Kategori',
+                        'type' => ($status->event->event_mode) ? strtoupper($status->event->event_mode) : 'Tiada Jenis',
                         'location'  => $status->event->location,
                         'banner'  => $status->event->bannerImg,
                         'logo'  => $status->event->logo,
                         'fee'  => $status->event->fee,
-                        'seats'  => ($status->event->seats == -1) ? "Unlimited" : (int) $status->event->seats - $total_attendees,
+                        'seats'  => ($status->event->seats == -1) ? "Tiada Terhad" : (int) $status->event->seats - $total_attendees,
                         'users' => ($users) ? $users : [],
-                        'participated' => !empty($participated) ? "Registered" : "Register"
+                        'participated' => !empty($participated) ? "Sudah Berdaftar" : "Daftar"
                     ];
             })->filter();
         }
@@ -172,10 +172,8 @@ class EventController extends Controller
 
     public function createEvent(Request $request)
     {
-
-
         if ($request->status) $results = Event::createEvent($request);
-        Notify::success("Event Successfully Created!", "Create Event", ["closeButton" => true]);
+        Notify::success("PROGRAM BERJAYA DITAMBAH!", "TAMBAH PROGRAM", ["closeButton" => true]);
         return redirect('/events');
     }
 
@@ -186,7 +184,7 @@ class EventController extends Controller
 
             return [
                 'id' => $status->event->_id,
-                'name' => ucwords($status->event->name),
+                'name' => strtoupper($status->event->name),
                 'create_by' => $status->pendingBy->details->fullName,
                 'category' => ($status->event->category) ? $status->event->category->name : 'No Category',
                 'type' => ($status->event->event_mode) ? $status->event->event_mode : 'No Type',
@@ -198,10 +196,10 @@ class EventController extends Controller
             ->escapeColumns([])
             ->addIndexColumn()
             ->addColumn('action', '
-        <a  class="btn btn-labeled btn-info" type="button" data-toggle="tooltip" data-placement="top" title="Update" href="events/update-events/{{$id}}">
+        <a  class="btn btn-labeled btn-info" type="button" data-toggle="tooltip" data-placement="top" title="KEMASKINI" href="events/update-events/{{$id}}">
             <i class="fa fa-edit"></i>
         </a>
-        <a  class="btn btn-labeled btn-danger" type="button"  data-placement="top" title="Remove" href="events/delete-event/{{$id}}">
+        <a  class="btn btn-labeled btn-danger" type="button"  data-placement="top" title="BUANG" href="events/delete-event/{{$id}}">
             <i class="fa fa-trash"></i>
         </a>   
         ')
@@ -215,10 +213,10 @@ class EventController extends Controller
 
             return [
                 'id' => $status->event_id,
-                'name' => ucwords($status->event->name),
-                'create_by' => ucwords($status->pendingBy->details->fullName),
+                'name' => strtoupper($status->event->name),
+                'create_by' => strtoupper($status->pendingBy->details->fullName),
                 'category' => ($status->event->category) ? $status->event->category->name : 'No Category',
-                'type' => ($status->event->event_mode) ? ucwords($status->event->event_mode) : 'No Type',
+                'type' => ($status->event->event_mode) ? strtoupper($status->event->event_mode) : 'No Type',
                 'start_date' => $status->event->date_start->setTimezone(new DateTimeZone('Asia/Kuala_Lumpur'))->format('d/m/Y'),
                 'end_date' => $status->event->date_end->setTimezone(new DateTimeZone('Asia/Kuala_Lumpur'))->format('d/m/Y'),
                 'fee' => ($status->event->fee) > 0 ? 'RM ' . number_format($status->event->fee, 2) : 'Free',
@@ -234,10 +232,10 @@ class EventController extends Controller
                 '<a href="/events/update-events/{{$id}}">{{$name}}</a>  '
             )
             ->addColumn('action', '
-        <a  class="btn btn-labeled btn-success" type="button" data-toggle="tooltip" data-placement="top" title="Approve" href="/events/event-action/approve/{{$id}}">
+        <a  class="btn btn-labeled btn-success" type="button" data-toggle="tooltip" data-placement="top" title="LULUS" href="/events/event-action/approve/{{$id}}">
             <i class="fa fa-check"></i>
         </a>  
-        <a  class="btn btn-labeled btn-warning" type="button"  data-placement="top" title="Reject" href="/events/event-action/reject/{{$id}}">
+        <a  class="btn btn-labeled btn-warning" type="button"  data-placement="top" title="TOLAK" href="/events/event-action/reject/{{$id}}">
             <i class="fa fa-close"></i>
         </a>  
         ')->make(true);
@@ -250,13 +248,13 @@ class EventController extends Controller
 
             return [
                 'id' => $status->event_id,
-                'name' => ucwords($status->event->name),
-                'create_by' => ucwords($status->pendingBy->details->fullName),
-                'approve_by' => ucwords($status->approveBy->details->fullName),
+                'name' => strtoupper($status->event->name),
+                'create_by' => strtoupper($status->pendingBy->details->fullName),
+                'approve_by' => strtoupper($status->approveBy->details->fullName),
                 'start_date' => $status->event->date_start->setTimezone(new DateTimeZone('Asia/Kuala_Lumpur'))->format('d/m/Y'),
                 'end_date' => $status->event->date_end->setTimezone(new DateTimeZone('Asia/Kuala_Lumpur'))->format('d/m/Y'),
                 'category' => ($status->event->category) ? $status->event->category->name : 'No Category',
-                'type' => ($status->event->event_mode) ? ucwords($status->event->event_mode) : 'No Type',
+                'type' => ($status->event->event_mode) ? strtoupper($status->event->event_mode) : 'No Type',
                 'location'  => $status->event->location,
             ];
         });
@@ -268,7 +266,7 @@ class EventController extends Controller
                 '<a href="/events/update-events/{{$id}}">{{$name}}</a>  '
             )
             ->addColumn('action', '
-        <a  class="btn btn-labeled btn-warning" type="button" data-toggle="tooltip" data-placement="top" title="Cancel"  href="/events/event-action/pending_cancel/{{$id}}">
+        <a  class="btn btn-labeled btn-warning" type="button" data-toggle="tooltip" data-placement="top" title="BATAL"  href="/events/event-action/pending_cancel/{{$id}}">
             <i class="fa fa-ban"></i>
         </a>    
         ')
@@ -281,13 +279,13 @@ class EventController extends Controller
         $events = $statuscollection->map(function ($status) use ($statuscollection) {
             return [
                 'id' => $status->event_id,
-                'name' => ucwords($status->event->name),
+                'name' => strtoupper($status->event->name),
                 'fee' => ($status->event->fee) > 0 ? 'RM ' . number_format($status->event->fee, 2) : 'Free',
-                'create_by' => ucwords($status->pendingBy->details->fullName),
-                'reject_by' => ($status->rejectBy) ? ucwords($status->rejectBy->details->fullName) : ucwords($status->pendingCancelBy->details->fullName),
+                'create_by' => strtoupper($status->pendingBy->details->fullName),
+                'reject_by' => ($status->rejectBy) ? strtoupper($status->rejectBy->details->fullName) : strtoupper($status->pendingCancelBy->details->fullName),
                 'category' => ($status->event->category) ? $status->event->category->name : 'No Category',
-                'type' => ($status->event->event_mode) ? ucwords($status->event->event_mode) : 'No Type',
-                'status' => ucwords($status->status),
+                'type' => ($status->event->event_mode) ? strtoupper($status->event->event_mode) : 'No Type',
+                'status' => strtoupper($status->status),
                 'location'  => $status->event->location,
             ];
         });
@@ -295,10 +293,10 @@ class EventController extends Controller
             ->escapeColumns([])
             ->addIndexColumn()
             ->addColumn('action', '
-        <a  class="btn btn-labeled btn-success" type="button" data-toggle="tooltip" data-placement="top" title="Approve" href="/events/event-action/cancel/{{$id}}">
+        <a  class="btn btn-labeled btn-success" type="button" data-toggle="tooltip" data-placement="top" title="LULUS" href="/events/event-action/cancel/{{$id}}">
             <i class="fa fa-check"></i>
         </a>  
-        <a  class="btn btn-labeled btn-warning" type="button"  data-placement="top" title="Reject" href="/events/event-action/approve/{{$id}}">
+        <a  class="btn btn-labeled btn-warning" type="button"  data-placement="top" title="TOLAK" href="/events/event-action/approve/{{$id}}">
             <i class="fa fa-close"></i>
         </a>  
         ')
@@ -310,13 +308,13 @@ class EventController extends Controller
         $events = $statuscollection->map(function ($status) use ($statuscollection) {
             return [
                 'id' => $status->event_id,
-                'name' => ucwords($status->event->name),
+                'name' => strtoupper($status->event->name),
                 'fee' => ($status->event->fee) > 0 ? 'RM ' . number_format($status->event->fee, 2) : 'Free',
-                'create_by' => ucwords($status->pendingBy->details->fullName),
-                'reject_by' => ($status->rejectBy) ? ucwords($status->rejectBy->details->fullName) : ucwords($status->cancelBy->details->fullName),
+                'create_by' => strtoupper($status->pendingBy->details->fullName),
+                'reject_by' => ($status->rejectBy) ? strtoupper($status->rejectBy->details->fullName) : strtoupper($status->cancelBy->details->fullName),
                 'category' => ($status->event->category) ? $status->event->category->name : 'No Category',
-                'type' => ($status->event->event_mode) ? ucwords($status->event->event_mode) : 'No Type',
-                'status' => ucwords($status->status),
+                'type' => ($status->event->event_mode) ? strtoupper($status->event->event_mode) : 'No Type',
+                'status' => strtoupper($status->status),
                 'location'  => $status->event->location,
             ];
         });
@@ -324,12 +322,12 @@ class EventController extends Controller
             ->escapeColumns([])
             ->addIndexColumn()
             ->addColumn('action', '
-        @if($status == "Reject")
-        <a  class="btn btn-labeled btn-info" type="button" data-toggle="tooltip" data-placement="top" title="Update" href="events/update-events/{{$id}}">
+        @if($status == "REJECT")
+        <a  class="btn btn-labeled btn-info" type="button" data-toggle="tooltip" data-placement="top" title="KEMASKINI" href="events/update-events/{{$id}}">
             <i class="fa fa-edit"></i>
         </a> 
         @else
-        <a  class="btn btn-labeled btn-danger" type="button"  data-placement="top" title="Remove" href="events/delete-event/{{$id}}">
+        <a  class="btn btn-labeled btn-danger" type="button"  data-placement="top" title="BUANG" href="events/delete-event/{{$id}}">
             <i class="fa fa-trash"></i>
         </a>
         @endif
@@ -340,19 +338,19 @@ class EventController extends Controller
     public function eventAction($action, $event_id)
     {
         if (!in_array($action, ['approve', 'reject', 'finish', 'pending_cancel', 'cancel', 'forceClose'])) {
-            Notify::error("Unrecognize Action Method.", "Failed", ["closeButton" => true]);
-            return back()->withErrors('Unrecognize Action Method.');
+            Notify::error("TINDAKAN TIDAK DAPAT DIKENALPASTI.", "GAGAL", ["closeButton" => true]);
+            return back()->withErrors('TINDAKAN TIDAK DAPAT DIKENALPASTI.');
         }
         if ($action == 'forceClose') {
             Event_status::where('event_id', $event_id)->update([$action . '_by' => Auth::id(), 'force' => 'true', 'force_date' => Carbon::now()->toDateTimeString()]);
 
-            Notify::success("Event Successfully Updated!", ucwords($action), ["closeButton" => true]);
+            Notify::success("PROGRAM BERJAYA DIKEMASKINI!", strtoupper($action), ["closeButton" => true]);
             return redirect('/events/closed-events');
         } else {
             Event_status::where('event_id', $event_id)->update([$action . '_by' => Auth::id(), 'status' => $action]);
         }
 
-        Notify::success("Event Successfully Updated!", ucwords($action), ["closeButton" => true]);
+        Notify::success("PROGRAM BERJAYA DIKEMASKINI!", strtoupper($action), ["closeButton" => true]);
         return redirect('/events');
     }
 
@@ -360,11 +358,11 @@ class EventController extends Controller
     {
         $status = Event::deleteEvent($event_id);
         if ($status) {
-            Notify::success("Event Successfully Deleted!", "Delete", ["closeButton" => true]);
+            Notify::success("PROGRAM BERJAYA DIPADAM!", "PADAM", ["closeButton" => true]);
             return back();
         } else {
-            Notify::error("Event not Found.", "Failed", ["closeButton" => true]);
-            return back()->withErrors('Unrecognize Action Method.');
+            Notify::error("PROGRAM TIDAK DIJUMPAI.", "GAGAL", ["closeButton" => true]);
+            return back()->withErrors("TINDAKAN TIDAK SAH.");
         }
     }
     /*********************FINISHED EVENT****************************** */
@@ -378,18 +376,21 @@ class EventController extends Controller
 
 
         $events = $statuscollection->map(function ($status) use ($statuscollection) {
-
             return [
                 'id' => $status->event_id,
-                'name' => ucwords($status->event->name),
+                'name' => strtoupper($status->event->name),
                 'anugerah' => ($status->event->isAward) ? 'Yes' : 'No',
-                'create_by' => ucwords($status->pendingBy->details->fullName),
-                'approve_by' => ucwords($status->approveBy->details->fullName),
+                'create_by' => strtoupper($status->pendingBy->details->fullName),
+                'approve_by' => strtoupper($status->approveBy->details->fullName),
+                'year' => $status->event->date_start->setTimezone(new DateTimeZone('Asia/Kuala_Lumpur'))->format('Y'),
                 'start_date' => $status->event->date_start->setTimezone(new DateTimeZone('Asia/Kuala_Lumpur'))->format('d/m/Y'),
                 'end_date' => $status->event->date_end->setTimezone(new DateTimeZone('Asia/Kuala_Lumpur'))->format('d/m/Y'),
                 'category' => ($status->event->category) ? $status->event->category->name : 'No Category',
-                'type' => ($status->event->event_mode) ? ucwords($status->event->event_mode) : 'No Type',
+                'type' => ($status->event->event_mode) ? strtoupper($status->event->event_mode) : 'No Type',
                 'location'  => $status->event->location,
+                'registrants' => $status->event->participants->count(),
+                'attendees' => $status->event->attendees->count(),
+                'expenses' => $status->event->expenses->sum('expenses'),
             ];
         });
 
@@ -398,9 +399,12 @@ class EventController extends Controller
             ->addIndexColumn()
             ->addColumn(
                 'action',
-                '<a  class="btn btn-labeled btn-info" type="button" data-toggle="tooltip" data-placement="top" title="Create Report" href="/reports/review-report/{{$id}}">
+            '<a  class="btn btn-labeled btn-info" type="button" data-toggle="tooltip" data-placement="top" title="LIHAT LAPORAN PROGRAM" href="/reports/event-report/event-details/{{$id}}">
             <i class="fa fa-clipboard"></i>
-        </a>  
+        </a>
+        <a class="btn btn-labeled btn-danger" type="button" data-toggle="tooltip" data-placement="top" title="LAPORAN PENUH PROGRAM" href="/reports/full-report/{{$id}}" target="_blank">
+                <i class="fa fa-file-pdf-o"></i>
+            </a>  
         '
             )->make(true);
     }
@@ -414,45 +418,49 @@ class EventController extends Controller
 
     public function listClosedEvent()
     {
-        $string_todayDate = Carbon::now()->toDateString();
-        $todayDate = Carbon::parse($string_todayDate);
+        // Get today's date in string format, then parse it for comparison.
+        $todayDate = Carbon::now()->startOfDay();
 
-        $statuscollection = collect(Event_status::where('force', 'true')->orWhere(function ($query) use ($todayDate) {
-            $query->where('status', 'approve')->whereHas('event', function ($q) use ($todayDate) {
-                return $q->where('date_end', '<', $todayDate);
-            });
-        })->get());
+        // Fetch event statuses with either a 'force' status of true, or an approved status with an end date before today
+        // Exclude any status with 'finish'.
+        $statusCollection = Event_status::where('force', 'true')
+            ->orWhere(function ($query) use ($todayDate) {
+                $query->where('status', 'approve')
+                    ->whereHas('event', function ($q) use ($todayDate) {
+                        $q->where('date_end', '<', $todayDate);
+                    });
+            })
+            ->where('status', '!=', 'finish')
+            ->get();
 
-
-
-        $events = $statuscollection->map(function ($status) use ($statuscollection) {
-
+        // Transform each status into an array with event details.
+        $events = $statusCollection->map(function ($status) {
             return [
                 'id' => $status->event_id,
-                'name' => ucwords($status->event->name),
-                'anugerah' => ($status->event->isAward) ? 'Yes' : 'No',
-                'create_by' => ucwords($status->pendingBy->details->fullName),
-                'approve_by' => ucwords($status->approveBy->details->fullName),
+                'name' => strtoupper($status->event->name),
+                'anugerah' => $status->event->isAward ? 'Yes' : 'No',
+                'create_by' => strtoupper($status->pendingBy->details->fullName),
+                'approve_by' => strtoupper($status->approveBy->details->fullName),
                 'start_date' => $status->event->date_start->format('d/m/Y'),
                 'end_date' => $status->event->date_end->format('d/m/Y'),
-                'category' => ($status->event->category) ? $status->event->category->name : 'No Category',
-                'type' => ($status->event->event_mode) ? ucwords($status->event->event_mode) : 'No Type',
+                'category' => $status->event->category ? $status->event->category->name : 'No Category',
+                'type' => $status->event->event_mode ? strtoupper($status->event->event_mode) : 'No Type',
                 'location'  => $status->event->location,
             ];
         });
 
+        // Use DataTables to format and provide the events data.
         return DataTables::of($events)
             ->escapeColumns([])
             ->addIndexColumn()
-            ->addColumn(
-                'action',
-                '<a  class="btn btn-labeled btn-info" type="button" data-toggle="tooltip" data-placement="top" title="Create Report" href="/events/create-report/{{$id}}">
-            <i class="fa fa-clipboard"></i>
-        </a>
-        </br>  
-        '
-            )->make(true);
+            ->addColumn('action', function ($row) {
+                return '<a class="btn btn-labeled btn-info" type="button" data-toggle="tooltip" data-placement="top" title="CIPTA LAPORAN" href="/events/create-report/' . $row['id'] . '">
+                        <i class="fa fa-clipboard"></i>
+                    </a>';
+            })
+            ->make(true);
     }
+
 
     public function createReport($id)
     {
@@ -503,9 +511,9 @@ class EventController extends Controller
             ])->count();
             return [
                 'id' => $penazir->user->_id,
-                'name' => ucwords($penazir->user->details->fullName),
-                'nric' => ucwords($penazir->user->nric),
-                'role' => ucwords($penazir->user->role->name),
+                'name' => strtoupper($penazir->user->details->fullName),
+                'nric' => strtoupper($penazir->user->nric),
+                'role' => strtoupper($penazir->user->role->name),
                 'phone' => $penazir->user->details->phoneNumber,
                 'email' => $penazir->user->email,
                 'status' => ($attendees_count == $completed_task) ? 'completed' : 'incomplete',
@@ -528,7 +536,7 @@ class EventController extends Controller
         ')
             ->addColumn('action', '
         @if($status == "incomplete")
-            <a  class="btn btn-labeled btn-success text-white" type="button"  data-placement="top" data-title="Assign" data-toggle="modal" data-target="#assign-penazir"  data-value="{{$name}}" data-href="/events/change-penazir/{{$id}}">
+            <a  class="btn btn-labeled btn-success text-white" type="button"  data-placement="top" data-title="LANTIK" data-toggle="modal" data-target="#assign-penazir"  data-value="{{$name}}" data-href="/events/change-penazir/{{$id}}">
                 <i class="fa fa-user"></i>
             </a> 
         @else
@@ -553,7 +561,7 @@ class EventController extends Controller
 
 
 
-        Notify::success("Penazir Event Successfully Change!", "Event", ["closeButton" => true]);
+        Notify::success("PENAZIR PROGRAM BERJAYA DITUKAR!", "PROGRAM", ["closeButton" => true]);
 
         return back();
     }
@@ -564,16 +572,16 @@ class EventController extends Controller
         $events = $eventcollection->map(function ($attendees) use ($eventcollection) {
             return [
                 'id' => $attendees->event_id,
-                'name' => ucwords($attendees->event->name),
+                'name' => strtoupper($attendees->event->name),
                 'start_date' => $attendees->event->date_start->setTimezone(new DateTimeZone('Asia/Kuala_Lumpur'))->format('d/m/Y '),
                 'end_date' => $attendees->event->date_end->setTimezone(new DateTimeZone('Asia/Kuala_Lumpur'))->format('d/m/Y '),
-                'category' => ($attendees->event->category) ? $attendees->event->category->name : 'No Category',
-                'type' => ($attendees->event->event_mode) ? ucwords($attendees->event->event_mode) : 'No Type',
+                'category' => ($attendees->event->category) ? $attendees->event->category->name : 'Tiada Kategori',
+                'type' => ($attendees->event->event_mode) ? strtoupper($attendees->event->event_mode) : 'Tiada Jenis',
                 'location'  => $attendees->event->location,
                 'banner'  => $attendees->event->bannerImg,
                 'logo'  => $attendees->event->logo,
                 'fee'  => $attendees->event->fee,
-                'seats'  => ($attendees->event->seats == -1) ? "Unlimited" : $attendees->event->seats,
+                'seats'  => ($attendees->event->seats == -1) ? "Tiada Terhad" : $attendees->event->seats,
             ];
         });
         return view('event.my-events')
@@ -595,11 +603,11 @@ class EventController extends Controller
         }
 
         $participated = Event_attendees::where(['user_id' => $user_id, 'event_id' => $event_id])->first();
-        if ($participated) Notify::error("User already on List Registered", "Registered", ["closeButton" => true]);
+        if ($participated) Notify::error("PENGGUNA TELAH ADA DALAM SENARAI BERDAFTAR", "PENDAFTARAN", ["closeButton" => true]);
         else {
             $registered = Event_attendees::create(['event_id' => $event_id, "user_id" => $user_id, 'isPresent' => 0, 'status' => 'pending', 'receipt_file' => isset($receiptPath) ? $receiptPath : null]);
-            if ($registered) Notify::success("Event Successfully Registered!", "Register", ["closeButton" => true]);
-            else  Notify::error("Failed to Registered! Please Contact Admin.", "Register", ["closeButton" => true]);
+            if ($registered) Notify::success("PROGRAM BERJAYA DIDAFTARKAN!", "PENDAFTARAN", ["closeButton" => true]);
+            else  Notify::error("GAGAL MENDAFTAR. SILA HUBUNGI PENTADBIR.", "PENDAFTARAN", ["closeButton" => true]);
         }
 
         return back();
@@ -610,22 +618,46 @@ class EventController extends Controller
         $user_id = $request->input('user_id');
 
         foreach ($user_id as $user) {
-            // Add code to handle the receipt file
+            // Fetch the user's details for validation
+            $userDetails = User::where('id', $user)
+                ->where('isActive', 1)
+                ->where('registerComplete', 1)
+                ->where('isApproved', 1)
+                ->first();
+
+            if (!$userDetails) {
+                Notify::error("AKAUN PENGGUNA TIDAK LENGKAP / TIDAK AKTIF.", "PENDAFTARAN GAGAL", ["closeButton" => true]);
+                continue; // Skip to the next user if the user is not eligible
+            }
+
+            // Handle the receipt file
             if ($request->hasFile('paymentreceipt')) {
                 $receiptFile = $request->file('paymentreceipt');
                 $receiptFileName = $user . '_' . time() . '.' . $receiptFile->getClientOriginalExtension();
                 $receiptPath = $receiptFile->storeAs('public/' . $event_id . '/' . $user, $receiptFileName);
             }
 
+            // Check if the user is already registered
             $participated = Event_attendees::where(['user_id' => $user, 'event_id' => $event_id])->first();
-            if ($participated) Notify::error("User already on List Registered", "Registered", ["closeButton" => true]);
-            else {
-                $registered = Event_attendees::create(['event_id' => $event_id, "user_id" => $user, 'isPresent' => 0, 'status' => 'pending', 'receipt_file' => isset($receiptPath) ? $receiptPath : null,]);
-                if ($registered) Notify::success("Event Successfully Registered!", "Register", ["closeButton" => true]);
-                else  Notify::error("Failed to Registered! Please Contact Admin.", "Register", ["closeButton" => true]);
+            if ($participated) {
+                Notify::error("PENGGUNA BERADA DALAM SENARAI PENDAFTARAN.", "BERDAFTAR", ["closeButton" => true]);
+            } else {
+                // Register the user
+                $registered = Event_attendees::create([
+                    'event_id' => $event_id,
+                    'user_id' => $user,
+                    'isPresent' => 0,
+                    'status' => 'pending',
+                    'receipt_file' => isset($receiptPath) ? $receiptPath : null,
+                ]);
+
+                if ($registered) {
+                    Notify::success("PROGRAM BERJAYA DIDAFTARKAN!", "PENDAFTARAN", ["closeButton" => true]);
+                } else {
+                    Notify::error("GAGAL MENDAFTAR. SILA HUBUNGI PENTADBIR.", "PENDAFTARAN", ["closeButton" => true]);
+                }
             }
         }
-
 
         return back();
     }
@@ -635,8 +667,8 @@ class EventController extends Controller
     public function approvalAttendees($action)
     {
         if (!in_array($action, ['pending', 'approve', 'reject'])) {
-            Notify::error("Unrecognize Action Method.", "Failed", ["closeButton" => true]);
-            return back()->withErrors('Unrecognize Action Method.');
+            Notify::error("TINDAKAN TIDAK SAH.", "GAGAL", ["closeButton" => true]);
+            return back()->withErrors('TINDAKAN TIDAK SAH.');
         }
 
         $attendeescollection = collect(Event_attendees::where(['status' => $action])->get());
@@ -668,11 +700,11 @@ class EventController extends Controller
 
                 [
                     'id' => $attendees->_id,
-                    'event' => ucwords($attendees->event->name),
+                    'event' => strtoupper($attendees->event->name),
                     'status' => $attendees->status,
-                    'name' => ucwords($attendees->participant->details->fullName),
+                    'name' => strtoupper($attendees->participant->details->fullName),
                     'nric' => $attendees->participant->nric,
-                    'role' => ucwords($attendees->participant->role->name),
+                    'role' => strtoupper($attendees->participant->role->name),
                     'phone' => $phone,
                     'email' => ($attendees->participant->email) ? $attendees->participant->email : "N/A",
                 ]
@@ -685,14 +717,14 @@ class EventController extends Controller
             ->addIndexColumn()
             ->addColumn('action', '
         @if($status == "pending")
-        <a  class="btn btn-labeled btn-primary btn-group-sm" type="button" data-toggle="tooltip" data-placement="top" title="View Receipt" href="/events/download-receipt/{{$id}}">
+        <a  class="btn btn-labeled btn-primary btn-group-sm" type="button" data-toggle="tooltip" data-placement="top" title="LIHAT RESIT" href="/events/download-receipt/{{$id}}">
             <i class="fa fa-xs fa-book" style="color:white"></i>
         </a>  
-        <a  class="btn btn-labeled btn-success btn-group-sm" type="button" data-toggle="tooltip" data-placement="top" title="Approve" href="/events/register-action/approve/{{$id}}">
+        <a  class="btn btn-labeled btn-success btn-group-sm" type="button" data-toggle="tooltip" data-placement="top" title="LULUS" href="/events/register-action/approve/{{$id}}">
             <i class="fa fa-xs fa-check" style="color:white"></i>
         </a>  
 
-        <a  class="btn btn-labeled btn-warning btn-group-sm" type="button"  data-placement="top" title="Reject" href="/events/register-action/reject/{{$id}}">
+        <a  class="btn btn-labeled btn-warning btn-group-sm" type="button"  data-placement="top" title="TOLAK" href="/events/register-action/reject/{{$id}}">
             <i class="fa fa-xs fa-close" style="color:white"></i>
         </a>
         @endif
@@ -707,26 +739,30 @@ class EventController extends Controller
     public function registerAction($action, $attendees_id)
     {
         if (!in_array($action, ['approve', 'reject'])) {
-            Notify::error("Unrecognize Action Method.", "Failed", ["closeButton" => true]);
-            return back()->withErrors('Unrecognize Action Method.');
+            Notify::error("TINDAKAN TIDAK SAH.", "GAGAL", ["closeButton" => true]);
+            return back()->withErrors('TINDAKAN TIDAK SAH.');
         }
 
         if ($action == 'approve') {
             $event_id = Event_attendees::find($attendees_id)->event_id;
             $seats = Event::find($event_id)->seats;
-            $taken = Event_attendees::where([
-                'event_id' => $event_id,
-                'status' => 'approve'
-            ])->count();
-            $left = $seats - $taken;
-            if ($left <= 0) {
-                Notify::error("No Seats Left for this Event.", "Failed", ["closeButton" => true]);
-                return back()->withErrors('No Seats Left.');
+            // Check if seats are unlimited
+            if ($seats != -1) {
+                $taken = Event_attendees::where([
+                    'event_id' => $event_id,
+                    'status' => 'approve'
+                ])->count();
+                $left = $seats - $taken;
+
+                if ($left <= 0) {
+                    Notify::error("TIADA KEKOSONGAN PENDAFTARAN.", "GAGAL", ["closeButton" => true]);
+                    return back()->withErrors('TIADA KEKOSONGAN PENDAFTARAN.');
+                }
             }
         }
 
         Event_attendees::find($attendees_id)->update(['status' => $action]);
-        Notify::success("Attendees Successfully Updated!", ucwords($action), ["closeButton" => true]);
+        Notify::success("KEHADIRAN BERJAYA DIKEMASKINI!", strtoupper($action), ["closeButton" => true]);
         return back();
     }
 
@@ -735,8 +771,8 @@ class EventController extends Controller
     public function registerActionPost($action, Request $request)
     {
         if (!in_array($action, ['approve', 'reject'])) {
-            Notify::error("Unrecognize Action Method.", "Failed", ["closeButton" => true]);
-            return back()->withErrors('Unrecognize Action Method.');
+            Notify::error("TINDAKAN TIDAK SAH.", "GAGAL", ["closeButton" => true]);
+            return back()->withErrors('TINDAKAN TIDAK SAH.');
         }
 
         $attendees_ids = $request->input('user_id');
@@ -746,23 +782,25 @@ class EventController extends Controller
                 if ($action == 'approve') {
                     $event_id = Event_attendees::find($attendees_id)->event_id;
                     $seats = Event::find($event_id)->seats;
-                    $taken = Event_attendees::where([
-                        'event_id' => $event_id,
-                        'status' => 'approve'
-                    ])->count();
-                    $left = $seats - $taken;
-                    if ($left <= 0) {
-                        Notify::error("No Seats Left for this Event.", "Failed", ["closeButton" => true]);
-                        return back()->withErrors('No Seats Left.');
+                    if ($seats != -1) {
+                        $taken = Event_attendees::where([
+                            'event_id' => $event_id,
+                            'status' => 'approve'
+                        ])->count();
+                        $left = $seats - $taken;
+                        if ($left <= 0) {
+                            Notify::error("TIADA KEKOSONGAN PENDAFTARAN.", "GAGAL", ["closeButton" => true]);
+                            return back()->withErrors('TIADA KEKOSONGAN PENDAFTARAN.');
+                        }
                     }
                 }
 
                 Event_attendees::find($attendees_id)->update(['status' => $action]);
             }
-            Notify::success("Attendees Successfully Updated!", ucwords($action), ["closeButton" => true]);
+            Notify::success("KEHADIRAN BERJAYA DIKEMASKINI!", strtoupper($action), ["closeButton" => true]);
             return back();
         } else {
-            Notify::error("Please Select the Attendees", "Error", ["closeButton" => true]);
+            Notify::error("SILA PILIH PESERTA", "RALAT", ["closeButton" => true]);
             return back();
         }
     }
@@ -792,13 +830,13 @@ class EventController extends Controller
 
             return [
                 'id' => $status->event_id,
-                'name' => ucwords($status->event->name),
-                'create_by' => ucwords($status->pendingBy->details->fullName),
-                'approve_by' => ucwords($status->approveBy->details->fullName),
+                'name' => strtoupper($status->event->name),
+                'create_by' => strtoupper($status->pendingBy->details->fullName),
+                'approve_by' => strtoupper($status->approveBy->details->fullName),
                 'start_date' => $status->event->date_start->setTimezone(new DateTimeZone('Asia/Kuala_Lumpur'))->format('d/m/Y'),
                 'end_date' => $status->event->date_end->setTimezone(new DateTimeZone('Asia/Kuala_Lumpur'))->format('d/m/Y'),
                 'category' => ($status->event->category) ? $status->event->category->name : 'No Category',
-                'type' => ($status->event->event_mode) ? ucwords($status->event->event_mode) : 'No Type',
+                'type' => ($status->event->event_mode) ? strtoupper($status->event->event_mode) : 'No Type',
                 'location'  => $status->event->location,
             ];
         });
@@ -808,15 +846,15 @@ class EventController extends Controller
             ->escapeColumns([])
             ->addIndexColumn()
             ->addColumn('action', '
-            <a  class="btn btn-labeled btn-success " type="button" data-toggle="tooltip" data-placement="top" title="Close Event"  href="/events/event-action/forceClose/{{$id}}">
+            <a  class="btn btn-labeled btn-success " type="button" data-toggle="tooltip" data-placement="top" title="PROGRAM SELESAI"  href="/events/event-action/forceClose/{{$id}}">
                 <i class="fa fa-check-square-o"></i>
             </a> 
             </br>
-            <a  class="btn btn-labeled btn-info mt-1 " type="button" data-toggle="tooltip" data-placement="top" title="Create Attendance"  href="/events/attendance-links/{{$id}}">
+            <a  class="btn btn-labeled btn-info mt-1 " type="button" data-toggle="tooltip" data-placement="top" title="CIPTA QR KEHADIRAN"  href="/events/attendance-links/{{$id}}">
                 <i class="fa fa-qrcode"></i>
             </a> 
             </br>
-            <a  class="btn btn-labeled btn-info mt-1" type="button" data-toggle="tooltip" data-placement="top" title="List All Attendance"  href="/events/attendance-all-participants/{{$id}}">
+            <a  class="btn btn-labeled btn-info mt-1" type="button" data-toggle="tooltip" data-placement="top" title="SENARAI KEHADIRAN"  href="/events/attendance-all-participants/{{$id}}">
                 <i class="fa fa-list-ol"></i>
             </a> 
                       
@@ -857,12 +895,12 @@ class EventController extends Controller
             ->escapeColumns([])
             ->addIndexColumn()
             ->addColumn('action', '
-        <a  class="btn btn-labeled btn-info" type="button" data-toggle="tooltip" data-placement="top" title="View attendance"  href="/events/attendance-participants/' . $event_id . '/{{$id}}">
+        <a  class="btn btn-labeled btn-info" type="button" data-toggle="tooltip" data-placement="top" title="LIHAT KEHADIRAN"  href="/events/attendance-participants/' . $event_id . '/{{$id}}">
             <i class="fa fa-list-ol"></i>
         </a>    
         ')
             ->addColumn('qrcode', '
-        <a  class="btn btn-labeled btn-info" type="button" data-toggle="tooltip" data-placement="top" title="View QRCode"  href="/events/attendance-link/{{$id}}">
+        <a  class="btn btn-labeled btn-info" type="button" data-toggle="tooltip" data-placement="top" title="LIHAT QRCODE"  href="/events/attendance-link/{{$id}}">
             <i class="fa fa-qrcode"></i>
         </a>    
         ')
@@ -875,7 +913,7 @@ class EventController extends Controller
         $event = Event::where('_id', $event_id)->firstOrFail();
 
         if (empty($event)) {
-            Notify::error("Event Not Found ! Please Contact Admin.", "Attendance", ["closeButton" => true]);
+            Notify::error("PROGRAM TIDAK DIJUMPAI! SILA HUBUNGI PENTADBIR.", "KEHADIRAN", ["closeButton" => true]);
             return back();
         } else {
 
@@ -884,7 +922,7 @@ class EventController extends Controller
 
 
             if ($today_date > $end_date) {
-                Notify::error("Event is Already Expired !", "Attendance", ["closeButton" => true]);
+                Notify::error("PROGRAM TELAH TAMAT!", "KEHADIRAN", ["closeButton" => true]);
                 return back();
             }
 
@@ -911,7 +949,7 @@ class EventController extends Controller
         $event = Event::where('_id', $qr_link->event_id)->firstOrFail();
 
         if (empty($event) && empty($qr_link)) {
-            Notify::error("Event Not Found ! Please Contact Admin.", "Attendance", ["closeButton" => true]);
+            Notify::error("PROGRAM TIDAK DIJUMPAI! SILA HUBUNGI PENTADBIR.", "KEHADIRAN", ["closeButton" => true]);
             return back();
         } else {
 
@@ -920,7 +958,7 @@ class EventController extends Controller
 
 
             if ($today_date > $end_date) {
-                Notify::error("Event is Already Expired !", "Attendance", ["closeButton" => true]);
+                Notify::error("PROGRAM TELAH TAMAT!", "KEHADIRAN", ["closeButton" => true]);
                 return back();
             }
 
@@ -947,8 +985,8 @@ class EventController extends Controller
         $attendees = $participants_attend->map(function ($attendee) use ($participants_attend) {
             return [
                 'id' => $attendee->_id,
-                'role' => ucwords($attendee->participant->role->name),
-                'name' => ucwords($attendee->participant->details->fullName),
+                'role' => strtoupper($attendee->participant->role->name),
+                'name' => strtoupper($attendee->participant->details->fullName),
                 'nric' => $attendee->participant->nric,
                 'phone' => $attendee->participant->details->phoneNumber,
                 'email' => $attendee->participant->email,
@@ -977,8 +1015,8 @@ class EventController extends Controller
         $attendees = $participants_attend->map(function ($attendee) use ($participants_attend) {
             return [
                 'id' => $attendee->_id,
-                'role' => ucwords($attendee->participant->role->name),
-                'name' => ucwords($attendee->participant->details->fullName),
+                'role' => strtoupper($attendee->participant->role->name),
+                'name' => strtoupper($attendee->participant->details->fullName),
                 'nric' => $attendee->participant->nric,
                 'phone' => $attendee->participant->details->phoneNumber,
                 'email' => $attendee->participant->email,
@@ -1002,16 +1040,16 @@ class EventController extends Controller
             ->where('status', 'approve')
             ->get();
 
-        $mappedRegistrants = $registrants->map(function ($registrant) use ($event_id,$qr_id) {
+        $mappedRegistrants = $registrants->map(function ($registrant) use ($event_id, $qr_id) {
             // Assuming there is a method to check attendance
-            $attended = $registrant->eventAttendance($event_id,$qr_id)->exists(); // Or any appropriate logic to determine attendance
+            $attended = $registrant->eventAttendance($event_id, $qr_id)->exists(); // Or any appropriate logic to determine attendance
 
             return [
                 'id' => $registrant->_id,
                 'user_id' => $registrant->participant->_id,
-                'name' => ucwords($registrant->participant->details->fullName),
+                'name' => strtoupper($registrant->participant->details->fullName),
                 'nric' => $registrant->participant->nric,
-                'role' => ucwords($registrant->participant->role->name),
+                'role' => strtoupper($registrant->participant->role->name),
                 'phone' => $registrant->participant->details->phoneNumber,
                 'email' => $registrant->participant->email,
                 'status' => $attended ? 'attended' : 'not attended',
@@ -1024,11 +1062,11 @@ class EventController extends Controller
             ->addIndexColumn()
             ->addColumn('action', '
         @if($status != "attended")
-            <a  class="btn btn-labeled btn-danger" type="button" data-toggle="tooltip" data-placement="top" title="Attend" href="/events/admin-attends/{{$qr}}/{{$user_id}}">
+            <a  class="btn btn-labeled btn-danger" type="button" data-toggle="tooltip" data-placement="top" title="HADIR" href="/events/admin-attends/{{$qr}}/{{$user_id}}">
                 <i class="fa fa-circle "></i>
             </a>
         @else
-            <a  class="btn btn-labeled btn-secondary" type="button" data-toggle="tooltip" data-placement="top" title="Attended" href="#" onclick="return false;">
+            <a  class="btn btn-labeled btn-secondary" type="button" data-toggle="tooltip" data-placement="top" title="TELAH HADIR" href="#" onclick="return false;">
                 <i class="fa fa-check-square-o "></i>
             </a>
         @endif
@@ -1044,7 +1082,7 @@ class EventController extends Controller
             ->first();
 
         if (empty($qrcode)) {
-            return back()->with('message', Notify::error("Event QRCode/Link is Expired!", "Attendance", ["closeButton" => true]));
+            return back()->with('message', Notify::error("KOD QR TELAH TAMAT TEMPOH!", "KEHADIRAN", ["closeButton" => true]));
         }
 
         $participated = Event_attendees::where([
@@ -1054,7 +1092,7 @@ class EventController extends Controller
         ])->first();
 
         if (empty($participated)) {
-            return back()->with('message', Notify::error("User Not Participate In Event !", "Attendance", ["closeButton" => true]));
+            return back()->with('message', Notify::error("PENGGUNA TIDAK MENDAFTAR DAALAM PROGRAM!", "KEHADIRAN", ["closeButton" => true]));
         }
 
         $attended = Attendance::where([
@@ -1073,7 +1111,7 @@ class EventController extends Controller
             ]);
         }
 
-        return back()->with('message', Notify::success("Your Attended Is Recorded, Thank You !", "Attendance", ["closeButton" => true]));
+        return back()->with('message', Notify::success("KEHADIRAN TELAH DIREKODKAN. TERIMA KASIH!", "KEHADIRAN", ["closeButton" => true]));
     }
 
 
@@ -1112,11 +1150,13 @@ class EventController extends Controller
                     'finish_by' => Auth::id()
                 ]);
             Event_summary::create($request->all());
-            Notify::success("Event Finished Successfully!", "Close Event", ["closeButton" => true]);
+
+            if ($request->reportImg)  DocumentController::upload_eventImg('reportImg', $request->reportImg, $request->event_id);
+            Notify::success("PROGRAM BERJAYA DISELESAIKAN!", "TUTUP PROGRAM", ["closeButton" => true]);
 
             return redirect('/reports');
         } catch (Throwable $e) {
-            Notify::error("Failed To Update Event!", "Close Event", ["closeButton" => true]);
+            Notify::error("GAGAL MENGEMASKINI PROGRAM!", "TUTUP PROGRAM", ["closeButton" => true]);
             return redirect('/events/closed-events');
         }
     }
@@ -1127,12 +1167,12 @@ class EventController extends Controller
         $attendees = $participants_attendees->map(function ($attendee) use ($participants_attendees) {
             return [
                 'id' => $attendee->_id,
-                'role' => ucwords($attendee->participant->role->name),
-                'name' => ucwords($attendee->participant->details->fullName),
+                'role' => strtoupper($attendee->participant->role->name),
+                'name' => strtoupper($attendee->participant->details->fullName),
                 'nric' => $attendee->participant->nric,
                 'phone' => $attendee->participant->details->phoneNumber,
                 'email' => $attendee->participant->email,
-                'status' => ucwords($attendee->status),
+                'status' => strtoupper($attendee->status),
             ];
         });
 
@@ -1173,7 +1213,8 @@ class EventController extends Controller
     public function certificate(Request $request, $event_id)
     {
         set_time_limit(6000);
-        $user = Auth::User();
+        $user_id = $request->input('user_id', Auth::id()); // Guna user login jika tiada dalam request
+        $user = User::findOrFail($user_id);
         $usercollection = User::getUser($user);
         $event = Event::where('_id', $event_id)->firstOrFail();
         $pdf = PDF::loadView('event.attendance.certificate', compact('usercollection', 'event'));
@@ -1217,16 +1258,16 @@ class EventController extends Controller
         $events = $eventcollection->map(function ($attendees) {
             return [
                 'id' => $attendees->event_id,
-                'name' => ucwords($attendees->event->name),
+                'name' => strtoupper($attendees->event->name),
                 'start_date' => $attendees->event->date_start->setTimezone(new DateTimeZone('Asia/Kuala_Lumpur'))->format('d/m/Y '),
                 'end_date' => $attendees->event->date_end->setTimezone(new DateTimeZone('Asia/Kuala_Lumpur'))->format('d/m/Y '),
-                'category' => ($attendees->event->category) ? $attendees->event->category->name : 'No Category',
-                'type' => ($attendees->event->event_mode) ? ucwords($attendees->event->event_mode) : 'No Type',
+                'category' => ($attendees->event->category) ? $attendees->event->category->name : 'Tiada Kategori',
+                'type' => ($attendees->event->event_mode) ? strtoupper($attendees->event->event_mode) : 'Tiada Jenis',
                 'location' => $attendees->event->location,
                 'banner' => $attendees->event->bannerImg,
                 'logo' => $attendees->event->logo,
                 'fee' => $attendees->event->fee,
-                'seats' => ($attendees->event->seats == -1) ? "Unlimited" : $attendees->event->seats,
+                'seats' => ($attendees->event->seats == -1) ? "Tiada Terhad" : $attendees->event->seats,
             ];
         });
 
@@ -1257,8 +1298,19 @@ class EventController extends Controller
             $filePath = storage_path('app/' . $attendee->receipt_file);
             return response()->download($filePath);
         } else {
-            Notify::error("File not available", "Error", ["closeButton" => true]);
+            Notify::error("FAIL TIDAK TERSEDIA", "RALAT", ["closeButton" => true]);
             return back();
         }
+    }
+
+    public function saveReportImages(Request $request)
+    {
+        if ($request->hasFile('reportImg')) {
+            foreach ($request->file('reportImg') as $file) {
+                DocumentController::upload_eventImg('reportImg', $file, $request->event_id);
+            }
+        }
+
+        return back()->with('success', 'Images saved successfully!');
     }
 }

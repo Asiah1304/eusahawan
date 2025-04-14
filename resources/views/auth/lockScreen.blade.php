@@ -2,7 +2,7 @@
 <!DOCTYPE html>
 <html>
 <head>
-    <title>Lock Screen | BPU</title>
+    <title>KUNCI SKRIN | BPU</title>
     <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
     <link rel="shortcut icon" href="{{asset('/img/logo-pkink.png')}}"/>
     <!--Global styles -->
@@ -46,10 +46,10 @@ z-index: 999999">
                                 <img src="{{asset('/img/logo-pkink.png')}}" alt="pkink logo" class="logo-img"> 
                                 <br>
                                 <span class="text-white">
-                                Bahagian Pembangunan Usahawan
+                                BAHAGIAN PEMBANGUNAN <br> USAHAWAN
                                 <br>
                                 <br>
-                                Lock Screen
+                                KUNCI SKRIN
                                 </span>
                             </h3>
                         </div>
@@ -57,7 +57,7 @@ z-index: 999999">
                             <form id="login_validator" method="post" action="{{ route('login.unlock') }}" class="login_validator">
                                 @csrf
                                 <div class="form-group">
-                                    <label for="password" class="col-form-label">Kata Laluan</label>
+                                    <label for="password" class="col-form-label">KATA LALUAN</label>
                                     <div class="input-group input-group-prepend">
                                         <span class="input-group-text border-right-0 rounded-left addon_password"><i
                                                 class="fa fa-lock text-danger"></i></span>
@@ -67,7 +67,7 @@ z-index: 999999">
                                 <div class="form-group">
                                     <div class="row">
                                         <div class="col-lg-12">
-                                            <input type="submit" value="Hantar" class="btn bg-pkink text-white"/>
+                                            <input type="submit" value="HANTAR" class="btn bg-pkink text-white"/>
                                         </div>
                                     </div>
                                 </div>

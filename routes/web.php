@@ -18,6 +18,7 @@ use App\Http\Controllers\CompanyController;
 use App\Http\Controllers\EventController;
 use App\Http\Controllers\EventAttendanceController;
 use App\Http\Controllers\ReportController;
+use App\Http\Controllers\ReportWriterController;
 use App\Http\Controllers\SecretariatController;
 use App\Http\Controllers\TeacherController;
 
@@ -25,6 +26,9 @@ use App\Http\Controllers\PenaziranController;
 
 use App\Http\Middleware\AuthLock;
 use Illuminate\Support\Facades\Auth;
+
+use Illuminate\Support\Facades\Mail;
+use Illuminate\Support\Facades\Storage;
 
 /*
 |--------------------------------------------------------------------------
@@ -36,6 +40,18 @@ use Illuminate\Support\Facades\Auth;
 | contains the "web" middleware group. Now create something great!
 |
 */
+
+Route::get('/send-test-email', function () {
+    $toEmail = 'hajaribrahim9a@gmail.com'; // Change to the recipient's email address
+    $details = ['title' => 'Test Email from Laravel', 'body' => 'This is a test email sent from Laravel!'];
+
+    Mail::raw("{$details['title']} - {$details['body']}", function ($message) use ($toEmail) {
+        $message->to($toEmail)
+        ->subject('Laravel SMTP Test Email');
+    });
+
+    return 'Email has been sent!';
+});
 
 Route::get('/', function () {
     return redirect('login');
@@ -88,9 +104,7 @@ Route::middleware(['auth', 'auth.lock'])->group(function () {
 
     Route::get('/user-profile', [UserController::class, 'profile'])->name('profile');
     Route::get('/account-pending', [UserController::class, 'accountPending'])->name('account-pending');
-    Route::get('/download/{path}', [DocumentController::class, 'downloadFile'])
-        ->where('path', '.+\.(png|pdf)')
-        ->name('file.download.get');
+    Route::get('/download', [DocumentController::class, 'downloadFile']);
     Route::get('/deleteFileUpload/{id}', [DocumentController::class, 'deleteDocumentById'])->name('file.download.delete');
 
     Route::get('/home', [UserController::class, 'index'])->name('home');
@@ -107,6 +121,9 @@ Route::middleware(['auth', 'auth.lock'])->group(function () {
     Route::get('/list-document-event/{type}/{refer}/{id}', [DocumentController::class, 'listDocumentEvent'])->name('list.document.event');
     Route::get('/list-document-download/{type}/{refer}/{id}', [DocumentController::class, 'listDocumentDownload'])->name('list.document.download');
 
+    Route::get('/list-event/{id}', [UserController::class, 'listEvent'])->name('list.event');
+    Route::get('/list-report/event/{id}', [UserController::class, 'listReportEvent'])->name('list.report.event');
+
     Route::get('/events', [EventController::class, 'index'])->name('get.list.events');
 
     Route::prefix('/reports')->middleware('can:isUserAndAdmin')->group(function () {
@@ -116,6 +133,33 @@ Route::middleware(['auth', 'auth.lock'])->group(function () {
         Route::get('/list-participants-attendance/{event_id}', [ReportController::class, 'listAttendance'])->name('event.report.attendance.list');
         Route::get('/list-participants-mark/{event_id}', [ReportController::class, 'listAttendeesMark'])->name('event.report.mark.list');
         Route::get('/view-marks-details/{attendee_id}', [ReportController::class, 'viewPenaziranDetails'])->name('event.report.mark.view');
+
+        Route::get('/sekolah', [ReportController::class, 'indexSekolah'])->name('get.list.reports.sekolah');
+        Route::get('/user-report', [ReportController::class, 'indexUser'])->name('get.list.reports.user');
+        Route::get('/user-report/user-details/{id}', [ReportController::class, 'indexUserDetails'])->name('get.details.user');
+        Route::get('/usahawan', [ReportController::class, 'indexUsahawan'])->name('get.list.reports.usahawan');
+        Route::get('/event-report/event-details/{id}', [ReportController::class, 'indexEvent'])->name('get.details.event');
+        Route::get('/full-report/{id}', [ReportController::class, 'generateFullReport'])->name('reports.full-report');
+        Route::get('/report-naziran/{event_id}/{participant_id}', [ReportController::class, 'generateNaziranPDF'])->name('reports.report-naziran');
+
+
+        Route::get('/report-writer', [ReportWriterController::class, 'index'])->name('get.reports.writer');
+        Route::post('/report-writer/get-fields', [ReportWriterController::class, 'getFields'])->name('report.getFields');
+        Route::post('/report-writer/get-joins', [ReportWriterController::class, 'getAvailableJoins'])->name('report.getJoins');
+        Route::post('/report-writer/generate-report', [ReportWriterController::class, 'generateReport'])->name('report.generate');
+
+        Route::get('/download-template', function () {
+            $filePath = 'templates/template-laporan.docx'; // Lokasi fail dalam storage
+            $fileName = 'template-laporan.docx'; // Nama fail untuk pengguna
+            
+            if (Storage::exists($filePath)) {
+                return Storage::download($filePath, $fileName);
+            } else {
+                abort(404, 'Template tidak dijumpai.');
+            }
+        })->name('download.template.report-writer');
+
+        Route::post('/list-generated-report', [ReportWriterController::class, 'listGeneratedReport'])->name('list.report.generated');
     });
 
 
@@ -132,6 +176,7 @@ Route::middleware(['auth', 'auth.lock'])->group(function () {
             Route::get('/ongoing-events', [EventController::class, 'ongoingEvent'])->name('events.ongoing');
             Route::get('/closed-events', [EventController::class, 'closedEvent'])->name('events.closed');
             Route::post('/event-summary', [EventController::class, 'finishedEvent'])->name('events.finished');
+            Route::post('/save-report-images', [EventController::class, 'saveReportImages'])->name('events.save.images');
             /***************QR LINK */
             Route::get('/attendance-links/{event_id}', [EventController::class, 'attendanceLink'])->name('events.attendance.link');
             Route::get('/attendance-forceClose/{event_id}', [EventController::class, 'attendanceLink'])->name('events.attendance.force');
@@ -211,6 +256,7 @@ Route::middleware(['auth', 'auth.lock'])->group(function () {
     Route::middleware('can:isAdminSecTeacher')->group(function () {
         Route::get('/company-list-approved', [CompanyController::class, 'companyListApproved'])->name('company.list.approved');
         Route::get('/company-list-pending', [CompanyController::class, 'companyListPending'])->name('company.list.pending');
+        Route::get('/company-list-closed', [CompanyController::class, 'companyListClosed'])->name('company.list.closed');
         Route::get('/companies', [CompanyController::class, 'companies'])->name('company.view');
         Route::get('/company-detail/{company_id}', [CompanyController::class, 'companyDetail'])->name('company.details');
         Route::post('/company-detail', [CompanyController::class, 'companyDetailPost'])->name('company.detail.post');
@@ -234,6 +280,7 @@ Route::middleware(['auth', 'auth.lock'])->group(function () {
 
             Route::get('/pending-user', [AdminController::class, 'pendingUser'])->name('eusahawan.user.pending');
             Route::get('/list-pending-user', [AdminController::class, 'listPendingUser'])->name('myeusahawan.user-pending');
+            Route::get('/list-all-user', [AdminController::class, 'listAllUser'])->name('myeusahawan.user-all');
             Route::get('/admin-action/{action}/{id}', [AdminController::class, 'AdminActionUser'])->name('myeusahawan.admin-action');
             Route::get('/admin-action/institute/{action}/{id}', [AdminController::class, 'AdminActionInstitute'])->name('myeusahawan.admin-action.Institute');
 
@@ -247,7 +294,9 @@ Route::middleware(['auth', 'auth.lock'])->group(function () {
         Route::middleware('can:isSecretariatAndAdmin')->group(function () {
 
             Route::get('/list-active-institution', [AdminController::class, 'listActiveInstitution'])->name('myeusahawan.institution.active.list');
+            Route::get('/report-institution', [AdminController::class, 'reportInstitution'])->name('myeusahawan.institution.report.list');
             Route::get('/list-active-user/{category}', [UserController::class, 'listUsers'])->name('myeusahawan.user.list-users');
+            Route::get('/list-active-usahawan/{category}', [UserController::class, 'listUsahawan'])->name('myeusahawan.user.list-usahawan');
             Route::get('/list-pending-user/{category}', [UserController::class, 'listPendingUsers'])->name('myeusahawan.user.list-pending-users');
             Route::get('/list-banned-user/{category}', [UserController::class, 'listBannedUsers'])->name('myeusahawan.user.list-banned-users');
             Route::get('/user/{id}', [UserController::class, 'userDetail'])->name('view.user.detail');
@@ -299,14 +348,17 @@ Route::middleware(['auth', 'auth.lock'])->group(function () {
 
 
         Route::middleware('can:isAdminSecTeacher')->group(function () {
-            Route::get('/institution/{institution:name}', [InstitutionController::class, 'viewInstitution'])->name('myeusahawan.institution.view-institutions');
+            Route::get('/institution/{id}', [InstitutionController::class, 'viewInstitution'])->name('myeusahawan.institution.view-institutions');
             Route::get('/list-student-teacher/{id}', [InstitutionController::class, 'listStudentTeacher'])->name('myeusahawan.institution.students.list');
+            Route::get('/download-sijil/{id}', [InstitutionController::class, 'downloadSijil'])->name('myeusahawan.institution.certificate');
+
         });
 
         Route::middleware('can:isTutor')->group(function () {
 
             #**********Register********#
             Route::post('/register/student', [RegisterController::class, 'registerStudent'])->name('eusahawan.register.student');
+            Route::post('/upgrade/student', [RegisterController::class, 'upgradeStudent'])->name('eusahawan.upgrade.student');
             Route::get('/my-institution/{institution:name}', [InstitutionController::class, 'myInstitution'])->name('myeusahawan.institution.my-institution');
 
             #*********Supervisor***********#

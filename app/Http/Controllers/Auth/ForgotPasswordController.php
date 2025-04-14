@@ -47,7 +47,7 @@ class ForgotPasswordController extends Controller
 
         // Checking if nric exist but category selected has no matched
         if(empty($data)){
-            Notify::error("NRIC and category selected has no email matched.", "Error",["closeButton" => true]);
+            Notify::error("NOKP DAN PERANAN TIDAK TEPAT.", "RALAT",["closeButton" => true]);
             return view('auth.forgotPassword')->with('roles',$this->roles);
         }
         $email= $data->email;
@@ -64,7 +64,7 @@ class ForgotPasswordController extends Controller
         });
         $email = explode("@",$email);
 
-        Notify::success("Successfully send email for reset password.", "Success",["closeButton" => true]);
+        Notify::success("BERJAYA HANTAR EMAIL TETAPAN SEMULA KATA LALUAN.", "BERJAYA",["closeButton" => true]);
         return view('auth.forgotPassword')->with('roles',$this->roles)->with('message', 'Your forgot password email has been sent to '. substr($email[0], 0, 3) . str_repeat("*",strlen($email[0]) - 3)  . '@' . $email[1]);
     }
 
@@ -91,16 +91,15 @@ class ForgotPasswordController extends Controller
               return back()->withInput()->with('error', 'Invalid token!');
           }
 
-        $user = User::where('nric', $request->nric)->where('roles_id',$updatePassword['role_id'])
-        ->update(['password' => Hash::make($request->password), 'isActive' => 1]);
+        $user = User::where('nric', $request->nric)->update(['password' => Hash::make($request->password), 'isActive' => 1]);
         
         if($user){
             DB::table('password_resets')->where(['nric'=> $request->nric])->delete();
-            Notify::success("Successfully reset your password.", "Success",["closeButton" => true]);
+            Notify::success("BERJAYA SET SEMULA KATA LALUAN.", "BERJAYA",["closeButton" => true]);
             return redirect('/login');
         }
         else{
-            Notify::error("Error in reset password. Please contact admin.", "Error",["closeButton" => true]);
+            Notify::error("RALAT SET SEMULA KATA LALUAN. SILA HUBUNGI PENTADBIR.", "RALAT",["closeButton" => true]);
         }
 
         return redirect()->back();

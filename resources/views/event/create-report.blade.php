@@ -18,13 +18,13 @@
             <div class="container">
                 <div class="rounded btn-group btn-group-toggle bg-white" data-toggle="buttons">
                     <button class="btn btn-ghost-primary" id="buttonEvent" onclick="showData(1)" style>
-                        Majlis
+                        PROGRAM
                     </button>
                     <button class="btn btn-ghost-primary" id="buttonPenaziran" onclick="showData(2)">
-                        Penaziran
+                        PENAZIRAN
                     </button>
                     <button class="btn btn-ghost-primary" id="buttonBudget" onclick="showData(3)">
-                        Pengeluaran Bajet
+                        PENGELUARAN BAJET
                     </button>
                 </div>
 
@@ -32,7 +32,7 @@
                     <div class="col-12">
                         <div class="border rounded bg-white col-md-auto">
                             <div class="box-title border-bottom p-3">
-                                <h6 class="m-0">Butiran Acara</h6>
+                                <h6 class="m-0">BUTIRAN PROGRAM</h6>
                             </div>
                             <div class="box-body p-3">
                                 <div class="row">
@@ -40,7 +40,7 @@
                                     <div class="col-md-6 mb-3 mb-sm-6">
                                         <div class="form-group">
                                             <label for="title" class="form-label font-weight-bold">
-                                                Tajuk
+                                                TAJUK
                                                 <span class="text-danger">*</span>
                                             </label>
                                             <div class="form-group">
@@ -53,12 +53,12 @@
                                     <div class="col-md-6 mb-3 mb-sm-6">
                                         <div class="form-group">
                                             <label for="seat" class="form-label font-weight-bold">
-                                                Bilangan Tempat Peserta
+                                                BILANGAN PENYERTAAN
                                                 <span class="text-danger">*</span>
                                             </label>
-                                            <input type="checkbox" id="unlimited" name="seats" value="-1" {{($event->get('seats') == -1) ? 'checked' : 'unchecked' }} disabled> Tidak terhad
+                                            <input type="checkbox" id="unlimited" name="seats" value="-1" {{($event->get('seats') == -1) ? 'checked' : 'unchecked' }} disabled> TIDAK TERHAD
                                             <div class="form-group">
-                                                <input class="form-control" id="seat" name="seats" placeholder="100" value="{{($event->get('seats') == -1) ? 'Unlimited' : $event->get('seats') }}" readonly>
+                                                <input class="form-control" id="seat" name="seats" placeholder="100" value="{{($event->get('seats') == -1) ? 'TIDAK TERHAD' : $event->get('seats') }}" readonly>
                                             </div>
                                         </div>
                                     </div>
@@ -69,14 +69,14 @@
                                     <div class="col-md-6 mb-3 mb-sm-6">
                                         <div class="form-group">
                                             <label id="lblsector" class="form-label font-weight-bold">
-                                                Kategori Program
+                                                KATEGORI PROGRAM
                                                 <span class="text-danger">*</span>
                                             </label>
                                             <div class="form-group">
                                                 <select class="select2 form-control" id="sector" name="system_settings_id" disabled>
                                                     <option value=""></option>
                                                     @foreach ($programs as $program)
-                                                    <option value="{{ $program->_id }}" {{($program->_id == $event->get('system_settings_id') ? 'selected' :'' )}}>{{ ucfirst($program->name)}}</option>
+                                                    <option value="{{ $program->_id }}" {{($program->_id == $event->get('system_settings_id') ? 'selected' :'' )}}>{{ strtoupper($program->name)}}</option>
                                                     @endforeach
                                                 </select>
                                             </div>
@@ -86,7 +86,7 @@
                                     <div class="col-sm-6 mb-2">
                                         <div class="form-group">
                                             <label id="established" class="form-label font-weight-bold">
-                                                Peserta
+                                                PESERTA
                                                 <span class="text-danger">*</span>
                                             </label>
                                             <div class="form-group">
@@ -97,18 +97,18 @@
                                                     @if(in_array($participant->_id, $event->get('participants')->toArray()))
 
                                                     <option value="{{ $participant->_id }}" selected>
-                                                        {{ ucfirst($participant->name)}}
+                                                        {{ strtoupper($participant->name)}}
                                                     </option>
                                                     @else
                                                     <option value="{{ $participant->_id }}">
-                                                        {{ ucfirst($participant->name)}}
+                                                        {{ strtoupper($participant->name)}}
                                                     </option>
                                                     @endif
                                                     @endforeach
                                                     @else
                                                     @foreach ($participants as $index => $participant)
                                                     <option value="{{ $participant->_id }}">
-                                                        {{ ucfirst($participant->name)}}
+                                                        {{ strtoupper($participant->name)}}
                                                     </option>
                                                     @endforeach
                                                     @endif
@@ -124,7 +124,7 @@
                                     <div class="col-md-6 mb-3 mb-sm-6">
                                         <div class="form-group">
                                             <label for="start_date" class="form-label font-weight-bold">
-                                                Tarikh Mula
+                                                TARIKH MULA
                                                 <span class="text-danger">*</span>
                                             </label>
                                             <div class="form-group">
@@ -136,7 +136,7 @@
                                     <div class="col-md-6 mb-3 mb-sm-6">
                                         <div class="form-group">
                                             <label for="end_date" class="form-label font-weight-bold">
-                                                Tarikh Akhir
+                                                TARIKH TAMAT
                                                 <span class="text-danger">*</span>
                                             </label>
                                             <div class="form-group">
@@ -150,7 +150,7 @@
                                     <div class="col-sm-6 mb-2">
                                         <div class="form-group">
                                             <label for="register_before" class="form-label font-weight-bold">
-                                                Pendaftaran Sebelum
+                                                TARIKH AKHIR PENDAFTARAN
                                                 <span class="text-danger">*</span>
                                             </label>
                                             <div class="form-group">
@@ -163,7 +163,7 @@
                                     <div class="col-sm-6 mb-2">
                                         <div class="form-group">
                                             <label for="fee" class="form-label font-weight-bold">
-                                                Caj Pendaftaran
+                                                YURAN PENDAFTARAN
                                                 <span class="text-danger">*</span>
                                             </label>
                                             <div class="input-group">
@@ -181,17 +181,17 @@
                                     <div class="col-md-6 mb-3 mb-sm-6">
                                         <div class="form-group">
                                             <label for="event_mode" class="form-label font-weight-bold">
-                                                Jenis Majlis
+                                                JENIS PROGRAM
                                                 <span class="text-danger">*</span>
                                             </label>
                                             <div class="form-group">
                                                 <div class="form-check form-check-inline">
                                                     <input class="form-check-input" type="radio" name="event_mode" id="event_mode1" value="physical" {{("physical" == $event->get('event_mode') ? 'checked' :'' )}} disabled>
-                                                    <label class="form-check-label" for="physical">Fizikal</label>
+                                                    <label class="form-check-label" for="physical">FIZIKAL</label>
                                                 </div>
                                                 <div class="form-check form-check-inline">
                                                     <input class="form-check-input" type="radio" name="event_mode" id="event_mode2" value="online" {{("online" == $event->get('event_mode') ? 'checked' :'' )}} disabled>
-                                                    <label class="form-check-label" for="online">Atas Talian </label>
+                                                    <label class="form-check-label" for="online">DALAM TALIAN </label>
                                                 </div>
                                             </div>
                                         </div>
@@ -200,7 +200,7 @@
                                     <div class="col-sm-6 mb-2">
                                         <div class="form-group">
                                             <label for="location" class="form-label font-weight-bold">
-                                                Lokasi/URL
+                                                LOKASI/URL
                                                 <span class="text-danger">*</span>
                                             </label>
                                             <div class="form-group">
@@ -215,7 +215,7 @@
                                     <div class="col-md-6 mb-3 mb-sm-6">
                                         <div class="form-group">
                                             <label id="email" class="form-label font-weight-bold">
-                                                Banner
+                                                BANNER
                                                 <span class="text-danger">*</span>
                                             </label>
                                             <div class="form-group">
@@ -233,7 +233,7 @@
                                     <div class="col-md-6 mb-3 mb-sm-6">
                                         <div class="form-group">
                                             <label id="email" class="form-label font-weight-bold">
-                                                Logo/Ikon
+                                                LOGO/IKON
                                                 <span class="text-danger">*</span>
                                             </label>
                                             <div class="form-group">
@@ -249,6 +249,31 @@
                                     </div>
                                     <!-- End Input -->
                                 </div>
+                                <form action="{{ route('events.save.images') }}" method="post" enctype="multipart/form-data">
+                                    @csrf <!-- Ensure CSRF token is included for Laravel forms -->
+                                    <div class="row">
+                                        <div class="col-12">
+                                            <div class="form-group">
+                                                <label for="uploadImage" class="form-label font-weight-bold">
+                                                    GAMBAR PROGRAM
+                                                </label>
+                                                <input type="hidden" name="event_id" value="{{ $event->get('_id') }}">
+                                                <input type="file" id="uploadImage" name="reportImg[]" class="form-control-file" onchange="previewImages();" multiple accept="image/*">
+                                                <div class="p-3 d-flex flex-wrap align-items-center" id="imagePreviewArea">
+                                                    @if($event->get('reportImg'))
+                                                    @foreach(json_decode($event->get('reportImg')) as $image)
+                                                    <img src="{{ asset('storage/' . $image) }}" class="img-fluid" style="width: 400px; height: 320px; margin: 5px;" alt="Event Image">
+                                                    @endforeach
+                                                    @else
+                                                    <img src="{{ asset('img/banner.jpg') }}" class="img-fluid" style="width: 400px; height: 320px;" alt="Default Banner">
+                                                    @endif
+                                                </div>
+                                                <button type="submit" class="btn btn-primary">Simpan Gambar</button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </form>
+
                             </div>
                         </div>
                     </div>
@@ -258,7 +283,7 @@
                     <div class="col-12 ">
                         <div class="border rounded bg-white col-md-auto mb-3">
                             <div class="box-title border-bottom p-3">
-                                <h6 class="m-0">Butiran Anugerah</h6>
+                                <h6 class="m-0">BUTIRAN ANUGERAH</h6>
                             </div>
                             <div class="box-body p-3">
                                 <div class="row">
@@ -266,7 +291,7 @@
                                     <div class="col-sm-6">
                                         <div class="form-group">
                                             <label class="checkbox-inline font-weight-bold">
-                                                Anugerah Majlis?
+                                                PENGANUGERAHAN DI DALAM PROGRAM?
                                                 <input type="checkbox" id="eventcheckbox" name='isAward' value="1" {{( $event->get('isAward') == 0 ? '' :'checked' )}} disabled>
                                             </label>
                                         </div>
@@ -279,7 +304,7 @@
                                         <div class="col-sm-12">
                                             <div class="form-group">
                                                 <label class="form-label font-weight-bold">
-                                                    Senarai Penaziran
+                                                    SENARAI PENAZIRAN
                                                     <span class="text-danger">*</span>
                                                 </label>
                                                 <div class="penaziran-controls">
@@ -298,7 +323,7 @@
                                         <div class="col-sm-12">
                                             <div class="form-group">
                                                 <label class="form-label font-weight-bold">
-                                                    Penazir
+                                                    NAZIR
                                                     <span class="text-danger">*</span>
                                                 </label>
                                                 <div class="form-group">
@@ -309,17 +334,17 @@
                                                         @if(in_array($penazir->_id, $event->get('penazirs')->toArray()))
 
                                                         <option value="{{ $penazir->_id }}" selected>
-                                                            {{ ucfirst($penazir->details->fullName)}}
+                                                            {{ strtoupper($penazir->details->fullName)}}
                                                         </option>
                                                         @else
                                                         <option value="{{ $penazir->_id }}">
-                                                            {{ ucfirst($penazir->details->fullName)}}
+                                                            {{ strtoupper($penazir->details->fullName)}}
                                                         </option>
                                                         @endif
                                                         @endforeach
                                                         @else
                                                         @foreach ($penazirs as $penazir)
-                                                        <option value="{{ $penazir->_id }}">{{ ucfirst($penazir->details->fullName)}}</option>
+                                                        <option value="{{ $penazir->_id }}">{{ strtoupper($penazir->details->fullName)}}</option>
                                                         @endforeach
                                                         @endif
                                                     </select>
@@ -335,15 +360,15 @@
                     <div class="col-12 mt-3">
                         <div class="border rounded bg-white col-md-auto">
                             <div class="box-title border-bottom p-3">
-                                <h6 class="m-0">Laporan Penaziran</h6>
+                                <h6 class="m-0">LAPORAN PENAZIRAN</h6>
                             </div>
 
                             <div class="card-body ">
-                                <p class="mb-1"><b>Arahan </b></p>
+                                <p class="mb-1"><b>ARAHAN </b></p>
                                 <div class="border-bottom p-3">
-                                    1. Jika penaziran belum lengkap, pentadbir boleh menukar penazir kepada penazir lain
+                                    {{strtoupper('1. Jika penaziran belum lengkap, pentadbir boleh menukar penazir kepada penazir lain')}}
                                     <br>
-                                    2. Penazir perlu dilengkapkan terlebih dahulu sebelum melanjutkan untuk menamatkan acara
+                                    {{strtoupper('2. Penazir perlu dilengkapkan terlebih dahulu sebelum melanjutkan untuk menamatkan program')}}
                                 </div>
                                 <div class="row mt-2">
                                     <div class="col s12" style="overflow: auto">
@@ -363,24 +388,24 @@
                         <div class="col-12 ">
                             <div class="border rounded bg-white col-md-auto mb-3">
                                 <div class="box-title border-bottom p-3">
-                                    <h6 class="m-0">Laporan Bajet</h6>
+                                    <h6 class="m-0">LAPORAN BAJET</h6>
                                 </div>
                                 <div class="box-body p-3">
                                     <p class="mb-1"><b>Arahan </b></p>
                                     <div class="border-bottom p-3">
-                                        1. Jumlah yang digunakan mesti sentiasa di bawah jumlah bajet.
+                                        {{strtoupper('1. Jumlah yang digunakan mesti sentiasa di bawah jumlah bajet.')}}
                                         <br>
-                                        2. Jika jumlah yang digunakan melebihi jumlah bajet, pentadbir boleh mengemaskini jumlah bajet, tetapi jumlah bajet dalam butiran acara harus kekal seperti yang ada.
+                                        {{strtoupper('2. Jika jumlah yang digunakan melebihi jumlah bajet, pentadbir boleh mengemaskini jumlah bajet, tetapi jumlah bajet dalam butiran program harus kekal seperti yang ada.')}}
                                         <br>
-                                        3. Laporan Bajet harus dilengkapkan terlebih dahulu sebelum melanjutkan untuk menutup acara.
+                                        {{strtoupper('3. Laporan Bajet harus dilengkapkan terlebih dahulu sebelum melanjutkan untuk menutup program.')}}
                                     </div>
                                     <br>
                                     <div class="row">
-                                        <label class="control-label col font-weight-bold" for="field1"> Jenis Perbelanjaan :
+                                        <label class="control-label col font-weight-bold" for="field1"> JENIS PERBELANJAAN :
                                         </label>
-                                        <label class="control-label col font-weight-bold" for="field1"> Sebab Pembayaran :
+                                        <label class="control-label col font-weight-bold" for="field1"> SEBAB PEMBAYARAN :
                                         </label>
-                                        <label class="control-label col font-weight-bold" for="field1"> Jumlah Bajet :
+                                        <label class="control-label col font-weight-bold" for="field1"> JUMLAH BAJET :
                                         </label>
                                     </div>
                                     <div class="row expenses-controls">
@@ -389,16 +414,16 @@
                                         @foreach( $event->get('expenses') as $index => $expensess)
                                         <div class="input-group mt-5 col-sm-12 expenses-entry">
                                             <select name="expenses-type[]" class="form-control input-group-prepend col-sm-4 expenses" disabled>
-                                                <option disabled selected hidden>Jenis Perbelanjaan</option>
+                                                <option disabled selected hidden>JENIS PERBELANJAAN</option>
                                                 @foreach ($expenses as $expense)
-                                                <option value="{{ $expense->_id }}" {{($expense->_id == $expensess['type'] ? 'selected' :'' )}}>{{ ucfirst($expense->name)}}</option>
+                                                <option value="{{ $expense->_id }}" {{($expense->_id == $expensess['type'] ? 'selected' :'' )}}>{{ strtoupper($expense->name)}}</option>
                                                 @endforeach
                                             </select>
 
                                             <select name="reasons-type[]" class="form-control input-group-prepend col-sm-4 expenses" disabled>
-                                                <option disabled selected hidden>Sebab Pembayaran</option>
+                                                <option disabled selected hidden>SEBAB PEMBAYARAN</option>
                                                 @foreach ($reasons as $reason)
-                                                <option value="{{ $reason->_id }}" {{($reason->_id == $expensess['reason'] ? 'selected' :'' )}}>{{ ucfirst($reason->name)}}</option>
+                                                <option value="{{ $reason->_id }}" {{($reason->_id == $expensess['reason'] ? 'selected' :'' )}}>{{ strtoupper($reason->name)}}</option>
                                                 @endforeach
                                             </select>
                                             <div class="input-group-prepend expenses">
@@ -409,7 +434,7 @@
                                         <div class="input-group col-sm-12">
                                             <div class="col"></div>
                                             <div class="col">
-                                                <label class="form-label font-weight-bold pull-right mt-2"> Jumlah Digunakan
+                                                <label class="form-label font-weight-bold pull-right mt-2"> JUMLAH DIGUNAKAN
                                                     <span class="text-danger">*</span> :
                                                 </label>
                                             </div>
@@ -421,7 +446,7 @@
                                         <div class="input-group col-sm-12">
                                             <div class="col"></div>
                                             <div class="col">
-                                                <label class="form-label font-weight-bold pull-right mt-2"> Jumlah Melampaui Bajet :
+                                                <label class="form-label font-weight-bold pull-right mt-2"> JUMLAH MELEBIHI BAJET :
                                                 </label>
                                             </div>
                                             <div class="input-group-prepend mt-2">
@@ -444,7 +469,7 @@
                                         <div class="input-group col-sm-12">
                                             <div class="col"></div>
                                             <div class="col">
-                                                <label class="form-label font-weight-bold pull-right mt-2"> Jumlah Keseluruhan Digunakan
+                                                <label class="form-label font-weight-bold pull-right mt-2"> JUMLAH KESELURUHAN DIGUNAKAN
                                                     <span class="text-danger">*</span> :
                                                 </label>
                                             </div>
@@ -462,8 +487,8 @@
                     <input type="hidden" name="event_id" value="{{$event->get('_id')}}" />
 
                     <div class="mb-3 mt-3 ml-3" id="buttonFinish">
-                        <button class="font-weight-bold btn btn-success rounded p-3 pull-right" form="allocation_budget" type="submit" value="Submit" {{(!$status_penaziran) ? 'disabled': ''}}>
-                            &nbsp;&nbsp;&nbsp;&nbsp; Acara Selesai &nbsp;&nbsp;&nbsp;&nbsp;
+                        <button class="font-weight-bold btn btn-success rounded p-3 pull-right" form="allocation_budget" type="submit" value="SELESAI" {{(!$status_penaziran) ? 'disabled': ''}}>
+                            &nbsp;&nbsp;&nbsp;&nbsp; PROGRAM SELESAI &nbsp;&nbsp;&nbsp;&nbsp;
                         </button>
                     </div>
                 </form>
@@ -477,22 +502,22 @@
                     <div class="modal-content">
 
                         <div class="modal-header">
-                            <h4 class="modal-title" id="myModalLabel">Gantikan Penazir</h4>
+                            <h4 class="modal-title" id="myModalLabel">GANTIKAN NAZIR</h4>
                             <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
                         </div>
 
                         <div class="modal-body">
                             <div class="form-group">
-                                <label class="debug-url" data-error="wrong" data-success="right" for="defaultForm-email">Nama Penazir</label>
+                                <label class="debug-url" data-error="wrong" data-success="right" for="defaultForm-email">NAMA NAZIR</label>
                                 <input type="text" name="name" class="form-control name" disabled oninput="this.value = this.value.toUpperCase()">
                             </div>
                             <div class="form-group">
-                                <label data-success="right" for="defaultForm-email">Penazir Baru</label>
+                                <label data-success="right" for="defaultForm-email">NAZIR BAHARU</label>
                                 <select class="form-control custom-select" name="change_penazir_id" required>
                                     <option value=""></option>
                                     @foreach ($penazirs as $penazir)
                                     @if(!in_array($penazir->_id, $event->get('penazirs')->toArray()))
-                                    <option value="{{ $penazir->_id }}">{{ ucfirst($penazir->details->fullName)}}</option>
+                                    <option value="{{ $penazir->_id }}">{{ strtoupper($penazir->details->fullName)}}</option>
                                     @endif
                                     @endforeach
                                 </select>
@@ -501,8 +526,8 @@
 
                         <div class="modal-footer">
                             <input type="hidden" class="form-control penaziran" name="event_id" value="{{$event->get('_id')}}" readonly>
-                            <button type="button" class="btn btn-default" data-dismiss="modal">Batal</button>
-                            <button type="submit" form="modal_form" class="btn btn-success btn-ok text-white">Sahkan</button>
+                            <button type="button" class="btn btn-default" data-dismiss="modal">BATAL</button>
+                            <button type="submit" form="modal_form" class="btn btn-success btn-ok text-white">SAHKAN</button>
                         </div>
                     </div>
                 </form>
@@ -535,10 +560,12 @@
             var val = $('#fee-' + index).val();
 
             if (parseFloat(exUsed_val) > parseFloat(val)) {
-                $(this).val("");
+                var over = parseFloat(exUsed_val) - parseFloat(val);
+                $('#over_' + index).val(over);
             } else {
-                calcTotal();
+                $('#over_' + index).val(0.00);
             }
+            calcTotal();
         });
 
 
@@ -547,9 +574,7 @@
             var total = 0.00;
             for (let i = 0; i < count; i++) {
                 var item = $('#exUsed_' + String(i)).val();
-                var item2 = $('#over_' + String(i)).val();
                 if (item != "") total += parseFloat(item);
-                if (item2 != "") total += parseFloat(item2);
             }
             $('#total').val(total);
         }
@@ -579,37 +604,51 @@
                 {
                     data: 'name',
                     name: 'name',
-                    title: "Nama"
+                    title: "NAMA"
                 },
                 {
                     data: 'nric',
                     name: 'nric',
-                    title: "NRIC"
+                    title: "NO KP"
                 },
                 {
                     data: 'role',
                     name: 'role',
-                    title: "Kategori"
+                    title: "KATEGORI",
+                    render: function(data, type, row) {
+                        switch (data) {
+                            case 'STUDENT':
+                                return 'PELAJAR';
+                            case 'TEACHER':
+                                return 'GURU';
+                            case 'ENTREPRENEUR':
+                                return 'USAHAWAN';
+                            case 'SECRETARIAT':
+                                return 'SEKRETARIAT';
+                            default:
+                                return data;
+                        }
+                    }
                 },
                 {
                     data: 'email',
                     name: 'email',
-                    title: "Emel"
+                    title: "EMEL"
                 },
                 {
                     data: 'phone',
                     name: 'phone',
-                    title: "Nombor Telefon"
+                    title: "NOMBOR TELEFON"
                 },
                 {
                     data: 'badge',
                     name: 'badge',
-                    title: "Status"
+                    title: "STATUS"
                 },
                 {
                     data: 'action',
                     name: 'action',
-                    title: "Tindakan"
+                    title: "TINDAKAN"
                 }
 
             ]
@@ -651,6 +690,28 @@
             $("#buttonFinish").show();
 
 
+        }
+    }
+
+    function previewImages() {
+        var files = document.getElementById("uploadImage").files;
+        var previewArea = document.getElementById("imagePreviewArea");
+        previewArea.innerHTML = ''; // Clear existing images
+
+        if (files) {
+            Array.from(files).forEach(file => {
+                var reader = new FileReader();
+                reader.onloadend = function() {
+                    var img = document.createElement('img');
+                    img.src = reader.result;
+                    img.classList.add('img-fluid');
+                    img.style.width = '400px';
+                    img.style.height = '320px';
+                    img.style.margin = '5px';
+                    previewArea.appendChild(img);
+                }
+                reader.readAsDataURL(file);
+            });
         }
     }
 </script>

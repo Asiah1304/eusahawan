@@ -97,7 +97,7 @@ class CreateTeacherCommand extends Command
                 //         'roles_id' => $teacher->_id,
                 //     ]);
 
-                //     // Notify::success("Successfully create user. Email verification was sent.", "Success",["closeButton" => true]);
+                //     // Notify::success("Successfully create user. Email verification was sent.", "BERJAYA",["closeButton" => true]);
                 //     $this->sendVerifyEmail($user->email, $user->roles_id);
                 //     //  return redirect("/mye-usahawan/teachers");
                 // } else {

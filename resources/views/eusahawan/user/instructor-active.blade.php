@@ -11,7 +11,7 @@
 
         <div class="card">
             <div class="card-header">
-                <h4 class="card-title">Senarai</h4>
+                <h4 class="card-title">SENARAI INSTRUKTOR</h4>
             </div>
             <div class="card-body">
                 <div class="row">
@@ -47,7 +47,7 @@
                             selected: null
                         }
                     },
-                    messageTop: "Senarai Instructor",
+                    messageTop: "SENARAI INSTRUKTUR",
                 },
                 {
                     extend: 'pdf',
@@ -58,7 +58,7 @@
                             selected: null
                         }
                     },
-                    messageTop: "Senarai Instructor",
+                    messageTop: "SENARAI INSTRUKTUR",
                 }
             ],
             ajax: "{{ route('myeusahawan.user.list-users',['instructor']) }}",
@@ -72,37 +72,37 @@
                 {
                     data: 'fullName',
                     name: 'fullName',
-                    title: "Nama"
+                    title: "NAMA"
                 },
                 {
                     data: 'institution',
                     name: 'institution',
-                    title: "Institusi"
+                    title: "SEKOLAH"
                 },
                 {
                     data: 'nric',
                     name: 'nric',
-                    title: "NRIC"
+                    title: "NO KP"
                 },
                 {
                     data: 'email',
                     name: 'email',
-                    title: "Emel"
+                    title: "EMEL"
                 },
                 {
                     data: 'region',
                     name: 'region',
-                    title: "Daerah"
+                    title: "DAERAH"
                 },
                 {
                     data: 'state',
                     name: 'state',
-                    title: "Negeri"
+                    title: "NEGERI"
                 },
                 {
                     data: 'action',
                     name: 'action',
-                    title: "Tindakan"
+                    title: "TINDAKAN"
                 }
             ]
         });

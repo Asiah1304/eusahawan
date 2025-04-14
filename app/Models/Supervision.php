@@ -4,9 +4,9 @@ namespace App\Models;
 use App\Models\User;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
-use Jenssegers\Mongodb\Eloquent\Model;
+use App\Models\BaseMongoModel;
 
-class Supervision extends Model
+class Supervision extends BaseMongoModel
 {
     use HasFactory;
     protected $fillable = [

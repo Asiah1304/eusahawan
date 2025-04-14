@@ -38,8 +38,8 @@
                   <div class=" row">
                      <div class="border rounded bg-white col-sm-8">
                         <div class="box-title border-bottom p-3">
-                           <h6 class="m-0">Profil Pengguna</h6>
-                           <p class="mb-0 mt-0 small">Informasi ini akan digunakan untuk menghubungi anda.
+                           <h6 class="m-0">PROFIL PENGGUNA</h6>
+                           <p class="mb-0 mt-0 small">{{strtoupper('Informasi ini akan digunakan untuk menghubungi anda.')}}
                            </p>
                         </div>
                         <div class="box-body p-3">
@@ -49,12 +49,12 @@
                               <div class="col-sm-6 mb-2">
                                  <div class="form-group">
                                     <label id="name" class="form-label font-weight-bold">
-                                       Nama Penuh
+                                       NAMA PENUH
                                        <span class="text-danger">*</span>
                                     </label>
                                     <div class="form-group">
-                                       <input type="text" oninput="this.value = this.value.toUpperCase()" class="form-control" name="fullName" id="fullName" value="{{$user->get('fullName')}}" placeholder="Full Name" {{Auth::user()->isApproved && Auth::user()->registerComplete ? 'readonly' : 'required'}}>
-                                       <small class="form-text text-muted">Nama Penuh seperti dalam Kad Pengenalan</small>
+                                       <input type="text" oninput="this.value = this.value.toUpperCase()" class="form-control" name="fullName" id="fullName" value="{{$user->get('fullName')}}" placeholder="NAMA PENUH" {{Auth::user()->isApproved && Auth::user()->registerComplete ? 'readonly' : 'required'}}>
+                                       <small class="form-text text-muted">NAMA PENUH SEPERTI DALAM KAD PENGENALAN</small>
                                     </div>
                                  </div>
                               </div>
@@ -63,7 +63,7 @@
                               <div class="col-sm-6 mb-2">
                                  <div class="form-group">
                                     <label id="nric" class="form-label font-weight-bold">
-                                       NRIC
+                                       NO KAD PENGENALAN
                                        <span class="text-danger">*</span>
                                     </label>
                                     <div class="form-group">
@@ -79,7 +79,7 @@
                               <div class="col-md-6 mb-3 mb-sm-6">
                                  <div class="form-group">
                                     <label id="nameLabel" class="form-label font-weight-bold">
-                                       Kategori
+                                       KATEGORI
                                        <span class="text-danger">*</span>
                                     </label>
                                     <div class="form-group">
@@ -92,7 +92,7 @@
                               <div class="col-sm-6 mb-2">
                                  <div class="form-group">
                                     <label id="bod" class="form-label font-weight-bold">
-                                       Tarikh Lahir
+                                       TARIKH LAHIR
                                        <span class="text-danger">*</span>
                                     </label>
                                     <div class="form-group">
@@ -108,7 +108,7 @@
                               <div class="col-sm-6 mb-2">
                                  <div class="form-group">
                                     <label id="email" class="form-label font-weight-bold">
-                                       Alamat Emel
+                                       ALAMAT EMEL
                                        <span class="text-danger">*</span>
                                     </label>
                                     <div class="form-group">
@@ -126,7 +126,7 @@
                               <div class="col-sm-6 mb-2">
                                  <div class="form-group">
                                     <label id="phoneNumber" class="form-label font-weight-bold">
-                                       Nombor Telefon
+                                       NOMBOR TELEFON
                                        <span class="text-danger">*</span>
                                     </label>
                                     <div class="form-group">
@@ -142,7 +142,7 @@
                               <div class="col-sm-12 mb-2">
                                  <div class="form-group">
                                     <label id="address" class="form-label font-weight-bold">
-                                       Alamat
+                                       ALAMAT
                                        <span class="text-danger">*</span>
                                     </label>
                                     <div class="form-group">
@@ -159,14 +159,14 @@
                               <div class="col-sm-6 mb-2">
                                  <div class="form-group">
                                     <label id="lblstate" class="form-label font-weight-bold">
-                                       Negeri
+                                       NEGERI
                                        <span class="text-danger">*</span>
                                     </label>
                                     <div class="form-group">
                                        <select class="form-control custom-select" id="state" name="state_id" required>
                                           <option value=""></option>
                                           @foreach ($states as $state)
-                                          <option value="{{ $state->_id }}" {{($state->_id == $user->get('state_id') ? 'selected' :'' )}}>{{ ucfirst($state->name)}}</option>
+                                          <option value="{{ $state->_id }}" {{($state->_id == $user->get('state_id') ? 'selected' :'' )}}>{{ strtoupper($state->name)}}</option>
                                           @endforeach
                                        </select>
                                     </div>
@@ -177,7 +177,7 @@
                               <div class="col-sm-6 mb-2">
                                  <div class="form-group">
                                     <label id="lblregion" class="form-label font-weight-bold">
-                                       Daerah
+                                       DAERAH
                                        <span class="text-danger">*</span>
                                     </label>
                                     <div class="form-group">
@@ -194,7 +194,7 @@
                               <div class="col-sm-6 mb-2">
                                  <div class="form-group">
                                     <label id="postcode" class="form-label font-weight-bold">
-                                       Poskod
+                                       POSKOD
                                        <span class="text-danger">*</span>
                                     </label>
                                     <div class="form-group">
@@ -207,7 +207,7 @@
                               <div class="col-md-6 mb-3 mb-sm-6">
                                  <div class="form-group">
                                     <label id="uploadNRIC" class="form-label font-weight-bold">
-                                       NRIC Telah Dimuat Naik
+                                       DOKUMEN PENGENALAN
                                        <span class="text-danger">*</span>
                                     </label>
                                     <div class="form-group input-group mb-3">
@@ -215,7 +215,7 @@
                                           @if(!(Auth::user()->isApproved && Auth::user()->registerComplete))
                                           <input type="file" class="form-control-file" id="uploadNRIC" name="uploadNRIC" {{(count($nric_file)>0) ? '' : 'required'}}>
                                           @endif
-                                          <a href="/download/{{$nric_file->get('path')}}">{{$nric_file->get('name')}}</a>
+                                          <a href="/download?path={{$nric_file->get('path')}}">{{$nric_file->get('name')}}</a>
                                        </div>
                                     </div>
                                  </div>
@@ -238,7 +238,7 @@
                               <div class="col">
                                  <div class="form-group">
                                     <label id="name" class="form-label">
-                                       Nama Institusi
+                                       NAMA SEKOLAH
                                     </label>
                                     @can('isUser')
                                     @if (!in_array(Auth::user()->role->name, ["teacher"]))
@@ -246,7 +246,7 @@
                                        <option value=""></option>
                                        @if(count($institutions) > 0)
                                        @foreach ($institutions as $institution)
-                                       <option value="{{ $institution->institution->_id }}" {{($institution->institution->_id == $user->get('institution_id') ? 'selected' :'' )}}>{{ ucfirst($institution->institution->name)}}</option>
+                                       <option value="{{ $institution->institution->_id }}" {{($institution->institution->_id == $user->get('institution_id') ? 'selected' :'' )}}>{{ strtoupper($institution->institution->name)}}</option>
                                        @endforeach
                                        @endif
                                     </select>
@@ -256,7 +256,7 @@
                                     @if(count($institutions) > 0)
                                     @foreach ($institutions as $institution)
                                     @if($institution->institution->_id == $user->get('institution_id'))
-                                    <input type="text" class="form-control" value="{{ ucfirst($institution->institution->name) }}" disabled>
+                                    <input type="text" class="form-control" value="{{ strtoupper($institution->institution->name) }}" disabled>
                                     @endif
                                     @endforeach
                                     @endif
@@ -275,14 +275,14 @@
                         @cannot('isTeacher')
                         <div class="border rounded bg-white mb-3 mt-0">
                            <div class="box-title border-bottom p-3">
-                              <h6 class="m-0">Penyelia</h6>
+                              <h6 class="m-0">PENYELIA</h6>
                            </div>
                            <div class="box-body p-3">
 
                               <div class="col">
                                  <div class="form-group">
                                     <label id="name" class="form-label">
-                                       Nama
+                                       NAMA
                                     </label>
                                     <input type="text" class="form-control" value="{{$mentor->get('fullName')}}" disabled>
                                  </div>
@@ -294,23 +294,23 @@
 
                         <div class="border rounded bg-white">
                            <div class="box-title border-bottom p-3">
-                              <h6 class="m-0">Pengalaman</h6>
+                              <h6 class="m-0">PENGALAMAN</h6>
                            </div>
                            <div class="box-body p-3">
                               <div class="col">
                                  <div class="form-group">
                                     <label id="name" class="form-label">
-                                       Tahap Pendidikan Tertinggi
+                                       TAHAP PENDIDIKAN TERTINGGI
                                     </label>
                                     <div class="form-group">
                                        <!-- <input type="text" class="form-control" name="eduLevel" id="eduLevel" value="{{$user->get('eduLevel')}}" placeholder="Ex. Diploma" > -->
                                        <select class="form-control custom-select" id="eduLevel" name="eduLevel">
                                           <option value=""></option>
                                           <option value="SPM" {{($user->get('eduLevel') == "SPM" ? 'selected' :'' )}}>SPM</option>
-                                          <option value="Diploma" {{($user->get('eduLevel') == "Diploma" ? 'selected' :'' )}}>Diploma</option>
-                                          <option value="Degree" {{($user->get('eduLevel') == "Degree" ? 'selected' :'' )}}>Degree</option>
-                                          <option value="Master" {{($user->get('eduLevel') == "Master" ? 'selected' :'' )}}>Master</option>
-                                          <option value="Phd" {{($user->get('eduLevel') == "Phd" ? 'selected' :'' )}}>Phd</option>
+                                          <option value="DIPLOMA" {{($user->get('eduLevel') == "DIPLOMA" ? 'selected' :'' )}}>DIPLOMA</option>
+                                          <option value="IJAZAH" {{($user->get('eduLevel') == "IJAZAH" ? 'selected' :'' )}}>IJAZAH</option>
+                                          <option value="SARJANA" {{($user->get('eduLevel') == "SARJANA" ? 'selected' :'' )}}>SARJANA</option>
+                                          <option value="PHD" {{($user->get('eduLevel') == "PHD" ? 'selected' :'' )}}>PHD</option>
                                        </select>
                                     </div>
                                  </div>
@@ -318,17 +318,17 @@
                               <div class="col">
                                  <div class="form-group">
                                     <label id="name" class="form-label">
-                                       Pekerjaan
+                                       PEKERJAAN
                                     </label>
                                     <div class="form-group">
-                                       <input type="text" class="form-control" name="occupation" id="occupation" value="" placeholder="Ex. Software Developer" oninput="this.value = this.value.toUpperCase()">
+                                       <input type="text" class="form-control" name="occupation" id="occupation" value="{{$user->get('occupation')}}" placeholder="Ex. Software Developer" oninput="this.value = this.value.toUpperCase()">
                                     </div>
                                  </div>
                               </div>
                               <div class="col">
                                  <div class="form-group">
                                     <label id="name" class="form-label">
-                                       Posisi
+                                       POSISI
                                     </label>
                                     <div class="form-group">
                                        <input type="text" class="form-control" name="position" id="position" value="{{$user->get('position')}}" placeholder="Ex. Junior" oninput="this.value = this.value.toUpperCase()">
@@ -338,7 +338,7 @@
                               <div class="col">
                                  <div class="form-group">
                                     <label id="name" class="form-label">
-                                       Kecekapan
+                                       KEMAHIRAN
                                     </label>
                                     <div class="form-group">
                                        <input type="text" class="form-control" name="expertise" id="expertise" value="{{$user->get('expertise')}}" placeholder="Ex. Developer" oninput="this.value = this.value.toUpperCase()">
@@ -348,7 +348,7 @@
                               <div class="col">
                                  <div class="form-group">
                                     <label id="name" class="form-label">
-                                       Tahun Mula
+                                       TAHUN MULA
                                     </label>
                                     <div class="form-group">
                                        <input type="text" class="form-control" name="start_year" id="start_year" value="{{$user->get('start_year')}}" placeholder="2020">
@@ -358,7 +358,7 @@
                               <div class="col">
                                  <div class="form-group">
                                     <label id="name" class="form-label">
-                                       Tahun Akhir
+                                       TAHUN AKHIR
                                     </label>
                                     <div class="form-group">
                                        <input type="text" class="form-control" name="end_year" id="end_year" value="{{$user->get('end_year')}}" placeholder="2021">
@@ -375,8 +375,8 @@
 
                   </div>
                   <div class="mb-3 mt-3 text-right col-md-8 ml-3">
-                     <button class="font-weight-bold btn btn-success rounded p-3" form="account_setting_validator" type="submit" value="Submit">
-                        &nbsp;&nbsp;&nbsp;&nbsp; Kemaskini &nbsp;&nbsp;&nbsp;&nbsp;
+                     <button class="font-weight-bold btn btn-success rounded p-3" form="account_setting_validator" type="submit" value="KEMASKINI">
+                        &nbsp;&nbsp;&nbsp;&nbsp; KEMASKINI &nbsp;&nbsp;&nbsp;&nbsp;
 
                      </button>
                   </div>

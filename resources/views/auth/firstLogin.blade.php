@@ -2,7 +2,7 @@
 <!DOCTYPE html>
 <html>
 <head>
-    <title>Log Masuk Pertama Kali | BPU</title>
+    <title>LOG MASUK PERTAMA KALI | BPU</title>
     <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
     <link rel="shortcut icon" href="{{asset('/img/logo-pkink.png')}}"/>
     <!--Global styles -->
@@ -48,10 +48,10 @@ z-index: 999999">
                                 <img src="{{asset('/img/logo-pkink.png')}}" alt="pkink logo" class="logo-img"> 
                                 <br>
                                 <span class="text-white">
-                                Bahagian Pembangunan Usahawan
+                                BAHAGIAN PEMBANGUNAN <br> USAHAWAN
                                 <br>
                                 <br>
-                                Log Masuk Pertama Kali
+                                LOG MASUK PERTAMA KALI
                                 </span>
                             </h3>
                         </div>
@@ -67,7 +67,7 @@ z-index: 999999">
                                         @csrf
                                         <div class="form-group row" >
                                             <div class="col-sm-12" id="identity-form">
-                                                <label for="nric" class="col-form-label">NRIC *</label>
+                                                <label for="nric" class="col-form-label">NO KP *</label>
                                                 <div class="input-group input-group-prepend">
                                                     <span class="input-group-text border-right-0 rounded-left">
                                                         <i class="fa fa-credit-card text-danger"></i></span>
@@ -75,7 +75,7 @@ z-index: 999999">
                                                 </div>
                                             </div>
                                             <div class="col-sm-12">
-                                                <label for="password" class="col-form-label text-sm-right">Kata Laluan *</label>
+                                                <label for="password" class="col-form-label text-sm-right">KATA LALUAN *</label>
                                                 <div class="input-group input-group-prepend">
                                                     <span class="input-group-text border-right-0 rounded-left">
                                                         <i class="fa fa-key text-danger"></i>
@@ -86,12 +86,12 @@ z-index: 999999">
                                         </div>
                                         <div class="form-group row">
                                             <div class="col-sm-12">
-                                                <label for="confirmpassword" class="col-form-label">Sahkan Kata Laluan *</label>
+                                                <label for="confirmpassword" class="col-form-label">PENGESAHAN KATA LALUAN *</label>
                                                 <div class="input-group input-group-prepend">
                                                 <span class="input-group-text border-right-0 rounded-left">
                                                     <i class="fa fa-key text-danger"></i>
                                                 </span>
-                                                    <input type="password" placeholder="Sahkan Kata Laluan" name="confirmpassword" id="confirmpassword1" class="form-control" />
+                                                    <input type="password" placeholder="PENGESAHAN KATA LALUAN" name="confirmpassword" id="confirmpassword1" class="form-control" />
                                                 </div>
                                             </div>
                                         </div>
@@ -100,8 +100,8 @@ z-index: 999999">
                                         <div class="form-group">
                                             <div class="row">
                                                 <div class="col-lg-12">
-                                                    <input type="submit" value="Submit" class="btn bg-pkink text-white"/>
-                                                    <button type="reset" class="btn btn-warning">Tetapkan Semula</button>
+                                                    <input type="submit" value="KEMASKINI" class="btn bg-pkink text-white"/>
+                                                    <button type="reset" class="btn btn-warning">TETAPKAN SEMULA</button>
                                                 </div>
                                             </div>
                                         </div>

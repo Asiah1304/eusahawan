@@ -14,16 +14,13 @@ use App\Models\User_details as Details;
 use App\Models\User_occupation as Occupation;
 use App\Models\User_archive as UserArchives;
 
-
 use App\Models\Institution;
 use App\Models\Company;
 use App\Models\Document_upload;
 use App\Models\Supervision;
 use App\Models\Grade;
 
-
-
-
+use Carbon\Carbon;
 
 use Illuminate\Notifications\Notifiable;
 use Laravel\Sanctum\HasApiTokens;
@@ -185,7 +182,7 @@ class User extends Authenticatable
         
         $user = $request->only('email','institution_id', 'roles_id');
         $user_details = $request->only('phoneNumber','address','state_id','region_id','postcode');
-        $user_occupation = $request->only('eduLevel','Occupation','position','expertise','start_year','end_year');
+        $user_occupation = $request->only('eduLevel','occupation','position','expertise','start_year','end_year');
         $nric_file = $request->file('uploadNRIC');
         $profile_img =  $request->file('profileImg');
         $fullName = $request->only('fullName');
@@ -212,8 +209,25 @@ class User extends Authenticatable
       
         return true;
     }
-    
 
+    public function calculateAge()
+    {
+        $birthYear = substr($this->nric, 0, 2);
+        $birthMonth = substr($this->nric, 2, 2);
+        $birthDay = substr($this->nric, 4, 2);
+
+        $centuryPrefix = $birthYear > date('y') ? '19' : '20';
+        $fullBirthYear = $centuryPrefix . $birthYear;
+
+        $dob = Carbon::create($fullBirthYear, $birthMonth, $birthDay);
+
+        return $dob->age;
+    }
+
+    public function calculateGender()
+    {
+        $lastDigit = substr($this->nric, -1);
+        return (intval($lastDigit) % 2 == 0) ? 'P' : 'L';
+    }
     
-   
 }

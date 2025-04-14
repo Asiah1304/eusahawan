@@ -10,7 +10,7 @@
     <div class="fade-in">
         <div class="card">
             <div class="card-header">
-                <h4 class="card-title">Senarai Acara Ditutup</h4>
+                <h4 class="card-title">SENARAI PROGRAM TELAH SELESAI TANPA LAPORAN</h4>
             </div>
             <div class="card-body">
                 <div class="row">
@@ -45,7 +45,7 @@
                             selected: null
                         }
                     },
-                    messageTop: "Senarai Program Telah Tutup",
+                    messageTop: "SENARAI PROGRAM TELAH SELESAI TANPA LAPORAN",
                 },
                 {
                     extend: 'pdf',
@@ -56,7 +56,7 @@
                             selected: null
                         }
                     },
-                    messageTop: "Senarai Program Telah Tutup",
+                    messageTop: "SENARAI PROGRAM TELAH SELESAI TANPA LAPORAN",
                 }
             ],
             ajax: "{{ route('event.list.closed') }}",
@@ -70,52 +70,52 @@
                 {
                     data: 'name',
                     name: 'name',
-                    title: "Nama"
+                    title: "NAMA"
                 },
                 {
                     data: 'anugerah',
                     name: 'anugerah',
-                    title: "Anugerah"
+                    title: "ANUGERAH"
                 },
                 {
                     data: 'category',
                     name: 'category',
-                    title: "Kategori Program"
+                    title: "KATEGORI PROGRAM"
                 },
                 {
                     data: 'type',
                     name: 'type',
-                    title: "Jenis"
+                    title: "JENIS"
                 },
                 {
                     data: 'location',
                     name: 'location',
-                    title: "Lokasi"
+                    title: "LOKASI"
                 },
                 {
                     data: 'create_by',
                     name: 'create_by',
-                    title: "Dicipta oleh"
+                    title: "DICIPTA OLEH"
                 },
                 {
                     data: 'approve_by',
                     name: 'approve_by',
-                    title: "Diluluskan Oleh"
+                    title: "DILULUSKAN OLEH"
                 },
                 {
                     data: 'start_date',
                     name: 'start_date',
-                    title: "Majlis Mula"
+                    title: "PROGRAM MULA"
                 },
                 {
                     data: 'end_date',
                     name: 'end_date',
-                    title: "Majlis Tamat"
+                    title: "PROGRAM TAMAT"
                 },
                 {
                     data: 'action',
                     name: 'action',
-                    title: "Tindakan"
+                    title: "TINDAKAN"
                 }
             ]
         });

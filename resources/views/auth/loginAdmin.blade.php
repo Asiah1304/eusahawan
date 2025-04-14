@@ -2,7 +2,7 @@
 <!DOCTYPE html>
 <html>
 <head>
-    <title>Log Masuk | BPU</title>
+    <title>LOG MASUK | BPU</title>
     <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
     <link rel="shortcut icon" href="{{asset('/img/thelogo250x250')}}"/>
     <!--Global styles -->
@@ -48,10 +48,10 @@ z-index: 999999">
                                 <img src="{{asset('/img/logo-pkink.png')}}" alt="pkink logo" class="logo-img"> 
                                 <br>
                                 <span class="text-white">
-                                Bahagian Pembangunan Usahawan
+                                BAHAGIAN PEMBANGUNAN <br> USAHAWAN
                                 <br>
                                 <br>
-                                Log Masuk
+                                LOG MASUK
                                 </span>
                             </h3>
                         </div>
@@ -59,16 +59,16 @@ z-index: 999999">
                             <form action="/login/admin" id="login_validator" method="post" class="login_validator">
                             @csrf
                                 <div class="form-group">
-                                    <label for="email" class="col-form-label"> E-mail</label>
+                                    <label for="email" class="col-form-label"> EMEL</label>
                                     <div class="input-group input-group-prepend">
                                         <span class="input-group-text border-right-0 rounded-left input_email"><i
                                                 class="fa fa-envelope text-danger"></i></span>
-                                        <input type="text" class="form-control  form-control-md" id="email" name="email" placeholder="E-mail">
+                                        <input type="text" class="form-control  form-control-md" id="email" name="email" placeholder="EMEL">
                                     </div>
                                 </div>
                                 <!--</h3>-->
                                 <div class="form-group">
-                                    <label for="password" class="col-form-label">Kata Laluan</label>
+                                    <label for="password" class="col-form-label">KATA LALUAN</label>
                                     <div class="input-group input-group-prepend">
                                         <span class="input-group-text border-right-0 rounded-left addon_password"><i
                                                 class="fa fa-lock text-danger"></i></span>
@@ -78,7 +78,7 @@ z-index: 999999">
                                 <div class="form-group">
                                     <div class="row">
                                         <div class="col-lg-12">
-                                            <input type="submit" value="Log Masuk" class="btn bg-pkink text-white btn-block login_button">
+                                            <input type="submit" value="LOG MASUK" class="btn bg-pkink text-white btn-block login_button">
                                         </div>
                                     </div>
                                 </div>

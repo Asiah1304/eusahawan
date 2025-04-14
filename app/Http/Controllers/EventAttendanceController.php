@@ -28,7 +28,7 @@ class EventAttendanceController extends Controller
             ->first();
 
         if (empty($qrcode) && Auth::check()) {
-            Notify::error("Event QR Code is Expired !", "Attendance", ["closeButton" => true]);
+            Notify::error("KOD QR PROGRAM TAMAT TEMPOH!", "Attendance", ["closeButton" => true]);
             return redirect('home');
         } else if (empty($qrcode)) {
             return view('event.attendance.checked-in')->with('message', "Event QRCode/Link is Expired !");
@@ -40,7 +40,7 @@ class EventAttendanceController extends Controller
         } else {
             $participated = Event_attendees::where(['user_id' => Auth::id(), 'event_id' => $event_id, 'status' => 'approve'])->first();
             if (empty($participated)) {
-                Notify::error("User Not Participate In Event !", "Attendance", ["closeButton" => true]);
+                Notify::error("PENGGUNA TIDAK BERDAFTAR DALAM PROGRAM!", "Attendance", ["closeButton" => true]);
                 return redirect('home');
             }
 
@@ -60,7 +60,7 @@ class EventAttendanceController extends Controller
                 ]);
             }
 
-            Notify::success("Your Attended Is Recorded, Thank You !", "Attendance", ["closeButton" => true]);
+            Notify::success("KEHADIRAN NADA TELAH DIREKODKAN. TERIMA KASIH!", "Attendance", ["closeButton" => true]);
             return redirect('home')->with('message', "Your Attended Is Recorded, Thank You!");
         }
     }
@@ -69,13 +69,13 @@ class EventAttendanceController extends Controller
     {
         $user = User::where(['nric' => $request->nric, 'roles_id' => $request->roles])->first();
         if (empty($user)) {
-            Notify::error("User Did not Participated in Event !", "Attendance", ["closeButton" => true]);
+            Notify::error("PENGGUNA TIDAK BERDAFTAR DALAM PROGRAM!", "Attendance", ["closeButton" => true]);
             return redirect(url()->previous());
         }
 
         $participated = Event_attendees::where(['user_id' => $user['_id'], 'event_id' => $request->event_id, 'status' => 'approve'])->first();
         if (empty($participated)) {
-            Notify::error("User Not Participate In Event !", "Attendance", ["closeButton" => true]);
+            Notify::error("PENGGUNA TIDAK BERDAFTAR DALAM PROGRAM!", "Attendance", ["closeButton" => true]);
             return redirect(url()->previous());
         }
         $attended = Attendance::where([

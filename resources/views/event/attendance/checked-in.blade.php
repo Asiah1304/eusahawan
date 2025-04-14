@@ -49,18 +49,18 @@ z-index: 999999">
                                 <img src="{{asset('/img/logo-pkink.png')}}" alt="pkink logo" class="logo-img">
                                 <br>
                                 <span class="text-white">
-                                Bahagian Pembangunan Usahawan
+                                BAHAGIAN PEMBANGUNAN <br> USAHAWAN
                                 <br>
                                 <br>
-                                    Daftar Masuk Acara
+                                    DAFTAR MASUK PROGRAM
                                 </span>
                             </h3>
                         </div>
                         <div class="bg-white card-body">
                             <br><br><br>
-                            <h4 class="text-center"> Terima kasih kerana menyertai Acara BPU</h4>
+                            <h4 class="text-center"> TERIMA KASIH KERANA MENYERTAI PROGRAM BPU</h4>
                             <br>
-                            <p class="text-center">{{$message}}</p>
+                            <p class="text-center">{{strtoupper($message)}}</p>
                         </div>
                     </div>
                 </div>

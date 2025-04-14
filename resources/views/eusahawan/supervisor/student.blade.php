@@ -35,12 +35,12 @@
             @endif
 
             <div class="box-body p-3">
-                <p class="text-center font-weight-bold">Tambah Pelajar</p>
+                <p class="text-center font-weight-bold">{{strtoupper("Tambah Pelajar")}}</p>
                 <form id="register_valid_student" class="form form-horizontal form-bordered login_validator" action="/mye-usahawan/register/student" method="POST">
                     @csrf
                     <div class="form-body">
                         <div class="form-group row mx-auto">
-                            <label class="col-sm-2 label-control" for="nric">NRIC</label>
+                            <label class="col-sm-2 label-control" for="nric">NO KP</label>
                             <div class="col-sm-9">
                                 <div class="position-relative">
                                     <input type="text" id="nric" name="nric" placeholder="NRIC" class="form-control">
@@ -49,7 +49,7 @@
                         </div>
 
                         <div class="form-group row mx-auto">
-                            <label class="col-sm-2 label-control" for="name">Nama Penuh</label>
+                            <label class="col-sm-2 label-control" for="name">{{strtoupper("Nama Penuh")}}</label>
                             <div class="col-sm-9">
                                 <div class="position-relative">
                                     <input type="text" id="name" name="fullName" placeholder="Nama Penuh" class="form-control" oninput="this.value = this.value.toUpperCase()">
@@ -57,14 +57,14 @@
                             </div>
                         </div>
                         <div class="form-group row mx-auto">
-                            <label class="col-sm-2 label-control" for="grade">Gred</label>
+                            <label class="col-sm-2 label-control" for="grade">TINGKATAN</label>
                             <div class="col-sm-9">
                                 <div class="position-relative">
                                     <select class="form-control" id="grade_id" name="grade_id">
-                                        <option value="" disabled selected>Pilih Gred</option>
+                                        <option value="" disabled selected>PILIH TINGKATAN</option>
                                         @if(count($grades) > 0)
                                         @foreach ($grades as $grade)
-                                        <option value="{{ $grade->_id }}">{{ ucfirst($grade->name)}}</option>
+                                        <option value="{{ $grade->_id }}">{{ strtoupper($grade->name)}}</option>
                                         @endforeach
                                         @endif
                                     </select>
@@ -73,7 +73,7 @@
                         </div>
 
                         <div class="form-group row mx-auto">
-                            <label class="col-sm-2 label-control" for="year">Tahun</label>
+                            <label class="col-sm-2 label-control" for="year">TAHUN</label>
                             <div class="col-sm-9">
                                 <div class="position-relative">
                                     <input class="form-control year" name="year" type="number" id="year" value="{{ now()->year }}" min="1900" max="{{ now()->year }}">
@@ -81,7 +81,7 @@
                             </div>
                         </div>
                         <div class="form-group row mx-auto">
-                            <label class="col-sm-2 label-control" for="email">Emel</label>
+                            <label class="col-sm-2 label-control" for="email">EMEL</label>
                             <div class="col-sm-9">
                                 <div class="position-relative">
                                     <input type="text" id="email" name="email" placeholder="Emel" class="form-control">
@@ -89,7 +89,7 @@
                             </div>
                         </div>
                         <div class="form-group row mx-auto">
-                            <label class="col-sm-2 label-control" for="phoneNumber">Nombor Telefon</label>
+                            <label class="col-sm-2 label-control" for="phoneNumber">NOMBOR TELEFON</label>
                             <div class="col-sm-9">
                                 <div class="position-relative">
                                     <input type="text" id="phoneNumber" name="phoneNumber" placeholder="Nombor Telefon" class="form-control">
@@ -98,7 +98,7 @@
                         </div>
 
                         <div class="form-group row mx-auto">
-                            <label class="col-sm-2 label-control" for="address">Alamat</label>
+                            <label class="col-sm-2 label-control" for="address">ALAMAT</label>
                             <div class="col-sm-9">
                                 <div class="position-relative">
                                     <textarea type="text" placeholder="Address" rows=5 class="form-control" name="address"></textarea>
@@ -109,20 +109,20 @@
 
 
                         <div class="form-group row mx-auto">
-                            <label class="col-sm-2 label-control" for="state1">Negeri</label>
+                            <label class="col-sm-2 label-control" for="state1">NEGERI</label>
                             <div class="col-sm-4">
                                 <div class="position-relative">
                                     <select class="form-control" id="state1" name="state_id" required>
-                                        <option value="" selected disabled>Pilih Negeri</option>
+                                        <option value="" selected disabled>PILIH NEGERI</option>
                                         @foreach ($states as $state)
-                                        <option value="{{ $state->_id }}">{{ ucfirst($state->name)}}</option>
+                                        <option value="{{ $state->_id }}">{{ strtoupper($state->name)}}</option>
                                         @endforeach
                                     </select>
                                 </div>
                             </div>
                         </div>
                         <div class="form-group row mx-auto">
-                            <label class="col-sm-2 label-control" for="email">Daerah</label>
+                            <label class="col-sm-2 label-control" for="email">DAERAH</label>
                             <div class="col-sm-4">
                                 <div class="position-relative">
                                     <select class="form-control" id="region1" name="region_id" required>
@@ -133,7 +133,7 @@
                         </div>
 
                         <div class="form-group row mx-auto">
-                            <label class="col-sm-2 label-control" for="postcode">Postkod</label>
+                            <label class="col-sm-2 label-control" for="postcode">POSKOD</label>
                             <div class="col-sm-4">
                                 <div class="position-relative">
                                     <input type="text" placeholder="Postcode" name="postcode" id="postcode" class="form-control">
@@ -144,8 +144,8 @@
 
                         <div class="row form-group">
                             <div class="col-sm-10 mb-1">
-                                <button class="btn mt-1 btn-info float-right" type="submit" value="Hantar">
-                                    <i class="la la-filter"></i> Hantar
+                                <button class="btn mt-1 btn-info float-right" type="submit" value="HANTAR">
+                                    <i class="la la-filter"></i> HANTAR
                                 </button>
                             </div>
                         </div>
@@ -158,7 +158,7 @@
             <div class="card col-sm-10">
                 <div class="card-header">
                     <div class="form-group row justify-content-center">
-                        <label for="year" class="col-form-label">Tapis mengikut Tahun</label>
+                        <label for="year" class="col-form-label">TAHUN</label>
                         <div class="col-sm-4">
                             <input type="number" id="student_year_filter" class="form-control" value="{{ now()->year }}" min="1900" max="{{ now()->year }}" maxlength="4">
                         </div>
@@ -168,7 +168,7 @@
         </div>
         <div class="card">
             <div class="card-header">
-                <h5 class="card-title">Senarai Pelajar</h5>
+                <h5 class="card-title">SENARAI PELAJAR</h5>
             </div>
             <div class="card-body">
                 <div class="row">
@@ -181,37 +181,54 @@
 
         <div class="modal fade" id="update-profile" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true">
             <div class="modal-dialog" role="document">
-                <form method="POST" class="modal_form" id="modal_form" action="/upgrade" data-name="dfd">
+                <form method="POST" class="modal_form" id="modal_form" action="/mye-usahawan/upgrade/student">
                     @csrf
                     <div class="modal-content">
-
                         <div class="modal-header">
-                            <h4 class="modal-title" id="myModalLabel">Naik Taraf/Turun Taraf Pelajar</h4>
+                            <h4 class="modal-title" id="myModalLabel">NAIK/TURUN TARAF PELAJAR</h4>
                             <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
                         </div>
 
                         <div class="modal-body">
+                            <!-- Hidden ID -->
+                            <input type="hidden" name="id" id="modal_id">
+
+                            <!-- Full Name -->
                             <div class="form-group">
-                                <label class="debug-url" data-error="wrong" data-success="right" for="defaultForm-email">Nama Pelajar</label>
-                                <input type="text" name="fullName" class="form-control fullName" oninput="this.value = this.value.toUpperCase()">
+                                <label for="modal_fullName">NAMA PELAJAR</label>
+                                <input type="text" name="fullName" class="form-control fullName" id="modal_fullName"
+                                    oninput="this.value = this.value.toUpperCase()">
                             </div>
+
+                            <!-- Grade -->
                             <div class="form-group">
-                                <label class="debug-url" data-error="wrong" data-success="right" for="defaultForm-email">Gred</label>
-                                <input type="text" name="name" class="form-control name" >
+                                <label for="modal_grade">TINGKATAN</label>
+                                <select class="form-control" id="grade_id" name="grade_id">
+                                    <option value="" disabled selected>PILIH TINGKATAN</option>
+                                    @if(count($grades) > 0)
+                                    @foreach ($grades as $grade)
+                                    <option value="{{ $grade->_id }}">{{ strtoupper($grade->name)}}</option>
+                                    @endforeach
+                                    @endif
+                                </select>
                             </div>
+
+                            <!-- Year -->
                             <div class="form-group">
-                                <label data-success="right" for="defaultForm-email">Tahun</label>
+                                <label for="modal_year">TAHUN</label>
+                                <input type="number" name="year" class="form-control" id="modal_year" min="1900" max="{{ now()->year }}">
                             </div>
                         </div>
 
                         <div class="modal-footer">
-                            <button type="button" class="btn btn-default" data-dismiss="modal">Batal</button>
-                            <button type="submit" form="modal_form" class="btn btn-success btn-ok text-white">Pasti</button>
+                            <button type="button" class="btn btn-default" data-dismiss="modal">BATAL</button>
+                            <button type="submit" class="btn btn-success btn-ok text-white">YA</button>
                         </div>
                     </div>
                 </form>
             </div>
         </div>
+
     </div>
 </div>
 
@@ -241,15 +258,22 @@
     $(document).ready(function() {
 
 
-        $('#update').on('show.bs.modal', function(e) {
-            var name = $(e.relatedTarget).data('fullName');
-            var year = $(e.relatedTarget).data('year');
-            $('.name').val(name);
-            $('.mentor_name').val(mentor_name);
+        $(document).on('click', '[data-toggle="modal"]', function(e) {
+            var button = $(e.currentTarget); // Button that triggered the modal
 
-            $(this).find('#modal_form').attr('action', $(e.relatedTarget).data('href'));
+            // Extract data
+            var id = button.data('id');
+            var fullName = button.data('fullname');
+            var year = button.data('year');
+            var grade = button.data('grade');
+
+            // Populate modal fields
+            var modal = $('#update-profile');
+            modal.find('#modal_id').val(id);
+            modal.find('#modal_fullName').val(fullName);
+            modal.find('#modal_year').val(year);
+            modal.find('#modal_grade').val(grade);
         });
-
 
         get_region();
 
@@ -286,7 +310,7 @@
                             selected: null
                         }
                     },
-                    messageTop: "Senarai Pelajar",
+                    messageTop: "SENARAI PELAJAR",
                 },
                 {
                     extend: 'pdf',
@@ -297,7 +321,7 @@
                             selected: null
                         }
                     },
-                    messageTop: "Senarai Pelajar",
+                    messageTop: "SENARAI PELAJAR",
                 }
             ],
             ajax: "{{ route('myeusahawan.institution.supervisor.list',['student']) }}",
@@ -311,37 +335,37 @@
                 {
                     data: 'name',
                     name: 'fullName',
-                    title: "Nama Penuh"
+                    title: "NAMA PENUH"
                 },
                 {
                     data: 'nric',
                     name: 'nric',
-                    title: "NRIC"
+                    title: "NO KP"
                 },
                 {
                     data: 'year',
                     name: 'year',
-                    title: "Tahun"
+                    title: "TAHUN"
                 },
                 {
                     data: 'grade',
                     name: 'grade',
-                    title: "Gred"
+                    title: "TINGKATAN"
                 },
                 {
                     data: 'state',
                     name: 'state',
-                    title: "Negeri"
+                    title: "NEGERI"
                 },
                 {
                     data: 'region',
                     name: 'region',
-                    title: "Daerah"
+                    title: "DAERAH"
                 },
                 {
                     data: 'action',
                     name: 'action',
-                    title: " Tindakan"
+                    title: "TINDAKAN"
                 },
             ]
         });
@@ -365,57 +389,57 @@
                 nric: {
                     validators: {
                         notEmpty: {
-                            message: 'Nombor Kad Pengenalan diperlukan'
+                            message: 'NOMBOR KAD PENGENALAN DIPERLUKAN'
                         },
                         regexp: {
                             regexp: /^\d{12}$/,
-                            message: 'Input bukan nombor Kad Pengenalan yang sah. Masukkan nombor Kad Pengenalan tanpa tanda -'
+                            message: 'INPUT BUKAN NOMBOR KAD PENGENALAN YANG SAH. MASUKKAN NOMBOR KAD PENGENALAN TANPA TANDA -'
                         }
                     }
                 },
                 check: {
                     validators: {
                         notEmpty: {
-                            message: 'Semak pada medan'
+                            message: 'SEMAK PADA MEDAN'
                         }
                     }
                 },
                 address: {
                     validators: {
                         notEmpty: {
-                            message: 'Alamat diperlukan'
+                            message: 'ALAMAT DIPERLUKAN'
                         }
                     }
                 },
                 year: {
                     validators: {
                         notEmpty: {
-                            message: 'Tahun diperlukan'
+                            message: 'TAHUN DIPERLUKAN'
                         }
                     }
                 },
                 state_id: {
                     validators: {
                         notEmpty: {
-                            message: 'Sila pilih sekurang-kurangnya satu negeri'
+                            message: 'SILA PILIH SEKURANG-KURANGNYA SATU NEGERI'
                         }
                     }
                 },
                 region_id: {
                     validators: {
                         notEmpty: {
-                            message: 'Sila pilih sekurang-kurangnya satu wilayah'
+                            message: 'SILA PILIH SEKURANG-KURANGNYA SATU WILAYAH'
                         }
                     }
                 },
                 postcode: {
                     validators: {
                         notEmpty: {
-                            message: 'Poskod diperlukan'
+                            message: 'POSKOD DIPERLUKAN'
                         },
                         regexp: {
                             regexp: /^\d{5}$/,
-                            message: 'Input bukan poskod yang sah.'
+                            message: 'INPUT BUKAN POSKOD YANG SAH'
                         }
                     }
                 },

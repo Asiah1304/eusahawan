@@ -17,8 +17,8 @@
                         @csrf
                         <div class="border rounded bg-white mb-3" id="profile">
                             <div class="box-title border-bottom p-3">
-                                <h6 class="m-0">Borang Kemaskini Institusi</h6>
-                                <p class="mb-0 mt-0 small">Informasi ini akan digunakan untuk mengemaskini maklumat sekolah/institusi.
+                                <h6 class="m-0">{{strtoupper("Borang Kemaskini SEKOLAH")}}</h6>
+                                <p class="mb-0 mt-0 small">{{strtoupper("Informasi ini akan digunakan untuk mengemaskini maklumat sekolah.")}}
                                 </p>
                             </div>
                             <div class="box-body p-3">
@@ -27,7 +27,7 @@
                                     <div class="col-sm-12 mb-2">
                                         <div class="form-group">
                                             <label id="name" class="form-label font-weight-bold">
-                                                Nama Institusi
+                                                {{strtoupper("Nama SEKOLAH")}}
                                                 <span class="text-danger">*</span>
                                             </label>
                                             <div class="form-group">
@@ -42,7 +42,7 @@
                                     <div class="col-sm-6 mb-2">
                                         <div class="form-group">
                                             <label id="postcode" class="form-label font-weight-bold">
-                                                Jenis Institusi
+                                                {{strtoupper("Jenis SEKOLAH")}}
                                                 <span class="text-danger">*</span>
                                                 {{$institution->type}}
                                             </label>
@@ -50,7 +50,7 @@
                                                 <select class="form-control custom-select" id="type" name="type">
                                                     <option value="JPN" {{ $institution->type === 'JPN' ? 'selected' : '' }}>JPN</option>
                                                     <option value="YIK" {{ $institution->type === 'YIK' ? 'selected' : '' }}>YIK</option>
-                                                    <option value="Others" {{ $institution->type === 'Others' ? 'selected' : '' }}>Lain-lain</option>
+                                                    <option value="Others" {{ $institution->type === 'Others' ? 'selected' : '' }}>LAIN-LAINn</option>
                                                 </select>
                                             </div>
                                         </div>
@@ -60,7 +60,7 @@
                                     <div class="col-sm-6 mb-2">
                                         <div class="form-group">
                                             <label id="postcode" class="form-label font-weight-bold">
-                                                Postkod
+                                                {{strtoupper("Poskod")}}
                                                 <span class="text-danger">*</span>
                                             </label>
                                             <div class="form-group">
@@ -76,7 +76,7 @@
                                     <div class="col-sm-12 mb-2">
                                         <div class="form-group">
                                             <label id="address" class="form-label font-weight-bold">
-                                                Alamat
+                                                {{strtoupper("Alamat")}}
                                                 <span class="text-danger">*</span>
                                             </label>
                                             <div class="form-group">
@@ -91,14 +91,14 @@
                                     <div class="col-sm-6 mb-2">
                                         <div class="form-group">
                                             <label id="lblstate" class="form-label font-weight-bold">
-                                                Negeri
+                                                {{strtoupper("Negeri")}}
                                                 <span class="text-danger">*</span>
                                             </label>
                                             <div class="form-group">
                                                 <select class="form-control custom-select" id="state" name="state_id" required>
                                                     <option value=""></option>
                                                     @foreach ($states as $state)
-                                                    <option value="{{ $state->_id }}" {{($state->_id == $institution->state_id ? 'selected' :'' )}}>{{ ucfirst($state->name)}}</option>
+                                                    <option value="{{ $state->_id }}" {{($state->_id == $institution->state_id ? 'selected' :'' )}}>{{ strtoupper($state->name)}}</option>
                                                     @endforeach
                                                 </select>
                                             </div>
@@ -109,7 +109,7 @@
                                     <div class="col-sm-6 mb-2">
                                         <div class="form-group">
                                             <label id="lblregion" class="form-label font-weight-bold">
-                                                Daerah
+                                                {{strtoupper("Daerah")}}
                                                 <span class="text-danger">*</span>
                                             </label>
                                             <div class="form-group">
@@ -126,11 +126,11 @@
                                     <div class="col-sm-12 mb-2">
                                         <div class="form-group">
                                             <label id="nophone" class="form-label font-weight-bold">
-                                                Nombor Telefon Institusi
+                                                {{strtoupper("Nombor Telefon SEKOLAH")}}
                                                 <span class="text-danger">*</span>
                                             </label>
                                             <div class="form-group">
-                                                <input type="number" class="form-control" name="nophone" id="nophone" value="{{$institution->nophone}}">
+                                                <input type="text" class="form-control" name="nophone" id="nophone" value="{{$institution->nophone}}" pattern="\d{8,10}" minlength="8" maxlength="10" oninput="this.value = this.value.replace(/\D/g, '')" title="Sila masukkan nombor dengan 8 hingga 10 digit sahaja.">
                                             </div>
                                         </div>
                                     </div>
@@ -143,14 +143,14 @@
                         <div class="alert alert-danger">
                             <ul>
                                 @foreach ($errors->all() as $error)
-                                <li>{{ $error }}</li>
+                                <li>{{ strtoupper($error) }}</li>
                                 @endforeach
                             </ul>
                         </div>
                         @endif
                         <div class="mb-3 text-right">
-                            <button class="font-weight-bold btn btn-success rounded p-3" form="institution_validator" type="submit" value="Submit">
-                                &nbsp;&nbsp;&nbsp;&nbsp; Hantar &nbsp;&nbsp;&nbsp;&nbsp;
+                            <button class="font-weight-bold btn btn-success rounded p-3" form="institution_validator" type="submit" value="KEMASKINI">
+                                &nbsp;&nbsp;&nbsp;&nbsp; {{strtoupper("Hantar")}} &nbsp;&nbsp;&nbsp;&nbsp;
                             </button>
                         </div>
                     </form>

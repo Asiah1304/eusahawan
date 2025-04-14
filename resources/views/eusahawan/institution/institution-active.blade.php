@@ -14,7 +14,7 @@
                 <form id="form-filters" class="form form-horizontal form-bordered">
                     <div class="form-body">
                         <div class="form-group row mx-auto">
-                            <label class="col-sm-3 label-control" for="roles">Sekolah / Institusi</label>
+                            <label class="col-sm-3 label-control" for="roles">SEKOLAH</label>
                             <div class="col-sm-9">
                                 <div class="position-relative">
                                     <input type="text" class="form-control" oninput="this.value = this.value.toUpperCase()">
@@ -23,7 +23,7 @@
                         </div>
                         <div class="row">
                             <div class="col-sm-12 mb-1">
-                                <button class="btn mt-1 btn-info float-right" onclick="saveFilter()" type="button"><i class="la la-filter"></i> Mohon
+                                <button class="btn mt-1 btn-info float-right" onclick="saveFilter()" type="button"><i class="la la-filter"></i> SEMAK
                                 </button>
                             </div>
                         </div>
@@ -33,7 +33,7 @@
         </div>
         <div class="card">
             <div class="card-header">
-                <h4 class="card-title">Senarai</h4>
+                <h4 class="card-title">SENARAI SEKOLAH BAHARU</h4>
             </div>
             <div class="card-body">
                 <div class="row">
@@ -74,7 +74,7 @@
                             selected: null
                         }
                     },
-                    messageTop: "Senarai Institusi",
+                    messageTop: "SENARAI SEKOLAH",
                 },
                 {
                     extend: 'pdf',
@@ -85,7 +85,7 @@
                             selected: null
                         }
                     },
-                    messageTop: "Senarai Institusi",
+                    messageTop: "SENARAI SEKOLAH",
                 }
             ],
             ajax: "{{ route('myeusahawan.institution.active.list') }}",
@@ -94,39 +94,49 @@
                     name: 'DT_RowIndex',
                     title: "#",
                     searchable: false,
-                    orderable: false
+                    orderable: false,
                 },
                 {
                     data: 'name',
                     name: 'name',
-                    title: "Nama"
+                    title: "NAMA"
                 },
                 {
                     data: 'type',
                     name: 'type',
-                    title: "Jenis"
+                    title: "KATEGORI SEKOLAH"
                 },
                 {
                     data: 'postcode',
                     name: 'postcode',
-                    title: "Poskod"
+                    title: "POSKOD"
                 },
                 {
                     data: 'region',
                     name: 'region',
-                    title: "Daerah"
+                    title: "DAERAH"
                 },
                 {
                     data: 'state',
                     name: 'state',
-                    title: "Negeri"
+                    title: "NEGERI"
                 },
                 {
                     data: 'action',
                     name: 'action',
-                    title: "Tindakan"
+                    title: "TINDAKAN"
+                },
+                {
+                    data: 'created_at',
+                    name: 'created_at',
+                    title: "Created At",
+                    visible: false,
+                    searchable: false
                 }
-            ]
+            ],
+            order: [
+                [7, 'desc']
+            ], 
         });
     });
 </script>

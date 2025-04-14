@@ -46,17 +46,17 @@ class AdminController extends Controller
 
         if ($action == 'approve'){
             User::where('_id',$user_id)->update(['isApproved'=> 1]);
-            Notify::success("Successfully approve user.", "Success",["closeButton" => true]);
+            Notify::success("BERJAYA MELULUSKAN PENGGUNA.", "BERJAYA",["closeButton" => true]);
 
         } 
         else if($action == 'reject'){
             User::where('_id',$user_id)->update(['isApproved'=> 1,'registerComplete'=> 0]);
-            Notify::success("Successfully reject user.", "Success",["closeButton" => true]);
+            Notify::success("BERJAYA MENOLAK PENGGUNA.", "BERJAYA",["closeButton" => true]);
 
         } 
         else if($action == 'cancel') {
             User::deleteRecord($user_id);
-            Notify::success("Successfully cancel user.", "Success",["closeButton" => true]);
+            Notify::success("BERJAYA MEMBATALKAN PENGGUNA.", "BERJAYA",["closeButton" => true]);
         }
 
         return redirect('/mye-usahawan/pending-user');
@@ -74,13 +74,13 @@ class AdminController extends Controller
                 $nricfile = collect(Upload::retrieve_file('users', $user->_id)->first());
             return [
                 'id' => $user->_id,
-                'fullName' => ucwords($user->details->fullName),
+                'fullName' => strtoupper($user->details->fullName),
                 'nric'=> $user->nric,
-                'roles' => ucwords($user->role->name),
+                'roles' => strtoupper($user->role->name),
                 'email' => $user->email,
                 'state' => collect($user->details->state)->get('name'),
                 'region'=> collect($user->details->region)->get('name'),
-                'icdoc' => (count($nricfile)!=0) ? '<a href="/download/'.$nricfile->get("path").'">'.$nricfile->get("name").'</a>' : "N/A"
+                'icdoc' => (count($nricfile) != 0) ? '<a href="/download?path=' . $nricfile->get("path") . '">' . $nricfile->get("name") . '</a>' : "N/A"
             ];
             
         }); 
@@ -88,16 +88,67 @@ class AdminController extends Controller
         ->escapeColumns([])
         ->addIndexColumn()
         ->addColumn('action', '
-        <a  class="btn btn-labeled btn-success" type="button" data-toggle="tooltip" data-placement="top" title="Approve" href="/mye-usahawan/admin-action/approve/{{$id}}">
+        <a  class="btn btn-labeled btn-success" type="button" data-toggle="tooltip" data-placement="top" title="LULUS" href="/mye-usahawan/admin-action/approve/{{$id}}">
             <i class="fa fa-check" style="color:white;"></i>
         </a>  
-        <a  class="btn btn-labeled btn-warning" type="button"  data-placement="top" title="Reject"  data-title="Reject"   data-toggle="modal" data-target="#confirm-delete" data-value="{{$fullName}},{{$nric}}" data-href="/mye-usahawan/admin-action/reject/{{$id}}">
+        <a  class="btn btn-labeled btn-warning" type="button"  data-placement="top" title="TOLAK"  data-title="TOLAK"   data-toggle="modal" data-target="#confirm-delete" data-value="{{$fullName}},{{$nric}}" data-href="/mye-usahawan/admin-action/reject/{{$id}}">
             <i class="fa fa-remove" style="color:white;"></i>
         </a>  
-        <a  class="btn btn-labeled btn-danger" type="button"  data-placement="top" title="Cancel" data-title="Cancel"  data-toggle="modal" data-target="#confirm-delete" data-value="{{$fullName}},{{$nric}}" data-href="/mye-usahawan/admin-action/cancel/{{$id}}">
+        <a  class="btn btn-labeled btn-danger" type="button"  data-placement="top" title="BATAL" data-title="Cancel"  data-toggle="modal" data-target="#confirm-delete" data-value="{{$fullName}},{{$nric}}" data-href="/mye-usahawan/admin-action/cancel/{{$id}}">
             <i class="fa fa-trash" style="color:white;"></i>
         </a>
         ')->make(true);
+    }
+
+    public function listAllUser()
+    {
+
+        $users = User::where([
+                'isApproved' => 1,
+                'registerComplete' => 1
+            ])
+            ->get();
+
+        $usercollection = collect($users);
+        $users = $usercollection->map(function ($user) use ($usercollection) {
+            $data = array();
+            if (in_array($user->role->name, array('student', 'teacher', 'instructor'), true)) {
+                $data['institution'] = ($user->institution) ? $user->institution->name : 'Not Assigned';
+            } else if ($user->role->name == 'entrepreneur') {
+                $data['company'] = ($user->company) ? $user->company->name : 'No Company Name';
+                $data['sector'] = ($user->company) ? $user->company->sector->name : 'No Sector';
+                $data['state_company'] = ($user->company) ? $user->company->state->name : 'No State';
+                $data['region_company'] = ($user->company) ? $user->company->region->name : 'No Region';
+                $data['created_at'] = ($user->company) ? $user->company->dateEstablished : 0000;
+            }
+
+            $data = array_merge(
+                $data,
+                [
+                    'id' => $user->_id,
+                    'fullName' => strtoupper($user->details->fullName),
+                    'nric' => $user->nric,
+                    'email' => $user->email,
+                    'state' => collect($user->details->state)->get('name'),
+                    'region' => collect($user->details->region)->get('name'),
+                    'role' => $user->role->name,
+                    'isBanned' => $user->isBanned,
+                    'mentor_id' => ($user->mentor_id) ? $user->mentor_id : '',
+                    'mentor_name' => ($user->mentor_id) ? $user->mentor->details->fullName : ''
+                ]
+            );
+            return $data;
+        });
+
+        return DataTables::of($users)
+            ->escapeColumns([])
+            ->addIndexColumn()
+            ->addColumn('action', '
+        <a  class="btn btn-labeled btn-info" type="button" data-toggle="tooltip" data-placement="top" title="LIHAT" href="/reports/user-report/user-details/{{$id}}">
+            <i class="fa fa-eye"></i>
+        </a>
+        ')
+            ->make(true);
     }
 
     //****************Active Users Action*****************************/
@@ -145,7 +196,7 @@ class AdminController extends Controller
                     $data=array_merge($data,
                     [
                             'id' => $user->_id,
-                            'fullName' => ucwords($user->details->fullName),
+                            'fullName' => strtoupper($user->details->fullName),
                             'nric'=> $user->nric,
                             'email' => $user->email,
                             'state' => collect($user->details->state)->get('name'),
@@ -164,21 +215,21 @@ class AdminController extends Controller
         ->escapeColumns([])
         ->addIndexColumn()
         ->addColumn('action','
-        <a  class="btn btn-labeled btn-info" type="button" data-toggle="tooltip" data-placement="top" title="View" href="/mye-usahawan/{{$role}}/{{$id}}">
+        <a  class="btn btn-labeled btn-info" type="button" data-toggle="tooltip" data-placement="top" title="LIHAT" href="/mye-usahawan/{{$role}}/{{$id}}">
             <i class="fa fa-eye"></i>
         </a>
         @if(in_array($role,["student","entrepreneur"]))
-        <a  class="btn btn-labeled btn-success text-white" type="button"  data-placement="top" data-title="Assign" data-toggle="modal" data-target="#assign-mentor" data-value="{{$fullName}}" data-id="{{$mentor_id}}" data-mentor="{{$mentor_name}}" data-href="/mye-usahawan/assign-supervision/{{$id}}">
+        <a  class="btn btn-labeled btn-success text-white" type="button"  data-placement="top" data-title="SERAH" data-toggle="modal" data-target="#assign-mentor" data-value="{{$fullName}}" data-id="{{$mentor_id}}" data-mentor="{{$mentor_name}}" data-href="/mye-usahawan/assign-supervision/{{$id}}">
             <i class="fa fa-user"></i>
         </a>  
         @endif
         @if($isBanned == 0)
-        <a  class="btn btn-labeled btn-success" type="button" data-toggle="tooltip" data-placement="top" title="Ban" href="/mye-usahawan/banned/{{$role}}/{{$id}}">
+        <a  class="btn btn-labeled btn-success" type="button" data-toggle="tooltip" data-placement="top" title="BAN" href="/mye-usahawan/banned/{{$role}}/{{$id}}">
             <i class="fa fa-unlock"></i>
         </a>
         @endif
         @if($isBanned == 1)
-        <a  class="btn btn-labeled btn-danger" type="button" data-toggle="tooltip" data-placement="top" title="Remove ban" href="/mye-usahawan/permitted/{{$role}}/{{$id}}">
+        <a  class="btn btn-labeled btn-danger" type="button" data-toggle="tooltip" data-placement="top" title="BATAL BAN" href="/mye-usahawan/permitted/{{$role}}/{{$id}}">
             <i class="fa fa-lock"></i>
         </a>
         @endif
@@ -201,7 +252,7 @@ class AdminController extends Controller
                                                 $data=
                                                     [
                                                             'id' => $institute->_id,
-                                                            'name' => ucwords($institute->institution->name),
+                                                            'name' => strtoupper($institute->institution->name),
                                                             'type' => $institute->institution->type,
                                                             'createdBy' => $institute->user->details->fullName,
                                                             'postcode'=> $institute->institution->postcode,
@@ -216,13 +267,13 @@ class AdminController extends Controller
         ->escapeColumns([])
         ->addIndexColumn()
         ->addColumn('action', '
-        <a  class="btn btn-labeled btn-success" type="button" data-toggle="tooltip" data-placement="top" title="Approve" href="/mye-usahawan/admin-action/institute/approve/{{$id}}">
+        <a  class="btn btn-labeled btn-success" type="button" data-toggle="tooltip" data-placement="top" title="LULUS" href="/mye-usahawan/admin-action/institute/approve/{{$id}}">
             <i class="fa fa-check"></i>
         </a>  
-        <a  class="btn btn-labeled btn-warning" type="button"  data-placement="top" data-title="Reject"  data-toggle="modal" data-target="#confirm-delete" data-value="{{$name}}" data-href="/mye-usahawan/admin-action/institute/reject/{{$id}}">
+        <a  class="btn btn-labeled btn-warning" type="button"  data-placement="top" data-title="TOLAK"  data-toggle="modal" data-target="#confirm-delete" data-value="{{$name}}" data-href="/mye-usahawan/admin-action/institute/reject/{{$id}}">
             <i class="fa fa-remove"></i>
         </a>  
-        <a  class="btn btn-labeled btn-danger" type="button"  data-placement="top" data-title="Cancel" data-toggle="modal" data-target="#confirm-delete" data-value="{{$name}}" data-href="/mye-usahawan/admin-action/institute/cancel/{{$id}}">
+        <a  class="btn btn-labeled btn-danger" type="button"  data-placement="top" data-title="BATAL" data-toggle="modal" data-target="#confirm-delete" data-value="{{$name}}" data-href="/mye-usahawan/admin-action/institute/cancel/{{$id}}">
             <i class="fa fa-trash"></i>
         </a>
         ')->make(true);
@@ -231,7 +282,7 @@ class AdminController extends Controller
 
     public function assignSupervision(Request $request, $id){
         if(Supervision::where("mentee_id",$id)->first()){
-            Notify::error("User already been assigned mentor.", "Fail",["closeButton" => true]);
+            Notify::error("PENGGUNA TELAH MEMPUNYAI MENTOR.", "GAGAL",["closeButton" => true]);
             return back();
         }
 
@@ -239,7 +290,7 @@ class AdminController extends Controller
             "mentor_id" => $request->mentor_id,
             "mentee_id" => $id
         ]);
-        Notify::success("Successfully assign mentor.", "Success",["closeButton" => true]);
+        Notify::success("BERJAYA MELANTIK MENTOR.", "BERJAYA",["closeButton" => true]);
 
         return back();
 
@@ -247,19 +298,20 @@ class AdminController extends Controller
 
     public function listActiveInstitution(){
 
-        $institutions = Institution_status::where('isApproved',1)->get();
+        $institutions = Institution_status::where('isApproved',1)->orderBy('created_at', 'desc')->get();
 
-        $institutecollection = collect($institutions);
+        $institutecollection = collect($institutions)->sortByDesc('created_at');
         $institutions= $institutecollection->map(function($institute) use ($institutecollection){
                     $data=
                     [
                             'id' => $institute->institution->_id,
-                            'name' => ucwords($institute->institution->name),
+                            'name' => strtoupper($institute->institution->name),
                             'type' => $institute->institution->type,
                             'createdBy' => $institute->user->details->fullName,
                             'postcode'=> $institute->institution->postcode,
                             'state' => collect($institute->institution->state)->get('name'),
-                            'region'=> collect($institute->institution->region)->get('name')
+                            'region'=> collect($institute->institution->region)->get('name'),
+                            'created_at' => $institute->institution->created_at->format('Y-m-d H:i:s'),
                      ];
                     return $data;
                             
@@ -269,27 +321,80 @@ class AdminController extends Controller
         ->escapeColumns([])
         ->addIndexColumn()
         ->addColumn('action','
-        <a  class="btn btn-labeled btn-info" type="button" data-toggle="tooltip" data-placement="top" title="View" href="/mye-usahawan/institution/{{$id}}">
+        <a  class="btn btn-labeled btn-info" type="button" data-toggle="tooltip" data-placement="top" title="LIHAT" href="/mye-usahawan/institution/{{$id}}">
             <i class="fa fa-eye"></i>
         </a>')
-        ->make(true);
-        
+        ->make(true);  
 
     }
+
+    public function reportInstitution(Request $request)
+    {
+        // Retrieve filters from the request
+        $pentadbiran = $request->input('pentadbiran');
+        $district = $request->input('district');
+
+        // Query the institutions based on the filters
+        $query = Institution_status::where('isApproved', 1);
+
+        // Apply pentadbiran filter if provided
+        if (!empty($pentadbiran)) {
+            $query->whereHas('institution', function ($q) use ($pentadbiran) {
+                $q->where('type', $pentadbiran);
+            });
+        }
+
+        // Apply district filter if provided
+        if (!empty($district)) {
+            $query->whereHas('institution', function ($q) use ($district) {
+                $q->where('region_id', $district);
+            });
+        }
+
+        // Order the results by created_at
+        $institutions = $query->orderBy('created_at', 'desc')->get();
+
+        // Transform the collection
+        $institutecollection = collect($institutions)->sortByDesc('created_at');
+        $institutions = $institutecollection->map(function ($institute) {
+            return [
+                    'id' => $institute->institution->_id,
+                    'name' => strtoupper($institute->institution->name),
+                    'type' => $institute->institution->type,
+                    'nophone' => $institute->institution->nophone,
+                    'createdBy' => $institute->user->details->fullName,
+                    'postcode' => $institute->institution->postcode,
+                    'state' => collect($institute->institution->state)->get('name'),
+                    'region' => collect($institute->institution->region)->get('name'),
+                    'created_at' => $institute->institution->created_at->format('Y-m-d H:i:s'),
+                ];
+        });
+
+        // Return the data for DataTables
+        return DataTables::of($institutions)
+        ->escapeColumns([])
+        ->addIndexColumn()
+        ->addColumn('action', '
+        <a  class="btn btn-labeled btn-info" type="button" data-toggle="tooltip" data-placement="top" title="LIHAT" href="/mye-usahawan/institution/{{$id}}">
+            <i class="fa fa-eye"></i>
+        </a>')
+            ->make(true);
+    }
+
 
     public function AdminActionInstitute($action,$id){
 
         if ($action == 'approve'){
             Institution_status::find($id)->update(['isApproved'=> 1]);
-            Notify::success("Successfully approve .", "Success",["closeButton" => true]);
+            Notify::success("SEKOLAH BERJAYA DILULUSKAN.", "BERJAYA",["closeButton" => true]);
         } 
         else if($action == 'reject'){
             Institution_status::find($id)->update(['isApproved'=> -1]);
-            Notify::success("Successfully reject institution.", "Success",["closeButton" => true]);
+            Notify::success("SEKOLAH BERJAYA DITOLAK.", "BERJAYA",["closeButton" => true]);
         } 
         else if($action == 'cancel') {
             Institution_status::deleteRecord($id);
-            Notify::success("Successfully cancel institution.", "Success",["closeButton" => true]);
+            Notify::success("SEKOLAH BERJAYA DIBATALKAN", "BERJAYA",["closeButton" => true]);
 
         }
         return redirect("mye-usahawan/pending-institution");
@@ -314,7 +419,7 @@ class AdminController extends Controller
         else if($request->tableName == 'Region'){ 
             Region::create([
                 'state_id' => $request->state_id,
-                'name' => ucwords($request->name)
+                'name' => strtoupper($request->name)
             ]);
         }
         else if($request->tableName == 'Position') {
@@ -322,7 +427,7 @@ class AdminController extends Controller
         }
         else System_settings::create($data);
 
-        Notify::success("Successfully create item in " . strtolower($request->tableName) . ".", "Success",["closeButton" => true]);
+        Notify::success("BERJAYA MENCIPTA ITEM " . strtolower($request->tableName) . ".", "BERJAYA",["closeButton" => true]);
 
         return redirect('admin-tools/system-settings');
     }
@@ -340,7 +445,7 @@ class AdminController extends Controller
             $data=
              [
                  'id' => $datum->_id,
-                 'name' => ucwords($datum->name),
+                 'name' => strtoupper($datum->name),
                  'tableName' => $tableName,
                  'created_at' => $datum->created_at->format('d/m/Y H:i:s A'),
               ]; 
@@ -352,7 +457,7 @@ class AdminController extends Controller
         ->escapeColumns([])
         ->addIndexColumn()
         ->addColumn('action', '
-        <a  class="btn btn-labeled btn-danger" type="button"  data-placement="top" data-title="Cancel"  href="/admin-tools/delete-system-settings/'.$tableName.'/{{$id}}">
+        <a  class="btn btn-labeled btn-danger" type="button"  data-placement="top" data-title="BATAL"  href="/admin-tools/delete-system-settings/'.$tableName.'/{{$id}}">
             <i class="fa fa-trash"></i>
         </a>
         ')->make(true);
@@ -376,8 +481,8 @@ class AdminController extends Controller
             System_settings::find($id)->delete();
         }
 
-        Notify::error($message, "Delete", ["closeButton" => true]);
-        return back()->with('message', "Delete Successful");
+        Notify::error($message, "PADAM", ["closeButton" => true]);
+        return back()->with('message', "BERJAYA PADAM.");
     }
 
 
@@ -398,7 +503,7 @@ class AdminController extends Controller
                     $data=array_merge($data,
                     [
                             'id' => $user->_id,
-                            'fullName' => ucwords($user->details->fullName),
+                            'fullName' => strtoupper($user->details->fullName),
                             'nric'=> $user->nric,
                             'email' => $user->email
                      ]);
@@ -409,7 +514,7 @@ class AdminController extends Controller
         ->escapeColumns([])
         ->addIndexColumn()
         ->addColumn('action','
-        <a  class="btn btn-labeled btn-info" type="button" data-toggle="tooltip" data-placement="top" title="View" href="/admin-tools/admin/{{$id}}">
+        <a  class="btn btn-labeled btn-info" type="button" data-toggle="tooltip" data-placement="top" title="LIHAT" href="/admin-tools/admin/{{$id}}">
             <i class="fa fa-edit"></i>
         </a>')
         ->make(true);
@@ -446,14 +551,14 @@ class AdminController extends Controller
         Details::create(array_merge(['user_id'=>$user['_id']],$admin_details));
         if($request->file('profileImg')) $this->filetransfer->upload_profileImg($request->file('profileImg'),$user['_id']);
 
-        Notify::success("Successfully create new admin.", "Success",["closeButton" => true]);
+        Notify::success("BERJAYA MENAMBAH PENTADBIR.", "BERJAYA",["closeButton" => true]);
 
         return redirect('/admin-tools/list-admin');
 
 
         }
         else{
-            Notify::error("Error create new admin", "Error",["closeButton" => true]);
+            Notify::error("RALAT MENAMBAH PENTADBIR", "RALAT",["closeButton" => true]);
             return redirect('/admin-tools/list-admin');
 
         }
@@ -477,18 +582,64 @@ class AdminController extends Controller
                                         ->with('action',($action =='update') ? '' : 'readonly');
     }
 
-    public function updateAdmin(Request $request){
-        $request->validate([ 'password' => 'min:6|required_with:confirmpassword|same:confirmpassword' ]);
-        $admin=array_merge(
-        ['roles_id'=> $this->id],
-        $request->validate([
-            'nric' => 'required|numeric',
-            'email' => 'required|email',
-        ]));
+    // public function updateAdmin(Request $request){
+    //     $request->validate([ 'password' => 'min:6|required_with:confirmpassword|same:confirmpassword' ]);
+    //     $admin=array_merge(
+    //     ['roles_id'=> $this->id],
+    //     $request->validate([
+    //         'nric' => 'required|numeric',
+    //         'email' => 'required|email',
+    //     ]));
 
-        User::where($admin)->update([ 'password' => Hash::make($request->password)]);
-        return back()->with('message','Admin Password Changed !');
+    //     User::where($admin)->update([ 'password' => Hash::make($request->password)]);
+    //     return back()->with('message','Admin Password Changed !');
+    // }
+
+    public function updateAdmin(Request $request)
+    {
+        // Prepare the data to find the user
+        $admin = [
+            'nric' => $request->nric,
+            'roles_id' => $this->id
+        ];
+
+        // Find the user by NRIC and roles_id
+        $user = User::where($admin)->first();
+
+        if (!$user) {
+            Notify::error("PENTADBIR TIDAK DIJUMPAI.", "RALAT", ["closeButton" => true]);
+            return back()->with('message', 'Admin not found!');
+        }
+
+        // Update the email and password if provided
+        $user->update([
+            'email' => $request->email,
+        ]);
+
+        if ($request->filled('password')) {
+            $request->validate(['password' => 'min:6|required_with:confirmpassword|same:confirmpassword']);
+            $user->update(['password' => Hash::make($request->password)]);
+        }
+
+        // Update the user details in the Details model
+        $user->details()->update([
+            'fullName' => $request->name,
+            'dateofbirth' => $request->dateofbirth,
+            'phoneNumber' => $request->phoneNumber
+        ]);
+
+        // Handle profile image upload if a new file is uploaded
+        if ($request->file('profileImg')) {
+            $this->filetransfer->upload_profileImg($request->file('profileImg'), $user['_id']);
+        }
+
+        // Flash success message
+        Notify::success("BERJAYA MENGEMASKINI PENTADBIR.", "BERJAYA", ["closeButton" => true]);
+
+        return back()->with('message', 'Admin details updated!');
     }
+
+
     
     /*************Financing System Settings *****************/
     public function financeSettings(){
@@ -503,7 +654,7 @@ class AdminController extends Controller
                      $data=
                      [
                              'id' => $datum->_id,
-                             'name' => ucwords($datum->name),
+                             'name' => strtoupper($datum->name),
                              'created_at' => $datum->created_at->format('d/m/Y H:i:s A'),
                       ];
                      return $data;
@@ -513,7 +664,7 @@ class AdminController extends Controller
          ->escapeColumns([])
          ->addIndexColumn()
          ->addColumn('action', '
-         <a  class="btn btn-labeled btn-danger" type="button"  data-placement="top" data-title="Cancel"  href="/admin-tools/delete-system-settings/'.$tableName.'/{{$id}}">
+         <a  class="btn btn-labeled btn-danger" type="button"  data-placement="top" data-title="BATAL"  href="/admin-tools/delete-system-settings/'.$tableName.'/{{$id}}">
              <i class="fa fa-trash"></i>
          </a>
          ')->make(true);
@@ -563,7 +714,7 @@ class AdminController extends Controller
             }
         }
 
-        Notify::success("Successfully create new notification.", "Success",["closeButton" => true]);
+        Notify::success("BERJAYA MENAMBAH NOTIFIKASI.", "BERJAYA",["closeButton" => true]);
 
         return redirect('admin-tools/signboard-settings');
     }
@@ -591,7 +742,7 @@ class AdminController extends Controller
         ->escapeColumns([])
         ->addIndexColumn()
         ->addColumn('action', '
-        <a  class="btn btn-labeled btn-danger" type="button"  data-placement="top" data-title="Cancel"  href="/admin-tools/delete-signboard-settings/{{$_id}}">
+        <a  class="btn btn-labeled btn-danger" type="button"  data-placement="top" data-title="BATAL"  href="/admin-tools/delete-signboard-settings/{{$_id}}">
             <i class="fa fa-trash"></i>
         </a>
         ')->make(true);
@@ -603,7 +754,7 @@ class AdminController extends Controller
     {
         Notice::find($id)->delete();
         // $status = Notice::deleteSignboardSettings($id);
-        Notify::success("Event Successfully Deleted!", "Delete",["closeButton" => true]);
+        Notify::success("NOTIS BERJAYA DIPADAM!", "PADAM",["closeButton" => true]);
         return redirect()->route('admin.settings.signboard');
         
         // Notify::error("Delete item in " . strtolower($id) . ".", "Delete",["closeButton" => true]);

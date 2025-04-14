@@ -2,7 +2,7 @@
 <!DOCTYPE html>
 <html>
 <head>
-    <title>Log Masuk | BPU</title>
+    <title>LOG MASUK | BPU</title>
     <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
     <link rel="shortcut icon" href="{{asset('/img/logo-pkink.png')}}"/>
     <!--Global styles -->
@@ -47,10 +47,10 @@ z-index: 999999">
                                 <img src="{{asset('/img/logo-pkink.png')}}" alt="pkink logo" class="logo-img"> 
                                 <br>
                                 <span class="text-white">
-                                Bahagian Pembangunan Usahawan
+                                BAHAGIAN PEMBANGUNAN <br> USAHAWAN
                                 <br>
                                 <br>
-                                Log Masuk
+                                LOG MASUK
                                 </span>
                             </h3>
                         </div>
@@ -58,16 +58,16 @@ z-index: 999999">
                             <form action="/login" id="login_validator" method="post" class="login_validator">
                                 @csrf
                                      <div class="form-group">
-                                    <label for="nric" class="col-form-label"> NRIC</label>
+                                    <label for="nric" class="col-form-label"> NO KP</label>
                                     <div class="input-group input-group-prepend">
                                         <span class="input-group-text border-right-0 rounded-left input_email"><i
                                                 class="fa fa-credit-card text-danger"></i></span>
-                                        <input type="text" class="form-control form-control-md" id="nric" name="nric" placeholder="NRIC">
+                                        <input type="text" class="form-control form-control-md" id="nric" name="nric" placeholder="NO KP">
                                     </div>
                                 </div>
                                
                                 <div class="form-group">
-                                    <label for="password" class="col-form-label">Kata Laluan</label>
+                                    <label for="password" class="col-form-label">KATA LALUAN</label>
                                     <div class="input-group input-group-prepend">
                                         <span class="input-group-text border-right-0 rounded-left addon_password"><i
                                                 class="fa fa-lock text-danger"></i></span>
@@ -78,7 +78,7 @@ z-index: 999999">
                                     <div class="row">
                                         <div class="col-lg-12">
                                             <input type="hidden" value="{{url()->previous()}}" name='previous'>
-                                            <input type="submit" value="Log Masuk" class="btn bg-pkink btn-block login_button text-white">
+                                            <input type="submit" value="LOG MASUK" class="btn bg-pkink btn-block login_button text-white">
                                         </div>
                                     </div>
                                 </div>
@@ -86,13 +86,13 @@ z-index: 999999">
                             <div class="form-group">
                                 <div class="row">
                                     <div class="col-6 forgot_pwd">
-                                        <a href="/forgot-password" class="custom-control-description text-danger">Lupa Kata Laluan?</a>
+                                        <a href="/forgot-password" class="custom-control-description text-danger">LUPA KATA LALUAN?</a>
                                     </div>
                                 </div>
                             </div>
                             <div class="form-group">
-                                <label class="col-form-label">Tiada Akaun? </label>
-                                <a href='/sign-up' class="text-danger"><b>Daftar Akaun</b></a>
+                                <label class="col-form-label">TIADA AKAUN? </label>
+                                <a href='/sign-up' class="text-danger"><b>DAFTAR AKAUN</b></a>
                             </div>
                         </div>
                     </div>

@@ -16,13 +16,13 @@
                     @if(Auth::user()->institution)
                     <div class="border rounded bg-white mb-3" id="profile">
                         <div class="box-title border-bottom p-3">
-                            <h6 class="m-0">{{ucwords(Auth::user()->institution->name)}}</h6>
+                            <h6 class="m-0">{{strtoupper(Auth::user()->institution->name)}}</h6>
                         </div>
                         <div class="box-body p-3">
                             <div class="card mt-5 ">
                                 <div class="card-header">
                                     <h4 class="card-title"></i>
-                                        Senarai Usahawan
+                                        {{strtoupper("Senarai Usahawan")}}
                                     </h4>
                                 </div>
                                 <div>
@@ -71,7 +71,7 @@
                             selected: null
                         }
                     },
-                    messageTop: "Senarai Usahawan",
+                    messageTop: "SENARAI USAHAWAN",
                 },
                 {
                     extend: 'pdf',
@@ -82,7 +82,7 @@
                             selected: null
                         }
                     },
-                    messageTop: "Senarai Usahawan",
+                    messageTop: "SENARAI USAHAWAN",
                 }
             ],
             ajax: "{{ route('myeusahawan.institution.supervisor.list',['entrepreneur']) }}",
@@ -96,37 +96,37 @@
                 {
                     data: 'name',
                     name: 'fullName',
-                    title: "Nama Penuh"
+                    title: "NAMA PENUH"
                 },
                 {
                     data: 'nric',
                     name: 'nric',
-                    title: "NRIC"
+                    title: "NOKP"
                 },
                 {
                     data: 'email',
                     name: 'email',
-                    title: "Emel"
+                    title: "EMEL"
                 },
                 {
                     data: 'phone',
                     name: 'phone',
-                    title: "Nombor Telefon"
+                    title: "NO TELEFON"
                 },
                 {
                     data: 'state',
                     name: 'state',
-                    title: "Negeri"
+                    title: "NEGERI"
                 },
                 {
                     data: 'region',
                     name: 'region',
-                    title: "Daerah"
+                    title: "DAERAH"
                 },
                 {
                     data: 'action',
                     name: 'action',
-                    title: " Tindakan"
+                    title: "TINDAKAN"
                 },
 
 

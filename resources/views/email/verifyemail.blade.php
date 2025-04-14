@@ -1,4 +1,4 @@
-<h1>Sahkan Emel</h1>
+<h1>PENGESAHAN EMEL</h1>
    
-Anda boleh sahkan emel dari pautan di bawah:
-<a href="{{ route('verify.email.form',$token) }}">Sahkan Emel</a> 
+ANDA BOLEH SAHKAN EMEL MELALUI PAUTAN DI BAWAH:
+<a href="{{ route('verify.email.form',$token) }}">SAHKAN EMEL</a> 

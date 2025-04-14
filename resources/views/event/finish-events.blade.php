@@ -20,12 +20,12 @@
                     @csrf
                     <div class="form-body">
                         <div class="form-group row mx-auto">
-                            <label class="col-sm-3 label-control" for="category">Kategori Program</label>
+                            <label class="col-sm-3 label-control" for="category">KATEGORI PROGRAM</label>
                             <!-- <div class="input-group input-group-prepend">
                                     <select class="form-control" id="category" name="category">
                                            
                                             @foreach($programs as $program)
-                                            <option value="{{ $program->name }}">{{ucfirst($program->name)}}</option>
+                                            <option value="{{ $program->name }}">{{strtoupper($program->name)}}</option>
                                             @endforeach
                                     </select>
                                     </d"form-groupiv> -->
@@ -38,7 +38,7 @@
                                         <!-- <option value="No Category">No Category</option> -->
 
                                         @foreach ($programs as $program)
-                                        <option value="{{ $program->name }}">{{ucfirst($program->name)}}</option>
+                                        <option value="{{ $program->name }}">{{strtoupper($program->name)}}</option>
                                         @endforeach
                                     </select>
                                 </div>
@@ -46,14 +46,29 @@
                             </div>
                         </div>
                         <div class="form-group row mx-auto">
-                            <label class="col-sm-3 label-control" for="date_start">Tarikh Mula</label>
+                            <label class="col-sm-3 label-control" for="year">TAHUN PROGRAM</label>
                             <div class="col-sm-9">
                                 <div class="position-relative">
-                                    <input class="form-control" name="date_start" type="text" id="date_start">
+                                    <input class="form-control" name="year" type="number" id="year">
 
                                 </div>
                             </div>
                         </div>
+                        <div class="form-group row mx-auto">
+                            <label class="col-sm-3 label-control" for="date_start">TARIKH MULA</label>
+                            <div class="col-sm-3">
+                                <div class="position-relative">
+                                    <input class="form-control" name="date_start" type="text" id="date_start">
+                                </div>
+                            </div>
+                            <label class="col-sm-3 label-control" for="date_start">HINGGA</label>
+                            <div class="col-sm-3">
+                                <div class="position-relative">
+                                    <input class="form-control" name="date_start" type="text" id="date_start">
+                                </div>
+                            </div>
+                        </div>
+
                         <!-- <div class="form-group row mx-auto">
                             <label class="col-sm-3 label-control" for="date_start">End Date</label>
                             <div class="col-sm-9">
@@ -65,7 +80,7 @@
                         </div> -->
                         <div class="row">
                             <div class="col-sm-12 mb-1">
-                                <button class="btn mt-1 btn-info float-right" id="filterbtn" type="button"><i class="la la-filter"></i> Mohon
+                                <button class="btn mt-1 btn-info float-right" id="filterbtn" type="button"><i class="la la-filter"></i> CARI
                                 </button>
                             </div>
                         </div>
@@ -75,7 +90,7 @@
         </div>
         <div class="card">
             <div class="card-header">
-                <h4 class="card-title">Senarai Majlis Ditutup </h4>
+                <h4 class="card-title">SENARAI PROGRAM TELAH SELESAI </h4>
             </div>
             <div class="card-body">
                 <div class="row">
@@ -126,6 +141,7 @@
         const filter = [
             $('#category').val(),
             $('#date_start').val(),
+            $('#year').val(),
             // var  mydate = new Date(form.date.value);        
 
 
@@ -151,80 +167,167 @@
             buttons: [{
                     extend: 'excel',
                     exportOptions: {
-                        orthogonal: 'export',
-                        modifier: {
-                            selected: null
-                        }
+                        columns: ':not(:last-child)'
                     },
-                    messageTop: "Senarai Program Telah Selesai",
+                    messageTop: "SENARAI PROGRAM TELAH SELESAI",
                 },
                 {
-                    extend: 'pdf',
+                    extend: 'pdfHtml5',
                     orientation: 'landscape',
+                    pageSize: 'A4',
+                    text: 'PDF',
+                    title: '',
+                    filename: 'LAPORAN SENARAI PROGRAM',
                     exportOptions: {
-                        orthogonal: 'export',
-                        modifier: {
-                            selected: null
-                        }
+                        columns: ':not(:last-child)' // Semua kecuali kolum terakhir (TINDAKAN)
                     },
-                    messageTop: "Senarai Program Telah Selesai",
+                    customize: function(doc) {
+                        var img = 'data:image/png;base64,{{ base64_encode(file_get_contents(public_path("logo-pkink.png"))) }}';
+
+                        // Logo dan tajuk
+                        doc.content.unshift({
+                            columns: [{
+                                    image: img,
+                                    width: 60
+                                },
+                                {
+                                    text: 'PERBADANAN KEMAJUAN IKTISAD NEGERI KELANTAN\nLAPORAN SENARAI PROGRAM',
+                                    alignment: 'center',
+                                    margin: [0, 0, 0, 10],
+                                    fontSize: 13,
+                                    bold: true
+                                }
+                            ]
+                        });
+
+                        // Tarikh cetakan
+                        var now = new Date();
+                        var tanggalCetak = "Tarikh Cetak: " + now.toLocaleDateString('ms-MY');
+                        var masaCetak = "Masa Cetak: " + now.toLocaleTimeString('ms-MY');
+
+                        doc.content.splice(1, 0, {
+                            text: tanggalCetak + " | " + masaCetak,
+                            alignment: 'right',
+                            fontSize: 10,
+                            margin: [0, 10, 0, 10]
+                        });
+
+                        // Cari indeks jadual dalam doc.content secara automatik
+                        var tableIndex = doc.content.findIndex(item => item.table);
+                        if (tableIndex !== -1) {
+                            // Pastikan lebar column jadual cukup 8 kolum
+                            doc.content[tableIndex].table.widths = [
+                                '5%', // BIL
+                                '17%', // NAMA PROGRAM
+                                '9%', // KATEGORI PROGRAM
+                                '7%', // MOD PROGRAM
+                                '7%', // TAHUN PROGRAM
+                                '9%', // TARIKH MULA PROGRAM
+                                '9%', // TARIKH AKHIR PROGRAM
+                                '9%', // LOKASI
+                                '6%', // DICIPTA OLEH
+                                '6%', // DILULUSKAN OLEH
+                                '6%', // JUMLAH PENDAFTARAN
+                                '5%', // JUMLAH KEHADIRAN
+                                '5%' // JUMLAH PERBELANJAAN
+                            ];
+                        }
+
+                        // Styling header
+                        doc.styles.tableHeader = {
+                            fillColor: '#CCCCCC',
+                            bold: true,
+                            fontSize: 11
+                        };
+                    }
                 }
             ],
             ajax: "{{ route('event.list.finished') }}",
             columns: [{
                     data: 'DT_RowIndex',
                     name: 'DT_RowIndex',
-                    title: "#",
+                    title: "BIL",
                     searchable: false,
                     orderable: false
                 },
                 {
                     data: 'name',
                     name: 'name',
-                    title: "Nama"
+                    title: "NAMA PROGRAM"
                 },
                 {
                     data: 'category',
                     name: 'category',
-                    title: "Kategori Program"
+                    title: "KATEGORI PROGRAM"
+                },
+                {
+                    data: 'type',
+                    name: 'type',
+                    title: "MOD PROGRAM",
+                    render: function(data, type, row) {
+                        return data === 'PHYSICAL' ? 'FIZIKAL' : data === 'ONLINE' ? 'DALAM TALIAN' : data;
+                    }
+                },
+                {
+                    data: 'year',
+                    name: 'year',
+                    title: "TAHUN PROGRAM"
                 },
                 {
                     data: 'start_date',
                     name: 'start_date',
-                    title: "Majlis Mula"
+                    title: "TARIKH MULA PROGRAM"
                 },
                 {
                     data: 'end_date',
                     name: 'end_date',
-                    title: "Majlis Akhir"
+                    title: "TARIKH AKHIR PROGRAM"
                 },
-                // {data: 'type', name: 'type', title: "Type"},
                 {
                     data: 'location',
                     name: 'location',
-                    title: "Lokasi"
-                },
-                {
-                    data: 'anugerah',
-                    name: 'anugerah',
-                    title: "Anugerah"
+                    title: "LOKASI"
                 },
                 {
                     data: 'create_by',
                     name: 'create_by',
-                    title: "Dicipta Oleh"
+                    title: "DICIPTA OLEH"
                 },
                 {
                     data: 'approve_by',
                     name: 'approve_by',
-                    title: "Diluluskan Oleh"
+                    title: "DILULUSKAN OLEH"
+                },
+                {
+                    data: 'registrants',
+                    name: 'registrants',
+                    title: "JUMLAH PENDAFTARAN",
+                    visible: false
+                },
+                {
+                    data: 'attendees',
+                    name: 'attendees',
+                    title: "JUMLAH KEHADIRAN",
+                    visible: false
+                },
+                {
+                    data: 'expenses',
+                    name: 'expenses',
+                    title: "JUMLAH PERBELANJAAN",
+                    visible: false
                 },
                 {
                     data: 'action',
                     name: 'action',
-                    title: "Tindakan"
+                    title: "TINDAKAN",
+                    orderable: false,
+                    searchable: false
                 }
-            ]
+            ],
+            columnDefs: [{
+                targets: [10, 11, 12], // Indexes untuk "JUMLAH PENDAFTARAN", "JUMLAH KEHADIRAN", "JUMLAH PERBELANJAAN"
+                visible: false // Hide dalam UI
+            }]
         });
     });
 </script>

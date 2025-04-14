@@ -2,7 +2,7 @@
 
 namespace App\Models\Event;
 
-use Jenssegers\Mongodb\Eloquent\Model;
+use App\Models\BaseMongoModel;
 use App\Models\System_settings;
 use App\Models\Event\Event_participant;
 use App\Models\Event\Event_status;
@@ -23,7 +23,7 @@ use Illuminate\Support\Facades\Auth;
 use Carbon\Carbon;
 
 
-class Event extends Model
+class Event extends BaseMongoModel
 {
     protected $connection = 'mongodb';
     protected $table = 'events';
@@ -41,7 +41,7 @@ class Event extends Model
         'register_before',
         'date_start',
         'date_end',
-        
+        'reportImg',
     ];
 
     protected $dates = ["date_start",'date_end','register_before'];

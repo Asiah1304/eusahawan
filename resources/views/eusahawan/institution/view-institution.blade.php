@@ -19,9 +19,9 @@
                 <div class="col-md-12">
                     <div class="border rounded bg-white mb-3" id="profile">
                         <div class="box-title border-bottom p-3">
-                            <h6 class="m-0">{{ Auth::user()->role->name == "teacher" ? "My Institution" : "Institution Details" }}</h6>
+                            <h6 class="m-0">{{ Auth::user()->role->name == "teacher" ? "SEKOLAH" : "BUTIRAN SEKOLAH" }}</h6>
                             @if($institution->status->isApproved == 1)
-                            <a class="btn btn-labeled btn-info pull-right text-white" type="button" data-toggle="tooltip" data-placement="top" title="Certificate">Download Certificates</a>
+                            <a href="{{ route('myeusahawan.institution.certificate', ['id' => $institution->_id]) }}" class="btn btn-labeled btn-info pull-right text-white" type="button" data-toggle="tooltip" data-placement="top" title="SIJIL">MUAT TURUN SIJIL</a>
                             @endif
                         </div>
                         <div class="box-body p-3">
@@ -31,7 +31,7 @@
                                 <div class="col-sm-12 mb-2">
                                     <div class="form-group">
                                         <label id="name" class="form-label font-weight-bold">
-                                            Nama Institusi
+                                            {{strtoupper("Nama SEKOLAH")}}
                                             <span class="text-danger">*</span>
                                         </label>
                                         <div class="form-group">
@@ -46,7 +46,7 @@
                                 <div class="col-sm-6 mb-2">
                                     <div class="form-group">
                                         <label id="postcode" class="form-label font-weight-bold">
-                                            Jenis Institusi
+                                            {{strtoupper("Jenis SEKOLAH")}}
                                             <span class="text-danger">*</span>
                                         </label>
                                         <div class="form-group">
@@ -59,7 +59,7 @@
                                 <div class="col-sm-6 mb-2">
                                     <div class="form-group">
                                         <label id="postcode" class="form-label font-weight-bold">
-                                            Postkod
+                                            {{strtoupper("Poskod")}}
                                             <span class="text-danger">*</span>
                                         </label>
                                         <div class="form-group">
@@ -74,7 +74,7 @@
                                 <div class="col-sm-12 mb-2">
                                     <div class="form-group">
                                         <label id="address" class="form-label font-weight-bold">
-                                            Alamat
+                                            {{strtoupper("Alamat")}}
                                             <span class="text-danger">*</span>
                                         </label>
                                         <div class="form-group">
@@ -102,7 +102,7 @@
                                 <div class="col-sm-6 mb-2">
                                     <div class="form-group">
                                         <label id="lblregion" class="form-label font-weight-bold">
-                                            Daerah
+                                            {{strtoupper("Daerah")}}
                                             <span class="text-danger">*</span>
                                         </label>
                                         <div class="form-group">
@@ -118,11 +118,11 @@
                                 <div class="col-sm-12 mb-2">
                                     <div class="form-group">
                                         <label id="nophone" class="form-label font-weight-bold">
-                                            Nombor Telefon Institusi
+                                            {{strtoupper("Nombor Telefon SEKOLAH")}}
                                             <span class="text-danger">*</span>
                                         </label>
                                         <div class="form-group">
-                                            <input type="number" class="form-control" name="nophone" id="nophone" value="{{$institution->nophone}}" disabled>
+                                            <input type="text" class="form-control" name="nophone" id="nophone" value="{{$institution->nophone}}" disabled>
                                         </div>
                                     </div>
                                 </div>
@@ -130,22 +130,46 @@
                             </div>
                         </div>
                     </div>
-                    <div class="row justify-content-center">
-                        <div class="card col-sm-10">
-                            <div class="card-header">
-                                <div class="form-group row justify-content-center">
-                                    <label for="year" class="col-form-label">Tapis mengikut Tahun</label>
-                                    <div class="col-sm-4">
-                                        <input type="number" id="teacher_year_filter" class="form-control" value="{{ now()->year }}" min="1900" max="{{ now()->year }}" maxlength="4">
-                                    </div>
+                    <div class="card">
+                        <div class="card-header">
+                            <h4 class="card-title"></i>
+                                CARIAN MENGIKUT
+                            </h4>
+                            <div class="form-group row">
+                                <label class="col-sm-4" for="year" class="col-form-label">NAMA SEKOLAH</label>
+                                <div class="col-sm-8">
+                                    <input type="text" class="form-control" name="name" id="name" value="{{$institution->name}}" disabled>
                                 </div>
                             </div>
+                            <div class="form-group row">
+                                <label class="col-sm-4" for="year" class="col-form-label">JENIS SEKOLAH</label>
+                                <div class="col-sm-8">
+                                    <input type="text" class="form-control" name="type" id="type" value="{{$institution->type}}" disabled>
+                                </div>
+                            </div>
+                            <div class="form-group row">
+                                <label class="col-sm-4" for="year" class="col-form-label">{{strtoupper("TAHUN")}}</label>
+                                <div class="col-sm-8">
+                                    <input type="number" id="teacher_year_filter" class="form-control" value="" min="1900" max="{{ now()->year }}" maxlength="4">
+                                </div>
+                            </div>
+                            <div class="form-group row">
+                                <label class="col-sm-4" for="category_filter" class="col-form-label">KATEGORI</label>
+                                <div class="col-sm-8">
+                                    <select id="category_filter" class="form-control">
+                                        <option value="">Semua</option>
+                                        <option value="STUDENT">PELAJAR</option>
+                                        <option value="TEACHER">GURU</option>
+                                    </select>
+                                </div>
+                            </div>
+
                         </div>
                     </div>
                     <div class="card">
                         <div class="card-header">
                             <h4 class="card-title"></i>
-                                Senarai Guru dan Pelajar
+                                {{strtoupper("Senarai Guru dan Pelajar")}}
                             </h4>
                         </div>
                         <div>
@@ -210,75 +234,157 @@
             dom: 'lBfrtip',
             buttons: [{
                     extend: 'excel',
+                    text: 'Excel',
                     exportOptions: {
                         orthogonal: 'export',
                         modifier: {
                             selected: null
                         }
                     },
-                    messageTop: "Senarai Pelajar",
+                    messageTop: function() {
+                        return "SENARAI " + ($("#category_filter").val() ? $("#category_filter").val().toUpperCase() : "PELAJAR & GURU");
+                    }
                 },
                 {
-                    extend: 'pdf',
+                    extend: 'pdfHtml5',
+                    text: 'PDF',
                     orientation: 'landscape',
-                    exportOptions: {
-                        orthogonal: 'export',
-                        modifier: {
-                            selected: null
+                    pageSize: 'A4',
+                    title: '',
+                    customize: function(doc) {
+                        var category = $("#category_filter").val();
+
+                        // Tukar kategori kepada Bahasa Melayu
+                        var categoryText = "PELAJAR & GURU"; // Default jika tiada kategori dipilih
+                        if (category === "TEACHER") {
+                            categoryText = "GURU";
+                        } else if (category === "STUDENT") {
+                            categoryText = "PELAJAR";
+                        }
+
+                        // Tambah logo di kiri dan tajuk di tengah
+                        doc.content.unshift({
+                            columns: [{
+                                    image: 'data:image/png;base64,{{ base64_encode(file_get_contents(public_path("logo-pkink.png"))) }}',
+                                    width: 60
+                                },
+                                {
+                                    text: 'PERBADANAN KEMAJUAN IKTISAD NEGERI KELANTAN\nLAPORAN ' + categoryText + ' PROTUNE',
+                                    style: 'title',
+                                    alignment: 'center',
+                                    margin: [0, 0, 0, 10]
+                                }
+                            ]
+                        });
+
+                        // Tambah tarikh & masa cetakan sebelum jadual
+                        var date = new Date();
+                        var tanggalCetak = "Tarikh Cetak: " + date.toLocaleDateString('ms-MY');
+                        var masaCetak = "Masa Cetak: " + date.toLocaleTimeString('ms-MY');
+
+                        doc.content.splice(2, 0, {
+                            text: tanggalCetak + " | " + masaCetak,
+                            margin: [0, 10, 0, 10],
+                            alignment: 'right',
+                            fontSize: 10
+                        });
+
+                        // Gaya tajuk dan jadual
+                        doc.styles.tableHeader = {
+                            fillColor: '#CCCCCC',
+                            bold: true,
+                            fontSize: 12
+                        };
+                        doc.styles.title = {
+                            fontSize: 14,
+                            bold: true,
+                            alignment: 'center'
+                        };
+
+                        // Pastikan lebar column jadual cukup 8 kolum
+                        var tableIndex = doc.content.findIndex(item => item.table);
+                        if (tableIndex !== -1) {
+                            doc.content[tableIndex].table.widths = ['5%', '20%', '12%', '10%', '8%', '10%', '10%', '10%', '15%'];
                         }
                     },
-                    messageTop: "Senarai Pelajar",
+                    exportOptions: {
+                        columns: ':not(:eq(9))' // Semua kecuali kolum ke-8 (TINDAKAN)
+                    }
                 }
             ],
-            ajax: "{{ route('myeusahawan.institution.students.list',[($institution) ? $institution->_id : 0]) }}",
+            ajax: {
+                url: "{{ route('myeusahawan.institution.students.list', [($institution) ? $institution->_id : 0]) }}",
+                data: function(d) {
+                    d.category = $('#category_filter').val();
+                }
+            },
             columns: [{
                     data: 'DT_RowIndex',
                     name: 'DT_RowIndex',
-                    title: "#",
+                    title: "BIL",
                     searchable: false,
                     orderable: false
                 },
                 {
                     data: 'name',
                     name: 'fullName',
-                    title: "Nama Penuh"
+                    title: "NAMA PENUH"
                 },
                 {
                     data: 'nric',
                     name: 'nric',
-                    title: "NRIC"
+                    title: "NOKP"
                 },
                 {
                     data: 'year',
                     name: 'year',
-                    title: "Tahun"
+                    title: "TAHUN"
                 },
                 {
                     data: 'grade',
                     name: 'grade',
-                    title: "Gred"
+                    title: "TINGKATAN"
                 },
                 {
                     data: 'role',
                     name: 'role',
-                    title: " Kategori"
+                    title: "KATEGORI",
+                    render: function(data, type, row) {
+                        switch (data) {
+                            case 'STUDENT':
+                                return 'PELAJAR';
+                            case 'TEACHER':
+                                return 'GURU';
+                            case 'ENTREPRENEUR':
+                                return 'USAHAWAN';
+                            case 'SECRETARIAT':
+                                return 'SEKRETARIAT';
+                            default:
+                                return data;
+                        }
+                    }
                 },
                 {
                     data: 'state',
                     name: 'state',
-                    title: "Negeri"
+                    title: "NEGERI"
                 },
                 {
                     data: 'region',
                     name: 'region',
-                    title: "Daerah"
+                    title: "DAERAH"
+                },
+                {
+                    data: 'postcode',
+                    name: 'postcode',
+                    title: "POSKOD",
+                    visible: false,
                 },
                 {
                     data: 'action',
                     name: 'action',
-                    title: "Tindakan"
-                },
-
+                    title: "TINDAKAN",
+                }
             ]
         });
 
@@ -294,6 +400,16 @@
             }
         });
         var table_11 = table1.column(3).search(search).draw();
+
+        $("#category_filter").on("change", function() {
+            var search = this.value; // Dapatkan nilai dropdown
+
+            if (search) {
+                table1.column(5).search(search).draw(); // Kolum ke-5 ialah 'KATEGORI'
+            } else {
+                table1.column(5).search("").draw(); // Kosongkan jika tiada pilihan
+            }
+        });
 
 
     });

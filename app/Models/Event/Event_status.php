@@ -3,12 +3,12 @@
 namespace App\Models\Event;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
-use Jenssegers\Mongodb\Eloquent\Model;
+use App\Models\BaseMongoModel;
 use App\Models\User;
 use App\Models\Event\Event;
 
 
-class Event_status extends Model
+class Event_status extends BaseMongoModel
 {
     protected $connection = 'mongodb';
     protected $table = 'event_status';
@@ -30,24 +30,29 @@ class Event_status extends Model
         'updated_at',
         'created_at'
     ];
-    
-    public function event(){
+
+    public function event()
+    {
         return $this->belongsTo(Event::class, 'event_id', '_id');
     }
 
-    public function pendingBy(){
+    public function pendingBy()
+    {
         return $this->hasOne(User::class, '_id', 'pending_by');
     }
 
-    public function approveBy(){
+    public function approveBy()
+    {
         return $this->hasOne(User::class, '_id', 'approve_by');
     }
 
-    public function rejectBy(){
+    public function rejectBy()
+    {
         return $this->hasOne(User::class, '_id', 'reject_by');
     }
 
-    public function cancelBy(){
+    public function cancelBy()
+    {
         return $this->hasOne(User::class, '_id', 'cancel_by');
     }
 

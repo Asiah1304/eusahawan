@@ -14,7 +14,7 @@
         <div class="alert alert-danger">
             <ul>
                 @foreach ($errors->all() as $error)
-                <li>{{ $error }}</li>
+                <li>{{ strtoupper($error) }}</li>
                 @endforeach
             </ul>
         </div>
@@ -33,7 +33,7 @@
                             <div class="col-sm-12 mb-2">
                                 <div class="form-group">
                                     <label id="name" class="form-label font-weight-bold">
-                                        Tajuk
+                                        TAJUK
                                         <span class="text-danger">*</span>
                                     </label>
                                     <div class="form-group">
@@ -48,7 +48,7 @@
                             <div class="col-sm-12 mb-2">
                                 <div class="form-group">
                                     <label id="content" class="form-label font-weight-bold">
-                                        Kandungan
+                                        KANDUNGAN
                                         <span class="text-danger">*</span>
                                     </label>
                                     <div class="form-group">
@@ -60,7 +60,7 @@
 
                             <div class="col-sm-6 mb-2">
                                 <div class="form-group">
-                                    <label for="start-date">Tarikh Mula
+                                    <label for="start-date">TARIKH MULA
                                         <span class="text-danger">*</span>
                                     </label>
                                     <input type="datetime-local" class="form-control" id="start-date" name="start">
@@ -69,7 +69,7 @@
                             <!-- End Input -->
                             <div class="col-sm-6 mb-2">
                                 <div class="form-group">
-                                    <label for="end-date">Tarikh Tamat
+                                    <label for="end-date">TARIKH TAMAT
                                         <span class="text-danger">*</span>
                                     </label>
                                     <input type="datetime-local" class="form-control" id="end-date" name="end">
@@ -80,13 +80,13 @@
 
                         <br>
                         <label id="View By" class="form-label font-weight-bold">
-                            Papar Mengikut
+                            PAPAR MENGIKUT
                         </label><br />
-                        <input type="checkbox" id="select-all"> Pilih Semua <br />
-                        <input type="checkbox" name="role[]" value="student"> Pelajar <br />
-                        <input type="checkbox" name="role[]" value="entrepreneur"> Perniaga <br />
-                        <input type="checkbox" name="role[]" value="teacher"> Guru <br />
-                        <input type="checkbox" name="role[]" value="secretariat"> Sekretariat <br /><br />
+                        <input type="checkbox" id="select-all"> PILIH SEMUA <br />
+                        <input type="checkbox" name="role[]" value="student"> PELAJAR <br />
+                        <input type="checkbox" name="role[]" value="entrepreneur"> USAHAWAN <br />
+                        <input type="checkbox" name="role[]" value="teacher"> GURU <br />
+                        <input type="checkbox" name="role[]" value="secretariat"> SEKRETERIAT <br /><br />
 
 
                         <button class="btn btn-info pull-right mt-4">HANTAR</button>
@@ -103,7 +103,7 @@
     @endcan
     <div class="card">
         <div class="card-header">
-            <h4 class="card-title">Senarai Notis</h4>
+            <h4 class="card-title">SENARAI NOTIS</h4>
         </div>
         <div class="card-body">
             <div class="row">
@@ -146,37 +146,51 @@
                 {
                     data: 'title',
                     name: 'title',
-                    title: "Tajuk"
+                    title: "TAJUK"
                 },
                 {
                     data: 'content',
                     name: 'content',
-                    title: "Kandungan"
+                    title: "KANDUNGAN"
                 },
                 {
                     data: 'role',
                     name: 'role',
-                    title: "Peranan"
+                    title: "PERANAN",
+                    render: function(data, type, row) {
+                        switch (data) {
+                            case 'STUDENT':
+                                return 'PELAJAR';
+                            case 'TEACHER':
+                                return 'GURU';
+                            case 'ENTREPRENEUR':
+                                return 'USAHAWAN';
+                            case 'SECRETARIAT':
+                                return 'SEKRETARIAT';
+                            default:
+                                return data;
+                        }
+                    }
                 },
                 {
                     data: 'start.display',
                     name: 'start',
-                    title: "Mula"
+                    title: "TARIKH MULA"
                 },
                 {
                     data: 'end.display',
                     name: 'end',
-                    title: "Tamat"
+                    title: "TARIKH TAMAT"
                 },
                 {
                     data: 'created_at.display',
                     name: 'created_at',
-                    title: "Dibuat Pada"
+                    title: "TARIKH"
                 },
                 {
                     data: 'action',
                     name: 'action',
-                    title: "Tindakan"
+                    title: "TINDAKAN"
                 }
             ]
         });

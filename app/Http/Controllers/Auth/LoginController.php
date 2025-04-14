@@ -58,7 +58,7 @@ class LoginController extends Controller
                 $credentials['roles_id'] = $user->role->_id;
                 if ($user->isActive) {
                     Auth::attempt($credentials);
-                    Notify::success("Successfully login.", "Success", ["closeButton" => true]);
+                    Notify::success("BERJAYA LOG MASUK.", "BERJAYA", ["closeButton" => true]);
                     return redirect('home');
                 } else if (!($user->isActive)) {
                     return redirect('/verify-email/' . $user->_id);
@@ -75,11 +75,11 @@ class LoginController extends Controller
                 $roless = Roles::whereIn('_id', $roles)->get();
                 return view('auth.chooseAccount')->with('roles', $roless)->with('nric', $request->nric)->with('password', $request->password);
             }
-            Notify::error("Credential is invalid.", "Error", ["closeButton" => true]);
+            Notify::error("EMEL DAN KATA LALUAN TIDAK SAH.", "RALAT", ["closeButton" => true]);
             return redirect("login");
         }
 
-        Notify::error("Credential is invalid.", "Error", ["closeButton" => true]);
+        Notify::error("EMEL DAN KATA LALUAN TIDAK SAH.", "RALAT", ["closeButton" => true]);
         return redirect("login");
     }
 
@@ -103,14 +103,14 @@ class LoginController extends Controller
 
             if ($user->isActive) {
                 Auth::attempt($credentials);
-                Notify::success("Successfully login.", "Success", ["closeButton" => true]);
+                Notify::success("BERJAYA LOG MASUK.", "BERJAYA", ["closeButton" => true]);
                 return redirect('home');
             } else if (!($user->isActive)) {
                 return redirect('/verify-email/' . $user->_id);
             }
         }
 
-        Notify::error("Credential is invalid.", "Error", ["closeButton" => true]);
+        Notify::error("EMEL DAN KATA LALUAN TIDAK SAH.", "RALAT", ["closeButton" => true]);
         return redirect("login");
     }
 
@@ -151,22 +151,22 @@ class LoginController extends Controller
                     $user = Auth::getLastAttempted();
                     if ($user->isActive) {
                         Auth::attempt($credentials);
-                        Notify::success("Successfully login.", "Success", ["closeButton" => true]);
+                        Notify::success("BERJAYA LOG MASUK.", "BERJAYA", ["closeButton" => true]);
                         return redirect('home');
                     } else if (!($user->isActive)) {
                         return redirect('/verify-email/' . $user->_id);
                     }
                 } else {
-                    Notify::error("Credential is invalid.", "Error", ["closeButton" => true]);
+                    Notify::error("EMEL DAN KATA LALUAN TIDAK SAH.", "RALAT", ["closeButton" => true]);
                     return redirect()->back();
                 }
             } else {
-                Notify::error("You already have an account. Please Login!", "Error", ["closeButton" => true]);
+                Notify::error("ANDA SUDAH MEMPUNYAI AKAUN. SILA LOG MASUK!", "RALAT", ["closeButton" => true]);
                 return redirect('/login');
             }
         } elseif (count($users) > 1) {
 
-            Notify::error("User already have an account. Please Login!", "Error", ["closeButton" => true]);
+            Notify::error("ANDA SUDAH MEMPUNYAI AKAUN. SILA LOG MASUK!", "RALAT", ["closeButton" => true]);
             return redirect("login");
         }
     }
@@ -187,12 +187,12 @@ class LoginController extends Controller
         $credentials['roles_id'] = Roles::select('_id')->where('name', 'admin')->first()['id'];
 
         if (Auth::attempt($credentials)) {
-            Notify::success("Successfully login", "Success", ["closeButton" => true]);
+            Notify::success("BERJAYA LOG MASUK", "BERJAYA", ["closeButton" => true]);
             if (!Auth::User()->registerComplete) {
                 return redirect('profile');
             } else return redirect('home');
         }
-        Notify::error("Credential is invalid.", "Error", ["closeButton" => true]);
+        Notify::error("EMEL DAN KATA LALUAN TIDAK SAH.", "RALAT", ["closeButton" => true]);
         return redirect("login");
     }
 }

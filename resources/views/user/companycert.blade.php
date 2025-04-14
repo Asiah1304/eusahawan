@@ -28,7 +28,7 @@
               @endif
               <span style="font-size:15px"><i>bertempat</i></span><br /><br />
               <span style="font-size:20px"><b>{{$event->location}}</b></span><br /><br /><br />
-              <span style="font-size:15px"><b>AB. AZIZ BIN YUNUS</b></span><br />
+              <span style="font-size:15px"><b>DATO' SR. ZAMRI BIN ISMAIL</b></span><br />
               <span style="font-size:15px"><i>Ketua Pegawai Eksekutif Kumpulan PKINK</i></span><br><br>
               <div class="row">
                      @if($event['category']['name'] != 'LASAK')

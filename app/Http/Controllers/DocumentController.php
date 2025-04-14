@@ -43,32 +43,59 @@ class DocumentController extends Controller
 
        
     }
-    public static function upload_eventImg($type,$file,$event_id){
-       
+    public static function upload_eventImg($type, $file, $event_id)
+    {
+        $event = Event::find($event_id);
+
+        if (!$event) {
+            throw new \Exception('Event not found for the provided event ID: ' . $event_id);
+        }
+
         $extension = $file->extension();
-        $filename =$type.'_'.$event_id.'.'.$extension;
-        $path='public/eventImg';
-        $storage = Storage::disk('local')->putFileAs(
+        $filename = $type . '_' . $event_id . '_' . time() . '.' . $extension; // Ensure filenames are unique with a timestamp
+        $path = 'eventImg';
+
+        $storage = Storage::disk('public')->putFileAs(
             $path,
             $file,
             $filename
         );
 
-        Event::find($event_id)->update([$type =>'eventImg/'.$filename]);       
+        if ($type == "reportImg") {
+            $currentImages = $event->$type ? json_decode($event->$type) : [];
+            $currentImages[] = $path . '/' . $filename;
+
+            // If you want to replace the old images, uncomment the next line:
+            // Storage::disk('public')->delete($currentImages);
+
+            $event->update([$type => json_encode($currentImages)]);
+        } else {
+            $event->update([$type => $path . '/' . $filename]);
+        }
     }
 
-    public function downloadFile($type,$path){
-     
-        info('lalu sini pun tidakkkkk, macam mana hahaha');
-        $folder =  explode("_",$path);
-        info($folder);
-        $download_path = $type.'/'.$folder[0].'/'.$path;
-        info($download_path);
+
+    public function downloadFile(Request $request)
+    {
+        // Extract the first part of the path to use as the type (e.g., "private")
+        $path_parts = explode("/", $request->path); // Split the full path by "/"
+        $type = $path_parts[0]; // The first part indicates the type: "private", "public", "general", etc.
+
+        // Extract the folder and the filename from the path
+        $folder_and_filename = explode("_", end($path_parts)); // Split the last segment by "_" to extract folder and file name details
+
+        // Construct the download path with the full original file name
+        $download_path = $type . '/' . $folder_and_filename[0] . '/' . end($path_parts);
+
+        // Retrieve the file from storage
         $file = Storage::disk('local')->get($download_path);
-        info($file); 
-        return Response($file)
-                ->header('Content-Type', 'application/octet-stream');
+
+        // Return the file with the appropriate headers
+        return response($file, 200)
+            ->header('Content-Type', 'application/octet-stream')
+            ->header('Content-Disposition', 'attachment; filename="' . basename(end($path_parts)) . '"');
     }
+
 
     public function uploadFileEvent(Request $request){
         if(Auth::user()->role->name =='admin' && $request->type == 'general')
@@ -152,7 +179,7 @@ class DocumentController extends Controller
             
         })
         ->addColumn('action','
-        <a  class="btn btn-labeled btn-success" type="button" data-toggle="tooltip" data-placement="top" title="View" href="/download/{{$path}}">
+        <a  class="btn btn-labeled btn-success" type="button" data-toggle="tooltip" data-placement="top" title="LIHAT" href="/download?path={{$path}}">
             <i class="fa fa-download"></i>
         </a>
         @if(  $type=="general")
@@ -208,7 +235,7 @@ class DocumentController extends Controller
         ->escapeColumns([])
         ->addIndexColumn()
         ->addColumn('action','
-        <a  class="btn btn-labeled btn-success" type="button" data-toggle="tooltip" data-placement="top" title="View" href="/download/{{$path}}">
+        <a  class="btn btn-labeled btn-success" type="button" data-toggle="tooltip" data-placement="top" title="LIHAT" href="/download?path={{$path}}">
             <i class="fa fa-download"></i>
         </a>
         @if(  $type=="general")
@@ -247,7 +274,7 @@ class DocumentController extends Controller
         ->escapeColumns([])
         ->addIndexColumn()
         ->addColumn('action','
-        <a  class="btn btn-labeled btn-success" type="button" data-toggle="tooltip" data-placement="top" title="View" href="/download/{{$path}}">
+        <a  class="btn btn-labeled btn-success" type="button" data-toggle="tooltip" data-placement="top" title="LIHAT" href="/download?path={{$path}}">
             <i class="fa fa-download"></i>
         </a>        
         ')
@@ -257,7 +284,7 @@ class DocumentController extends Controller
 
     public function deleteDocumentById($id){
         if(Upload::find($id)->exists()) Upload::find($id)->delete();
-        Notify::error("Successfully delete file.", "Delete",["closeButton" => true]);
+        Notify::error("BERJAYA PADAM FAIL.", "PADAM",["closeButton" => true]);
 
 
         return back();

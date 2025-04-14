@@ -13,14 +13,14 @@
         @if (in_array(Auth::user()->role->name, ['teacher']))
         <div class="border rounded bg-white mb-3" id="profile">
             <div class="box-title border-bottom p-3">
-                <h6 class="m-0">Senarai Syarikat ({{ Auth::user()->institution->name }})</h6>
+                <h6 class="m-0">SENARAI SYARIKAT ({{ Auth::user()->institution->name }})</h6>
             </div>
             <div class="box-body p-3">
                 <p class="text-center">
-                    Tambah Arkib Syarikat
+                    ARKIB SYARIKAT
                 </p>
                 <p class="text-center">
-                    <a class="btn btn-labeled btn-info " type="button" data-toggle="tooltip" data-placement="top" title="Register" href="/company-archive">Tambah</a>
+                    <a class="btn btn-labeled btn-info " type="button" data-toggle="tooltip" data-placement="top" title="DAFTAR" href="/company-archive">TAMBAH</a>
                 </p>
             </div>
         </div>
@@ -29,15 +29,15 @@
             <div class="card col-sm-10">
                 <div class="card-header">
                     <div class="form-group row justify-content-center">
-                        <label for="year" class="col-form-label">Dari Tahun</label>
+                        <label for="year" class="col-form-label">DARI TAHUN</label>
                         <div class="col-sm-4">
                             <input type="number" id="from_year" class="form-control" value="{{ (int) now()->year }}" min="1900" max="{{ (int) now()->year }}">
                         </div>
-                        <label for="year" class="col-form-label">Hingga Tahun</label>
+                        <label for="year" class="col-form-label">HINGGA TAHUN</label>
                         <div class="col-sm-4">
                             <input type="number" id="to_year" class="form-control" value="{{ (int) now()->year }}" min="{{ (int) now()->year }}" max="{{ (int) now()->year }}">
                         </div>
-                        <button type="button" name="filter" id="filter" class="btn btn-primary">Tapis</button>
+                        <button type="button" name="filter" id="filter" class="btn btn-primary">CARI</button>
                     </div>
                 </div>
             </div>
@@ -45,7 +45,7 @@
         <div class="card multi">
             <div class="card-header" data-bs-toggle="collapse" data-bs-target="#collapseApprove" aria-expanded="false" aria-controls="collapseApprove">
                 <h4 class="card-title"> <i class="fa fa-angle-down"></i>
-                    Senarai Syarikat
+                    SENARAI SYARIKAT
                 </h4>
             </div>
             <div id="collapseApprove" class="collapse multi-collapse">
@@ -58,24 +58,24 @@
                     </div>
                 </div>
             </div>
-            <div class="text-right col-md-12">
+            <!-- <div class="text-right col-md-12">
                 <div id="companylist">
                     <div class="form-check">
                         <input class="form-check-input" id="tick" type="checkbox" value="">
-                        Tanda Semua
+                        TANDA SEMUA
                         </label>
                     </div>
-                    {{-- <button class="btn btn-danger  text-white mb-4 mr-0" type="submit"
+                    <button class="btn btn-danger  text-white mb-4 mr-0" type="submit"
                         onclick="alert('Dokumen untuk syarikat tidak lengkap. Sila hantar semua dokumen sebelum menutup syarikat.')">
                         Tutup
-                    </button> --}}
+                    </button>
                 </div>
-            </div>
+            </div> -->
         </div>
         <div class="card multi">
             <div class="card-header" data-bs-toggle="collapse" data-bs-target="#collapsePending" aria-expanded="false" aria-controls="collapsePending">
                 <h4 class="card-title"> <i class="fa fa-angle-down"></i>
-                    Senarai Syarikat Menunggu
+                    SENARAI SYARIKAT BAHARU
                 </h4>
             </div>
             <div id="collapsePending" class="collapse multi-collapse">
@@ -92,7 +92,7 @@
         <div class="card multi">
             <div class="card-header" data-bs-toggle="collapse" data-bs-target="#collapseClosed" aria-expanded="false" aria-controls="collapseClosed">
                 <h4 class="card-title"> <i class="fa fa-angle-down"></i>
-                    Senarai Syarikat Tutup
+                    SENARAI SYARIKAT SELESAI
                 </h4>
             </div>
             <div id="collapseClosed" class="collapse multi-collapse">
@@ -169,7 +169,7 @@
                                 selected: null
                             }
                         },
-                        messageTop: "Senarai Syarikat",
+                        messageTop: "SENARAI SYARIKAT",
                     },
                     {
                         extend: 'pdf',
@@ -180,15 +180,14 @@
                                 selected: null
                             }
                         },
-                        messageTop: "Senarai Syarikat",
+                        messageTop: "SENARAI SYARIKAT",
                     }
                 ],
                 ajax: {
                     headers: {
                         'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
                     },
-                    url: '{{ route('
-                    company.list.approved ')}}',
+                    url: '{{route('company.list.approved')}}',
                     data: {
                         from_year: from_year,
                         to_year: to_year
@@ -204,37 +203,37 @@
                     {
                         data: 'company',
                         name: 'company',
-                        title: "Nama"
+                        title: "NAMA"
                     },
                     {
                         data: 'institution',
                         name: 'institution',
-                        title: "Pemilik"
+                        title: "PEMILIK"
                     },
                     {
                         data: 'sector',
                         name: 'sector',
-                        title: "Sektor"
+                        title: "SEKTOR"
                     },
                     {
                         data: 'created_at',
                         name: 'created_at',
-                        title: "Dibuat Pada"
+                        title: "DICIPTA PADA"
                     },
                     {
                         data: 'region_company',
                         name: 'region_company',
-                        title: "Daerah"
+                        title: "DAERAH"
                     },
                     {
                         data: 'state_company',
                         name: 'state_company',
-                        title: "Negeri"
+                        title: "NEGERI"
                     },
                     {
                         data: 'action',
                         name: 'action',
-                        title: "Tindakan"
+                        title: "TINDAKAN"
                     }
                 ]
             });
@@ -252,8 +251,7 @@
                     headers: {
                         'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
                     },
-                    url: '{{ route('
-                    company.list.pending ') }}',
+                    url: '{{route('company.list.pending')}}',
                     data: {
                         from_year: from_year,
                         to_year: to_year
@@ -269,37 +267,95 @@
                     {
                         data: 'company',
                         name: 'company',
-                        title: "Nama"
+                        title: "NAMA"
                     },
                     {
                         data: 'institution',
                         name: 'institution',
-                        title: "Pemilik"
+                        title: "PEMILIK"
                     },
                     {
                         data: 'sector',
                         name: 'sector',
-                        title: "Sektor"
+                        title: "SEKTOR"
                     },
                     {
                         data: 'created_at',
                         name: 'created_at',
-                        title: "Dibuat Pada"
+                        title: "DICIPTA PADA"
                     },
                     {
                         data: 'region_company',
                         name: 'region_company',
-                        title: "Daerah"
+                        title: "DAERAH"
                     },
                     {
                         data: 'state_company',
                         name: 'state_company',
-                        title: "Negeri"
+                        title: "NEGERI"
                     },
                     {
                         data: 'action',
                         name: 'action',
-                        title: "Tindakan"
+                        title: "TINDAKAN"
+                    }
+                ]
+            });
+
+            table2 = $('#table-closed-company').DataTable({
+                processing: true,
+                serverSide: true,
+                ajax: {
+                    headers: {
+                        'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                    },
+                    url: '{{route('company.list.closed')}}',
+                    data: {
+                        from_year: from_year,
+                        to_year: to_year
+                    }
+                },
+                columns: [{
+                        data: 'DT_RowIndex',
+                        name: 'DT_RowIndex',
+                        title: "#",
+                        searchable: false,
+                        orderable: false
+                    },
+                    {
+                        data: 'company',
+                        name: 'company',
+                        title: "NAMA"
+                    },
+                    {
+                        data: 'institution',
+                        name: 'institution',
+                        title: "PEMILIK"
+                    },
+                    {
+                        data: 'sector',
+                        name: 'sector',
+                        title: "SEKTOR"
+                    },
+                    {
+                        data: 'created_at',
+                        name: 'created_at',
+                        title: "DICIPTA PADA"
+                    },
+                    {
+                        data: 'region_company',
+                        name: 'region_company',
+                        title: "DAERAH"
+                    },
+                    {
+                        data: 'state_company',
+                        name: 'state_company',
+                        title: "NEGERI"
+                    },
+                    {
+                        data: 'action',
+                        name: 'action',
+                        title: "TINDAKAN"
                     }
                 ]
             });

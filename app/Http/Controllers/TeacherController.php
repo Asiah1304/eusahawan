@@ -62,8 +62,8 @@ class TeacherController extends Controller
                                             ->with('mentor', $mentorcollection)
                                             ->withSuccess('You have signed-in');
         }
-        Notify::error("You are not allowed to access.", "Alert",["closeButton" => true]);
-        return redirect("login")->withSuccess('You are not allowed to access');
+        Notify::error("TIADA AKSES KEBENARAN.", "AMARAN",["closeButton" => true]);
+        return redirect("login")->withSuccess('TIADA AKSES KEBENARAN');
     } 
 
     public function updateProfile(Request $request, $id){
@@ -83,12 +83,12 @@ class TeacherController extends Controller
         $user_details = Details::where('user_id',$id)->firstOrFail();
         if(!$user->registerComplete){
             $results = User::updateUser($request,$id);
-            Notify::success("Successfully submit your profile. Please wait for admin approval.", "Success",["closeButton" => true]);
+            Notify::success("BERJAYA MENGEMASKINI PROFIL. SILA TUNGGU PENGESAHAN PENTADBIR.", "BERJAYA",["closeButton" => true]);
             return redirect('account-pending');
         }
 
         if(($user->registerComplete == 1) AND ($user->isApproved == 1)){
-            Notify::success("Successfully update user profile.", "Success",["closeButton" => true]);
+            Notify::success("BERJAYA MENGEMASKINI PROFIL.", "BERJAYA",["closeButton" => true]);
             $results = User::updateUser($request,$id);
             // if($user_details->isDirty('roles_id')) {
             //     $links = session()->has('links') ? session('links') : [];
@@ -101,7 +101,7 @@ class TeacherController extends Controller
         }
 
         $results = User::updateUser($request,$id);
-        Notify::success("Successfully submit your updated profile. Please wait for admin approval.", "Success",["closeButton" => true]);
+        Notify::success("BERJAYA MENGEMASKINI PROFIL. SILA TUNGGU PENGESAHAN PENTADBIR.", "BERJAYA",["closeButton" => true]);
         return redirect('account-pending');
     
     }

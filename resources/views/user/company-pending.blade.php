@@ -14,43 +14,43 @@
                 
                 @if (!Auth::user()->institution->companies->where('year', now()->year)->first->count() == null)
                 @if (!Auth::user()->institution->companies->where('year', now()->year)->first->isApproved)
-                <h2 class="text-center"> Syarikat kini menunggu kelulusan dari pihak sekretariat.</h2>
+                <h2 class="text-center"> {{strtoupper('Syarikat kini menunggu kelulusan dari pihak sekretariat.')}}</h2>
                 <br>
                 <p class="text-center">
-                    Anda boleh mengemaskini profil syarikat.
+                    {{strtoupper('Anda boleh mengemaskini profil syarikat.')}}
                     <div class="mb-3 text-center">
-                        <a class="font-weight-bold btn btn-success rounded p-3" href="{{url('/company')}}">Kemaskini Profil Syarikat</a>
+                        <a class="font-weight-bold btn btn-success rounded p-3" href="{{url('/company')}}">KEMASKINI PROFIL SYARIKAT</a>
                     </div>
                 </p>
                 <br>     
                 @else
-                <h2 class="text-center"> Institusi anda telah mendaftarkan sebuah syarikat untuk sesi ini.</h2>
+                <h2 class="text-center"> SEKOLAH ANDA TELAH MENDAFTARKAN SEBUAH SYARIKAT UNTUK SESI INI.</h2>
                 <br>
                 <p class="text-center">
-                    Semak syarikat anda.
+                    SEMAK SYARIKAT ANDA
                     <div class="mb-3 text-center">
-                        <a class="font-weight-bold btn btn-success rounded p-3" href="{{url('/institution-company')}}">Profil Syarikat</a>
+                        <a class="font-weight-bold btn btn-success rounded p-3" href="{{url('/institution-company')}}">PROFIL SYARIKAT</a>
                     </div>
                 </p>
                 <br>     
                 @endif
                 
                 @else
-                <h2 class="text-center"> Institusi anda tidak mempunyai syarikat untuk sesi ini.</h2>
+                <h2 class="text-center"> SEKOLAH ANDA TIDAK MEMPUNYAI SYARIKAT UNTUK SESI INI.</h2>
                 <br>
                 <p class="text-center">
-                Anda boleh membuat syarikat baru.
+                ANDA BOLEH MEMBUAT SYARIKAT BAHARU.
                     <div class="mb-3 text-center">
-                        <a class="font-weight-bold btn btn-success rounded p-3" href="{{url('/company')}}">Cipta Syarikat Baru</a>
+                        <a class="font-weight-bold btn btn-success rounded p-3" href="{{url('/company')}}">TAMBAH SYARIKAT BAHARU</a>
                     </div>
                 </p>
                 <br> 
                 @endif
                 @else
-                <h2 class="text-center"> Protune untuk sesi {{ now()->year }}  telah ditutup</h2>
+                <h2 class="text-center"> PROTUNE UNTUK SESI {{ now()->year }}  TELAH DITUTUP</h2>
                 <br>
                 <p class="text-center">
-                    Anda boleh mencipta syarikat baru untuk sesi {{ now()->year }} apabila ia dibuka.
+                    ANDA BOLEH MENCIPTA SYARIKAT BAHARU UNTUK SESI {{ now()->year }} APABILA IA DIBUKA.
                 </p>
                 <br>
                 @endif

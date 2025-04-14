@@ -1,12 +1,21 @@
 
 
 $(document).ready(function() {
-    $('#filterbtn').click(function(){
-        var roles = $('#roles').val().toString().split(',').join('|');
-        var table = $('.table').DataTable();
-        table.column(4).search(roles,true,false);
-        table.draw();
- 
+    $('#filterbtn').click(function () {
+        var table = $('.table').DataTable(); // Inisialisasi hanya sekali
+
+        // Ambil nilai dari combo box KATEGORI PENGGUNA (roles)
+        var roles = $('#roles').val();
+        var rolesSearch = roles && roles.length > 0 ? roles.join('|') : ''; // Jika ada nilai, gabungkan dengan "|"
+
+        // Ambil nilai dari combo box NAMA PESERTA (names)
+        var name = $('#names').val() || ''; // Jika kosong, gunakan string kosong
+
+        // Filter DataTables
+        table.column(4).search(rolesSearch, true, false); // Kolum ke-4 adalah "KATEGORI PENGGUNA"
+        table.column(1).search(name, false, false); // Kolum ke-1 adalah "NAMA PESERTA"
+
+        table.draw(); // Kemaskini hasil carian
     });
 
     $('#confirm-delete').on('show.bs.modal', function(e) {
