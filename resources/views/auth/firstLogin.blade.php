@@ -71,7 +71,7 @@ z-index: 999999">
                                                 <div class="input-group input-group-prepend">
                                                     <span class="input-group-text border-right-0 rounded-left">
                                                         <i class="fa fa-credit-card text-danger"></i></span>
-                                                    <input type="text" class="form-control" id="nric" name="nric" placeholder="NRIC">
+                                                    <input type="text" class="form-control" id="nric" name="nric" placeholder="NO KAD PENGENALAN">
                                                 </div>
                                             </div>
                                             <div class="col-sm-12">
@@ -80,7 +80,7 @@ z-index: 999999">
                                                     <span class="input-group-text border-right-0 rounded-left">
                                                         <i class="fa fa-key text-danger"></i>
                                                     </span>
-                                                    <input type="password" placeholder="Kata Laluan"  id="password1" name="password" class="form-control" minlength="6"/>
+                                                    <input type="password" placeholder="KATA LALUAN"  id="password1" name="password" class="form-control" minlength="6"/>
                                                 </div>
                                             </div>
                                         </div>

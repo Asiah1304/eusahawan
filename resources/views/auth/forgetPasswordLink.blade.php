@@ -76,7 +76,7 @@ z-index: 999999">
                                             <span class="input-group-text border-right-0 rounded-left">
                                                 <i class="fa fa-key text-danger"></i>
                                             </span>
-                                            <input type="password" placeholder="Kata Laluan"  id="password" name="password" class="form-control" minlength="6"/>
+                                            <input type="password" placeholder="KATA LALUAN"  id="password" name="password" class="form-control" minlength="6"/>
                                                     
                                         </div>
                                     </div>

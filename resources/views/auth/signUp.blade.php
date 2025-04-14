@@ -86,7 +86,7 @@ z-index: 999999">
                                                     <span class="input-group-text border-right-0 rounded-left">
                                                         <i class="fa fa-envelope text-danger"></i>
                                                     </span>
-                                                    <input type="text" placeholder="Alamat Emel"  name="email" id="email" class="form-control"/>
+                                                    <input type="text" placeholder="ALAMAT EMEL"  name="email" id="email" class="form-control"/>
                                                 </div>
                                             </div>
                                             <div class="col-sm-12">
@@ -95,7 +95,7 @@ z-index: 999999">
                                                     <span class="input-group-text border-right-0 rounded-left">
                                                         <i class="fa fa-envelope text-danger"></i>
                                                     </span>
-                                                    <input type="text" placeholder="Nombor Telefon"  name="phoneNumber" id="phoneNumber" class="form-control"/>
+                                                    <input type="text" placeholder="NOMBOR TELEFON"  name="phoneNumber" id="phoneNumber" class="form-control"/>
                                                 </div>
                                             </div>
                                             <div class="col-sm-12">
@@ -117,7 +117,7 @@ z-index: 999999">
                                                     <span class="input-group-text border-right-0 rounded-left">
                                                         <i class="fa fa-key text-danger"></i>
                                                     </span>
-                                                    <input type="password" placeholder="Kata Laluan"  id="password" name="password" class="form-control" minlength="6"/>
+                                                    <input type="password" placeholder="KATA LALUAN"  id="password" name="password" class="form-control" minlength="6"/>
                                                 </div>
                                             </div>
                                         </div>
