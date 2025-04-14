@@ -19,8 +19,13 @@
         "laravel/sanctum": "^2.11",
         "laravel/tinker": "^2.5",
         "laravel/ui": "^3.0",
+<<<<<<< Updated upstream
         "maatwebsite/excel": "^3.1.31",
         "rap2hpoutre/laravel-log-viewer": "^2.2",
+=======
+        "maatwebsite/excel": "^3.1",
+        "rap2hpoutre/laravel-log-viewer": "^2.3",
+>>>>>>> Stashed changes
         "simplesoftwareio/simple-qrcode": "^4.2",
         "spatie/laravel-medialibrary": "^9.7",
         "spatie/laravel-permission": "^3.17",
