@@ -71,7 +71,7 @@ z-index: 999999">
                                     <div class="input-group input-group-prepend">
                                         <span class="input-group-text border-right-0 rounded-left addon_password"><i
                                                 class="fa fa-lock text-danger"></i></span>
-                                        <input type="password" class="form-control form-control-md" id="password"   name="password" placeholder="Kata Laluan">
+                                        <input type="password" class="form-control form-control-md" id="password"   name="password" placeholder="KATA LALUAN">
                                     </div>
                                 </div>
                                 <div class="form-group">
