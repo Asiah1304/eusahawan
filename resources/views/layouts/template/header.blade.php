@@ -104,7 +104,12 @@
                 'view-marks-details' => 'LIHAT BUTIRAN MARKAH',
                 'report-writer' => 'PENJANA LAPORAN',
                 'event-report' => 'LAPORAN PROGRAM',
-                'event-details' => 'BUTIRAN PROGRAM'
+                'event-details' => 'BUTIRAN PROGRAM',
+                'registrations' => 'PENDAFTARAN',
+                'list-admin' => 'SENARAI PENTADBIR',
+                'system-settings' => 'TETAPAN SISTEM',
+                'finance-settings' => 'TETAPAN KEWANGAN',
+                'signboard-settings' => 'TETAPAN PENGUMUMAN',
                 ];
                 @endphp
                 @for ($i = 1; $i <= count(Request::segments()); $i++) <?php $segments .= '/' . Request::segment($i); ?> @if ($i < count(Request::segments())) @if (Request::segment($i)=='mye-usahawan' ) <li class="breadcrumb-item">{{ $translations['mye-usahawan'] }}</li>
