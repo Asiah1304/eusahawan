@@ -68,6 +68,14 @@
                                         @endforeach
                                         @endif
                                     </select>
+                                    <!--<select class="form-control" id="grade_id" name="grade_id">
+                                        <option value="" disabled selected>PILIH TINGKATAN</option>
+                                        <option value="1">TINGKATAN 1</option>
+                                        <option value="2">TINGKATAN 2</option>
+                                        <option value="3">TINGKATAN 3</option>
+                                        <option value="4">TINGKATAN 4</option>
+                                        <option value="5">TINGKATAN 5</option>
+                                    </select>-->
                                 </div>
                             </div>
                         </div>
@@ -211,6 +219,15 @@
                                     @endforeach
                                     @endif
                                 </select>
+                               <!-- <select class="form-control" id="grade_id" name="grade_id">
+                                    <option value="" disabled selected>PILIH TINGKATAN</option>
+                                    <option value="1">TINGKATAN 1</option>
+                                    <option value="2">TINGKATAN 2</option>
+                                    <option value="3">TINGKATAN 3</option>
+                                    <option value="4">TINGKATAN 4</option>
+                                    <option value="5">TINGKATAN 5</option>
+                                </select>-->
+
                             </div>
 
                             <!-- Year -->

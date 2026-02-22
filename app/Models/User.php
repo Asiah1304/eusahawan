@@ -110,6 +110,7 @@ class User extends Authenticatable
     }
 
     public function company(){
+        //var_dump('here');die;
         return $this->hasOne(Company::class,'_id', 'company_id');
     }
 

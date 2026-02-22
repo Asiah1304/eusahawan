@@ -30,7 +30,7 @@
                                 <!-- Input -->
                                 <div class="col-sm-12 mb-2">
                                     <div class="form-group">
-                                        <label id="name" class="form-label font-weight-bold">
+                                        <label id="name_label" class="form-label font-weight-bold">
                                             {{strtoupper("Nama SEKOLAH")}}
                                             <span class="text-danger">*</span>
                                         </label>
@@ -162,6 +162,16 @@
                                         <option value="TEACHER">GURU</option>
                                     </select>
                                 </div>
+                                <div class="row">
+                                    <div class="col-sm-12 mb-1">
+                                        <button class="btn mt-1 btn-info float-right ml-1" id="filterbtn" type="button"><i class="la la-filter"></i> CARI
+                                        </button>
+
+                                        <button class="btn mt-1 btn-secondary float-right" id="resetbtn" type="button">
+                                            <i class="la la-refresh"></i> RESET
+                                        </button>
+                                    </div>
+                                </div>
                             </div>
 
                         </div>
@@ -224,9 +234,22 @@
                 });
         }
 
+        $('#resetbtn').on('click', function () {
+            $('#teacher_year_filter').val('');
+            $('#category_filter').val('');
 
+            // If using select2, refresh it
+            $('#teacher_year_filter').trigger('change');
+            $('#category_filter').trigger('change');
+
+            var table1 = $('#table2').DataTable();
+
+            table1.ajax.reload();
+        });
+
+    //$(function() {
         var table1 = $('#table2').DataTable({
-            order: [
+           order: [
                 [5, "desc"]
             ],
             processing: true,
@@ -234,23 +257,42 @@
             dom: 'lBfrtip',
             buttons: [{
                     extend: 'excel',
+                    filename: 'Laporan Senarai Guru & Pelajar',
                     text: 'Excel',
                     exportOptions: {
                         orthogonal: 'export',
                         modifier: {
-                            selected: null
-                        }
+                            page: 'all'
+                        },
+                        columns: ':not(:last-child)',
                     },
-                    messageTop: function() {
-                        return "SENARAI " + ($("#category_filter").val() ? $("#category_filter").val().toUpperCase() : "PELAJAR & GURU");
+                    messageTop: function () {
+                        var category = $("#category_filter").val();
+                        var sekolah = document.getElementById('name').value;
+
+                         var categoryText = "PELAJAR & GURU"; // Default jika tiada kategori dipilih
+                        if (category === "TEACHER") {
+                            categoryText = "GURU";
+                        } else if (category === "STUDENT") {
+                            categoryText = "PELAJAR";
+                        }
+
+                         return "SENARAI " + categoryText + "\nSEKOLAH: " + sekolah;
                     }
+                    /*messageTop: function() {
+                        return "SENARAI " + ($("#category_filter").val() ? $("#category_filter").val().toUpperCase() : "PELAJAR & GURU");
+                    }*/
                 },
                 {
                     extend: 'pdfHtml5',
                     text: 'PDF',
+                    filename: 'Laporan Senarai Guru & Pelajar',
                     orientation: 'landscape',
                     pageSize: 'A4',
                     title: '',
+                    exportOptions: {
+                        columns: ':not(:eq(9))'
+                    },
                     customize: function(doc) {
                         var category = $("#category_filter").val();
 
@@ -281,22 +323,49 @@
                         var date = new Date();
                         var tanggalCetak = "Tarikh Cetak: " + date.toLocaleDateString('ms-MY');
                         var masaCetak = "Masa Cetak: " + date.toLocaleTimeString('ms-MY');
+                        var sekolah = document.getElementById('name').value;
 
-                        doc.content.splice(2, 0, {
+                        var filterContent = [];
+
+                        filterContent.push({
+                            text: "SEKOLAH: " + sekolah,
+                            margin: [0, 0, 0, 10],
+                            alignment: 'center',
+                            fontSize: 10,
+                            bold: true
+                        });
+                        
+
+                        // Add "Tarikh & Masa Cetak"
+                        filterContent.push({
+                            text: tanggalCetak + " | " + masaCetak,
+                            margin: [0, 0, 0, 10],
+                            alignment: 'right',
+                            fontSize: 9,
+                            bold: false
+                        });
+
+                        // Insert everything only ONCE
+                        doc.content.splice(1, 0, {
+                            stack: filterContent,
+                            alignment: 'center'
+                        });
+
+                        /*doc.content.splice(2, 0, {
                             text: tanggalCetak + " | " + masaCetak,
                             margin: [0, 10, 0, 10],
                             alignment: 'right',
                             fontSize: 10
-                        });
+                        });*/
 
                         // Gaya tajuk dan jadual
                         doc.styles.tableHeader = {
                             fillColor: '#CCCCCC',
                             bold: true,
-                            fontSize: 12
+                            fontSize: 10
                         };
                         doc.styles.title = {
-                            fontSize: 14,
+                            fontSize: 12,
                             bold: true,
                             alignment: 'center'
                         };
@@ -316,6 +385,7 @@
                 url: "{{ route('myeusahawan.institution.students.list', [($institution) ? $institution->_id : 0]) }}",
                 data: function(d) {
                     d.category = $('#category_filter').val();
+                    d.teacher_year = $('#teacher_year_filter').val();
                 }
             },
             columns: [{
@@ -388,8 +458,13 @@
             ]
         });
 
+        
+        $('#filterbtn').on('click', function() {
+            table1.ajax.reload();
+        });
 
-        var search = $("#teacher_year_filter").val();
+
+      var search = $("#teacher_year_filter").val();
         $("#teacher_year_filter").on("keyup change", function() {
             if (!isNaN(this.value) && this.value.length != 0) {
                 search = this.value
@@ -410,6 +485,8 @@
                 table1.column(5).search("").draw(); // Kosongkan jika tiada pilihan
             }
         });
+
+        
 
 
     });

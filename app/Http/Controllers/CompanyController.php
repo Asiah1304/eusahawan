@@ -462,7 +462,7 @@ class CompanyController extends Controller
         }
 
         $companies = $companycollection->map(function ($company) use ($companycollection) {
-            $data = [
+           /* $data = [
                 'id' => $company->_id,
                 'company' => ($company) ? $company->name : 'No Company Name',
                 'sector' => ($company) ? $company->sector->name : 'No Sector',
@@ -472,7 +472,25 @@ class CompanyController extends Controller
                 'isApproved' => ($company) ? $company->isApproved : 0,
                 'institution' => ($company->institution) ? $company->institution->name : (optional(UserDetails::where('user_id', $company->user_id)->first())->fullName ?? 'PENGGUNA DIPADAM'),
                 'ssmno' => ($company->SSMNo) ? $company->SSMNo : ""
-            ];
+            ];*/
+
+            $data = [
+                'id' => $company->_id,
+                'company' => $company->name ?? 'No Company Name',
+                'sector' => optional($company->sector)->name ?? 'No Sector',
+                'state_company' => optional($company->state)->name ?? 'No State',
+                'region_company' => optional($company->region)->name ?? 'No Region',
+                'created_at' => $company->dateEstablished ?? 0000,
+                'isApproved' => $company->isApproved ?? 0,
+                'institution' =>
+                    optional($company->institution)->name
+                    ?? optional(
+                        UserDetails::where('user_id', $company->user_id)->first()
+                    )->fullName
+                    ?? 'PENGGUNA DIPADAM',
+                'ssmno' => $company->SSMNo ?? ''
+];
+
 
             return $data;
         });

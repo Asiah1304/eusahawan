@@ -163,24 +163,125 @@
                 dom: 'lBfrtip',
                 buttons: [{
                         extend: 'excel',
+                        filename: 'Laporan Senarai Syarikat',
                         exportOptions: {
                             orthogonal: 'export',
                             modifier: {
                                 selected: null
+                            },
+                            columns: ':not(:last-child)',
+                            format: {
+                                body: function (data, row, column) {
+                                    // column 0 = numbering column
+                                    if (column === 0) {
+                                        return row + 1;
+                                    }
+                                    return data;
+                                }
                             }
                         },
-                        messageTop: "SENARAI SYARIKAT",
+                        messageTop:function (){
+                            var search = $('div.dataTables_filter input').val();
+                            if (search) search = search.toUpperCase();
+
+                            var msg = "SENARAI SYARIKAT\n";
+
+                            if (search) {
+                                msg += "CARIAN: " + search + "\n";   // <-- INCLUDE SEARCH TEXT
+                            }
+
+                            return msg;
+                        }
+                        //messageTop: "SENARAI SYARIKAT",
                     },
                     {
                         extend: 'pdf',
+                        filename: 'Laporan Senarai Syarikat',
                         orientation: 'landscape',
                         exportOptions: {
                             orthogonal: 'export',
                             modifier: {
                                 selected: null
+                            },
+                            columns: ':not(:last-child)',
+                            format: {
+                                body: function (data, row, column) {
+                                    // column 0 = numbering column
+                                    if (column === 0) {
+                                        return row + 1;
+                                    }
+                                    return data;
+                                }
                             }
                         },
-                        messageTop: "SENARAI SYARIKAT",
+                        customize: function(doc) {
+                            // Tambah logo & tajuk laporan
+                            doc.content.unshift({
+                                columns: [{
+                                        image: 'data:image/png;base64,{{ base64_encode(file_get_contents(public_path("logo-pkink.png"))) }}',
+                                        width: 60
+                                    },
+                                    {
+                                        text: 'PERBADANAN KEMAJUAN IKTISAD NEGERI KELANTAN\nLAPORAN SENARAI SYARIKAT',
+                                        style: 'title',
+                                        alignment: 'center',
+                                        margin: [0, 0, 0, 10]
+                                    }
+                                ]
+                            });
+
+                            // Tambah tarikh & masa cetakan sebelum jadual
+                            var date = new Date();
+                            var tanggalCetak = "Tarikh Cetak: " + date.toLocaleDateString('ms-MY');
+                            var masaCetak = "Masa Cetak: " + date.toLocaleTimeString('ms-MY');
+
+                            var search = $('div.dataTables_filter input').val();
+                            if (search) search = search.toUpperCase();
+
+                            var filterContent = [];
+
+                            if (search) {
+                                filterContent.push({
+                                    text: "CARIAN: " + search,
+                                    margin: [0, 0, 0, 2],
+                                    alignment: 'center',
+                                    fontSize: 10,
+                                    bold: true
+                                });
+                            }
+
+                            filterContent.push({
+                                text: tanggalCetak + " | " + masaCetak,
+                                margin: [0, 0, 0, 10],
+                                alignment: 'right',
+                                fontSize: 9,
+                                bold: false
+                            });
+
+                            doc.content.splice(1, 0, {
+                                stack: filterContent,
+                                alignment: 'center'
+                            });
+
+                            // Custom gaya tajuk dan jadual
+                            doc.styles.tableHeader = {
+                                fillColor: '#CCCCCC',
+                                bold: true,
+                                fontSize: 10
+                            };
+                            doc.styles.title = {
+                                fontSize: 12,
+                                bold: true,
+                                alignment: 'center'
+                            };
+
+                            // Pastikan jadual ada 10 kolum dengan lebar yang betul
+                            var tableIndex = doc.content.findIndex(item => item.table);
+                            if (tableIndex !== -1) {
+                                doc.content[tableIndex].table.widths = ['5%', '30%', '20%', '20%', '10%','10%','10%'];
+                            }
+                        },
+                        //messageTop: "SENARAI SYARIKAT",
                     }
                 ],
                 ajax: {

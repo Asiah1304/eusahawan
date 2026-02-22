@@ -247,7 +247,7 @@ class InstitutionController extends Controller
 
 
 
-    public function listStudentTeacher($institution_id)
+    /*public function listStudentTeacher($institution_id)
     {
         // Step 1: Fetch users from the User model where institution_id is the same and role is teacher
         $additionalUsers = User::where([
@@ -255,7 +255,8 @@ class InstitutionController extends Controller
             'isApproved' => 1,
             'registerComplete' => 1,
             'isBanned' => 0,
-            'roles_id' => '617a07af5b8df0611c35c8b3' // ID for the teacher role
+            'roles_id' => '68930ddf5af8ec7c7b0e96f3' // ID for the teacher role
+            //'roles_id' => '617a07af5b8df0611c35c8b3' // ID for the teacher role
         ])->get();
 
         // Step 2: Fetch users from User_archive based on the role of the authenticated user
@@ -327,7 +328,215 @@ class InstitutionController extends Controller
             </a>
         ')
             ->make(true);
+    }*/
+
+    public function listStudentTeacher($institution_id)
+    {
+        // Step 1: Fetch users from the User model where institution_id is the same and role is teacher
+        $additionalUsers = User::where([
+            'institution_id' => $institution_id,
+            'isApproved' => 1,
+            'registerComplete' => 1,
+            'isBanned' => 0,
+            'roles_id' => '68930ddf5af8ec7c7b0e96f3' // teacher role
+        ])->get();
+
+        // Step 2: Fetch users from User_archive based on the role of the authenticated user
+        $userArchiveUsers = collect();
+        if (in_array(Auth::user()->role->name, ["teacher", "secretariat", "admin"])) {
+            $userArchiveUsers = User_archive::with('user')
+                ->where(['institution_id' => $institution_id])
+                ->whereHas('user', function ($query) {
+                    $query->where([
+                        'isApproved' => 1,
+                        'registerComplete' => 1,
+                        'isBanned' => 0
+                    ]);
+                })
+                ->get();
+        }
+
+        // Step 3: Process and filter the collection from User model
+        $additionalUserCollection = $additionalUsers->map(function ($user) {
+            return [
+                'id'       => $user->_id,
+                'name'     => strtoupper($user->details->fullName),
+                'nric'     => $user->nric,
+                'role'     => strtoupper($user->role->name),
+                'year'     => $user->year,
+                'grade'    => "N/A",
+                'state'    => $user->details->state ? $user->details->state->name : "N/A",
+                'region'   => $user->details->region ? $user->details->region->name : "N/A",
+                'postcode' => $user->details->postcode,
+                'link'     => in_array($user->role->name, ["teacher"])
+                    ? "/mye-usahawan/teacher/{$user->_id}"
+                    : "/mye-usahawan/student/{$user->_id}",
+            ];
+        });
+
+        // Step 4: Process and filter the collection from User_archive model
+        $userArchiveCollection = $userArchiveUsers->map(function ($archive) {
+            return [
+                'id'       => $archive->user_id,
+                'name'     => strtoupper($archive->user->details->fullName),
+                'nric'     => $archive->user->nric,
+                'role'     => strtoupper($archive->user->role->name),
+                'year'     => $archive->year ?: "N/A",
+                'grade'    => $archive->grade ? $archive->grade->name : "N/A",
+                'state'    => $archive->user->details->state ? $archive->user->details->state->name : "N/A",
+                'region'   => $archive->user->details->region ? $archive->user->details->region->name : "N/A",
+                'postcode' => $archive->user->details->postcode,
+                'link'     => in_array($archive->user->role->name, ["teacher"])
+                    ? "/mye-usahawan/teacher/{$archive->user_id}"
+                    : "/mye-usahawan/student/{$archive->user_id}",
+            ];
+        });
+
+        // Step 5: Merge both collections & REMOVE duplicates by user ID
+        $combinedCollection = $additionalUserCollection
+            ->merge($userArchiveCollection)
+            ->unique('id')     // <-- removes duplicate users
+            ->values();        // reindex
+
+        // Step 6: Final adjustments (for authenticated user)
+        $finalCollection = $combinedCollection->map(function ($data) {
+
+            // user checking own profile
+            if (Auth::user()->_id == $data['id']) {
+                $data['link'] = "/account-setting";
+            }
+
+            // teacher viewing student → change link
+            if (in_array(Auth::user()->role->name, ['teacher']) && $data['role'] == "STUDENT") {
+                $data['link'] = "/mye-usahawan/supervision-student/{$data['id']}";
+            }
+
+            return $data;
+        });
+
+        // Step 7: Return DataTables response
+        return DataTables::of($finalCollection)
+            ->escapeColumns([])
+            ->addIndexColumn()
+            ->addColumn('action', '
+                <a class="btn btn-labeled btn-info" type="button" 
+                data-toggle="tooltip" data-placement="top" title="LIHAT" href="{{$link}}">
+                    <i class="fa fa-eye"></i>
+                </a>
+            ')
+            ->make(true);
     }
+
+   /* public function listStudentTeacher(Request $request, $institution_id)
+    {
+        // Receive filter from AJAX (STUDENT / TEACHER)
+        $category = $request->input('category');
+
+        $teacherYear = $request->teacher_year;
+
+        if ($teacherYear) {
+            $query->whereYear('created_at', $teacherYear);
+        }
+
+        // Get Teacher users (static roles_id)
+        $additionalUsers = User::where([
+            'institution_id' => $institution_id,
+            'isApproved' => 1,
+            'registerComplete' => 1,
+            'isBanned' => 0,
+            'roles_id' => '68930ddf5af8ec7c7b0e96f3'
+        ])->get();
+
+        // Get archived users
+        $userArchiveUsers = collect();
+        if (in_array(Auth::user()->role->name, ["teacher", "secretariat", "admin"])) {
+            $userArchiveUsers = User_archive::with('user')
+                ->where(['institution_id' => $institution_id])
+                ->whereHas('user', function ($query) {
+                    $query->where([
+                        'isApproved' => 1,
+                        'registerComplete' => 1,
+                        'isBanned' => 0
+                    ]);
+                })
+                ->get();
+        }
+
+        // Process Teacher Users
+        $additionalUserCollection = $additionalUsers->map(function ($user) {
+            return [
+                'id'       => $user->_id,
+                'name'     => strtoupper($user->details->fullName),
+                'nric'     => $user->nric,
+                'role'     => strtoupper($user->role->name),
+                'year'     => $user->year,
+                'grade'    => "N/A",
+                'state'    => $user->details->state ? $user->details->state->name : "N/A",
+                'region'   => $user->details->region ? $user->details->region->name : "N/A",
+                'postcode' => $user->details->postcode,
+                'link'     => $user->role->name == "teacher"
+                                ? "/mye-usahawan/teacher/{$user->_id}"
+                                : "/mye-usahawan/student/{$user->_id}",
+            ];
+        });
+
+        // Process Archive Users
+        $userArchiveCollection = $userArchiveUsers->map(function ($archive) {
+            return [
+                'id'       => $archive->user_id,
+                'name'     => strtoupper($archive->user->details->fullName),
+                'nric'     => $archive->user->nric,
+                'role'     => strtoupper($archive->user->role->name),
+                'year'     => $archive->year ?: "N/A",
+                'grade'    => $archive->grade ? $archive->grade->name : "N/A",
+                'state'    => $archive->user->details->state ? $archive->user->details->state->name : "N/A",
+                'region'   => $archive->user->details->region ? $archive->user->details->region->name : "N/A",
+                'postcode' => $archive->user->details->postcode,
+                'link'     => $archive->user->role->name == "teacher"
+                                ? "/mye-usahawan/teacher/{$archive->user_id}"
+                                : "/mye-usahawan/student/{$archive->user_id}",
+            ];
+        });
+
+        // Merge both collections
+        $combinedCollection = $additionalUserCollection
+            ->merge($userArchiveCollection)
+            ->unique('id')
+            ->values();
+
+        // 🔥 APPLY CATEGORY FILTER HERE (IMPORTANT)
+        if (!empty($category)) {
+            $combinedCollection = $combinedCollection->filter(function ($item) use ($category) {
+                return strtoupper($item['role']) == strtoupper($category);
+            })->values();
+        }
+
+        // Adjust links based on current user
+        $finalCollection = $combinedCollection->map(function ($data) {
+
+            if (Auth::user()->_id == $data['id']) {
+                $data['link'] = "/account-setting";
+            }
+
+            if (in_array(Auth::user()->role->name, ['teacher']) && $data['role'] == "STUDENT") {
+                $data['link'] = "/mye-usahawan/supervision-student/{$data['id']}";
+            }
+
+            return $data;
+        });
+
+        return DataTables::of($finalCollection)
+            ->escapeColumns([])
+            ->addIndexColumn()
+            ->addColumn('action', '
+                <a class="btn btn-info" title="LIHAT" href="{{$link}}">
+                    <i class="fa fa-eye"></i>
+                </a>
+            ')
+            ->make(true);
+    }*/
+
+
 
 
 

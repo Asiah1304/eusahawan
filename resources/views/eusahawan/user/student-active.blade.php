@@ -110,29 +110,159 @@
                         extend: 'excel',
                         exportOptions: {
                             orthogonal: 'export',
+                            filename: 'Laporan Senarai Pelajar',
                             modifier: {
                                 selected: null
+                            },
+                            columns: ':not(:last-child)',
+                            format: {
+                                body: function (data, row, column) {
+                                    // column 0 = numbering column
+                                    if (column === 0) {
+                                        return row + 1;
+                                    }
+                                    return data;
+                                }
                             }
                         },
-                        messageTop: "SENARAI PELAJAR",
+                        //messageTop: "SENARAI PELAJAR",
+                        messageTop:function (){
+                            var school = $('#school_filter').val();
+                            var year = $('#year_filter').val();
+                            var kategori = $('#category_filter option:selected').text();
+           
+                            var msg = "SENARAI SEKOLAH\n";
+
+                        if ($('#school_filter').val()) {
+                            msg += "SEKOLAH: " + school + "\n";
+                        }
+
+                        if ($('#year_filter').val()) {
+                            msg += "TAHUN: " + year + "\n";
+                        }
+
+                        if ($('#category_filter').val()) {
+                            msg += "KATEGORI: " + kategori + "\n";
+                        }
+
+                            return msg;
+                        }
                     },
                     {
                         extend: 'pdf',
+                        filename: 'Laporan Senarai Pelajar',
                         orientation: 'landscape',
+                        pageSize: 'A4',
                         exportOptions: {
                             orthogonal: 'export',
                             modifier: {
                                 selected: null
+                            },
+                            columns: ':not(:last-child)',
+                            format: {
+                                body: function (data, row, column) {
+                                    // column 0 = numbering column
+                                    if (column === 0) {
+                                        return row + 1;
+                                    }
+                                    return data;
+                                }
                             }
                         },
-                        messageTop: "SENARAI PELAJAR",
+                        //messageTop: "SENARAI PELAJAR",
+                        customize: function(doc) {
+                            // Tambah logo & tajuk laporan
+                            doc.content.unshift({
+                                columns: [{
+                                        image: 'data:image/png;base64,{{ base64_encode(file_get_contents(public_path("logo-pkink.png"))) }}',
+                                        width: 60
+                                    },
+                                    {
+                                        text: 'PERBADANAN KEMAJUAN IKTISAD NEGERI KELANTAN\nLAPORAN SENARAI PELAJAR',
+                                        style: 'title',
+                                        alignment: 'center',
+                                        margin: [0, 0, 0, 10]
+                                    }
+                                ]
+                            });
+
+                            // Tambah tarikh & masa cetakan sebelum jadual
+                            var date = new Date();
+                            var tanggalCetak = "Tarikh Cetak: " + date.toLocaleDateString('ms-MY');
+                            var masaCetak = "Masa Cetak: " + date.toLocaleTimeString('ms-MY');
+
+                            var school = $('#school_filter').val();
+                            var year = $('#year_filter').val();
+                            var kategori = $('#category_filter option:selected').text();
+
+                            var filterContent = [];
+
+                            if ($('#school_filter').val()) {
+                                filterContent.push({
+                                    text: "SEKOLAH: " + school,
+                                    margin: [0, 0, 0, 2],
+                                    alignment: 'center',
+                                    fontSize: 10,
+                                    bold: true
+                                });
+                            }
+                            if ($('#year_filter').val()) {
+                                filterContent.push({
+                                    text: "TAHUN: " + year,
+                                    margin: [0, 0, 0, 2],
+                                    alignment: 'center',
+                                    fontSize: 10,
+                                    bold: true
+                                });
+                            }
+                            if ($('#category_filter').val()) {
+                                filterContent.push({
+                                    text: "KATEGORI: " + kategori,
+                                    margin: [0, 0, 0, 2],
+                                    alignment: 'center',
+                                    fontSize: 10,
+                                    bold: true
+                                });
+                            }
+
+                            filterContent.push({
+                                text: tanggalCetak + " | " + masaCetak,
+                                margin: [0, 0, 0, 10],
+                                alignment: 'right',
+                                fontSize: 9,
+                                bold: false
+                            });
+
+                            doc.content.splice(1, 0, {
+                                stack: filterContent,
+                                alignment: 'center'
+                            });
+
+                            // Custom gaya tajuk dan jadual
+                            doc.styles.tableHeader = {
+                                fillColor: '#CCCCCC',
+                                bold: true,
+                                fontSize: 10
+                            };
+                            doc.styles.title = {
+                                fontSize: 12,
+                                bold: true,
+                                alignment: 'center'
+                            };
+
+                            // Pastikan jadual ada 10 kolum dengan lebar yang betul
+                            var tableIndex = doc.content.findIndex(item => item.table);
+                            if (tableIndex !== -1) {
+                                doc.content[tableIndex].table.widths = ['5%', '25%', '15%', '8%', '10%','10%','10%','10%','7%'];
+                            }
+                        },
                     }
                 ],
                 ajax: "{{ route('myeusahawan.user.list-users', ['student']) }}",
                 columns: [{
-                        data: 'DT_RowIndex',
-                        name: 'DT_RowIndex',
-                        title: "#",
+                        data: null,
+                       // name: 'DT_RowIndex',
+                        title: "BIL",
                         searchable: false,
                         orderable: false
                     },
@@ -202,6 +332,15 @@
             $("#category_filter").on("change", function() {
                 table.column(3).search(this.value).draw();
             });
+
+
+            // Add dynamic row numbering
+            table.on('order.dt search.dt draw.dt', function () {
+                table.column(0, {search:'applied', order:'applied'}).nodes().each(function (cell, i) {
+                    cell.innerHTML = i + 1;
+                });
+            }).draw();
+
         });
 
 

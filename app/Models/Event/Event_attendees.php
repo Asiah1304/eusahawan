@@ -21,6 +21,7 @@ class Event_attendees extends BaseMongoModel
         'user_id',  
         'status',
         'receipt_file',
+        'isPresent'
     ];
 
     protected $hidden = [

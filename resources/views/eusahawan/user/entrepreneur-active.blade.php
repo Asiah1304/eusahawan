@@ -152,7 +152,7 @@
         closeOnSelect: false
     });
 
-    $(document).ready(function() {
+    /*$(document).ready(function() {
         // $('#assign-mentor').on('show.bs.modal', function(e) {
         //     var name = $(e.relatedTarget).data('value');
         //     var mentor_name = $(e.relatedTarget).data('mentor');
@@ -167,7 +167,7 @@
             const filters = {
                 company_registered: $('#company_registered').val(),
                 sector: $('#sector').val(),
-                region: $('#region').val(),
+                region: $('#district').val(),
                 state: $("#state").val()
             };
 
@@ -202,7 +202,7 @@
         });
 
 
-    });
+    });*/
 
     $(function() {
         var table = $('.table').DataTable({
@@ -211,31 +211,153 @@
             dom: 'lBfrtip',
             buttons: [{
                     extend: 'excel',
+                    filename: 'Laporan Senarai Usahawan',
                     exportOptions: {
                         orthogonal: 'export',
                         modifier: {
                             selected: null
+                        },
+                        format: {
+                            body: function (data, row, column, node) {
+                                // Fix numbering (column 0)
+                                if (column === 0) return row + 1;
+                                return data;
+                            }
                         }
                     },
-                    messageTop: "SENARAI USAHAWAN",
+                    messageTop:function (){
+                        var sektor = $('#sector option:selected').text();
+                        var state = $('#state option:selected').text();
+                        var district = $('#district option:selected').text();
+
+                        var msg = "SENARAI USAHAWAN\n";
+
+                        // Add filters only if user selected them
+                        if ($('#sector').val()) {
+                            msg += "SEKTOR: " + sektor + "\n";
+                        }
+                        if ($('#state').val()) {
+                            msg += "NEGERI: " + state + "\n";
+                        }
+                        if ($('#district').val()) {
+                            msg += "DAERAH: " + district + "\n";
+                        }
+
+                        return msg;
+                    }
+                    //messageTop: "SENARAI USAHAWAN",
                 },
                 {
                     extend: 'pdf',
+                    text: 'PDF',
+                    filename: 'Laporan Senarai Usahawan',
                     orientation: 'landscape',
+                    pageSize: 'A4',
                     exportOptions: {
-                        orthogonal: 'export',
-                        modifier: {
-                            selected: null
+                        columns: ':not(:last-child)', 
+                        format: {
+                            body: function (data, row, column) {
+                                // column 0 = numbering column
+                                if (column === 0) {
+                                    return row + 1;
+                                }
+                                return data;
+                            }
                         }
                     },
-                    messageTop: "SENARAI USAHAWAN",
+                    customize: function(doc) {
+                        // Tambah logo & tajuk laporan
+                        doc.content.unshift({
+                            columns: [{
+                                    image: 'data:image/png;base64,{{ base64_encode(file_get_contents(public_path("logo-pkink.png"))) }}',
+                                    width: 60
+                                },
+                                {
+                                    text: 'PERBADANAN KEMAJUAN IKTISAD NEGERI KELANTAN\nLAPORAN SENARAI USAHAWAN',
+                                    style: 'title',
+                                    alignment: 'center',
+                                    margin: [0, 0, 0, 10]
+                                }
+                            ]
+                        });
+
+                        // Tambah tarikh & masa cetakan sebelum jadual
+                        var date = new Date();
+                        var tanggalCetak = "Tarikh Cetak: " + date.toLocaleDateString('ms-MY');
+                        var masaCetak = "Masa Cetak: " + date.toLocaleTimeString('ms-MY');
+
+                        var sektor = $('#sector option:selected').text();
+                        var state = $('#state option:selected').text();
+                        var district = $('#district option:selected').text();
+
+                        var filterContent = [];
+
+                        if ($('#sector').val()) {
+                            filterContent.push({
+                                text: "SEKTOR: " + sektor,
+                                margin: [0, 0, 0, 2],
+                                alignment: 'center',
+                                fontSize: 10,
+                                bold: true
+                            });
+                        }
+                        if ($('#state').val()) {
+                            filterContent.push({
+                                text: "NEGERI: " + state,
+                                margin: [0, 0, 0, 2],
+                                alignment: 'center',
+                                fontSize: 10,
+                                bold: true
+                            });
+                        }
+                        if ($('#district').val()) {
+                            filterContent.push({
+                                text: "DAERAH: " + district,
+                                margin: [0, 0, 0, 2],
+                                alignment: 'center',
+                                fontSize: 10,
+                                bold: true
+                            });
+                        }
+
+                        filterContent.push({
+                            text: tanggalCetak + " | " + masaCetak,
+                            margin: [0, 0, 0, 10],
+                            alignment: 'right',
+                            fontSize: 9,
+                            bold: false
+                        });
+
+                        doc.content.splice(1, 0, {
+                            stack: filterContent,
+                            alignment: 'center'
+                        });
+
+                        // Custom gaya tajuk dan jadual
+                        doc.styles.tableHeader = {
+                            fillColor: '#CCCCCC',
+                            bold: true,
+                            fontSize: 10
+                        };
+                        doc.styles.title = {
+                            fontSize: 12,
+                            bold: true,
+                            alignment: 'center'
+                        };
+
+                       // Pastikan jadual ada 10 kolum dengan lebar yang betul
+                        var tableIndex = doc.content.findIndex(item => item.table);
+                        if (tableIndex !== -1) {
+                            doc.content[tableIndex].table.widths = ['5%', '30%', '25%', '10%', '15%', '10%', '10%', '10%', '8%', '11%'];
+                        }
+                    },
+                    //messageTop: "SENARAI USAHAWAN",
                 }
             ],
             ajax: "{{ route('myeusahawan.user.list-users',['entrepreneur']) }}",
             columns: [{
-                    data: 'DT_RowIndex',
-                    name: 'DT_RowIndex',
-                    title: "#",
+                    data: null,
+                    title: "BIL",
                     searchable: false,
                     orderable: false
                 },
@@ -276,6 +398,62 @@
                 }
             ]
         });
+        // Add dynamic row numbering
+        table.on('order.dt search.dt draw.dt', function () {
+            table.column(0, {search:'applied', order:'applied'}).nodes().each(function (cell, i) {
+                cell.innerHTML = i + 1;
+            });
+        }).draw();
+
+        $('#filterbtn').click(function() {
+            // Collect filter values
+            const filters = {
+                company_registered: $('#company_registered').val(),
+                sector: $('#sector').val(),
+                region: $('#district').val(),
+                state: $("#state").val()
+            };
+
+            //console.log(filters);
+
+            var table = $('.table').DataTable();
+
+            // Apply each filter only if it has a value
+            if (filters.company_registered) {
+                table.column(2).search(filters.company_registered).draw(); // Adjust column index as needed
+            } else {
+                table.column(2).search('').draw();
+            }
+
+            if (filters.sector) {
+                table.column(3).search(filters.sector).draw(); // Adjust column index as needed
+            } else {
+                table.column(3).search('').draw();
+            }
+
+            if (filters.region) {
+                table.column(4).search(filters.region).draw(); // Adjust column index as needed
+            } else {
+                table.column(4).search('').draw();
+            }
+
+            if (filters.state) {
+                table.column(5).search(filters.state).draw(); // Adjust column index as needed
+            } else {
+                table.column(5).search('').draw();
+            }
+
+            Object.entries(filters).forEach(([key, value]) => {
+                const columnIndex = columnMap[key];
+                if (columnIndex !== undefined) {
+                    table.column(columnIndex).search(value || '');
+                }
+            });
+
+            table.draw(); // only one draw after all filters
+        });
+
+        
     });
 </script>
 

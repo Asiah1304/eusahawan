@@ -111,18 +111,37 @@ class AdminController extends Controller
 
         $usercollection = collect($users);
         $users = $usercollection->map(function ($user) use ($usercollection) {
-            $data = array();
+          /* $data = array();
             if (in_array($user->role->name, array('student', 'teacher', 'instructor'), true)) {
                 $data['institution'] = ($user->institution) ? $user->institution->name : 'Not Assigned';
             } else if ($user->role->name == 'entrepreneur') {
                 $data['company'] = ($user->company) ? $user->company->name : 'No Company Name';
                 $data['sector'] = ($user->company) ? $user->company->sector->name : 'No Sector';
                 $data['state_company'] = ($user->company) ? $user->company->state->name : 'No State';
-                $data['region_company'] = ($user->company) ? $user->company->region->name : 'No Region';
+                // $data['region_company'] = ($user->company) ? $user->company->region->name : 'No Region';
+                $data['region_company'] = optional($user->company->region)->name ?? 'No Region';
                 $data['created_at'] = ($user->company) ? $user->company->dateEstablished : 0000;
+            }*/
+
+            $data = [];
+
+            $roleName = optional($user->role)->name;
+
+            if (in_array($roleName, ['student', 'teacher', 'instructor'], true)) {
+
+                $data['institution'] = optional($user->institution)->name ?? 'Not Assigned';
+
+            } elseif ($roleName === 'entrepreneur') {
+
+                $data['company'] = optional($user->company)->name ?? 'No Company Name';
+                $data['sector'] = optional(optional($user->company)->sector)->name ?? 'No Sector';
+                $data['state_company'] = optional(optional($user->company)->state)->name ?? 'No State';
+                $data['region_company'] = optional(optional($user->company)->region)->name ?? 'No Region';
+                $data['created_at'] = optional($user->company)->dateEstablished ?? '0000';
             }
 
-            $data = array_merge(
+
+            /*$data = array_merge(
                 $data,
                 [
                     'id' => $user->_id,
@@ -136,7 +155,23 @@ class AdminController extends Controller
                     'mentor_id' => ($user->mentor_id) ? $user->mentor_id : '',
                     'mentor_name' => ($user->mentor_id) ? $user->mentor->details->fullName : ''
                 ]
-            );
+
+                
+            );*/
+            $data = array_merge($data, [
+                'id' => $user->_id,
+                'fullName' => strtoupper(optional($user->details)->fullName ?? ''),
+                'nric' => $user->nric,
+                'email' => $user->email,
+                'state' => optional($user->details->state ?? null)->name ?? '',
+                'region' => optional($user->details->region ?? null)->name ?? '',
+                'role' => optional($user->role)->name ?? '',
+                'isBanned' => $user->isBanned,
+                'mentor_id' => $user->mentor_id ?? '',
+                'mentor_name' => optional(optional($user->mentor)->details)->fullName ?? '',
+            ]);
+
+
             return $data;
         });
 

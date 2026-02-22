@@ -111,22 +111,104 @@
                     extend: 'excel',
                     exportOptions: {
                         orthogonal: 'export',
+                        filename: 'Laporan Senarai Sekreteriat',
                         modifier: {
                             selected: null
+                        },
+                        columns: ':not(:last-child)',
+                        format: {
+                            body: function (data, row, column) {
+                                // column 0 = numbering column
+                                if (column === 0) {
+                                    return row + 1;
+                                }
+                                return data;
+                            }
                         }
                     },
-                    messageTop: "SENARAI SEKRETERIAT",
+                    
+                    //messageTop: "SENARAI SEKRETERIAT",
+                    messageTop:function (){
+                        var msg = "SENARAI SEKRETERIAT\n";
+
+                        return msg;
+                    }
                 },
                 {
                     extend: 'pdf',
+                    filename: 'Laporan Senarai Sekreteriat',
                     orientation: 'landscape',
                     exportOptions: {
                         orthogonal: 'export',
                         modifier: {
                             selected: null
+                        },
+                        columns: ':not(:last-child)',
+                        format: {
+                            body: function (data, row, column) {
+                                // column 0 = numbering column
+                                if (column === 0) {
+                                    return row + 1;
+                                }
+                                return data;
+                            }
                         }
                     },
-                    messageTop: "SENARAI SEKRETERIAT",
+                   // messageTop: "SENARAI SEKRETERIAT",
+                    customize: function(doc) {
+                        // Tambah logo & tajuk laporan
+                        doc.content.unshift({
+                            columns: [{
+                                    image: 'data:image/png;base64,{{ base64_encode(file_get_contents(public_path("logo-pkink.png"))) }}',
+                                    width: 60
+                                },
+                                {
+                                    text: 'PERBADANAN KEMAJUAN IKTISAD NEGERI KELANTAN\nLAPORAN SENARAI SEKRETERIAT',
+                                    style: 'title',
+                                    alignment: 'center',
+                                    margin: [0, 0, 0, 10]
+                                }
+                            ]
+                        });
+
+                        // Tambah tarikh & masa cetakan sebelum jadual
+                        var date = new Date();
+                        var tanggalCetak = "Tarikh Cetak: " + date.toLocaleDateString('ms-MY');
+                        var masaCetak = "Masa Cetak: " + date.toLocaleTimeString('ms-MY');
+
+                        var filterContent = [];
+
+                        filterContent.push({
+                            text: tanggalCetak + " | " + masaCetak,
+                            margin: [0, 0, 0, 10],
+                            alignment: 'right',
+                            fontSize: 9,
+                            bold: false
+                        });
+
+                        doc.content.splice(1, 0, {
+                            stack: filterContent,
+                            alignment: 'center'
+                        });
+
+                        // Custom gaya tajuk dan jadual
+                        doc.styles.tableHeader = {
+                            fillColor: '#CCCCCC',
+                            bold: true,
+                            fontSize: 10
+                        };
+                        doc.styles.title = {
+                            fontSize: 12,
+                            bold: true,
+                            alignment: 'center'
+                        };
+
+                        // Pastikan jadual ada 10 kolum dengan lebar yang betul
+                        var tableIndex = doc.content.findIndex(item => item.table);
+                        if (tableIndex !== -1) {
+                            doc.content[tableIndex].table.widths = ['5%', '35%', '15%', '20%', '10%','10%'];
+                        }
+                    },
                 }
             ],
             ajax: "{{ route('myeusahawan.user.list-users', ['secretariat']) }}",

@@ -214,7 +214,7 @@ class EventController extends Controller
             return [
                 'id' => $status->event_id,
                 'name' => strtoupper($status->event->name),
-                'create_by' => strtoupper($status->pendingBy->details->fullName),
+                'create_by' => strtoupper($status->pendingBy?->details?->fullName ?? 'UNKNOWN'),
                 'category' => ($status->event->category) ? $status->event->category->name : 'No Category',
                 'type' => ($status->event->event_mode) ? strtoupper($status->event->event_mode) : 'No Type',
                 'start_date' => $status->event->date_start->setTimezone(new DateTimeZone('Asia/Kuala_Lumpur'))->format('d/m/Y'),
@@ -595,6 +595,7 @@ class EventController extends Controller
 
     public function registerEvent($event_id, $user_id, Request $request)
     {
+       // var_dump('masuk sini');die;
         // Add code to handle the receipt file
         if ($request->hasFile('paymentreceipt')) {
             $receiptFile = $request->file('paymentreceipt');
@@ -615,11 +616,12 @@ class EventController extends Controller
 
     public function registerEventUsers($event_id, Request $request)
     {
+        //var_dump('masyk sinu');die;
         $user_id = $request->input('user_id');
 
         foreach ($user_id as $user) {
             // Fetch the user's details for validation
-            $userDetails = User::where('id', $user)
+            $userDetails = User::where('_id', $user)
                 ->where('isActive', 1)
                 ->where('registerComplete', 1)
                 ->where('isApproved', 1)
@@ -664,7 +666,7 @@ class EventController extends Controller
 
     /*********************Registering Event Approval **********************/
 
-    public function approvalAttendees($action)
+   /* public function approvalAttendees($action)
     {
         if (!in_array($action, ['pending', 'approve', 'reject'])) {
             Notify::error("TINDAKAN TIDAK SAH.", "GAGAL", ["closeButton" => true]);
@@ -734,7 +736,105 @@ class EventController extends Controller
         <input type="checkbox" class="input1" name="user_id[]" value={{ $id }}>
         @endif
         ')->make(true);
+    }*/
+    public function approvalAttendees($action)
+    {   
+        if (!in_array($action, ['pending', 'approve', 'reject'])) {
+            Notify::error("TINDAKAN TIDAK SAH.", "GAGAL", ["closeButton" => true]);
+            return back()->withErrors('TINDAKAN TIDAK SAH.');
+        }
+
+        // Load attendees
+        $attendeescollection = collect(
+            Event_attendees::where(['status' => $action])->get()
+        );
+
+        // Transform data safely
+        $pending = $attendeescollection->map(function ($attendees) {
+
+            $data = [];
+
+            $data['institution'] = 'Not Assigned';
+            $data['company']     = 'N/A';
+
+
+            // Safe participant
+            $participant = $attendees->participant ?? null;
+
+            // Safe role
+            $roleName = $participant->role->name ?? null;
+
+            // Institution / Company rules
+            if (in_array($roleName, ['student','teacher','instructor','entrepreneur','secretariat'], true)) {
+
+                // Institution
+                $data['institution'] = $participant->institution->name ?? 'Not Assigned';
+
+                // Company
+                if (in_array($roleName, ['student','teacher'], true)) {
+                    $data['company'] = "N/A";
+                } else {
+                    $data['company'] = $participant->company->name ?? 'N/A';
+                }
+            }
+
+            // Phone number
+            if (!empty($participant->details->phoneNumber ?? null)) {
+                $phone = $participant->details->phoneNumber;
+            } elseif (!empty($participant->phoneNumber ?? null)) {
+                $phone = $participant->phoneNumber;
+            } else {
+                $phone = "N/A";
+            }
+
+            // Merge final safe data
+            $data = array_merge($data, [
+                'id'     => $attendees->_id,
+                'event'  => strtoupper($attendees->event->name ?? 'UNKNOWN EVENT'),
+                'status' => $attendees->status ?? 'unknown',
+                'name'   => strtoupper($participant->details->fullName ?? 'UNKNOWN USER'),
+                'nric'   => $participant->nric ?? 'N/A',
+                'role'   => strtoupper($roleName ?? 'N/A'),
+                'phone'  => $phone,
+                'email'  => $participant->email ?? 'N/A',
+            ]);
+
+            return $data;
+        });
+
+        // Output to DataTables
+        return DataTables::of($pending)
+            ->escapeColumns([])
+            ->addIndexColumn()
+            ->addColumn('action', '
+                @if($status == "pending")
+                    <a class="btn btn-labeled btn-primary btn-group-sm"
+                        data-toggle="tooltip" title="LIHAT RESIT"
+                        href="/events/download-receipt/{{$id}}">
+                        <i class="fa fa-xs fa-book" style="color:white"></i>
+                    </a>
+
+                    <a class="btn btn-labeled btn-success btn-group-sm"
+                        data-toggle="tooltip" title="LULUS"
+                        href="/events/register-action/approve/{{$id}}">
+                        <i class="fa fa-xs fa-check" style="color:white"></i>
+                    </a>
+
+                    <a class="btn btn-labeled btn-warning btn-group-sm"
+                        title="TOLAK"
+                        href="/events/register-action/reject/{{$id}}">
+                        <i class="fa fa-xs fa-close" style="color:white"></i>
+                    </a>
+                @endif
+            ')
+            ->addColumn('select', '
+                @if($status == "pending")
+                <input type="checkbox" class="input1" name="user_id[]" value={{ $id }}>
+                @endif
+            ')
+            ->make(true);
     }
+
 
     public function registerAction($action, $attendees_id)
     {

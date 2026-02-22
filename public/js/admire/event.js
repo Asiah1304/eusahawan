@@ -36,7 +36,7 @@ $(document).ready(function() {
             format: 'DD/MM/YYYY'
         },
         singleDatePicker: true,
-        minDate: new Date()
+        //minDate: new Date()
     });
 
     $('.date_end').daterangepicker({
@@ -44,7 +44,7 @@ $(document).ready(function() {
             format: 'DD/MM/YYYY'
         },
         singleDatePicker: true,
-        minDate: new Date()
+        //minDate: new Date()
     });
 
      $('.register_before').daterangepicker({

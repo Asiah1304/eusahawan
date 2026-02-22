@@ -42,13 +42,18 @@
                             <label class="col-sm-3 label-control" for="district">DAERAH</label>
                             <div class="col-sm-9">
                                 <select class="form-control" id="district" name="district" required>
-                                    <option value="" selected disabled></option>
+                                   <option value="" selected disabled>PILIH DAERAH</option>
+                                   <!-- <option value="" selected disabled></option>-->
                                 </select>
                             </div>
                         </div>
                         <div class="row">
                             <div class="col-sm-12 mb-1">
-                                <button class="btn mt-1 btn-info float-right" id="filterbtn" type="button"><i class="la la-filter"></i> CARI
+                                <button class="btn mt-1 btn-info float-right ml-1" id="filterbtn" type="button"><i class="la la-filter"></i> CARI
+                                </button>
+
+                                <button class="btn mt-1 btn-secondary float-right" id="resetbtn" type="button">
+                                    <i class="la la-refresh"></i> RESET
                                 </button>
                             </div>
                         </div>
@@ -83,13 +88,37 @@
         loadDropdown('district', '/districts');
     });
 
-    get_region();
+   // get_region();
 
-    $('#state1').change(function() {
+    /*$('#state1').change(function() {
+        get_region();
+    });*/
+    $('#state1').change(function () {
+
+        // Reset region dropdown
+        $('#district').html('<option value="" selected disabled>PILIH DAERAH</option>');
+
+        // Then load regions based on selected state
         get_region();
     });
 
-    function get_region() {
+
+    $('#resetbtn').on('click', function () {
+        $('#pentadbiran').val('');
+        $('#state1').val('');
+        $('#district').val('');
+
+        // If using select2, refresh it
+        $('#pentadbiran').trigger('change');
+        $('#state1').trigger('change');
+        $('#district').trigger('change');
+
+        var table = $('.table').DataTable();
+
+        table.ajax.reload();
+    });
+
+    /*function get_region() {
         var state = $('#state1').val();
         var $select = $('#district');
         var option;
@@ -104,7 +133,27 @@
 
                 }
             });
+    }*/
+   function get_region() {
+        var state = $('#state1').val();
+        var $select = $('#district');
+
+        // 1. Clear dropdown
+        $select.empty();
+
+        // 2. Add default "PILIH DAERAH"
+        $select.append('<option value="" selected disabled>PILIH DAERAH</option>');
+
+        // 3. Load daerah based on state
+        $.get("/get-region", { state_id: state })
+            .done(function(data) {
+                for (var index in data) {
+                    var option = "<option value='" + data[index]._id + "'>" + data[index].name + "</option>";
+                    $select.append(option);
+                }
+            });
     }
+
 
     $(".select2").select2({
         closeOnSelect: false
@@ -123,7 +172,30 @@
                             selected: null
                         }
                     },
-                    messageTop: "SENARAI SEKOLAH",
+                    messageTop: function () {
+
+                        // Get selected values (TEXT)
+                        var kategori = $('#pentadbiran option:selected').text();
+                        var negeri   = $('#state1 option:selected').text();
+                        var daerah   = $('#district option:selected').text();
+
+                        var msg = "SENARAI SEKOLAH\n";
+
+                        // Add filters only if user selected them
+                        if ($('#pentadbiran').val()) {
+                            msg += "KATEGORI SEKOLAH: " + kategori + "\n";
+                        }
+
+                        if ($('#state1').val()) {
+                            msg += "NEGERI: " + negeri + "\n";
+                        }
+
+                        if ($('#district').val()) {
+                            msg += "DAERAH: " + daerah + "\n";
+                        }
+
+                        return msg;
+                    }
                 },
                 {
                     extend: 'pdfHtml5',
@@ -147,26 +219,72 @@
                             ]
                         });
 
-                        // Tambah tarikh & masa cetakan sebelum jadual
                         var date = new Date();
                         var tanggalCetak = "Tarikh Cetak: " + date.toLocaleDateString('ms-MY');
                         var masaCetak = "Masa Cetak: " + date.toLocaleTimeString('ms-MY');
 
-                        doc.content.splice(1, 0, { // Letakkan sebelum jadual
+                        var kategorisekolah = $('#pentadbiran').val();
+                        var negeri = $('#state1 option:selected').text();
+                        var daerah = $('#district option:selected').text();
+
+                        // Create array to hold all items
+                        var filterContent = [];
+
+                        // Add filters only if exist
+                        if ($('#pentadbiran').val()) {
+                            filterContent.push({
+                                text: "KATEGORI SEKOLAH: " + kategorisekolah,
+                                margin: [0, 0, 0, 2],
+                                alignment: 'center',
+                                fontSize: 10,
+                                bold: true
+                            });
+                        }
+
+                        if ($('#state1').val()) {
+                            filterContent.push({
+                                text: "NEGERI: " + negeri,
+                                margin: [0, 0, 0, 2],
+                                alignment: 'center',
+                                fontSize: 10,
+                                bold: true
+                            });
+                        }
+
+                         if ($('#district').val()) {
+                            filterContent.push({
+                                text: "DAERAH: " + daerah,
+                                margin: [0, 0, 0, 10],
+                                alignment: 'center',
+                                fontSize: 10,
+                                bold: true
+                            });
+                        }
+
+                        // Add "Tarikh & Masa Cetak"
+                        filterContent.push({
                             text: tanggalCetak + " | " + masaCetak,
-                            margin: [0, 10, 0, 10],
+                            margin: [0, 0, 0, 10],
                             alignment: 'right',
-                            fontSize: 10
+                            fontSize: 9,
+                            bold: false
                         });
+
+                        // Insert everything only ONCE
+                        doc.content.splice(1, 0, {
+                            stack: filterContent,
+                            alignment: 'center'
+                        });
+                        
 
                         // Custom styling untuk table
                         doc.styles.tableHeader = {
                             fillColor: '#CCCCCC',
                             bold: true,
-                            fontSize: 12
+                            fontSize: 10
                         };
                         doc.styles.title = {
-                            fontSize: 14,
+                            fontSize: 12,
                             bold: true,
                             alignment: 'center'
                         };

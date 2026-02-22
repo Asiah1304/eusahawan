@@ -144,7 +144,8 @@
                             <div class="col-md-12">
                                 <label class="m-t-20 mt-4" for="exampleFormControlTextarea">RESIT BAYARAN</label>
                                 <div class="input-group clockpicker">
-                                    <input type="file" class="form-control" name="paymentreceipt" onchange="readProductImg(this);" accept="image/*" required />
+                                   <!-- <input type="file" class="form-control" name="paymentreceipt" onchange="readProductImg(this);" accept="image/*" required />-->
+                                    <input type="file" class="form-control paymentreceipt" name="paymentreceipt" accept="image/*" />
                                     <span class="input-group-append">
                                         <span class="input-group-text">
                                             <i class="fa fa-money"></i>
@@ -187,7 +188,7 @@
                             <div class="col-md-12">
                                 <label class="m-t-20 mt-4" for="exampleFormControlTextarea">RESIT BAYARAN</label>
                                 <div class="input-group clockpicker">
-                                    <input type="file" class="form-control" name="paymentreceipt" onchange="readProductImg(this);" accept="image/*" required />
+                                    <input type="file" class="form-control" name="paymentreceipt" onchange="readProductImg(this);" accept="image/*" />
                                     <span class="input-group-append">
                                         <span class="input-group-text">
                                             <i class="fa fa-money"></i>
@@ -341,6 +342,13 @@
                 $('#confirmReg').attr('href', href);
                 $('#form').attr('action', action);
                 $('#form1').attr('action', action1);
+
+                if (fee === 'Free') {
+                    $('.paymentreceipt').prop('required', false);
+                    $('.paymentreceipt').val(''); // clear file if previously selected
+                } else {
+                    $('.paymentreceipt').prop('required', true);
+                }
 
                 // $.each(users, function(index, value){
 

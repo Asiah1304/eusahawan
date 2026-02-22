@@ -22,6 +22,7 @@
                                     <!-- Options will be populated here -->
                                 </select>
                             </div>
+
                         </div>
                         <div class="form-group row mx-auto">
                             <label class="col-sm-3 label-control" for="dateEstablished">TARIKH DAFTAR PERNIAGAAN</label>
@@ -175,34 +176,13 @@
         closeOnSelect: false
     });
 
-    $(document).ready(function() {
-        // $("#dateEstablished").datepicker({
-        //     changeMonth: true,
-        //     changeYear: true,
-        //     showButtonPanel: true,
-        //     dateFormat: 'mm/yy',
-        //     onClose: function(dateText, inst) {
-        //         var month = $("#ui-datepicker-div .ui-datepicker-month :selected").val();
-        //         var year = $("#ui-datepicker-div .ui-datepicker-year :selected").val();
-        //         $(this).val($.datepicker.formatDate('mm/yy', new Date(year, month, 1)));
-        //     }
-        // });
-
-        // // Set the default behavior for month/year selection
-        // $("#dateEstablished").focus(function() {
-        //     $(".ui-datepicker-calendar").hide();
-        //     $("#ui-datepicker-div").position({
-        //         my: "center top",
-        //         at: "center bottom",
-        //         of: $(this)
-        //     });
-        // });
-
+   /* $(document).ready(function() {
         $('#filterbtn').click(function() {
             const filters = {
                 dateEstablished: $('#dateEstablished').val(),
                 sector: $('#sector').val(),
-                region: $('#region').val(),
+                //region: $('#region').val(),
+                region: $('#district').val(),
                 state: $('#state').val(),
                 umur: $('#umur').val(),
                 jantina: $('#jantina').val(),
@@ -226,30 +206,73 @@
                     table.column(columnIndex).search(value || '').draw();
                 }
             });
+
         });
-    });
+   });*/
 
     $(function() {
         var table = $('#table').DataTable({
             processing: true,
             serverSide: false, // Set to true if you're using server-side processing
+           
             dom: 'lBfrtip',
             buttons: [{
-                    extend: 'excel',
+                extend: 'excel',
+                    text: 'Excel',
+                    filename: 'Laporan Senarai Usahawan',
                     exportOptions: {
                         orthogonal: 'export',
                         modifier: {
                             selected: null
+                        },
+                        format: {
+                            body: function (data, row, column, node) {
+                                // Fix numbering (column 0)
+                                if (column === 0) return row + 1;
+                                return data;
+                            }
                         }
                     },
-                    messageTop: "SENARAI USAHAWAN",
+                    messageTop:function (){
+                        var sektor = $('#sector option:selected').text();
+                        var state = $('#state option:selected').text();
+                        var district = $('#district option:selected').text();
+
+                        var msg = "SENARAI USAHAWAN\n";
+
+                        // Add filters only if user selected them
+                        if ($('#sector').val()) {
+                            msg += "SEKTOR: " + sektor + "\n";
+                        }
+                        if ($('#state').val()) {
+                            msg += "NEGERI: " + state + "\n";
+                        }
+                        if ($('#district').val()) {
+                            msg += "DAERAH: " + district + "\n";
+                        }
+
+                        return msg;
+                    }
+                    //messageTop: "SENARAI USAHAWAN",
                 },
                 {
                     extend: 'pdfHtml5',
                     text: 'PDF',
+                    filename: 'Laporan Senarai Usahawan',
                     orientation: 'landscape',
                     pageSize: 'A4',
                     title: '',
+                    exportOptions: {
+                        format: {
+                            body: function (data, row, column) {
+                                // column 0 = numbering column
+                                if (column === 0) {
+                                    return row + 1;
+                                }
+                                return data;
+                            }
+                        }
+                    },
                     customize: function(doc) {
                         // Tambah logo & tajuk laporan
                         doc.content.unshift({
@@ -271,21 +294,61 @@
                         var tanggalCetak = "Tarikh Cetak: " + date.toLocaleDateString('ms-MY');
                         var masaCetak = "Masa Cetak: " + date.toLocaleTimeString('ms-MY');
 
-                        doc.content.splice(1, 0, {
+                        var sektor = $('#sector option:selected').text();
+                        var state = $('#state option:selected').text();
+                        var district = $('#district option:selected').text();
+
+                        var filterContent = [];
+
+                        if ($('#sector').val()) {
+                            filterContent.push({
+                                text: "SEKTOR: " + sektor,
+                                margin: [0, 0, 0, 2],
+                                alignment: 'center',
+                                fontSize: 10,
+                                bold: true
+                            });
+                        }
+                        if ($('#state').val()) {
+                            filterContent.push({
+                                text: "NEGERI: " + state,
+                                margin: [0, 0, 0, 2],
+                                alignment: 'center',
+                                fontSize: 10,
+                                bold: true
+                            });
+                        }
+                        if ($('#district').val()) {
+                            filterContent.push({
+                                text: "DAERAH: " + district,
+                                margin: [0, 0, 0, 2],
+                                alignment: 'center',
+                                fontSize: 10,
+                                bold: true
+                            });
+                        }
+
+                        filterContent.push({
                             text: tanggalCetak + " | " + masaCetak,
-                            margin: [0, 10, 0, 10],
+                            margin: [0, 0, 0, 10],
                             alignment: 'right',
-                            fontSize: 10
+                            fontSize: 9,
+                            bold: false
+                        });
+
+                        doc.content.splice(1, 0, {
+                            stack: filterContent,
+                            alignment: 'center'
                         });
 
                         // Custom gaya tajuk dan jadual
                         doc.styles.tableHeader = {
                             fillColor: '#CCCCCC',
                             bold: true,
-                            fontSize: 12
+                            fontSize: 10
                         };
                         doc.styles.title = {
-                            fontSize: 14,
+                            fontSize: 12,
                             bold: true,
                             alignment: 'center'
                         };
@@ -293,80 +356,86 @@
                         // Pastikan jadual ada 10 kolum dengan lebar yang betul
                         var tableIndex = doc.content.findIndex(item => item.table);
                         if (tableIndex !== -1) {
-                            doc.content[tableIndex].table.widths = ['5%', '18%', '7%', '8%', '15%', '8%', '10%', '10%', '8%', '11%'];
+                            doc.content[tableIndex].table.widths = ['5%', '18%', '7%', '8%', '15%', '10%', '10%', '10%', '8%', '11%'];
                         }
                     },
                 }
             ],
             ajax: {
-                url: "{{ route('myeusahawan.user.list-usahawan', ['entrepreneur']) }}",
-                type: 'GET',
-                data: function(d) {
-                    d.sector = $('#sector').val();
-                    d.dateEstablished = $('#dateEstablished').val();
-                    d.district = $('#district').val();
-                    d.umur = $('#umur').val();
-                    d.jantina = $('#jantina').val();
-                }
-            },
-            columns: [{
-                    data: 'DT_RowIndex',
-                    name: 'DT_RowIndex',
-                    title: "BIL",
-                    searchable: false,
-                    orderable: false
-                },
-                {
-                    data: 'fullName',
-                    name: 'fullName',
-                    title: "NAMA"
-                },
-                {
-                    data: 'umur',
-                    name: 'umur',
-                    title: "UMUR"
-                },
-                {
-                    data: 'jantina',
-                    name: 'jantina',
-                    title: "JANTINA"
-                },
-                {
-                    data: 'company',
-                    name: 'company',
-                    title: "SYARIKAT"
-                },
-                {
-                    data: 'sector',
-                    name: 'sector',
-                    title: "SEKTOR"
-                },
-                {
-                    data: 'state_company',
-                    name: 'state_company',
-                    title: "NEGERI"
-                },
-                {
-                    data: 'region_company',
-                    name: 'region_company',
-                    title: "DAERAH"
-                },
-                {
-                    data: 'postcode_company',
-                    name: 'postcode_company',
-                    title: "POSKOD",
-                    visible: false
-                },
-                {
-                    data: 'created_at',
-                    name: 'year',
-                    title: "TAHUN DITUBUHKAN",
-                    render: function(data, type, row) {
-                        return moment(data).format('MM/YYYY'); // Assuming `created_at` contains the full date
+            url: "{{ route('myeusahawan.user.list-usahawan', ['entrepreneur']) }}",
+            type: 'GET',
+            data: function(d) {
+                d.sector = $('#sector').val();
+                d.dateEstablished = $('#dateEstablished').val();
+                d.district = $('#district').val();
+                d.umur = $('#umur').val();
+                d.jantina = $('#jantina').val();
+            }
+        },
+            columns: [
+                { data: null, title: "BIL", orderable: false, searchable: false }, // numbering column
+                { data: 'fullName', name: 'fullName', title: "NAMA" },
+                { data: 'umur', name: 'umur', title: "UMUR" },
+                { data: 'jantina', name: 'jantina', title: "JANTINA" },
+                { data: 'company', name: 'company', title: "SYARIKAT" },
+                { data: 'sector', name: 'sector', title: "SEKTOR" },
+                { data: 'state_company', name: 'state_company', title: "NEGERI" },
+                { data: 'region_company', name: 'region_company', title: "DAERAH" },
+                { data: 'postcode_company', name: 'postcode_company', title: "POSKOD", visible: false },
+                { data: 'created_at', name: 'year', title: "TAHUN DITUBUHKAN",
+                   render: function(data) {
+                        if (!data) return '-';
+                        let d = moment(data, "DD/MM/YYYY", true);
+                        return d.isValid() ? d.format("MM/YYYY") : '-';
                     }
+                    /*render: function(data, type, row) {
+                        return moment(data).format('MM/YYYY'); // Assuming `created_at` contains the full date
+                    }*/
                 }
             ]
         });
+        // Add dynamic row numbering
+        table.on('order.dt search.dt draw.dt', function () {
+            table.column(0, {search:'applied', order:'applied'}).nodes().each(function (cell, i) {
+                cell.innerHTML = i + 1;
+            });
+        }).draw();
+
+        // Apply custom filters
+        $('#filterbtn').click(function() {
+            console.log($('#dateEstablished').val());
+            const filters = {
+                dateEstablished: $('#dateEstablished').val(),
+                sector: $('#sector').val(),
+                region: $('#district').val(),
+                state: $('#state').val(),
+                umur: $('#umur').val(),
+                jantina: $('#jantina').val(),
+            };
+
+            const columnMap = {
+                dateEstablished: 9,
+                sector: 5,
+                region: 7,
+                state: 6,
+                umur: 2,
+                jantina: 3
+            };
+
+            Object.entries(filters).forEach(([key, value]) => {
+                const columnIndex = columnMap[key];
+                if (columnIndex !== undefined) {
+                    table.column(columnIndex).search(value || '');
+                }
+            });
+
+            table.draw(); // only one draw after all filters
+        });
+
+       /*  $('#filterbtn').on('click', function() {
+            table.ajax.reload();
+        });*/
+       
     });
 </script>
 

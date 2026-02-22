@@ -99,31 +99,133 @@
                 dom: 'lBfrtip',
                 buttons: [{
                         extend: 'excel',
+                        filename: 'Laporan Senarai Sekolah',
                         exportOptions: {
                             orthogonal: 'export',
                             modifier: {
                                 selected: null
+                            },
+                            columns: ':not(:last-child)',
+                            format: {
+                                body: function (data, row, column) {
+                                    // column 0 = numbering column
+                                    if (column === 0) {
+                                        return row + 1;
+                                    }
+                                    return data;
+                                }
                             }
                         },
-                        messageTop: "SENARAI SEKOLAH",
+                        //messageTop: "SENARAI SEKOLAH",
+                        messageTop:function (){
+                            var search = $('div.dataTables_filter input').val();
+                            if (search) search = search.toUpperCase();
+
+                            var msg = "SENARAI SEKOLAH\n";
+
+                            if (search) {
+                                msg += "CARIAN: " + search + "\n";   // <-- INCLUDE SEARCH TEXT
+                            }
+
+                            return msg;
+                        }
                     },
                     {
                         extend: 'pdf',
+                        text: 'PDF',
+                        filename: 'Laporan Senarai Sekolah',
                         orientation: 'landscape',
+                        pageSize: 'A4',
                         exportOptions: {
                             orthogonal: 'export',
                             modifier: {
                                 selected: null
+                            },
+                            columns: ':not(:last-child)',
+                            format: {
+                                body: function (data, row, column) {
+                                    // column 0 = numbering column
+                                    if (column === 0) {
+                                        return row + 1;
+                                    }
+                                    return data;
+                                }
                             }
                         },
-                        messageTop: "SENARAI SEKOLAH",
+                        customize: function(doc) {
+                            // Tambah logo & tajuk laporan
+                            doc.content.unshift({
+                                columns: [{
+                                        image: 'data:image/png;base64,{{ base64_encode(file_get_contents(public_path("logo-pkink.png"))) }}',
+                                        width: 60
+                                    },
+                                    {
+                                        text: 'PERBADANAN KEMAJUAN IKTISAD NEGERI KELANTAN\nLAPORAN SENARAI SEKOLAH',
+                                        style: 'title',
+                                        alignment: 'center',
+                                        margin: [0, 0, 0, 10]
+                                    }
+                                ]
+                            });
+
+                            // Tambah tarikh & masa cetakan sebelum jadual
+                            var date = new Date();
+                            var tanggalCetak = "Tarikh Cetak: " + date.toLocaleDateString('ms-MY');
+                            var masaCetak = "Masa Cetak: " + date.toLocaleTimeString('ms-MY');
+
+                            var search = $('div.dataTables_filter input').val();
+                            if (search) search = search.toUpperCase();
+
+                            var filterContent = [];
+
+                            if (search) {
+                                filterContent.push({
+                                    text: "CARIAN: " + search,
+                                    margin: [0, 0, 0, 2],
+                                    alignment: 'center',
+                                    fontSize: 10,
+                                    bold: true
+                                });
+                            }
+
+                            filterContent.push({
+                                text: tanggalCetak + " | " + masaCetak,
+                                margin: [0, 0, 0, 10],
+                                alignment: 'right',
+                                fontSize: 9,
+                                bold: false
+                            });
+
+                            doc.content.splice(1, 0, {
+                                stack: filterContent,
+                                alignment: 'center'
+                            });
+
+                            // Custom gaya tajuk dan jadual
+                            doc.styles.tableHeader = {
+                                fillColor: '#CCCCCC',
+                                bold: true,
+                                fontSize: 10
+                            };
+                            doc.styles.title = {
+                                fontSize: 12,
+                                bold: true,
+                                alignment: 'center'
+                            };
+
+                        // Pastikan jadual ada 10 kolum dengan lebar yang betul
+                            var tableIndex = doc.content.findIndex(item => item.table);
+                            if (tableIndex !== -1) {
+                                doc.content[tableIndex].table.widths = ['5%', '50%', '15%', '15%', '15%'];
+                            }
+                        },
+                        //messageTop: "SENARAI SEKOLAH",
                     }
                 ],
                 ajax: "{{ route('myeusahawan.institution.list-institution') }}",
                 columns: [{
-                        data: 'DT_RowIndex',
-                        name: 'DT_RowIndex',
-                        title: "#",
+                        data: null,
+                        title: "BIL",
                         searchable: false,
                         orderable: false
                     },
@@ -154,6 +256,12 @@
                     }
                 ]
             });
+            // Add dynamic row numbering
+            table.on('order.dt search.dt draw.dt', function () {
+                table.column(0, {search:'applied', order:'applied'}).nodes().each(function (cell, i) {
+                    cell.innerHTML = i + 1;
+                });
+            }).draw();
         });
     </script>
 

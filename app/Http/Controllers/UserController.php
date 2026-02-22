@@ -353,7 +353,8 @@ class UserController extends Controller
                 $data['institution_category'] = ($user->institution) ? $user->institution->type : 'Not Assigned';
             } else if ($user->role->name == 'entrepreneur') {
                 $data['company'] = ($user->company) ? $user->company->name : 'No Company Name';
-                $data['sector'] = ($user->company) ? $user->company->sector->name : 'No Sector';
+                //$data['sector'] = ($user->company) ? $user->company->sector->name : 'No Sector';
+                $data['sector'] = ($user->company && $user->company->sector)? $user->company->sector->name: 'No Sector';
                 $data['state_company'] = ($user->company) ? $user->company->state->name : 'No State';
                 $data['region_company'] = ($user->company && $user->company->region) ? $user->company->region->name : 'No Region';
                 $data['created_at'] = ($user->company) ? $user->company->dateEstablished : 0000;
@@ -363,13 +364,18 @@ class UserController extends Controller
                 $data,
                 [
                     'id' => $user->_id,
-                    'fullName' => strtoupper($user->details->fullName),
+                    //'fullName' => strtoupper($user->details->fullName),
+                    'fullName' => strtoupper(optional($user->details)->fullName),
                     'nric' => $user->nric,
                     'email' => $user->email,
-                    'phoneNumber' => ($user->details->phoneNumber) ? $user->details->phoneNumber : "N/A",
+                    'phoneNumber' => optional($user->details)->phoneNumber ?? 'N/A',
+                    //'phoneNumber' => ($user->details->phoneNumber) ? $user->details->phoneNumber : "N/A",
                     'year' => ($user->year) ? $user->year : "N/A",
-                    'state' => ($user->details->state) ? collect($user->details->state)->get('name') : "N/A",
-                    'region' => ($user->details->region) ? collect($user->details->region)->get('name') : "N/A",
+                    //'state' => ($user->details->state) ? collect($user->details->state)->get('name') : "N/A",
+                    'state' => optional(optional($user->details)->state)['name'] ?? 'N/A',
+                    'region' => optional(optional($user->details)->region)['name'] ?? 'N/A',
+
+                    //'region' => ($user->details->region) ? collect($user->details->region)->get('name') : "N/A",
                     'role' => $user->role->name,
                     'isBanned' => $user->isBanned,
                     'isApproved' => $user->isApproved,
@@ -435,7 +441,15 @@ class UserController extends Controller
 
     public function listUsahawan(Request $request, $role)
     {
+       
         // Start building the query
+        $sektor = $request->input('sector');
+        $tahunditubuhkan = $request->input('dateEstablished'); 
+        $district = $request->input('district');
+        $umur = $request->input('umur'); 
+        $jantina = $request->input('jantina'); 
+
+
         $query = User::whereHas('role', function ($q) use ($role) {
             $q->where('name', $role);
         })
@@ -443,20 +457,21 @@ class UserController extends Controller
         ->where('registerComplete', 1);
 
         // Apply filters if present
-        if ($request->has('sector') && $request->sector != '') {
-            $query->whereHas('company', function ($q) use ($request) {
-                $q->where('sector', $request->sector);
+        if (!empty($sektor)) {
+           // var_dump('here');die;
+            $query->whereHas('company', function ($q) use ($sektor) {
+                $q->where('sector', $sektor);
             });
         }
 
-        if ($request->has('district') && $request->district != ''
-        ) {
+
+        if (!empty($district)) {
             $query->whereHas('details', function ($q) use ($request) {
                 $q->where('region', $request->district);
             });
         }
 
-        if ($request->has('umur') && $request->umur != '') {
+        if (!empty($umur)) {
             $targetYear = date('Y') - (int) $request->umur;
             $query->whereRaw([
                 '$expr' => [
@@ -468,7 +483,7 @@ class UserController extends Controller
             ]);
         }
 
-        if ($request->has('jantina') && $request->jantina != '') {
+        if (!empty($jantina)) {
             $isMale = $request->jantina == 'L';
 
             $query->whereRaw([
@@ -481,8 +496,7 @@ class UserController extends Controller
             ]);
         }
 
-        if ($request->has('dateEstablished') && $request->dateEstablished != ''
-        ) {
+        if (!empty($tahunditubuhkan)) {
             $dateParts = explode('/', $request->dateEstablished);
             $month = (int)$dateParts[0];
             $year = (int)$dateParts[1];
@@ -502,7 +516,8 @@ class UserController extends Controller
 
             $data = array();
                 $data['company'] = ($user->company) ? $user->company->name : 'No Company Name';
-                $data['sector'] = ($user->company) ? $user->company->sector->name : 'No Sector';
+                //$data['sector'] = ($user->company) ? $user->company->sector->name : 'No Sector';
+                $data['sector'] = ($user->company && $user->company->sector)? $user->company->sector->name: 'No Sector';
                 $data['state_company'] = ($user->company) ? $user->company->state->name : 'No State';
                 $data['region_company'] = ($user->company && $user->company->region) ? $user->company->region->name : 'No Region';
                 $data['postcode_company'] = $user->company ? $user->company->postcode : 'No Postcode';
@@ -583,7 +598,146 @@ class UserController extends Controller
         ')
             ->make(true);
     }
+    /*public function listUsahawan(Request $request, $role)
+    {
+        // Filters
+        $sektor = $request->sector;
+        $tahunditubuhkan = $request->dateEstablished;
+        $district = $request->district;
+        $umur = $request->umur;
+        $jantina = $request->jantina;
 
+        // Base query
+        $query = User::whereHas('role', function ($q) use ($role) {
+                $q->where('name', $role);
+            })
+            ->where('isApproved', 1)
+            ->where('registerComplete', 1);
+
+        // ===========================
+        // FILTERS
+        // ===========================
+
+        if (!empty($sektor)) {
+            $query->whereHas('company', function ($q) use ($sektor) {
+                $q->where('sector', $sektor);
+            });
+        }
+
+        if (!empty($district)) {
+            $query->whereHas('details', function ($q) use ($district) {
+                $q->where('region', $district);
+            });
+        }
+
+        // FILTER AGE (based on NRIC first two digits)
+        if (!empty($umur)) {
+            $targetYear = date('Y') - (int)$umur;
+
+            $query->whereRaw("
+                2000 + SUBSTRING(nric, 1, 2) = ?
+                OR
+                1900 + SUBSTRING(nric, 1, 2) = ?
+            ", [$targetYear, $targetYear]);
+        }
+
+        // FILTER GENDER (last digit odd = male, even = female)
+        if (!empty($jantina)) {
+            $mod = ($jantina == 'L') ? 1 : 0;
+
+            $query->whereRaw("MOD(RIGHT(nric, 1), 2) = ?", [$mod]);
+        }
+
+        // FILTER COMPANY YEAR ESTABLISHED
+        if (!empty($tahunditubuhkan)) {
+            $dateParts = explode('/', $tahunditubuhkan);
+            $month = (int)$dateParts[0];
+            $year = (int)$dateParts[1];
+
+            $query->whereHas('company', function ($q) use ($month, $year) {
+                $q->whereMonth('dateEstablished', $month)
+                ->whereYear('dateEstablished', $year);
+            });
+        }
+
+        // ==========================
+        // GET RESULT
+        // ==========================
+
+        $usercollection = $query->get();
+
+        // MAP FOR DATATABLES
+        $users = $usercollection->map(function ($user) {
+            return [
+                'id'       => $user->id,
+                'nric' => $user->nric,
+                'fullName' => strtoupper($user->details->fullName),
+                'jantina' => $user->calculateGender(),
+                'umur' => $user->calculateAge(),
+                'sector'   => $user->company->sector->name ?? '-',
+                'company'  => $user->company->name ?? '-',
+                'state_company' => ($user->company) ? collect($user->company->state)->get('name') : "No State",
+                'region_company' => ($user->company && $user->company->region) ? collect($user->company->region)->get('name') : "No Region",
+                 'postcode_company' => $user->company ? $user->company->postcode : 'No Postcode',
+                'created_at' => ($user->company) ? $user->company->dateEstablished : 0000,
+                'year' => ($user->year) ? $user->year : "N/A",
+                'role' => $user->role->name,
+                'isBanned' => $user->isBanned,
+                'isApproved' => $user->isApproved,
+                'isActive' => $user->isActive,
+                'registerComplete' => $user->registerComplete
+            ];
+        });
+
+        return DataTables::of($users)
+            ->escapeColumns([])
+            ->addIndexColumn()
+            ->addColumn('action', '
+        @can("isSecretariatAndAdmin")
+        @if($registerComplete==0)
+        <a  class="btn btn-labeled btn-info" type="button" data-toggle="tooltip" data-placement="top" title="DALAM PROSES" >
+        <i class="fa fa-spinner"></i>
+        </a>
+        @else
+        <a  class="btn btn-labeled btn-info" type="button" data-toggle="tooltip" data-placement="top" title="LIHAT/KEMASKINI" href="/mye-usahawan/{{$role}}/{{$id}}">
+        <i class="fa fa-pencil-square-o"></i>
+        </a>
+        @if($isBanned == 0 && $isActive==1 && !$isApproved==0)
+        <a  class="btn btn-labeled btn-success" type="button" data-toggle="tooltip" data-placement="top" title="BAN" href="/mye-usahawan/banned/{{$role}}/{{$id}}">
+            <i class="fa fa-unlock"></i>
+        </a>
+        @endif
+        @if($isBanned == 0 && $isApproved == 0)
+        <a  class="btn btn-labeled btn-warning" type="button" data-toggle="tooltip" data-placement="top" title="LULUS" href="/mye-usahawan/approved/{{$role}}/{{$id}}">
+            <i class="fa fa-check"></i>
+        </a>
+        @endif
+        @if($isBanned == 1)
+        <a  class="btn btn-labeled btn-danger" type="button" data-toggle="tooltip" data-placement="top" title="BATAL BAN" href="/mye-usahawan/permitted/{{$role}}/{{$id}}">
+            <i class="fa fa-lock"></i>
+        </a>
+        @endif
+        @endif
+      
+        @endcan
+        @cannot("isSecretariatAndAdmin")
+        @if($isBanned == 0)
+        <a  class="btn btn-labeled btn-success" type="button" data-toggle="tooltip" data-placement="top" title="BAN" href="/mye-usahawan/banned/{{$role}}/{{$id}}">
+            <i class="fa fa-unlock"></i>
+        </a>
+        @endif
+        @if($isBanned == 1)
+        <a  class="btn btn-labeled btn-danger" type="button" data-toggle="tooltip" data-placement="top" title="BATAL BAN" href="/mye-usahawan/permitted/{{$role}}/{{$id}}">
+            <i class="fa fa-lock"></i>
+        </a>
+        @endif
+        @endcannot
+       
+        ')
+            ->make(true);
+    }
+
+ */
 
     public function accountPending()
     {

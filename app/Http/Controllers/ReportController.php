@@ -222,7 +222,7 @@ class ReportController extends Controller
         $event = Event::getEvent($id);
 
         // Ambil peserta yang telah diluluskan untuk program ini
-        $participants = Event_attendees::where('event_id', $id)
+       /*$participants = Event_attendees::where('event_id', $id)
             ->where('status', 'approve')
             ->with(['participant.details', 'participant.institution'])
             ->get()
@@ -231,7 +231,19 @@ class ReportController extends Controller
                     'name' => optional($attendee->participant->details)->fullName, // Nama Peserta
                     'institution' => optional($attendee->participant->institution)->name, // Nama Sekolah
                 ];
+            });*/
+
+        $participants = Event_attendees::where('event_id', $id)
+            ->where('status', 'approve')
+            ->with(['participant.details', 'participant.institution'])
+            ->get()
+            ->map(function ($attendee) {
+                return [
+                    'name' => optional(optional($attendee->participant)->details)->fullName,
+                    'institution' => optional(optional($attendee->participant)->institution)->name,
+                ];
             });
+
         // Senarai institusi unik berdasarkan peserta
         $institutions = $participants->pluck('institution')->filter()->unique()->values();
 
